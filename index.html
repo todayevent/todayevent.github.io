@@ -298,13 +298,23 @@
   .ev-meta {
     flex: 1 1 auto;
     min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 4px;
+    row-gap: 1px;
     font-size: 12px;
     line-height: 1.5;
     color: var(--muted);
   }
+  .ev-meta > span { white-space: nowrap; }
+  .ev-meta > span + span::before {
+    content: "·";
+    color: var(--faint);
+    margin-right: 4px;
+  }
   .ev-meta .org { font-weight: 600; color: var(--muted); }
   .ev-meta .prize { color: var(--text); font-weight: 700; }
-  .ev-meta .dot { color: var(--faint); margin: 0 3px; }
   .ev-link {
     flex: 0 0 auto;
     display: inline-flex;
@@ -425,7 +435,7 @@
           <span class="dday today">오늘 마감</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">제주관광공사</span><span class="dot" aria-hidden="true">·</span><span class="prize">네이버페이 1만원</span><span class="dot" aria-hidden="true">·</span><span>50명</span><span class="dot" aria-hidden="true">·</span><span>발표 12/28</span></div>
+          <div class="ev-meta"><span class="org">제주관광공사</span><span class="prize">네이버페이 1만원</span><span>50명</span><span>발표 12/28</span></div>
           <a class="ev-link" href="https://form.naver.com/response/6HNYBNx9kx1" target="_blank" rel="noopener noreferrer" aria-label="제주 관광 데이터 한 판! 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -435,7 +445,7 @@
           <span class="dday today">오늘 마감</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">교육부·다음</span><span class="dot" aria-hidden="true">·</span><span class="prize">투썸 아메리카노</span><span class="dot" aria-hidden="true">·</span><span>100명</span><span class="dot" aria-hidden="true">·</span><span>발표 12/31</span></div>
+          <div class="ev-meta"><span class="org">교육부·다음</span><span class="prize">투썸 아메리카노</span><span>100명</span><span>발표 12/31</span></div>
           <a class="ev-link" href="https://campaign.daum-kg.net/shineyouth/" target="_blank" rel="noopener noreferrer" aria-label="청년의 오늘이 더 빛날 수 있도록 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -445,7 +455,7 @@
           <span class="dday soon">D-1</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">해양수산부</span><span class="dot" aria-hidden="true">·</span><span class="prize">기프티콘 5천원</span><span class="dot" aria-hidden="true">·</span><span>100명</span><span class="dot" aria-hidden="true">·</span><span>발표 문자 안내</span></div>
+          <div class="ev-meta"><span class="org">해양수산부</span><span class="prize">기프티콘 5천원</span><span>100명</span><span>발표 문자 안내</span></div>
           <a class="ev-link" href="https://coast.mof.go.kr/coastScene/event/quiz.do" target="_blank" rel="noopener noreferrer" aria-label="연안상식 퀴즈 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -455,7 +465,7 @@
           <span class="dday soon">D-3</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">서울시의회</span><span class="dot" aria-hidden="true">·</span><span class="prize">투썸 아박+커피</span><span class="dot" aria-hidden="true">·</span><span>10명</span><span class="dot" aria-hidden="true">·</span><span>발표 1월호</span></div>
+          <div class="ev-meta"><span class="org">서울시의회</span><span class="prize">투썸 아박+커피</span><span>10명</span><span>발표 1월호</span></div>
           <a class="ev-link" href="https://webzine.smc.seoul.kr/2026/12/event.html" target="_blank" rel="noopener noreferrer" aria-label="월간 &lt;서울의회&gt; 낱말퀴즈 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -465,7 +475,7 @@
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">사랑의열매</span><span class="dot" aria-hidden="true">·</span><span class="prize">커피 기프티콘</span><span class="dot" aria-hidden="true">·</span><span>5명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/8 · 문자</span></div>
+          <div class="ev-meta"><span class="org">사랑의열매</span><span class="prize">커피 기프티콘</span><span>5명</span><span>발표 1/8 · 문자</span></div>
           <a class="ev-link" href="https://nanumnews.or.kr/event/event.html" target="_blank" rel="noopener noreferrer" aria-label="12월 웹진 이모지 퀴즈 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -475,7 +485,7 @@
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">국회예산정책처</span><span class="dot" aria-hidden="true">·</span><span class="prize">커피쿠폰</span><span class="dot" aria-hidden="true">·</span><span>30명</span><span class="dot" aria-hidden="true">·</span><span>발표 문자 안내</span></div>
+          <div class="ev-meta"><span class="org">국회예산정책처</span><span class="prize">커피쿠폰</span><span>30명</span><span>발표 문자 안내</span></div>
           <a class="ev-link" href="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020" target="_blank" rel="noopener noreferrer" aria-label="12월 재정 퀴즈 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -485,7 +495,7 @@
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">인천시·다음</span><span class="dot" aria-hidden="true">·</span><span class="prize">상품권 3만원·커피</span><span class="dot" aria-hidden="true">·</span><span>220명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/8 11시</span></div>
+          <div class="ev-meta"><span class="org">인천시·다음</span><span class="prize">상품권 3만원·커피</span><span>220명</span><span>발표 1/8 11시</span></div>
           <a class="ev-link" href="https://campaign.daum-kg.net/2028g20incheon/m/index.html" target="_blank" rel="noopener noreferrer" aria-label="2028 G20 인천 유치 응원 서명 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -495,7 +505,7 @@
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">SPC 상미당</span><span class="dot" aria-hidden="true">·</span><span class="prize">해피콘 등</span><span class="dot" aria-hidden="true">·</span><span>18명</span><span class="dot" aria-hidden="true">·</span><span>발표 문자 안내</span></div>
+          <div class="ev-meta"><span class="org">SPC 상미당</span><span class="prize">해피콘 등</span><span>18명</span><span>발표 문자 안내</span></div>
           <a class="ev-link" href="https://www.smdnewsroom.co.kr/spc-event-2026-1210/" target="_blank" rel="noopener noreferrer" aria-label="가로세로 낱말 퍼즐 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -505,7 +515,7 @@
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">대한민국 정부</span><span class="dot" aria-hidden="true">·</span><span class="prize">상품권·편의점권</span><span class="dot" aria-hidden="true">·</span><span>200명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/8 · 문자</span></div>
+          <div class="ev-meta"><span class="org">대한민국 정부</span><span class="prize">상품권·편의점권</span><span>200명</span><span>발표 1/8 · 문자</span></div>
           <a class="ev-link" href="https://form.naver.com/response/ELzF1DEjgGU" target="_blank" rel="noopener noreferrer" aria-label="국가정상화 프로젝트 만족도 조사 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -515,7 +525,7 @@
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">서울시교육청</span><span class="dot" aria-hidden="true">·</span><span class="prize">치킨·커피</span><span class="dot" aria-hidden="true">·</span><span>165명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/8 11시</span></div>
+          <div class="ev-meta"><span class="org">서울시교육청</span><span class="prize">치킨·커피</span><span>165명</span><span>발표 1/8 11시</span></div>
           <a class="ev-link" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" aria-label="기본교육 EVENT 01 (교육비전) 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -525,7 +535,7 @@
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">서울시교육청</span><span class="dot" aria-hidden="true">·</span><span class="prize">케이크·커피</span><span class="dot" aria-hidden="true">·</span><span>165명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/8 11시</span></div>
+          <div class="ev-meta"><span class="org">서울시교육청</span><span class="prize">케이크·커피</span><span>165명</span><span>발표 1/8 11시</span></div>
           <a class="ev-link" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" aria-label="기본교육 EVENT 02 (짝꿍 맞추기) 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -535,7 +545,7 @@
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">서울시교육청</span><span class="dot" aria-hidden="true">·</span><span class="prize">피자·커피</span><span class="dot" aria-hidden="true">·</span><span>165명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/8 11시</span></div>
+          <div class="ev-meta"><span class="org">서울시교육청</span><span class="prize">피자·커피</span><span>165명</span><span>발표 1/8 11시</span></div>
           <a class="ev-link" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" aria-label="기본교육 EVENT 03 (정책방향) 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -545,7 +555,7 @@
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">ACE ETF</span><span class="dot" aria-hidden="true">·</span><span class="prize">투썸 케이크·음료</span><span class="dot" aria-hidden="true">·</span><span>100명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/7</span></div>
+          <div class="ev-meta"><span class="org">ACE ETF</span><span class="prize">투썸 케이크·음료</span><span>100명</span><span>발표 1/7</span></div>
           <a class="ev-link" href="https://www.aceetf.co.kr/cs/notice/7544" target="_blank" rel="noopener noreferrer" aria-label="미국AI TOP6 Plus 초성 퀴즈 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -555,7 +565,7 @@
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">코레일</span><span class="dot" aria-hidden="true">·</span><span class="prize">아메리카노</span><span class="dot" aria-hidden="true">·</span><span>500명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/8 · 문자</span></div>
+          <div class="ev-meta"><span class="org">코레일</span><span class="prize">아메리카노</span><span>500명</span><span>발표 1/8 · 문자</span></div>
           <a class="ev-link" href="https://form.naver.com/response/1sMoU0ZbSt3" target="_blank" rel="noopener noreferrer" aria-label="베스트 서비스 국민투표 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -565,7 +575,7 @@
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">산업통상부</span><span class="dot" aria-hidden="true">·</span><span class="prize">커피 기프티콘</span><span class="dot" aria-hidden="true">·</span><span>10명</span><span class="dot" aria-hidden="true">·</span><span>발표 문자 안내</span></div>
+          <div class="ev-meta"><span class="org">산업통상부</span><span class="prize">커피 기프티콘</span><span>10명</span><span>발표 문자 안내</span></div>
           <a class="ev-link" href="https://tongsangnews.kr/common/post/event.html" target="_blank" rel="noopener noreferrer" aria-label="월간 통상 12월 퀴즈 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -575,7 +585,7 @@
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">한국전력</span><span class="dot" aria-hidden="true">·</span><span class="prize">투썸 아메리카노</span><span class="dot" aria-hidden="true">·</span><span>100명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/7 · 문자</span></div>
+          <div class="ev-meta"><span class="org">한국전력</span><span class="prize">투썸 아메리카노</span><span>100명</span><span>발표 1/7 · 문자</span></div>
           <a class="ev-link" href="https://kepcoquiz.kr/" target="_blank" rel="noopener noreferrer" aria-label="전력퀴즈 (2차) 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -585,7 +595,7 @@
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
-          <div class="ev-meta"><span class="org">국립항공박물관</span><span class="dot" aria-hidden="true">·</span><span class="prize">투썸 아메리카노</span><span class="dot" aria-hidden="true">·</span><span>100명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/6 · 문자</span></div>
+          <div class="ev-meta"><span class="org">국립항공박물관</span><span class="prize">투썸 아메리카노</span><span>100명</span><span>발표 1/6 · 문자</span></div>
           <a class="ev-link" href="https://www.aviation.or.kr/kor/51/event" target="_blank" rel="noopener noreferrer" aria-label="홈페이지 오픈 댓글 이벤트 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -708,7 +718,7 @@
     if (ev.prize) parts.push('<span class="prize">' + escapeHtml(ev.prize) + '</span>');
     if (ev.winners) parts.push('<span>' + escapeHtml(ev.winners) + '</span>');
     parts.push('<span>발표 ' + escapeHtml(announceLabel(ev.announceDate)) + '</span>');
-    return parts.join('<span class="dot" aria-hidden="true">·</span>');
+    return parts.join('');
   }
 
   function rowHtml(ev, today) {

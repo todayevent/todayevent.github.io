@@ -83,7 +83,7 @@ def row_html(ev, today):
     if ev.get("winners"):
         parts.append(f'<span>{esc(ev.get("winners"))}</span>')
     parts.append(f'<span>발표 {esc(announce_label(ev.get("announceDate")))}</span>')
-    meta = '<span class="dot" aria-hidden="true">·</span>'.join(parts)
+    meta = "".join(parts)
     return (
         f'      <article class="event-row{closed_class}" data-id="{esc(ev.get("id"))}">\n'
         f'        <div class="row-top">\n'
