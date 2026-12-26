@@ -2,8 +2,8 @@
 
 로그인 없이 참여할 수 있는 공공기관·기업의 퀴즈·단순응모·투표·서명·설문 이벤트를 마감 빠른 순으로 정리하는 공개 큐레이션 사이트입니다.
 
-- 사이트: <https://eobuba123.github.io/>
-- 저장소: <https://github.com/eobuba123/eobuba123.github.io>
+- 사이트: <https://todayevent.github.io/>
+- 저장소: <https://github.com/todayevent/todayevent.github.io>
 
 ## 파일 구성
 
