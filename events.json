@@ -574,6 +574,20 @@
     "updatedAt": "2026-12-27"
   },
   {
+    "id": "daegu-quiz",
+    "title": "대구광역시 금주의 QUIZ 제384회",
+    "organizer": "대구광역시",
+    "category": "퀴즈",
+    "prize": "모바일 상품권 5,000원",
+    "winners": "10명",
+    "deadline": "2026-12-27",
+    "deadlineLabel": "12월 27일(일) 마감",
+    "announceDate": "12/28 발표",
+    "url": "https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=384",
+    "note": "매주 바뀌는 대구 시정 퀴즈 — 정답 '신천' (대구 야외스케이트장)",
+    "updatedAt": "2026-12-27"
+  },
+  {
     "id": "olympic-hall-survey",
     "title": "2026년 올림픽공원 공연장 인지도 조사",
     "organizer": "한국체육산업개발",
@@ -672,6 +686,20 @@
     "updatedAt": "2026-12-27"
   },
   {
+    "id": "ts-magazine-photo",
+    "title": "2026년 <TS 매거진> 겨울호 사진 속 공간 맞추기 이벤트",
+    "organizer": "한국교통안전공단(TS매거진)",
+    "category": "퀴즈",
+    "prize": "커피 교환권",
+    "winners": "추첨",
+    "deadline": "2026-12-31",
+    "deadlineLabel": "12월 31일(목) 마감",
+    "announceDate": "겨울호 웹진 게재",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSeioX9pDihYfD9PN4GeHuCXy7ebh49j_zWTiqWM2uWXVqm3zQ/viewform",
+    "note": "겨울호 사진 속 공간 2문항 퀴즈 (정답 UAM·부산)",
+    "updatedAt": "2026-12-27"
+  },
+  {
     "id": "soodal-quiz",
     "title": "[수달코리아] 신제품 '멀티 스프레이' 출시 기념 퀴즈 이벤트",
     "organizer": "수달코리아",
@@ -683,6 +711,48 @@
     "announceDate": "미정",
     "url": "https://form.naver.com/response/APdqZKtiNhC",
     "note": "초성 퀴즈 — 신제품 이름 맞히기 (정답 멀티 스프레이)",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "id": "gwangmyeong-talk",
+    "title": "2027년 광명시 시민과의 대화 사전 설문조사",
+    "organizer": "광명시",
+    "category": "설문",
+    "prize": "커피 쿠폰",
+    "winners": "50명",
+    "deadline": "2027-01-08",
+    "deadlineLabel": "1월 8일(금) 18시 마감",
+    "announceDate": "개별 안내",
+    "url": "https://form.naver.com/response/j36IRASjSb",
+    "note": "13문항 약 5분 설문, 거주 지역 '그 외' 선택 가능",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "id": "icouncil-quiz-166",
+    "title": "인천의정소식 166호 독자 이벤트 — 의회 속 숨은 공간 찾기",
+    "organizer": "인천광역시의회",
+    "category": "퀴즈",
+    "prize": "커피 기프티콘",
+    "winners": "6명",
+    "deadline": "2027-01-30",
+    "deadlineLabel": "1월 30일(토) 마감",
+    "announceDate": "167호 발간 시",
+    "url": "https://www.icouncil.go.kr/quiz/quizEntryRegForm.do?quiz_seq=80",
+    "note": "사진 속 공간 이름 맞히기 (정답 의회방송국 — 본관 지하 1층)",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "id": "icouncil-survey-166",
+    "title": "인천의정소식 166호 독자 설문조사",
+    "organizer": "인천광역시의회",
+    "category": "설문",
+    "prize": "커피 기프티콘",
+    "winners": "6명",
+    "deadline": "2027-01-30",
+    "deadlineLabel": "1월 30일(토) 마감",
+    "announceDate": "167호 발간 시",
+    "url": "https://www.icouncil.go.kr/main/vote/voteApplyForm.do?vote_seq=100",
+    "note": "9문항 간단한 소식지 독자 만족도 조사",
     "updatedAt": "2026-12-27"
   }
 ]
