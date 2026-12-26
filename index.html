@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>오늘의 이벤트·퀴즈 모음 — 무로그인 이벤트 마감순 정리</title>
+<meta name="description" content="로그인 없이 참여할 수 있는 공공기관·기업 퀴즈, 단순응모, 투표, 서명, 설문 이벤트를 마감 빠른 순으로 정리합니다. 오늘 마감 이벤트와 경품·당첨 인원·발표일을 한눈에 확인하세요.">
+<link rel="canonical" href="https://eobuba123.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 이벤트·퀴즈 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="오늘의 이벤트·퀴즈 모음">
+<meta property="og:description" content="로그인 없이 참여할 수 있는 퀴즈·단순응모·투표·서명·설문 이벤트를 마감 빠른 순으로 정리했습니다.">
+<meta property="og:url" content="https://eobuba123.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="오늘의 이벤트·퀴즈 모음">
+<meta name="twitter:description" content="로그인 없이 참여할 수 있는 퀴즈·단순응모·투표·서명·설문 이벤트를 마감 빠른 순으로 정리했습니다.">
+<meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --surface-2: #f7f8fa;
+    --border: #e5e9ef;
+    --text: #15181c;
+    --muted: #66707c;
+    --faint: #96a0ab;
+    --accent: #1f6feb;
+    --accent-soft: #eaf2ff;
+    --today: #d92d20;
+    --today-bg: #fdecea;
+    --soon: #b54708;
+    --soon-bg: #fff4e5;
+    --normal: #176b4d;
+    --normal-bg: #e9f7f0;
+    --closed: #6b7280;
+    --closed-bg: #eef0f3;
+    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1116;
+      --surface: #171b22;
+      --surface-2: #1d222b;
+      --border: #2a313c;
+      --text: #f2f4f7;
+      --muted: #a9b2bf;
+      --faint: #7c8794;
+      --accent: #7cb0ff;
+      --accent-soft: rgba(124,176,255,.14);
+      --today: #ff7b72;
+      --today-bg: rgba(255,123,114,.15);
+      --soon: #f5b84b;
+      --soon-bg: rgba(245,184,75,.15);
+      --normal: #5ed399;
+      --normal-bg: rgba(94,211,153,.14);
+      --closed: #98a2b3;
+      --closed-bg: rgba(255,255,255,.07);
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  a { color: inherit; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 16px 14px 34px;
+    padding-bottom: calc(34px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .site-head { padding: 4px 2px 0; }
+  .eyebrow {
+    margin: 0 0 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .02em;
+  }
+  h1 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.22;
+  }
+  .subtitle {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 6px;
+    text-align: center;
+    min-width: 0;
+    box-shadow: var(--shadow);
+  }
+  .stat-label {
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stat-value {
+    margin-top: 2px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .stat-value.date { font-size: 13px; padding-top: 4px; letter-spacing: -.01em; }
+  .search-wrap { position: relative; }
+  .search-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 14px 0 38px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    box-shadow: var(--shadow);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .search-input::placeholder { color: var(--faint); }
+  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    color: var(--faint);
+    pointer-events: none;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .12s ease, color .12s ease, border-color .12s ease, transform .08s ease;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip.active { background: var(--text); color: var(--surface); border-color: var(--text); }
+  .chip:focus-visible, .ev-title:focus-visible, .ev-link:focus-visible, .search-input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .list-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 3px 0;
+  }
+  .list-head h2 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
+  .list-meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .sheet {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .event-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+  }
+  .event-row:last-child { border-bottom: 0; }
+  .event-row.is-closed { opacity: .58; }
+  .row-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .ev-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -.01em;
+    line-height: 1.35;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ev-title:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .ev-org {
+    flex: 0 1 auto;
+    max-width: 34%;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dday {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+  }
+  .dday.today { color: var(--today); background: var(--today-bg); }
+  .dday.soon { color: var(--soon); background: var(--soon-bg); }
+  .dday.normal { color: var(--normal); background: var(--normal-bg); }
+  .dday.closed { color: var(--closed); background: var(--closed-bg); }
+  .dday.undated { color: var(--accent); background: var(--accent-soft); }
+  .row-bottom { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .ev-meta {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .ev-meta .prize { color: var(--text); font-weight: 600; }
+  .ev-meta .dot { color: var(--faint); margin: 0 3px; }
+  .ev-meta .cat {
+    display: inline-block;
+    padding: 0 5px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .ev-link {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 0 9px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .ev-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .empty {
+    padding: 30px 14px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .empty[hidden] { display: none; }
+  .footer {
+    margin-top: 4px;
+    padding: 15px 3px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11.5px;
+    line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .footer a { color: var(--muted); text-underline-offset: 2px; }
+  .disclaimer { margin: 0; color: var(--faint); }
+  @media (max-width: 359px) {
+    .wrap { padding-left: 10px; padding-right: 10px; }
+    .event-row { padding-left: 11px; padding-right: 11px; }
+    .ev-org { max-width: 28%; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "오늘의 이벤트·퀴즈 모음",
+  "url": "https://eobuba123.github.io/",
+  "description": "로그인 없이 참여할 수 있는 퀴즈·단순응모·투표·서명·설문 이벤트를 마감 빠른 순으로 정리합니다.",
+  "inLanguage": "ko-KR"
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <p class="eyebrow">매일 업데이트 · 무로그인 이벤트</p>
+    <h1>오늘의 이벤트·퀴즈 모음</h1>
+    <p class="subtitle">로그인 없이 참여하는 퀴즈·단순응모·투표·서명·설문 이벤트를 마감 빠른 순으로 정리했어요.</p>
+  </header>
+
+  <section aria-labelledby="statsTitle">
+    <h2 id="statsTitle" class="sr-only">진행 현황</h2>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">전체 진행 중</div>
+        <div class="stat-value" id="statOngoing">17</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">오늘·3일 내 마감</div>
+        <div class="stat-value" id="statUrgent">4</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">업데이트</div>
+        <div class="stat-value date" id="statUpdated">2026.12.27</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="검색 및 분류">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input type="search" id="searchInput" class="search-input" placeholder="이벤트명·주최·경품 검색" aria-label="이벤트 검색" autocomplete="off">
+    </div>
+    <div class="chips" id="filterChips" role="group" aria-label="이벤트 분류" style="margin-top:8px;">
+      <button type="button" class="chip active" data-filter="전체" aria-pressed="true">전체</button>
+      <button type="button" class="chip" data-filter="마감임박" aria-pressed="false">마감임박</button>
+      <button type="button" class="chip" data-filter="퀴즈" aria-pressed="false">퀴즈</button>
+      <button type="button" class="chip" data-filter="단순응모·투표" aria-pressed="false">단순응모·투표</button>
+      <button type="button" class="chip" data-filter="서명·설문" aria-pressed="false">서명·설문</button>
+    </div>
+  </section>
+
+  <div class="list-head">
+    <h2>이벤트 목록</h2>
+    <span class="list-meta"><span id="listCount">17개</span> · 마감 빠른 순</span>
+  </div>
+
+  <section class="sheet" aria-label="이벤트 목록">
+    <div id="eventList">
+<!-- EVENTS_START -->
+      <article class="event-row" data-id="jeju-data">
+        <div class="row-top">
+          <a class="ev-title" href="https://form.naver.com/response/6HNYBNx9kx1" target="_blank" rel="noopener noreferrer" title="제주 관광 데이터 한 판!">제주 관광 데이터 한 판!</a>
+          <span class="ev-org" title="제주관광공사">제주관광공사</span>
+          <span class="dday today">오늘 마감</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">네이버페이 1만원</span><span class="dot" aria-hidden="true">·</span><span>50명</span><span class="dot" aria-hidden="true">·</span><span>발표 12/28</span><span class="dot" aria-hidden="true">·</span><span class="cat">퀴즈</span></div>
+          <a class="ev-link" href="https://form.naver.com/response/6HNYBNx9kx1" target="_blank" rel="noopener noreferrer" aria-label="제주 관광 데이터 한 판! 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="edu-youth">
+        <div class="row-top">
+          <a class="ev-title" href="https://campaign.daum-kg.net/shineyouth/" target="_blank" rel="noopener noreferrer" title="청년의 오늘이 더 빛날 수 있도록">청년의 오늘이 더 빛날 수 있도록</a>
+          <span class="ev-org" title="교육부·다음">교육부·다음</span>
+          <span class="dday today">오늘 마감</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">투썸 아메리카노</span><span class="dot" aria-hidden="true">·</span><span>100명</span><span class="dot" aria-hidden="true">·</span><span>발표 12/31</span><span class="dot" aria-hidden="true">·</span><span class="cat">단순응모</span></div>
+          <a class="ev-link" href="https://campaign.daum-kg.net/shineyouth/" target="_blank" rel="noopener noreferrer" aria-label="청년의 오늘이 더 빛날 수 있도록 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="mof-coast">
+        <div class="row-top">
+          <a class="ev-title" href="https://coast.mof.go.kr/coastScene/event/quiz.do" target="_blank" rel="noopener noreferrer" title="연안상식 퀴즈">연안상식 퀴즈</a>
+          <span class="ev-org" title="해양수산부">해양수산부</span>
+          <span class="dday soon">D-1</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">기프티콘 5천원</span><span class="dot" aria-hidden="true">·</span><span>100명</span><span class="dot" aria-hidden="true">·</span><span>발표 문자 안내</span><span class="dot" aria-hidden="true">·</span><span class="cat">퀴즈</span></div>
+          <a class="ev-link" href="https://coast.mof.go.kr/coastScene/event/quiz.do" target="_blank" rel="noopener noreferrer" aria-label="연안상식 퀴즈 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="smc-webzine">
+        <div class="row-top">
+          <a class="ev-title" href="https://webzine.smc.seoul.kr/2026/12/event.html" target="_blank" rel="noopener noreferrer" title="월간 &lt;서울의회&gt; 낱말퀴즈">월간 &lt;서울의회&gt; 낱말퀴즈</a>
+          <span class="ev-org" title="서울시의회">서울시의회</span>
+          <span class="dday soon">D-3</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">투썸 아박+커피</span><span class="dot" aria-hidden="true">·</span><span>10명</span><span class="dot" aria-hidden="true">·</span><span>발표 1월호</span><span class="dot" aria-hidden="true">·</span><span class="cat">퀴즈</span></div>
+          <a class="ev-link" href="https://webzine.smc.seoul.kr/2026/12/event.html" target="_blank" rel="noopener noreferrer" aria-label="월간 &lt;서울의회&gt; 낱말퀴즈 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="fruit-love">
+        <div class="row-top">
+          <a class="ev-title" href="https://nanumnews.or.kr/event/event.html" target="_blank" rel="noopener noreferrer" title="12월 웹진 이모지 퀴즈">12월 웹진 이모지 퀴즈</a>
+          <span class="ev-org" title="사랑의열매">사랑의열매</span>
+          <span class="dday normal">D-4</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">커피 기프티콘</span><span class="dot" aria-hidden="true">·</span><span>5명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/8 · 문자</span><span class="dot" aria-hidden="true">·</span><span class="cat">퀴즈</span></div>
+          <a class="ev-link" href="https://nanumnews.or.kr/event/event.html" target="_blank" rel="noopener noreferrer" aria-label="12월 웹진 이모지 퀴즈 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="nabo-quiz">
+        <div class="row-top">
+          <a class="ev-title" href="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020" target="_blank" rel="noopener noreferrer" title="12월 재정 퀴즈">12월 재정 퀴즈</a>
+          <span class="ev-org" title="국회예산정책처">국회예산정책처</span>
+          <span class="dday normal">D-4</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">커피쿠폰</span><span class="dot" aria-hidden="true">·</span><span>30명</span><span class="dot" aria-hidden="true">·</span><span>발표 문자 안내</span><span class="dot" aria-hidden="true">·</span><span class="cat">퀴즈</span></div>
+          <a class="ev-link" href="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020" target="_blank" rel="noopener noreferrer" aria-label="12월 재정 퀴즈 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="incheon-g20">
+        <div class="row-top">
+          <a class="ev-title" href="https://campaign.daum-kg.net/2028g20incheon/m/index.html" target="_blank" rel="noopener noreferrer" title="2028 G20 인천 유치 응원 서명">2028 G20 인천 유치 응원 서명</a>
+          <span class="ev-org" title="인천시·다음">인천시·다음</span>
+          <span class="dday normal">D-4</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">상품권 3만원·커피</span><span class="dot" aria-hidden="true">·</span><span>220명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/8 11시</span><span class="dot" aria-hidden="true">·</span><span class="cat">서명</span></div>
+          <a class="ev-link" href="https://campaign.daum-kg.net/2028g20incheon/m/index.html" target="_blank" rel="noopener noreferrer" aria-label="2028 G20 인천 유치 응원 서명 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="spc-smd">
+        <div class="row-top">
+          <a class="ev-title" href="https://www.smdnewsroom.co.kr/spc-event-2026-1210/" target="_blank" rel="noopener noreferrer" title="가로세로 낱말 퍼즐">가로세로 낱말 퍼즐</a>
+          <span class="ev-org" title="SPC 상미당">SPC 상미당</span>
+          <span class="dday normal">D-4</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">해피콘 등</span><span class="dot" aria-hidden="true">·</span><span>18명</span><span class="dot" aria-hidden="true">·</span><span>발표 문자 안내</span><span class="dot" aria-hidden="true">·</span><span class="cat">퀴즈</span></div>
+          <a class="ev-link" href="https://www.smdnewsroom.co.kr/spc-event-2026-1210/" target="_blank" rel="noopener noreferrer" aria-label="가로세로 낱말 퍼즐 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="gov-normal">
+        <div class="row-top">
+          <a class="ev-title" href="https://form.naver.com/response/ELzF1DEjgGU" target="_blank" rel="noopener noreferrer" title="국가정상화 프로젝트 만족도 조사">국가정상화 프로젝트 만족도 조사</a>
+          <span class="ev-org" title="대한민국 정부">대한민국 정부</span>
+          <span class="dday normal">D-4</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">상품권·편의점권</span><span class="dot" aria-hidden="true">·</span><span>200명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/8 · 문자</span><span class="dot" aria-hidden="true">·</span><span class="cat">설문</span></div>
+          <a class="ev-link" href="https://form.naver.com/response/ELzF1DEjgGU" target="_blank" rel="noopener noreferrer" aria-label="국가정상화 프로젝트 만족도 조사 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="seoul-edu-1">
+        <div class="row-top">
+          <a class="ev-title" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" title="기본교육 EVENT 01 (교육비전)">기본교육 EVENT 01 (교육비전)</a>
+          <span class="ev-org" title="서울시교육청">서울시교육청</span>
+          <span class="dday normal">D-4</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">치킨·커피</span><span class="dot" aria-hidden="true">·</span><span>165명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/8 11시</span><span class="dot" aria-hidden="true">·</span><span class="cat">퀴즈</span></div>
+          <a class="ev-link" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" aria-label="기본교육 EVENT 01 (교육비전) 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="seoul-edu-2">
+        <div class="row-top">
+          <a class="ev-title" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" title="기본교육 EVENT 02 (짝꿍 맞추기)">기본교육 EVENT 02 (짝꿍 맞추기)</a>
+          <span class="ev-org" title="서울시교육청">서울시교육청</span>
+          <span class="dday normal">D-4</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">케이크·커피</span><span class="dot" aria-hidden="true">·</span><span>165명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/8 11시</span><span class="dot" aria-hidden="true">·</span><span class="cat">퀴즈</span></div>
+          <a class="ev-link" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" aria-label="기본교육 EVENT 02 (짝꿍 맞추기) 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="seoul-edu-3">
+        <div class="row-top">
+          <a class="ev-title" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" title="기본교육 EVENT 03 (정책방향)">기본교육 EVENT 03 (정책방향)</a>
+          <span class="ev-org" title="서울시교육청">서울시교육청</span>
+          <span class="dday normal">D-4</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">피자·커피</span><span class="dot" aria-hidden="true">·</span><span>165명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/8 11시</span><span class="dot" aria-hidden="true">·</span><span class="cat">단순응모</span></div>
+          <a class="ev-link" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" aria-label="기본교육 EVENT 03 (정책방향) 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="ace-etf">
+        <div class="row-top">
+          <a class="ev-title" href="https://www.aceetf.co.kr/cs/notice/7544" target="_blank" rel="noopener noreferrer" title="미국AI TOP6 Plus 초성 퀴즈">미국AI TOP6 Plus 초성 퀴즈</a>
+          <span class="ev-org" title="ACE ETF">ACE ETF</span>
+          <span class="dday normal">D-4</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">투썸 케이크·음료</span><span class="dot" aria-hidden="true">·</span><span>100명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/7</span><span class="dot" aria-hidden="true">·</span><span class="cat">퀴즈</span></div>
+          <a class="ev-link" href="https://www.aceetf.co.kr/cs/notice/7544" target="_blank" rel="noopener noreferrer" aria-label="미국AI TOP6 Plus 초성 퀴즈 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="korail-best">
+        <div class="row-top">
+          <a class="ev-title" href="https://form.naver.com/response/1sMoU0ZbSt3" target="_blank" rel="noopener noreferrer" title="베스트 서비스 국민투표">베스트 서비스 국민투표</a>
+          <span class="ev-org" title="코레일">코레일</span>
+          <span class="dday normal">D-4</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">아메리카노</span><span class="dot" aria-hidden="true">·</span><span>500명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/8 · 문자</span><span class="dot" aria-hidden="true">·</span><span class="cat">투표</span></div>
+          <a class="ev-link" href="https://form.naver.com/response/1sMoU0ZbSt3" target="_blank" rel="noopener noreferrer" aria-label="베스트 서비스 국민투표 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="motie-tongsang">
+        <div class="row-top">
+          <a class="ev-title" href="https://tongsangnews.kr/common/post/event.html" target="_blank" rel="noopener noreferrer" title="월간 통상 12월 퀴즈">월간 통상 12월 퀴즈</a>
+          <span class="ev-org" title="산업통상부">산업통상부</span>
+          <span class="dday normal">D-4</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">커피 기프티콘</span><span class="dot" aria-hidden="true">·</span><span>10명</span><span class="dot" aria-hidden="true">·</span><span>발표 문자 안내</span><span class="dot" aria-hidden="true">·</span><span class="cat">퀴즈</span></div>
+          <a class="ev-link" href="https://tongsangnews.kr/common/post/event.html" target="_blank" rel="noopener noreferrer" aria-label="월간 통상 12월 퀴즈 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="kepco-quiz">
+        <div class="row-top">
+          <a class="ev-title" href="https://kepcoquiz.kr/" target="_blank" rel="noopener noreferrer" title="전력퀴즈 (2차)">전력퀴즈 (2차)</a>
+          <span class="ev-org" title="한국전력">한국전력</span>
+          <span class="dday normal">D-4</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">투썸 아메리카노</span><span class="dot" aria-hidden="true">·</span><span>100명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/7 · 문자</span><span class="dot" aria-hidden="true">·</span><span class="cat">퀴즈</span></div>
+          <a class="ev-link" href="https://kepcoquiz.kr/" target="_blank" rel="noopener noreferrer" aria-label="전력퀴즈 (2차) 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="aviation-open">
+        <div class="row-top">
+          <a class="ev-title" href="https://www.aviation.or.kr/kor/51/event" target="_blank" rel="noopener noreferrer" title="홈페이지 오픈 댓글 이벤트">홈페이지 오픈 댓글 이벤트</a>
+          <span class="ev-org" title="국립항공박물관">국립항공박물관</span>
+          <span class="dday normal">D-4</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="prize">투썸 아메리카노</span><span class="dot" aria-hidden="true">·</span><span>100명</span><span class="dot" aria-hidden="true">·</span><span>발표 1/6 · 문자</span><span class="dot" aria-hidden="true">·</span><span class="cat">단순응모</span></div>
+          <a class="ev-link" href="https://www.aviation.or.kr/kor/51/event" target="_blank" rel="noopener noreferrer" aria-label="홈페이지 오픈 댓글 이벤트 공식 페이지 열기">공식 페이지 ↗</a>
+        </div>
+      </article>
+    <!-- EVENTS_END -->
+    </div>
+    <div class="empty" id="emptyState" hidden>조건에 맞는 이벤트가 없어요. 검색어나 분류를 바꿔 보세요.</div>
+  </section>
+
+  <footer class="footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보 처리 안내</a>
+    </nav>
+    <p class="disclaimer">각 이벤트의 마감·당첨 조건·경품 내용은 공식 페이지 기준이며 변경될 수 있습니다.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var TIME_ZONE = 'Asia/Seoul';
+  var listEl = document.getElementById('eventList');
+  var emptyEl = document.getElementById('emptyState');
+  var searchEl = document.getElementById('searchInput');
+  var chipsEl = document.getElementById('filterChips');
+  var listCountEl = document.getElementById('listCount');
+  var statOngoing = document.getElementById('statOngoing');
+  var statUrgent = document.getElementById('statUrgent');
+  var statUpdated = document.getElementById('statUpdated');
+  var events = [];
+  var activeFilter = '전체';
+  var query = '';
+
+  function seoulToday() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      var pick = function (type) {
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === type) return parts[i].value;
+        }
+        return '';
+      };
+      return pick('year') + '-' + pick('month') + '-' + pick('day');
+    } catch (e) {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  function daysLeft(deadline, todayStr) {
+    if (!deadline) return null;
+    var d = deadline.split('-').map(Number);
+    var t = todayStr.split('-').map(Number);
+    return Math.round((Date.UTC(d[0], d[1] - 1, d[2]) - Date.UTC(t[0], t[1] - 1, t[2])) / 86400000);
+  }
+
+  function badgeFor(d) {
+    if (d === null) return ['undated', '상시·진행'];
+    if (d < 0) return ['closed', '마감'];
+    if (d === 0) return ['today', '오늘 마감'];
+    if (d <= 3) return ['soon', 'D-' + d];
+    return ['normal', 'D-' + d];
+  }
+
+  function announceLabel(s) {
+    s = String(s || '').trim();
+    if (!s) return '미정';
+    if (s === '문자') return '문자 안내';
+    if (s.slice(-3) === ' 문자') return s.slice(0, -3) + ' · 문자';
+    return s;
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+
+  function sortEvents(today) {
+    return events.slice().sort(function (a, b) {
+      var da = daysLeft(a.deadline, today);
+      var db = daysLeft(b.deadline, today);
+      var bucket = function (d) { return d === null ? 1 : (d >= 0 ? 0 : 2); };
+      var ba = bucket(da), bb = bucket(db);
+      if (ba !== bb) return ba - bb;
+      if (ba === 0 && da !== db) return da - db;
+      if (ba === 2 && da !== db) return db - da;
+      return String(a.title || '').localeCompare(String(b.title || ''), 'ko');
+    });
+  }
+
+  function matches(ev, today) {
+    var d = daysLeft(ev.deadline, today);
+    if (activeFilter === '마감임박') {
+      if (d === null || d < 0 || d > 3) return false;
+    } else if (activeFilter === '퀴즈') {
+      if (ev.category !== '퀴즈') return false;
+    } else if (activeFilter === '단순응모·투표') {
+      if (ev.category !== '단순응모' && ev.category !== '투표') return false;
+    } else if (activeFilter === '서명·설문') {
+      if (ev.category !== '서명' && ev.category !== '설문') return false;
+    }
+    if (query) {
+      var hay = [ev.title, ev.organizer, ev.prize, ev.winners, ev.category, ev.note, ev.announceDate]
+        .join(' ').toLowerCase();
+      if (hay.indexOf(query) === -1) return false;
+    }
+    return true;
+  }
+
+  function rowHtml(ev, today) {
+    var d = daysLeft(ev.deadline, today);
+    var badge = badgeFor(d);
+    var closedClass = (d !== null && d < 0) ? ' is-closed' : '';
+    var url = escapeHtml(ev.url);
+    var title = escapeHtml(ev.title);
+    var meta =
+      '<span class="prize">' + escapeHtml(ev.prize) + '</span>' +
+      '<span class="dot" aria-hidden="true">·</span><span>' + escapeHtml(ev.winners) + '</span>' +
+      '<span class="dot" aria-hidden="true">·</span><span>발표 ' + escapeHtml(announceLabel(ev.announceDate)) + '</span>' +
+      '<span class="dot" aria-hidden="true">·</span><span class="cat">' + escapeHtml(ev.category) + '</span>';
+    return '<article class="event-row' + closedClass + '" data-id="' + escapeHtml(ev.id) + '">' +
+      '<div class="row-top">' +
+        '<a class="ev-title" href="' + url + '" target="_blank" rel="noopener noreferrer" title="' + title + '">' + title + '</a>' +
+        '<span class="ev-org" title="' + escapeHtml(ev.organizer) + '">' + escapeHtml(ev.organizer) + '</span>' +
+        '<span class="dday ' + badge[0] + '">' + escapeHtml(badge[1]) + '</span>' +
+      '</div>' +
+      '<div class="row-bottom">' +
+        '<div class="ev-meta">' + meta + '</div>' +
+        '<a class="ev-link" href="' + url + '" target="_blank" rel="noopener noreferrer" aria-label="' + title + ' 공식 페이지 열기">공식 페이지 ↗</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function render() {
+    if (!events.length) return;
+    var today = seoulToday();
+    var sorted = sortEvents(today);
+    var shown = sorted.filter(function (ev) { return matches(ev, today); });
+    var ongoing = sorted.filter(function (ev) {
+      var d = daysLeft(ev.deadline, today);
+      return d === null || d >= 0;
+    });
+    var urgent = sorted.filter(function (ev) {
+      var d = daysLeft(ev.deadline, today);
+      return d !== null && d >= 0 && d <= 3;
+    });
+    statOngoing.textContent = String(ongoing.length);
+    statUrgent.textContent = String(urgent.length);
+    var latest = sorted.map(function (ev) { return ev.updatedAt; }).filter(Boolean).sort().pop();
+    if (latest) statUpdated.textContent = latest.replace(/-/g, '.');
+
+    listEl.innerHTML = shown.map(function (ev) { return rowHtml(ev, today); }).join('');
+    listCountEl.textContent = shown.length + '개';
+    emptyEl.hidden = shown.length > 0;
+  }
+
+  function loadEvents() {
+    var stamp = seoulToday().replace(/-/g, '');
+    fetch('events.json?v=' + stamp, { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (Array.isArray(data) && data.length) {
+          events = data;
+          render();
+        }
+      })
+      .catch(function (err) {
+        if (window.console) console.warn('events.json을 불러오지 못해 기본 목록을 표시합니다.', err);
+      });
+  }
+
+  chipsEl.addEventListener('click', function (e) {
+    var chip = e.target.closest ? e.target.closest('.chip') : null;
+    if (!chip) return;
+    activeFilter = chip.getAttribute('data-filter');
+    var chips = chipsEl.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i] === chip;
+      chips[i].classList.toggle('active', on);
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    render();
+  });
+
+  searchEl.addEventListener('input', function () {
+    query = searchEl.value.trim().toLowerCase();
+    render();
+  });
+
+  loadEvents();
+})();
+</script>
+</body>
+</html>
