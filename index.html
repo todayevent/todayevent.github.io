@@ -342,6 +342,60 @@
     line-height: 1.5;
   }
   .empty[hidden] { display: none; }
+  .deals {
+    margin-top: 8px;
+    padding: 13px 13px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .deals-title {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: var(--muted);
+  }
+  .deals-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .deal-link {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    padding: 11px 12px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: border-color .12s ease, transform .08s ease;
+  }
+  .deal-link:hover { border-color: var(--accent); }
+  .deal-link:active { transform: scale(.98); }
+  .deal-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .deal-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -.015em;
+    color: var(--text);
+  }
+  .deal-desc { font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+  .deal-go {
+    margin-top: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .deal-note {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
   .footer {
     margin-top: 4px;
     padding: 15px 3px 0;
@@ -602,6 +656,23 @@
     <!-- EVENTS_END -->
     </div>
     <div class="empty" id="emptyState" hidden>조건에 맞는 이벤트가 없어요. 검색어나 분류를 바꿔 보세요.</div>
+  </section>
+
+  <section class="deals" aria-labelledby="dealsTitle">
+    <h2 id="dealsTitle" class="deals-title">🛍️ 오늘의 특가 바로가기</h2>
+    <div class="deals-grid">
+      <a class="deal-link" href="https://toss.shopping/_m/d8mHn8Sn" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="deal-label">토스쇼핑 선착순 특가</span>
+        <span class="deal-desc">60일 내 최저가인 선착순 특가</span>
+        <span class="deal-go" aria-hidden="true">둘러보기 →</span>
+      </a>
+      <a class="deal-link" href="https://toss.shopping/_m/z9N8QY7f" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="deal-label">토스쇼핑 최저가 보상</span>
+        <span class="deal-desc">최저가 보상 상품을 모아봤어요</span>
+        <span class="deal-go" aria-hidden="true">둘러보기 →</span>
+      </a>
+    </div>
+    <p class="deal-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </section>
 
   <footer class="footer">
