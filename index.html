@@ -128,14 +128,18 @@
     object-fit: cover;
     object-position: center;
   }
-  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 0 2px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 0 2px; }
   .brand-icon {
     flex: 0 0 auto;
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    object-fit: cover;
     display: block;
     box-shadow: var(--shadow);
+  }
+  @media (min-width: 640px) {
+    .brand-icon { width: 68px; height: 68px; }
   }
   .brand-text { min-width: 0; }
   h1 {
@@ -473,7 +477,6 @@
   @media (max-width: 359px) {
     .wrap { padding-left: 10px; padding-right: 10px; }
     .event-row { padding-left: 11px; padding-right: 11px; }
-    .brand-icon { width: 42px; height: 42px; border-radius: 11px; }
     .stat { padding-left: 2px; padding-right: 2px; }
   }
 </style>
@@ -495,7 +498,7 @@
       <img class="banner" src="assets/banner.png" alt="오늘의 줍줍노트 일러스트 — 노트와 연필, 선물상자, 커피, 물음표 말풍선" width="1200" height="351" fetchpriority="high" decoding="async">
     </figure>
     <div class="brand">
-      <img class="brand-icon" src="assets/icon.png" alt="" width="46" height="46" decoding="async">
+      <img class="brand-icon" src="assets/icon.png" alt="" width="64" height="64" decoding="async">
       <div class="brand-text">
         <h1>오늘의 줍줍노트</h1>
         <p class="subtitle">로그인 없이 바로 참여하는 무로그인 퀴즈·단순응모, 마감순 정리</p>
