@@ -15,7 +15,10 @@
 | `privacy.html` | 개인정보 처리 안내 |
 | `sitemap.xml`, `robots.txt` | 검색엔진 색인용 파일 |
 | `build.py` | `events.json` 기준으로 `index.html`의 정적 초기 목록과 요약 숫자를 다시 만드는 보조 스크립트 |
-| `favicon.svg` | 사이트 아이콘 |
+| `assets/banner.png` | 사이트 대표 일러스트 배너 (헤더 배너·`og:image`/`twitter:image` 겸용, 1200×351) |
+| `assets/icon.png` | 사이트 아이콘 (헤더 로고·파비콘, 256×256) |
+| `assets/apple-touch-icon.png` | iOS 홈 화면 아이콘 (180×180) |
+| `favicon.svg` | 초기 SVG 아이콘 (현재 미사용) |
 | `.nojekyll` | GitHub Pages 정적 파일 그대로 서비스 |
 
 ## `events.json` 형식

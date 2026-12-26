@@ -27,9 +27,11 @@ def days_left(deadline, today):
     return (datetime(y, m, d, tzinfo=timezone.utc).date() - today).days
 
 
-def badge_for(d):
-    if d is None:
-        return "undated", "상시·진행"
+def badge_for(ev, d):
+    if not ev.get("deadline"):
+        if "deadline" in ev and ev.get("deadline") is None:
+            return "undated", "상시·진행"
+        return "undated", "마감일 미정"
     if d < 0:
         return "closed", "마감"
     if d == 0:
@@ -37,6 +39,10 @@ def badge_for(d):
     if d <= 3:
         return "soon", f"D-{d}"
     return "normal", f"D-{d}"
+
+
+def action_label(d):
+    return "바로가기" if d is not None and d < 0 else "참여"
 
 
 def announce_label(value):
@@ -65,26 +71,28 @@ def sort_key(ev, today):
 
 def row_html(ev, today):
     d = days_left(ev.get("deadline"), today)
-    cls, label = badge_for(d)
+    cls, label = badge_for(ev, d)
     closed_class = " is-closed" if d is not None and d < 0 else ""
     url = esc(ev.get("url"))
     title = esc(ev.get("title"))
-    meta = (
-        f'<span class="prize">{esc(ev.get("prize"))}</span>'
-        f'<span class="dot" aria-hidden="true">·</span><span>{esc(ev.get("winners"))}</span>'
-        f'<span class="dot" aria-hidden="true">·</span><span>발표 {esc(announce_label(ev.get("announceDate")))}</span>'
-        f'<span class="dot" aria-hidden="true">·</span><span class="cat">{esc(ev.get("category"))}</span>'
-    )
+    parts = []
+    if ev.get("organizer"):
+        parts.append(f'<span class="org">{esc(ev.get("organizer"))}</span>')
+    if ev.get("prize"):
+        parts.append(f'<span class="prize">{esc(ev.get("prize"))}</span>')
+    if ev.get("winners"):
+        parts.append(f'<span>{esc(ev.get("winners"))}</span>')
+    parts.append(f'<span>발표 {esc(announce_label(ev.get("announceDate")))}</span>')
+    meta = '<span class="dot" aria-hidden="true">·</span>'.join(parts)
     return (
         f'      <article class="event-row{closed_class}" data-id="{esc(ev.get("id"))}">\n'
         f'        <div class="row-top">\n'
         f'          <a class="ev-title" href="{url}" target="_blank" rel="noopener noreferrer" title="{title}">{title}</a>\n'
-        f'          <span class="ev-org" title="{esc(ev.get("organizer"))}">{esc(ev.get("organizer"))}</span>\n'
         f'          <span class="dday {cls}">{esc(label)}</span>\n'
         f'        </div>\n'
         f'        <div class="row-bottom">\n'
         f'          <div class="ev-meta">{meta}</div>\n'
-        f'          <a class="ev-link" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{title} 공식 페이지 열기">공식 페이지 ↗</a>\n'
+        f'          <a class="ev-link" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{title} 공식 페이지 열기">{action_label(d)}</a>\n'
         f'        </div>\n'
         f'      </article>'
     )
