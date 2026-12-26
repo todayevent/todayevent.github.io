@@ -343,58 +343,118 @@
   }
   .empty[hidden] { display: none; }
   .deals {
-    margin-top: 8px;
-    padding: 13px 13px 12px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+    padding: 8px 9px 7px;
+    background: linear-gradient(135deg, #edf4ff 0%, #fff6e6 100%);
+    border: 1px solid #cddcf3;
     border-radius: 14px;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 6px;
+    min-width: 0;
   }
   .deals-title {
     margin: 0;
-    font-size: 12.5px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 800;
     letter-spacing: -.01em;
-    color: var(--muted);
+    line-height: 1.3;
+    color: var(--text);
   }
-  .deals-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .deals-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .deal-link {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
     min-width: 0;
-    padding: 11px 12px 10px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--surface);
+    padding: 6px 8px 7px;
+    border-radius: 10px;
+    border: 1.5px solid var(--deal-line);
+    background: var(--deal-bg);
     text-decoration: none;
-    box-shadow: var(--shadow);
-    transition: border-color .12s ease, transform .08s ease;
+    transition: border-color .12s ease, transform .08s ease, box-shadow .12s ease;
   }
-  .deal-link:hover { border-color: var(--accent); }
+  .deal-link.blue {
+    --deal-line: #9fc3ff;
+    --deal-bg: linear-gradient(160deg, #e8f2ff 0%, #ffffff 95%);
+    --deal-ink: #175cd3;
+    --deal-chip-bg: #d7e7ff;
+    --deal-chip-fg: #0f4aa8;
+    --deal-cta-bg: #1f6feb;
+    --deal-cta-fg: #ffffff;
+  }
+  .deal-link.amber {
+    --deal-line: #f3c56e;
+    --deal-bg: linear-gradient(160deg, #fff3d6 0%, #ffffff 95%);
+    --deal-ink: #8a4b00;
+    --deal-chip-bg: #fde4ae;
+    --deal-chip-fg: #8a4b00;
+    --deal-cta-bg: #b45309;
+    --deal-cta-fg: #ffffff;
+  }
+  .deal-link:hover { border-color: var(--deal-ink); box-shadow: 0 2px 10px rgba(16,24,40,.08); }
   .deal-link:active { transform: scale(.98); }
   .deal-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .deal-label {
-    font-size: 13.5px;
-    font-weight: 700;
+  .deal-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
+  .deal-badge {
+    flex: 0 0 auto;
+    padding: 1px 6px 1.5px;
+    border-radius: 999px;
+    background: var(--deal-chip-bg);
+    color: var(--deal-chip-fg);
+    font-size: 10px;
+    font-weight: 800;
     line-height: 1.35;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+  }
+  .deal-go {
+    flex: 0 0 auto;
+    padding: 1.5px 7px 2px;
+    border-radius: 999px;
+    background: var(--deal-cta-bg);
+    color: var(--deal-cta-fg);
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+  }
+  .deal-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.32;
     letter-spacing: -.015em;
     color: var(--text);
   }
-  .deal-desc { font-size: 11.5px; line-height: 1.45; color: var(--muted); }
-  .deal-go {
-    margin-top: 4px;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--accent);
-  }
+  .deal-desc { font-size: 10.5px; line-height: 1.42; color: var(--muted); }
   .deal-note {
     margin: 0;
-    font-size: 11px;
-    line-height: 1.55;
+    font-size: 10px;
+    line-height: 1.45;
     color: var(--muted);
+    opacity: .85;
+  }
+  @media (prefers-color-scheme: dark) {
+    .deals { background: linear-gradient(135deg, rgba(124,176,255,.12) 0%, rgba(245,184,75,.09) 100%); border-color: rgba(255,255,255,.14); }
+    .deal-link.blue {
+      --deal-line: rgba(124,176,255,.55);
+      --deal-bg: linear-gradient(160deg, rgba(124,176,255,.18) 0%, rgba(124,176,255,.04) 95%);
+      --deal-ink: #a8ccff;
+      --deal-chip-bg: rgba(124,176,255,.24);
+      --deal-chip-fg: #bcd8ff;
+      --deal-cta-bg: #7cb0ff;
+      --deal-cta-fg: #0b1420;
+    }
+    .deal-link.amber {
+      --deal-line: rgba(245,184,75,.55);
+      --deal-bg: linear-gradient(160deg, rgba(245,184,75,.18) 0%, rgba(245,184,75,.04) 95%);
+      --deal-ink: #f7c35a;
+      --deal-chip-bg: rgba(245,184,75,.24);
+      --deal-chip-fg: #ffd98a;
+      --deal-cta-bg: #f7c35a;
+      --deal-cta-fg: #2b1c00;
+    }
+    .deal-link:hover { box-shadow: none; }
   }
   .footer {
     margin-top: 4px;
@@ -459,6 +519,23 @@
         <div class="stat-value date" id="statUpdated">2026.12.27</div>
       </div>
     </div>
+  </section>
+
+  <section class="deals" aria-labelledby="dealsTitle">
+    <h2 id="dealsTitle" class="deals-title">🛍️ 오늘의 특가 바로가기</h2>
+    <div class="deals-grid">
+      <a class="deal-link blue" href="https://toss.shopping/_m/d8mHn8Sn" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="deal-top"><span class="deal-badge">선착순</span><span class="deal-go" aria-hidden="true">보기 →</span></span>
+        <span class="deal-label">토스쇼핑 선착순 특가</span>
+        <span class="deal-desc">60일 내 최저가인 선착순 특가</span>
+      </a>
+      <a class="deal-link amber" href="https://toss.shopping/_m/z9N8QY7f" target="_blank" rel="sponsored noopener noreferrer">
+        <span class="deal-top"><span class="deal-badge">최저가</span><span class="deal-go" aria-hidden="true">보기 →</span></span>
+        <span class="deal-label">토스쇼핑 최저가 보상</span>
+        <span class="deal-desc">최저가 보상 상품을 모아봤어요</span>
+      </a>
+    </div>
+    <p class="deal-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </section>
 
   <section aria-label="검색 및 분류">
@@ -656,23 +733,6 @@
     <!-- EVENTS_END -->
     </div>
     <div class="empty" id="emptyState" hidden>조건에 맞는 이벤트가 없어요. 검색어나 분류를 바꿔 보세요.</div>
-  </section>
-
-  <section class="deals" aria-labelledby="dealsTitle">
-    <h2 id="dealsTitle" class="deals-title">🛍️ 오늘의 특가 바로가기</h2>
-    <div class="deals-grid">
-      <a class="deal-link" href="https://toss.shopping/_m/d8mHn8Sn" target="_blank" rel="sponsored noopener noreferrer">
-        <span class="deal-label">토스쇼핑 선착순 특가</span>
-        <span class="deal-desc">60일 내 최저가인 선착순 특가</span>
-        <span class="deal-go" aria-hidden="true">둘러보기 →</span>
-      </a>
-      <a class="deal-link" href="https://toss.shopping/_m/z9N8QY7f" target="_blank" rel="sponsored noopener noreferrer">
-        <span class="deal-label">토스쇼핑 최저가 보상</span>
-        <span class="deal-desc">최저가 보상 상품을 모아봤어요</span>
-        <span class="deal-go" aria-hidden="true">둘러보기 →</span>
-      </a>
-    </div>
-    <p class="deal-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </section>
 
   <footer class="footer">
