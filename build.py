@@ -71,14 +71,6 @@ def sort_key(ev, today):
     return (2, -d, ev.get("title", ""))
 
 
-COUPANG_BANNER_HTML = (
-    '      <section class="coupang-deals coupang-inline" aria-label="쿠팡 파트너스 골드박스 특가 배너">\n'
-    '        <a href="https://link.coupang.com/a/jOMHn3wBa0" target="_blank" rel="sponsored noopener" referrerpolicy="unsafe-url"><img src="https://ads-partners.coupang.com/banners/1072985?trackingCode=AF2507357&subId=&traceId=V0-301-969b06e95b87326d-I1072985&w=728&h=90" alt="쿠팡 골드박스 특가 보기"></a>\n'
-    '        <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>\n'
-    '      </section>'
-)
-
-
 def row_html(ev, today):
     d = days_left(ev.get("deadline"), today)
     cls, label = badge_for(ev, d)
@@ -115,11 +107,6 @@ def main():
     today = datetime.now(KST).date()
     ordered = sorted(events, key=lambda ev: sort_key(ev, today))
     row_blocks = [row_html(ev, today) for ev in ordered]
-    if row_blocks:
-        # Same placement rule as the JS renderer in index.html: after the 10th row,
-        # or halfway down when 10 or fewer rows are shown.
-        split = 10 if len(row_blocks) > 10 else max(1, len(row_blocks) // 2)
-        row_blocks = row_blocks[:split] + [COUPANG_BANNER_HTML] + row_blocks[split:]
     rows = "\n".join(row_blocks)
 
     html = INDEX_PATH.read_text(encoding="utf-8")

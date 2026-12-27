@@ -775,10 +775,6 @@
           <a class="ev-link" href="https://forms.gle/N9G5fJgRE18RRhTb9" target="_blank" rel="noopener noreferrer" aria-label="장애인식개선 낱말퀴즈 「행복을 잇는 가로세로 퀴즈」 공식 페이지 열기">참여</a>
         </div>
       </article>
-      <section class="coupang-deals coupang-inline" aria-label="쿠팡 파트너스 골드박스 특가 배너">
-        <a href="https://link.coupang.com/a/jOMHn3wBa0" target="_blank" rel="sponsored noopener" referrerpolicy="unsafe-url"><img src="https://ads-partners.coupang.com/banners/1072985?trackingCode=AF2507357&subId=&traceId=V0-301-969b06e95b87326d-I1072985&w=728&h=90" alt="쿠팡 골드박스 특가 보기"></a>
-        <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      </section>
       <article class="event-row" data-id="newsmin-awards">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSeSlLE-1vvtmiibKz3KdaGo_nnvn5nK6UT7SMPJJo0XHsz3kw/viewform" target="_blank" rel="noopener noreferrer" title="제11회 뉴스민 어워즈 2026 올해의 좋은 기사 투표">제11회 뉴스민 어워즈 2026 올해의 좋은 기사 투표</a>
@@ -1294,6 +1290,11 @@
     <div class="empty" id="emptyState" hidden>조건에 맞는 이벤트가 없어요. 검색어나 분류를 바꿔 보세요.</div>
   </section>
 
+  <section class="coupang-deals" aria-label="쿠팡 파트너스 골드박스 특가 배너">
+    <a href="https://link.coupang.com/a/jOMHn3wBa0" target="_blank" rel="sponsored noopener" referrerpolicy="unsafe-url"><img src="https://ads-partners.coupang.com/banners/1072985?trackingCode=AF2507357&subId=&traceId=V0-301-969b06e95b87326d-I1072985&w=728&h=90" alt="쿠팡 골드박스 특가 보기"></a>
+    <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+
   <footer class="footer">
     <nav class="footer-links" aria-label="사이트 안내">
       <a href="/hotdeal/">핫딜·특가</a>
@@ -1418,11 +1419,6 @@
     return parts.join('');
   }
 
-  var COUPANG_BANNER_HTML = '<section class="coupang-deals coupang-inline" aria-label="쿠팡 파트너스 골드박스 특가 배너">' +
-    '<a href="https://link.coupang.com/a/jOMHn3wBa0" target="_blank" rel="sponsored noopener" referrerpolicy="unsafe-url"><img src="https://ads-partners.coupang.com/banners/1072985?trackingCode=AF2507357&subId=&traceId=V0-301-969b06e95b87326d-I1072985&w=728&h=90" alt="쿠팡 골드박스 특가 보기"></a>' +
-    '<p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>' +
-  '</section>';
-
   function rowHtml(ev, today) {
     var d = daysLeft(ev.deadline, today);
     var badge = badgeFor(ev, d);
@@ -1461,10 +1457,6 @@
     if (latest) statUpdated.textContent = latest.replace(/-/g, '.');
 
     var rows = shown.map(function (ev) { return rowHtml(ev, today); });
-    if (rows.length) {
-      var split = rows.length > 10 ? 10 : Math.max(1, Math.floor(rows.length / 2));
-      rows.splice(split, 0, COUPANG_BANNER_HTML);
-    }
     listEl.innerHTML = rows.join('');
     listCountEl.textContent = shown.length + '개';
     if (!shown.length) {
