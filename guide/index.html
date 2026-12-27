@@ -122,13 +122,43 @@
       </div>
     </section>
 
+    <section class="toss-deals" aria-label="토스쇼핑 제휴 바로가기">
+      <h2 class="toss-deals-title">🛍️ 오늘의 특가 바로가기</h2>
+      <div class="toss-banners">
+        <a class="toss-banner blue" href="https://toss.shopping/_m/d8mHn8Sn" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="toss-badge">선착순</span>
+          <span class="toss-text"><span class="toss-label">토스쇼핑 선착순 특가</span><span class="toss-desc">60일 내 최저가인 선착순 특가</span></span>
+          <span class="toss-go" aria-hidden="true">보기 →</span>
+        </a>
+        <a class="toss-banner amber" href="https://toss.shopping/_m/z9N8QY7f" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="toss-badge">최저가</span>
+          <span class="toss-text"><span class="toss-label">토스쇼핑 최저가 보상</span><span class="toss-desc">최저가 보상 상품을 모아봤어요</span></span>
+          <span class="toss-go" aria-hidden="true">보기 →</span>
+        </a>
+      </div>
+      <p class="toss-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
+
+    <section class="guide-tools" aria-label="글 검색 및 분류">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input type="search" id="guideSearch" class="search-input" placeholder="제목·요약·주제 검색" aria-label="가이드 글 검색" autocomplete="off">
+      </div>
+      <div class="chips" id="guideChips" role="group" aria-label="글 분류">
+        <button type="button" class="chip active" data-category="전체" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-category="응모 안전" aria-pressed="false">응모 안전</button>
+        <button type="button" class="chip" data-category="포인트·돈 관리" aria-pressed="false">포인트·돈 관리</button>
+        <button type="button" class="chip" data-category="연말 생활" aria-pressed="false">연말 생활</button>
+      </div>
+    </section>
+
     <div class="section-head">
       <h2>전체 글</h2>
-      <span>4편 · 2026.12.27 기준</span>
+      <span id="guideCount" aria-live="polite">4편 · 2026.12.27 기준</span>
     </div>
 
-    <div class="guide-list">
-      <article class="guide-card">
+    <div class="guide-list" id="guideList">
+      <article class="guide-card" data-category="포인트·돈 관리">
         <a class="guide-card-link" href="hidden-money-check.html">
           <span class="badge money">포인트·돈 관리</span>
           <h2>잠자는 내 돈 찾기 — 통신 미환급금·휴면예금·세금 환급금 조회 5곳</h2>
@@ -137,7 +167,7 @@
         </a>
       </article>
 
-      <article class="guide-card">
+      <article class="guide-card" data-category="응모 안전">
         <a class="guide-card-link" href="no-login-quiz-tips.html">
           <span class="badge safety">응모 안전</span>
           <h2>무로그인 퀴즈·단순 응모, 안전하게 참여하고 놓치지 않는 7가지 점검</h2>
@@ -146,7 +176,7 @@
         </a>
       </article>
 
-      <article class="guide-card">
+      <article class="guide-card" data-category="포인트·돈 관리">
         <a class="guide-card-link" href="card-point-cashout.html">
           <span class="badge money">포인트·돈 관리</span>
           <h2>카드 포인트, 소멸 전 계좌로 받는 방법 — 통합조회 4단계</h2>
@@ -155,7 +185,7 @@
         </a>
       </article>
 
-      <article class="guide-card">
+      <article class="guide-card" data-category="연말 생활">
         <a class="guide-card-link" href="year-end-checklist-2026.html">
           <span class="badge life">연말 생활</span>
           <h2>2026년 12월 31일 전, 놓치기 쉬운 연말 생활 점검표</h2>
@@ -164,6 +194,13 @@
         </a>
       </article>
     </div>
+
+    <div class="guide-empty" id="guideEmpty" hidden>
+      <strong>검색 결과가 없습니다.</strong>
+      <span>다른 검색어를 입력하거나 분류를 ‘전체’로 바꿔 보세요.</span>
+    </div>
+
+    <button type="button" class="guide-more" id="guideMore" hidden>더보기</button>
 
     <section class="info-note" aria-label="안내">
       <strong>읽기 전에:</strong> 각 글의 기한·금액·공제율은 작성일(2026.12.27) 기준으로 해당 기관의 공식 안내를 확인한 내용입니다. 제도나 운영 기준은 바뀔 수 있으니 실제 신청·납부 전에 공식 페이지의 최신 안내를 한 번 더 확인해 주세요. 이벤트 목록은 <a href="/">오늘의 줍줍노트 홈</a>에서 마감 빠른 순으로 볼 수 있습니다.
@@ -180,5 +217,86 @@
     <p class="disclaimer">각 이벤트의 마감·당첨 조건·경품 내용은 공식 페이지 기준이며 변경될 수 있습니다.</p>
   </footer>
 </div>
+<script>
+(function () {
+  var list = document.getElementById('guideList');
+  if (!list) return;
+  var cards = Array.prototype.slice.call(list.querySelectorAll('.guide-card'));
+  var chipWrap = document.getElementById('guideChips');
+  var chips = chipWrap ? Array.prototype.slice.call(chipWrap.querySelectorAll('.chip')) : [];
+  var input = document.getElementById('guideSearch');
+  var moreBtn = document.getElementById('guideMore');
+  var empty = document.getElementById('guideEmpty');
+  var countEl = document.getElementById('guideCount');
+  var PAGE = 6;
+  var state = { category: '전체', query: '', shown: PAGE };
+
+  cards.forEach(function (card) {
+    var badge = card.querySelector('.badge');
+    var title = card.querySelector('h2');
+    var desc = card.querySelector('p');
+    var category = (card.getAttribute('data-category') || (badge ? badge.textContent : '')).trim();
+    card.setAttribute('data-category', category);
+    card._searchText = [title ? title.textContent : '', desc ? desc.textContent : '', category]
+      .join(' ').toLowerCase().replace(/\s+/g, ' ').trim();
+  });
+
+  function matches(card) {
+    if (state.category !== '전체' && card.getAttribute('data-category') !== state.category) return false;
+    var terms = state.query.toLowerCase().replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+    for (var i = 0; i < terms.length; i++) {
+      if (card._searchText.indexOf(terms[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function render() {
+    var matched = cards.filter(matches);
+    var visible = matched.slice(0, state.shown);
+    cards.forEach(function (card) { card.hidden = visible.indexOf(card) === -1; });
+    var filtered = state.category !== '전체' || state.query.trim() !== '';
+    if (empty) empty.hidden = matched.length !== 0;
+    if (moreBtn) {
+      var remaining = matched.length - visible.length;
+      moreBtn.hidden = remaining <= 0;
+      moreBtn.textContent = '더보기 (' + remaining + '편)';
+    }
+    if (countEl) {
+      countEl.textContent = filtered
+        ? matched.length + '편 표시 · 전체 ' + cards.length + '편'
+        : cards.length + '편 · 2026.12.27 기준';
+    }
+  }
+
+  function setQuery(value) {
+    state.query = value || '';
+    state.shown = PAGE;
+    render();
+  }
+
+  if (input) {
+    input.addEventListener('input', function () { setQuery(input.value); });
+    input.addEventListener('search', function () { setQuery(input.value); });
+  }
+  if (chipWrap) {
+    chipWrap.addEventListener('click', function (e) {
+      var chip = e.target.closest ? e.target.closest('.chip') : null;
+      if (!chip) return;
+      state.category = chip.getAttribute('data-category') || '전체';
+      state.shown = PAGE;
+      chips.forEach(function (c) {
+        var on = c === chip;
+        c.classList.toggle('active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      render();
+    });
+  }
+  if (moreBtn) {
+    moreBtn.addEventListener('click', function () { state.shown += PAGE; render(); });
+  }
+  render();
+})();
+</script>
 </body>
 </html>
