@@ -243,8 +243,22 @@
     color: var(--faint);
     pointer-events: none;
   }
-  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chips {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 4px 2px;
+    margin: 4px -2px -4px;
+  }
+  .chips::-webkit-scrollbar { display: none; }
   .chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
     min-height: 34px;
     padding: 0 10px;
     border-radius: 999px;
@@ -626,7 +640,7 @@
       <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
       <input type="search" id="searchInput" class="search-input" placeholder="이벤트명·주최·경품 검색" aria-label="이벤트 검색" autocomplete="off">
     </div>
-    <div class="chips" id="filterChips" role="group" aria-label="이벤트 분류" style="margin-top:8px;">
+    <div class="chips" id="filterChips" role="group" aria-label="이벤트 분류">
       <button type="button" class="chip active" data-filter="전체" aria-pressed="true">전체</button>
       <button type="button" class="chip" data-filter="마감임박" aria-pressed="false">마감임박</button>
       <button type="button" class="chip" data-filter="퀴즈" aria-pressed="false">퀴즈</button>
