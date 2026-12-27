@@ -78,23 +78,18 @@
         </span>
       </a>
       <nav class="top-nav" aria-label="주요 메뉴">
-        <a href="/">이벤트 목록</a>
-        <a href="/hotdeal/" aria-current="page">핫딜·특가</a>
-        <a href="/guide/">꿀팁 가이드</a>
+        <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트 목록</a>
+        <a href="/hotdeal/" aria-current="page"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜·특가</a>
+        <a href="/guide/"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁 가이드</a>
       </nav>
     </div>
   </header>
 
-  <main style="display:flex;flex-direction:column;gap:14px;">
+  <main style="display:flex;flex-direction:column;gap:10px;">
     <section class="hero" aria-labelledby="hotdealHeading">
       <span class="kicker">🔥 오늘의 줍줍노트 핫딜·특가</span>
       <h1 id="hotdealHeading">오늘의 핫딜·특가</h1>
-      <p>매일 직접 확인한 핫딜과 지금 바로 열리는 실시간 특가 링크를 한곳에 모았습니다. 선착순 특가부터 최저가 보상, 쿠팡 골드박스까지 — 과장 없이 검증된 제휴 링크만 소개합니다.</p>
-      <div class="hero-tags" aria-label="이 페이지의 약속">
-        <span>실시간 특가 링크</span>
-        <span>매일 갱신</span>
-        <span>검증된 링크만</span>
-      </div>
+      <p>매일 직접 확인한 핫딜과 실시간 특가 링크를 한곳에 모았습니다. 검증된 제휴 링크만 소개합니다.</p>
     </section>
 
     <section class="toss-deals" aria-label="토스쇼핑 제휴 바로가기">
@@ -103,12 +98,12 @@
         <a class="toss-banner blue" href="https://toss.shopping/_m/d8mHn8Sn" target="_blank" rel="sponsored noopener noreferrer">
           <span class="toss-badge">선착순</span>
           <span class="toss-text"><span class="toss-label">토스쇼핑 선착순 특가</span><span class="toss-desc">60일 내 최저가인 선착순 특가</span></span>
-          <span class="toss-go" aria-hidden="true">보기 →</span>
+          <span class="toss-go" aria-hidden="true">→</span>
         </a>
         <a class="toss-banner amber" href="https://toss.shopping/_m/z9N8QY7f" target="_blank" rel="sponsored noopener noreferrer">
           <span class="toss-badge">최저가</span>
           <span class="toss-text"><span class="toss-label">토스쇼핑 최저가 보상</span><span class="toss-desc">최저가 보상 상품을 모아봤어요</span></span>
-          <span class="toss-go" aria-hidden="true">보기 →</span>
+          <span class="toss-go" aria-hidden="true">→</span>
         </a>
       </div>
       <p class="toss-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -129,34 +124,6 @@
     </section>
 
     <div class="section-head">
-      <h2>지금 열린 실시간 특가 채널</h2>
-      <span>3곳 · 바로가기</span>
-    </div>
-
-    <section class="channel-list" aria-label="실시간 특가 채널">
-      <a class="channel-card toss-blue" href="https://toss.shopping/_m/d8mHn8Sn" target="_blank" rel="sponsored noopener noreferrer">
-        <span class="channel-top"><span class="channel-badge">토스쇼핑</span><span class="channel-go" aria-hidden="true">특가 보기 →</span></span>
-        <span class="channel-title">토스쇼핑 선착순 특가</span>
-        <span class="channel-desc">60일 내 최저가인 선착순 특가를 바로 확인하세요.</span>
-      </a>
-      <a class="channel-card toss-amber" href="https://toss.shopping/_m/z9N8QY7f" target="_blank" rel="sponsored noopener noreferrer">
-        <span class="channel-top"><span class="channel-badge">토스쇼핑</span><span class="channel-go" aria-hidden="true">보상 상품 보기 →</span></span>
-        <span class="channel-title">토스쇼핑 최저가 보상</span>
-        <span class="channel-desc">최저가 보상 상품을 한곳에 모아봤어요. 구매 전에 꼭 확인해 보세요.</span>
-      </a>
-      <a class="channel-card coupang" href="https://link.coupang.com/a/jOMHn3wBa0" target="_blank" rel="sponsored noopener" referrerpolicy="unsafe-url">
-        <span class="channel-top"><span class="channel-badge">쿠팡</span><span class="channel-go" aria-hidden="true">골드박스 열기 →</span></span>
-        <span class="channel-title">쿠팡 골드박스 일일특가</span>
-        <span class="channel-desc">쿠팡 골드박스에서 오늘의 일일특가를 바로 확인하세요.</span>
-      </a>
-    </section>
-
-    <section class="coupang-deals" id="hotdealCoupang" aria-label="쿠팡 파트너스 골드박스 특가 배너">
-      <a href="https://link.coupang.com/a/jOMHn3wBa0" target="_blank" rel="sponsored noopener" referrerpolicy="unsafe-url"><img src="https://ads-partners.coupang.com/banners/1072985?trackingCode=AF2507357&subId=&traceId=V0-301-969b06e95b87326d-I1072985&w=728&h=90" alt="쿠팡 골드박스 특가 보기"></a>
-      <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    </section>
-
-    <div class="section-head">
       <h2>오늘의 핫딜</h2>
       <span id="dealCount" aria-live="polite">0개 · 매일 갱신</span>
     </div>
@@ -167,18 +134,19 @@
         <div class="feed-empty-icon" aria-hidden="true">🛍️</div>
         <strong>오늘의 핫딜을 준비하고 있어요</strong>
         <p class="feed-empty-main">매일 엄선된 상품 소개와 최저가 링크가 여기에 올라옵니다.</p>
-        <p class="feed-empty-sub">가격·재고·제휴 링크를 직접 확인한 상품만 정직하게 올릴게요. 그동안은 위의 실시간 특가 채널 3곳에서 지금 열린 특가를 바로 확인해 보세요.</p>
+        <p class="feed-empty-sub">가격·재고·제휴 링크를 직접 확인한 상품만 정직하게 올릴게요. 위의 토스쇼핑 특가 바로가기도 함께 확인해 보세요.</p>
       </div>
       <div class="feed-empty" id="dealEmptyFilter" hidden>
         <strong>조건에 맞는 핫딜이 없어요</strong>
         <p>검색어나 분류를 바꿔 보세요.</p>
       </div>
+      <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
     <button type="button" class="deal-more" id="dealMore" hidden>더보기</button>
 
     <section class="info-note" aria-label="안내">
-      <strong>솔직하게 안내드려요:</strong> 이 페이지의 핫딜 카드는 가격·재고·제휴 링크를 직접 확인한 상품만 올립니다. 위의 실시간 특가 채널 3곳에서도 지금 열린 특가를 바로 확인할 수 있어요. 상품 가격·재고·혜택은 판매처 사정에 따라 달라질 수 있고, 각 링크는 제휴(어필리에이트) 링크로 일정액의 수수료를 제공받을 수 있습니다. 이벤트 목록은 <a href="/">오늘의 줍줍노트 홈</a>, 생활 꿀팁은 <a href="/guide/">꿀팁 가이드</a>에서 확인하세요.
+      <strong>솔직하게 안내드려요:</strong> 이 페이지의 핫딜 카드는 가격·재고·제휴 링크를 직접 확인한 상품만 올립니다. 상품 가격·재고·혜택은 판매처 사정에 따라 달라질 수 있고, 각 링크는 제휴(어필리에이트) 링크로 일정액의 수수료를 제공받을 수 있습니다. 이벤트 목록은 <a href="/">오늘의 줍줍노트 홈</a>, 생활 꿀팁은 <a href="/guide/">꿀팁 가이드</a>에서 확인하세요.
     </section>
   </main>
 

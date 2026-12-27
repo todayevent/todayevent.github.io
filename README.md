@@ -14,7 +14,7 @@
 | `about.html` | 사이트 소개 |
 | `privacy.html` | 개인정보 처리 안내 |
 | `guide/index.html`, `guide/*.html`, `guide/guide.css` | 꿀팁 가이드 허브·아티클·스타일 |
-| `hotdeal/index.html`, `hotdeal/hotdeal.css` | 핫딜·특가 페이지(`/hotdeal/`)와 스타일. 실시간 제휴 채널 3곳은 HTML에 고정 |
+| `hotdeal/index.html`, `hotdeal/hotdeal.css` | 핫딜·특가 페이지(`/hotdeal/`)와 스타일. 상단 토스쇼핑 제휴 바로가기 2개는 HTML에 고정 |
 | `hotdeal/deals.json` | 핫딜 상품 데이터(JSON). 검증된 상품만 추가하며, 비어 있으면 준비 중 안내를 표시합니다 |
 | `sitemap.xml`, `robots.txt` | 검색엔진 색인용 파일 |
 | `build.py` | `events.json` 기준으로 `index.html`의 정적 초기 목록과 요약 숫자를 다시 만드는 보조 스크립트 |
@@ -101,7 +101,7 @@
 | `verifiedAt` | `YYYY-MM-DD` | 가격·링크 확인일 (선택) |
 | `deadline` | `YYYY-MM-DD` | 특가 종료일 (선택) |
 
-`deals`가 비어 있으면 `/hotdeal/`에는 준비 중 안내가 표시되고, 실시간 제휴 채널 3곳(토스쇼핑 선착순 특가·최저가 보상, 쿠팡 골드박스)만 노출됩니다.
+`deals`가 비어 있으면 `/hotdeal/`에는 준비 중 안내가 표시되고, 상단의 토스쇼핑 제휴 바로가기 2개(선착순 특가·최저가 보상)만 노출됩니다.
 
 ## 업데이트 방법
 
