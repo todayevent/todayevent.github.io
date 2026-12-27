@@ -33,7 +33,7 @@ def badge_for(ev, d):
             return "undated", "상시·진행"
         return "undated", "마감일 미정"
     if d < 0:
-        return "closed", "마감"
+        return "closed", "종료"
     if d == 0:
         return "today", "오늘 마감"
     if d <= 3:
@@ -61,6 +61,8 @@ def esc(value):
 
 
 def sort_key(ev, today):
+    # Buckets: 0 = ongoing (d >= 0), 1 = undated, 2 = ended (d < 0).
+    # Ended events always sit at the very bottom, most recently ended first.
     d = days_left(ev.get("deadline"), today)
     if d is None:
         return (1, 0, ev.get("title", ""))

@@ -632,6 +632,7 @@
       <button type="button" class="chip" data-filter="퀴즈" aria-pressed="false">퀴즈</button>
       <button type="button" class="chip" data-filter="단순응모·투표" aria-pressed="false">단순응모·투표</button>
       <button type="button" class="chip" data-filter="서명·설문" aria-pressed="false">서명·설문</button>
+      <button type="button" class="chip" data-filter="종료" aria-pressed="false">종료</button>
     </div>
   </section>
 
@@ -1275,7 +1276,7 @@
     if (!ev.deadline) {
       return (ev.deadline === null) ? ['undated', '상시·진행'] : ['undated', '마감일 미정'];
     }
-    if (d < 0) return ['closed', '마감'];
+    if (d < 0) return ['closed', '종료'];
     if (d === 0) return ['today', '오늘 마감'];
     if (d <= 3) return ['soon', 'D-' + d];
     return ['normal', 'D-' + d];
@@ -1303,7 +1304,9 @@
     return events.slice().sort(function (a, b) {
       var da = daysLeft(a.deadline, today);
       var db = daysLeft(b.deadline, today);
-      var bucket = function (d) { return d === null ? 1 : (d >= 0 ? 0 : 2); };
+      // Buckets: 0 = ongoing (d >= 0), 1 = undated (d === null), 2 = ended (d < 0).
+      // Ended events always sit at the very bottom, most recently ended first.
+      var bucket = function (d) { return (d !== null && d < 0) ? 2 : (d === null ? 1 : 0); };
       var ba = bucket(da), bb = bucket(db);
       if (ba !== bb) return ba - bb;
       if (ba === 0 && da !== db) return da - db;
@@ -1314,14 +1317,17 @@
 
   function matches(ev, today) {
     var d = daysLeft(ev.deadline, today);
+    var closed = d !== null && d < 0;
     if (activeFilter === '마감임박') {
-      if (d === null || d < 0 || d > 3) return false;
+      if (d === null || closed || d > 3) return false;
+    } else if (activeFilter === '종료') {
+      if (!closed) return false;
     } else if (activeFilter === '퀴즈') {
-      if (ev.category !== '퀴즈') return false;
+      if (closed || ev.category !== '퀴즈') return false;
     } else if (activeFilter === '단순응모·투표') {
-      if (ev.category !== '단순응모' && ev.category !== '투표') return false;
+      if (closed || (ev.category !== '단순응모' && ev.category !== '투표')) return false;
     } else if (activeFilter === '서명·설문') {
-      if (ev.category !== '서명' && ev.category !== '설문') return false;
+      if (closed || (ev.category !== '서명' && ev.category !== '설문')) return false;
     }
     if (query) {
       var hay = [ev.title, ev.organizer, ev.prize, ev.winners, ev.category, ev.note, ev.announceDate]
@@ -1389,6 +1395,19 @@
     }
     listEl.innerHTML = rows.join('');
     listCountEl.textContent = shown.length + '개';
+    if (!shown.length) {
+      if (activeFilter === '종료') {
+        var hasClosed = sorted.some(function (ev) {
+          var d = daysLeft(ev.deadline, today);
+          return d !== null && d < 0;
+        });
+        emptyEl.textContent = hasClosed
+          ? '검색 조건에 맞는 종료 이벤트가 없어요. 검색어를 바꿔 보세요.'
+          : '종료된 이벤트가 없습니다.';
+      } else {
+        emptyEl.textContent = '조건에 맞는 이벤트가 없어요. 검색어나 분류를 바꿔 보세요.';
+      }
+    }
     emptyEl.hidden = shown.length > 0;
   }
 
