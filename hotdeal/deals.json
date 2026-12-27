@@ -1,4 +1,83 @@
 {
   "updatedAt": "2026-12-27",
-  "deals": []
+  "deals": [
+    {
+      "id": "coupang-redmi-buds-6-play-pink",
+      "title": "샤오미 레드미 버즈 6 플레이 블루투스 이어폰, M2420E1, 핑크",
+      "category": "가전/디지털",
+      "source": "쿠팡",
+      "badge": "로켓배송",
+      "price": "12,600원",
+      "originalPrice": "48,800원",
+      "discount": "74%",
+      "note": "샤오미 레드미 버즈 6 플레이 블루투스 이어폰(핑크, M2420E1)이 정가 48,800원에서 74% 내려 12,600원입니다.",
+      "url": "https://link.coupang.com/a/jOYkWagfNQ",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "id": "coupang-kamill-hand-nail-cream-3",
+      "title": "카밀 핸드 앤 네일 크림 클래식, 3개, 100ml",
+      "category": "뷰티",
+      "source": "쿠팡",
+      "badge": "로켓배송",
+      "price": "8,070원",
+      "originalPrice": "21,600원",
+      "discount": "62%",
+      "note": "100ml 3개 구성으로 정가 21,600원에서 62% 할인된 8,070원이며, 한 개당 2,690원꼴입니다.",
+      "url": "https://link.coupang.com/a/jOYmC0pgNU",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "id": "coupang-persil-lavender-refill-1-8l-2",
+      "title": "퍼실 딥클린 초미세세탁 라벤더젤 맥스 드럼용 액체세제 리필, 1.8L, 2개",
+      "category": "생활/주방",
+      "source": "쿠팡",
+      "badge": "로켓배송",
+      "price": "15,920원",
+      "originalPrice": "42,400원",
+      "discount": "62%",
+      "note": "1.8L 리필 2개(총 3.6L) 구성으로 1L당 약 4,422원꼴입니다. 정가 42,400원에서 62% 할인된 가격입니다.",
+      "url": "https://link.coupang.com/a/jOYqBVCZRA",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "id": "coupang-shichimi-wipes-100-10",
+      "title": "시치미 쓱 데일리 물티슈 캡형, 50g, 100개입, 10개",
+      "category": "생활/주방",
+      "source": "쿠팡",
+      "badge": "로켓배송",
+      "price": "11,800원",
+      "originalPrice": "22,900원",
+      "discount": "48%",
+      "note": "100매 캡형 10개 구성이라 한 팩당 1,180원, 한 장당 약 11.8원꼴입니다.",
+      "url": "https://link.coupang.com/a/jOYi2vU2mG",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "id": "coupang-gomgom-americano-dark-100",
+      "title": "곰곰 아메리카노 다크로스트, 1g, 100개입, 1개",
+      "category": "식품",
+      "source": "쿠팡",
+      "badge": "로켓배송",
+      "price": "10,570원",
+      "originalPrice": "20,060원",
+      "discount": "47%",
+      "note": "1g 스틱 100개입이라 한 개당 약 106원꼴입니다. 정가 20,060원에서 47% 할인된 가격입니다.",
+      "url": "https://link.coupang.com/a/jOYoCM08fA",
+      "verifiedAt": "2026-12-27"
+    },
+    {
+      "id": "coupang-tamsa-spring-water-2l-12",
+      "title": "탐사 샘물, 2L, 12개",
+      "category": "식품",
+      "source": "쿠팡",
+      "badge": "로켓배송",
+      "price": "5,600원",
+      "originalPrice": "9,980원",
+      "discount": "43%",
+      "note": "2L 12병(총 24L)이라 한 병당 약 467원, 1L당 약 233원꼴입니다.",
+      "url": "https://link.coupang.com/a/jOYgFRAhIO",
+      "verifiedAt": "2026-12-27"
+    }
+  ]
 }
