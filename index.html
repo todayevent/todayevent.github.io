@@ -404,24 +404,16 @@
     line-height: 1.5;
   }
   .empty[hidden] { display: none; }
-  /* Toss Shopping sharelink — compact side-by-side 2-column colored card grid */
+  /* Toss Shopping sharelink — ultra-compact side-by-side 2-column button cards */
   .toss-deals {
-    padding: 8px 9px 7px;
+    padding: 5px 6px;
     background: linear-gradient(135deg, #edf4ff 0%, #fff6e6 100%);
     border: 1px solid #cddcf3;
-    border-radius: 14px;
+    border-radius: 12px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
     min-width: 0;
-  }
-  .toss-deals-title {
-    margin: 0;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: -.01em;
-    line-height: 1.3;
-    color: var(--text);
   }
   .toss-banners {
     display: grid;
@@ -431,15 +423,18 @@
   }
   .toss-banner {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
     min-width: 0;
-    padding: 6px 8px 7px;
+    height: 38px;
+    padding: 0 7px;
     border-radius: 10px;
     border: 1.5px solid var(--toss-line);
     background: var(--toss-bg);
-    color: inherit;
+    color: var(--toss-ink);
     text-decoration: none;
+    white-space: nowrap;
     transition: border-color .12s ease, transform .08s ease, box-shadow .12s ease;
   }
   .toss-banner.blue {
@@ -463,50 +458,38 @@
   .toss-banner:hover { border-color: var(--toss-ink); box-shadow: 0 2px 10px rgba(16,24,40,.08); }
   .toss-banner:active { transform: scale(.98); }
   .toss-banner:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .toss-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
-  .toss-badge {
+  .toss-brand {
     flex: 0 0 auto;
-    padding: 1px 6px 1.5px;
+    padding: 1.5px 5px 2px;
     border-radius: 999px;
     background: var(--toss-chip-bg);
     color: var(--toss-chip-fg);
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 800;
-    line-height: 1.35;
+    line-height: 1.25;
     letter-spacing: -.01em;
-    white-space: nowrap;
-  }
-  .toss-go {
-    flex: 0 0 auto;
-    padding: 1.5px 7px 2px;
-    border-radius: 999px;
-    background: var(--toss-cta-bg);
-    color: var(--toss-cta-fg);
-    font-size: 10.5px;
-    font-weight: 800;
-    line-height: 1.35;
-    letter-spacing: -.01em;
-    white-space: nowrap;
   }
   .toss-label {
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    color: var(--toss-ink);
+  }
+  .toss-arrow {
+    flex: 0 0 auto;
     font-size: 12.5px;
     font-weight: 800;
-    line-height: 1.32;
-    letter-spacing: -.015em;
-    color: var(--text);
-    overflow-wrap: anywhere;
-  }
-  .toss-desc {
-    font-size: 10.5px;
-    line-height: 1.42;
-    color: var(--muted);
-    overflow-wrap: anywhere;
+    line-height: 1;
+    color: var(--toss-ink);
   }
   .toss-note {
     margin: 0;
-    padding: 0 2px;
+    padding: 0 1px;
     font-size: 10px;
-    line-height: 1.45;
+    line-height: 1.35;
+    letter-spacing: -.015em;
     color: var(--muted);
     opacity: .85;
   }
@@ -653,18 +636,17 @@
     </div>
   </section>
 
-  <section class="toss-deals" aria-labelledby="dealsTitle">
-    <h2 id="dealsTitle" class="toss-deals-title">🛍️ 오늘의 특가 바로가기</h2>
+  <section class="toss-deals" aria-label="토스쇼핑 제휴 바로가기">
     <div class="toss-banners">
       <a class="toss-banner blue" href="https://toss.shopping/_m/d8mHn8Sn" target="_blank" rel="sponsored noopener noreferrer">
-        <span class="toss-top"><span class="toss-badge">선착순</span><span class="toss-go" aria-hidden="true">보기 →</span></span>
-        <span class="toss-label">토스쇼핑 선착순 특가</span>
-        <span class="toss-desc">60일 내 최저가인 선착순 특가</span>
+        <span class="toss-brand">토스</span>
+        <span class="toss-label">선착순 특가</span>
+        <span class="toss-arrow" aria-hidden="true">→</span>
       </a>
       <a class="toss-banner amber" href="https://toss.shopping/_m/z9N8QY7f" target="_blank" rel="sponsored noopener noreferrer">
-        <span class="toss-top"><span class="toss-badge">최저가</span><span class="toss-go" aria-hidden="true">보기 →</span></span>
-        <span class="toss-label">토스쇼핑 최저가 보상</span>
-        <span class="toss-desc">최저가 보상 상품을 모아봤어요</span>
+        <span class="toss-brand">토스</span>
+        <span class="toss-label">최저가 보상</span>
+        <span class="toss-arrow" aria-hidden="true">→</span>
       </a>
     </div>
     <p class="toss-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
