@@ -201,27 +201,28 @@
   .stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    gap: 6px;
   }
   .stat {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 10px 4px 11px;
+    border-radius: 11px;
+    padding: 4px 4px 5px;
     text-align: center;
     min-width: 0;
     box-shadow: var(--shadow);
   }
   .stat-label {
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 600;
+    line-height: 1.3;
     color: var(--muted);
     letter-spacing: -.02em;
     white-space: nowrap;
   }
   .stat-value {
-    margin-top: 2px;
-    font-size: 23px;
+    margin-top: 0;
+    font-size: 17px;
     font-weight: 800;
     letter-spacing: -.02em;
     line-height: 1.2;
@@ -229,7 +230,7 @@
     white-space: nowrap;
   }
   #statUrgent { color: var(--today); }
-  .stat-value.date { font-size: 15px; line-height: 1.35; padding-top: 5px; letter-spacing: -.01em; }
+  .stat-value.date { font-size: 12.5px; line-height: 1.2; padding-top: 3px; letter-spacing: -.01em; }
   .search-wrap { position: relative; }
   .search-input {
     width: 100%;
@@ -403,122 +404,107 @@
     line-height: 1.5;
   }
   .empty[hidden] { display: none; }
-  /* Toss Shopping sharelink rows — native event-list row style */
+  /* Toss Shopping sharelink — compact side-by-side 2-column colored card grid */
   .toss-deals {
-    --toss-blue-bg: var(--accent-soft);
-    --toss-blue-fg: #175cd3;
-    --toss-amber-bg: #fef0c7;
-    --toss-amber-fg: #8a4b00;
-    padding: 0;
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    box-shadow: var(--shadow);
-    overflow: hidden;
+    padding: 8px 9px 7px;
+    background: linear-gradient(135deg, #edf4ff 0%, #fff6e6 100%);
+    border: 1px solid #cddcf3;
+    border-radius: 14px;
     display: flex;
     flex-direction: column;
+    gap: 6px;
     min-width: 0;
   }
   .toss-deals-title {
     margin: 0;
-    padding: 11px 14px 9px;
-    border-bottom: 1px solid var(--divider);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
-    letter-spacing: -.015em;
+    letter-spacing: -.01em;
     line-height: 1.3;
     color: var(--text);
   }
   .toss-banners {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
     min-width: 0;
   }
   .toss-banner {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
+    flex-direction: column;
+    gap: 2px;
     min-width: 0;
-    padding: 11px 14px 12px;
-    background: var(--surface);
+    padding: 6px 8px 7px;
+    border-radius: 10px;
+    border: 1.5px solid var(--toss-line);
+    background: var(--toss-bg);
     color: inherit;
     text-decoration: none;
-    transition: background .12s ease;
+    transition: border-color .12s ease, transform .08s ease, box-shadow .12s ease;
   }
-  .toss-banner + .toss-banner { border-top: 1px solid var(--divider); }
-  .toss-banner:hover { background: var(--surface-2); }
-  .toss-banner:active { background: var(--divider); }
-  .toss-banner:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .toss-banner.blue {
+    --toss-line: #9fc3ff;
+    --toss-bg: linear-gradient(160deg, #e8f2ff 0%, #ffffff 95%);
+    --toss-ink: #175cd3;
+    --toss-chip-bg: #d7e7ff;
+    --toss-chip-fg: #0f4aa8;
+    --toss-cta-bg: #1f6feb;
+    --toss-cta-fg: #ffffff;
+  }
+  .toss-banner.amber {
+    --toss-line: #f3c56e;
+    --toss-bg: linear-gradient(160deg, #fff3d6 0%, #ffffff 95%);
+    --toss-ink: #8a4b00;
+    --toss-chip-bg: #fde4ae;
+    --toss-chip-fg: #8a4b00;
+    --toss-cta-bg: #b45309;
+    --toss-cta-fg: #ffffff;
+  }
+  .toss-banner:hover { border-color: var(--toss-ink); box-shadow: 0 2px 10px rgba(16,24,40,.08); }
+  .toss-banner:active { transform: scale(.98); }
+  .toss-banner:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .toss-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
   .toss-badge {
     flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 54px;
-    padding: 3px 9px 3.5px;
+    padding: 1px 6px 1.5px;
     border-radius: 999px;
-    font-size: 11px;
+    background: var(--toss-chip-bg);
+    color: var(--toss-chip-fg);
+    font-size: 10px;
     font-weight: 800;
     line-height: 1.35;
     letter-spacing: -.01em;
     white-space: nowrap;
   }
-  .toss-banner.blue .toss-badge { background: var(--toss-blue-bg); color: var(--toss-blue-fg); }
-  .toss-banner.amber .toss-badge { background: var(--toss-amber-bg); color: var(--toss-amber-fg); }
-  .toss-text {
-    flex: 1 1 auto;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .toss-label {
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -.015em;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .toss-desc {
-    font-size: 12px;
-    line-height: 1.5;
-    color: var(--muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
   .toss-go {
     flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
+    padding: 1.5px 7px 2px;
     border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--muted);
-    font-size: 14px;
+    background: var(--toss-cta-bg);
+    color: var(--toss-cta-fg);
+    font-size: 10.5px;
     font-weight: 800;
-    line-height: 1;
-    transition: background .12s ease, color .12s ease, border-color .12s ease, transform .12s ease;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+    white-space: nowrap;
   }
-  .toss-banner:hover .toss-label { text-decoration: underline; text-underline-offset: 2px; }
-  .toss-banner:hover .toss-go {
-    background: var(--text);
-    border-color: var(--text);
-    color: var(--surface);
-    transform: translateX(2px);
+  .toss-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -.015em;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .toss-desc {
+    font-size: 10.5px;
+    line-height: 1.42;
+    color: var(--muted);
+    overflow-wrap: anywhere;
   }
   .toss-note {
     margin: 0;
-    padding: 8px 14px 9px;
-    border-top: 1px solid var(--divider);
-    background: var(--surface-2);
+    padding: 0 2px;
     font-size: 10px;
     line-height: 1.45;
     color: var(--muted);
@@ -566,11 +552,28 @@
   }
   @media (prefers-color-scheme: dark) {
     .toss-deals {
-      --toss-blue-fg: #bcd8ff;
-      --toss-amber-bg: rgba(245,184,75,.16);
-      --toss-amber-fg: #f7c35a;
+      background: linear-gradient(135deg, rgba(124,176,255,.12) 0%, rgba(245,184,75,.09) 100%);
+      border-color: rgba(255,255,255,.14);
     }
-    .toss-banner:hover .toss-go { background: var(--text); border-color: var(--text); color: var(--surface); }
+    .toss-banner.blue {
+      --toss-line: rgba(124,176,255,.55);
+      --toss-bg: linear-gradient(160deg, rgba(124,176,255,.18) 0%, rgba(124,176,255,.04) 95%);
+      --toss-ink: #a8ccff;
+      --toss-chip-bg: rgba(124,176,255,.24);
+      --toss-chip-fg: #bcd8ff;
+      --toss-cta-bg: #7cb0ff;
+      --toss-cta-fg: #0b1420;
+    }
+    .toss-banner.amber {
+      --toss-line: rgba(245,184,75,.55);
+      --toss-bg: linear-gradient(160deg, rgba(245,184,75,.18) 0%, rgba(245,184,75,.04) 95%);
+      --toss-ink: #f7c35a;
+      --toss-chip-bg: rgba(245,184,75,.24);
+      --toss-chip-fg: #ffd98a;
+      --toss-cta-bg: #f7c35a;
+      --toss-cta-fg: #2b1c00;
+    }
+    .toss-banner:hover { box-shadow: none; }
     .coupang-deals {
       background: linear-gradient(180deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,.02) 100%);
       border-color: rgba(255,255,255,.14);
@@ -654,14 +657,14 @@
     <h2 id="dealsTitle" class="toss-deals-title">🛍️ 오늘의 특가 바로가기</h2>
     <div class="toss-banners">
       <a class="toss-banner blue" href="https://toss.shopping/_m/d8mHn8Sn" target="_blank" rel="sponsored noopener noreferrer">
-        <span class="toss-badge">선착순</span>
-        <span class="toss-text"><span class="toss-label">토스쇼핑 선착순 특가</span><span class="toss-desc">60일 내 최저가인 선착순 특가</span></span>
-        <span class="toss-go" aria-hidden="true">→</span>
+        <span class="toss-top"><span class="toss-badge">선착순</span><span class="toss-go" aria-hidden="true">보기 →</span></span>
+        <span class="toss-label">토스쇼핑 선착순 특가</span>
+        <span class="toss-desc">60일 내 최저가인 선착순 특가</span>
       </a>
       <a class="toss-banner amber" href="https://toss.shopping/_m/z9N8QY7f" target="_blank" rel="sponsored noopener noreferrer">
-        <span class="toss-badge">최저가</span>
-        <span class="toss-text"><span class="toss-label">토스쇼핑 최저가 보상</span><span class="toss-desc">최저가 보상 상품을 모아봤어요</span></span>
-        <span class="toss-go" aria-hidden="true">→</span>
+        <span class="toss-top"><span class="toss-badge">최저가</span><span class="toss-go" aria-hidden="true">보기 →</span></span>
+        <span class="toss-label">토스쇼핑 최저가 보상</span>
+        <span class="toss-desc">최저가 보상 상품을 모아봤어요</span>
       </a>
     </div>
     <p class="toss-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
