@@ -466,8 +466,48 @@
     color: var(--muted);
     opacity: .85;
   }
+  .coupang-deals {
+    padding: 10px 10px 8px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .coupang-deals > a {
+    display: block;
+    max-width: 100%;
+    min-width: 0;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+  .coupang-deals > a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .coupang-deals img {
+    width: 100%;
+    max-width: 728px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+  }
+  .coupang-note {
+    margin: 0;
+    padding: 0 2px;
+    font-size: 10px;
+    line-height: 1.45;
+    color: var(--muted);
+    opacity: .85;
+  }
   @media (prefers-color-scheme: dark) {
     .deals { background: linear-gradient(135deg, rgba(124,176,255,.12) 0%, rgba(245,184,75,.09) 100%); border-color: rgba(255,255,255,.14); }
+    .coupang-deals {
+      background: linear-gradient(180deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,.02) 100%);
+      border-color: rgba(255,255,255,.14);
+      box-shadow: none;
+    }
     .deal-link.blue {
       --deal-line: rgba(124,176,255,.55);
       --deal-bg: linear-gradient(160deg, rgba(124,176,255,.18) 0%, rgba(124,176,255,.04) 95%);
@@ -1170,6 +1210,11 @@
     <!-- EVENTS_END -->
     </div>
     <div class="empty" id="emptyState" hidden>조건에 맞는 이벤트가 없어요. 검색어나 분류를 바꿔 보세요.</div>
+  </section>
+
+  <section class="coupang-deals" aria-label="쿠팡 파트너스 골드박스 특가 배너">
+    <a href="https://link.coupang.com/a/jOMHn3wBa0" target="_blank" rel="sponsored noopener" referrerpolicy="unsafe-url"><img src="https://ads-partners.coupang.com/banners/1072985?trackingCode=AF2507357&subId=&traceId=V0-301-969b06e95b87326d-I1072985&w=728&h=90" alt="쿠팡 골드박스 특가 보기"></a>
+    <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </section>
 
   <footer class="footer">
