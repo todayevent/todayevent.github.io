@@ -13,6 +13,9 @@
 | `events.json` | 공개 이벤트 데이터(JSON 배열). 일상 업데이트는 주로 이 파일을 수정합니다. |
 | `about.html` | 사이트 소개 |
 | `privacy.html` | 개인정보 처리 안내 |
+| `guide/index.html`, `guide/*.html`, `guide/guide.css` | 꿀팁 가이드 허브·아티클·스타일 |
+| `hotdeal/index.html`, `hotdeal/hotdeal.css` | 핫딜·특가 페이지(`/hotdeal/`)와 스타일. 실시간 제휴 채널 3곳은 HTML에 고정 |
+| `hotdeal/deals.json` | 핫딜 상품 데이터(JSON). 검증된 상품만 추가하며, 비어 있으면 준비 중 안내를 표시합니다 |
 | `sitemap.xml`, `robots.txt` | 검색엔진 색인용 파일 |
 | `build.py` | `events.json` 기준으로 `index.html`의 정적 초기 목록과 요약 숫자를 다시 만드는 보조 스크립트 |
 | `assets/banner.png` | 사이트 대표 일러스트 배너 (헤더 배너·`og:image`/`twitter:image` 겸용, 1200×351) |
@@ -56,6 +59,49 @@
 | `url` | 문자열 | 공식 참여 페이지 URL |
 | `note` | 문자열 | 공개 참여 방법 한 줄 메모 |
 | `updatedAt` | `YYYY-MM-DD` | 정보 갱신일 |
+
+## `hotdeal/deals.json` 형식
+
+최상위는 갱신일과 상품 배열입니다. 가격·할인율·제휴 링크는 직접 확인한 값만 적습니다(지어낸 값 금지).
+
+```json
+{
+  "updatedAt": "2026-12-28",
+  "deals": [
+    {
+      "id": "coupang-goldbox-001",
+      "title": "상품명",
+      "category": "가전/디지털",
+      "source": "쿠팡 골드박스",
+      "badge": "골드박스",
+      "price": "19,900원",
+      "originalPrice": "39,900원",
+      "discount": "50%",
+      "note": "한 줄 소개",
+      "url": "https://link.coupang.com/a/...",
+      "verifiedAt": "2026-12-28",
+      "deadline": "2026-12-28"
+    }
+  ]
+}
+```
+
+| 필드 | 형식 | 설명 |
+| --- | --- | --- |
+| `id` | 문자열 | 고유 ID (영문·하이픈) |
+| `title` | 문자열 | 상품명 |
+| `category` | 문자열 | `가전/디지털` / `생활/주방` / `식품` / `뷰티` 중 하나 |
+| `source` | 문자열 | 판매처·채널 이름 (선택) |
+| `badge` | 문자열 | 짧은 강조 배지 (선택, 예: `골드박스`) |
+| `price` | 문자열 | 확인 시점 판매가 (선택) |
+| `originalPrice` | 문자열 | 정가·원가 (선택) |
+| `discount` | 문자열 | 표시용 할인율 (선택) |
+| `note` | 문자열 | 한 줄 소개 (선택) |
+| `url` | 문자열 | 검증된 제휴 링크 (필수) |
+| `verifiedAt` | `YYYY-MM-DD` | 가격·링크 확인일 (선택) |
+| `deadline` | `YYYY-MM-DD` | 특가 종료일 (선택) |
+
+`deals`가 비어 있으면 `/hotdeal/`에는 준비 중 안내가 표시되고, 실시간 제휴 채널 3곳(토스쇼핑 선착순 특가·최저가 보상, 쿠팡 골드박스)만 노출됩니다.
 
 ## 업데이트 방법
 
