@@ -25,6 +25,22 @@
   --beauty-text: #a61b62;
   --etc-bg: #eef1f5;
   --etc-text: #475467;
+  --fashion-bg: #ffe7de;
+  --fashion-text: #9a3412;
+  --home-bg: #ece9fe;
+  --home-text: #4c1d95;
+  --baby-bg: #dff3fb;
+  --baby-text: #0b5a73;
+  --pet-bg: #eef6d4;
+  --pet-text: #3f6212;
+  --sports-bg: #d6f3ee;
+  --sports-text: #0f5f58;
+  --book-bg: #f3ead8;
+  --book-text: #5e4413;
+  --auto-bg: #e4eaf1;
+  --auto-text: #2f4a63;
+  --toy-bg: #f7e5fb;
+  --toy-text: #86198f;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -53,6 +69,22 @@
     --beauty-text: #f9a8d4;
     --etc-bg: rgba(255,255,255,.08);
     --etc-text: #c5ced9;
+    --fashion-bg: rgba(251,146,60,.17);
+    --fashion-text: #fdba74;
+    --home-bg: rgba(167,139,250,.18);
+    --home-text: #c4b5fd;
+    --baby-bg: rgba(56,189,248,.16);
+    --baby-text: #7dd3fc;
+    --pet-bg: rgba(163,230,53,.15);
+    --pet-text: #bef264;
+    --sports-bg: rgba(45,212,191,.16);
+    --sports-text: #5eead4;
+    --book-bg: rgba(214,183,122,.17);
+    --book-text: #e8d3a0;
+    --auto-bg: rgba(125,175,215,.17);
+    --auto-text: #a8cfea;
+    --toy-bg: rgba(232,121,249,.17);
+    --toy-text: #f0abfc;
   }
 }
 * { box-sizing: border-box; }
@@ -233,6 +265,7 @@ img { max-width: 100%; }
 .section-head span { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 
 /* Search, category chips, load more */
+.hotdeal-tools { min-width: 0; }
 .search-wrap { position: relative; }
 .search-input {
   width: 100%;
@@ -276,6 +309,7 @@ img { max-width: 100%; }
 .chips::-webkit-scrollbar { display: none; }
 .chip {
   flex: 0 0 auto;
+  -webkit-tap-highlight-color: transparent;
   white-space: nowrap;
   min-height: 34px;
   padding: 0 11px;
@@ -385,6 +419,14 @@ img { max-width: 100%; }
 .deal-cat.living { background: var(--life-bg); color: var(--life-text); }
 .deal-cat.food { background: var(--money-bg); color: var(--money-text); }
 .deal-cat.beauty { background: var(--beauty-bg); color: var(--beauty-text); }
+.deal-cat.fashion { background: var(--fashion-bg); color: var(--fashion-text); }
+.deal-cat.home { background: var(--home-bg); color: var(--home-text); }
+.deal-cat.baby { background: var(--baby-bg); color: var(--baby-text); }
+.deal-cat.pet { background: var(--pet-bg); color: var(--pet-text); }
+.deal-cat.sports { background: var(--sports-bg); color: var(--sports-text); }
+.deal-cat.book { background: var(--book-bg); color: var(--book-text); }
+.deal-cat.auto { background: var(--auto-bg); color: var(--auto-text); }
+.deal-cat.toy { background: var(--toy-bg); color: var(--toy-text); }
 .deal-source { font-size: 11px; font-weight: 700; color: var(--faint); white-space: nowrap; }
 .deal-hot { font-size: 10.5px; font-weight: 800; color: var(--today); background: var(--today-bg); padding: 2px 7px 2.5px; border-radius: 999px; white-space: nowrap; }
 .deal-title {

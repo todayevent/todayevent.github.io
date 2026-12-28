@@ -105,6 +105,14 @@
         <button type="button" class="chip" data-category="생활/주방" aria-pressed="false">생활/주방</button>
         <button type="button" class="chip" data-category="식품" aria-pressed="false">식품</button>
         <button type="button" class="chip" data-category="뷰티" aria-pressed="false">뷰티</button>
+        <button type="button" class="chip" data-category="패션/잡화" aria-pressed="false">패션/잡화</button>
+        <button type="button" class="chip" data-category="홈/인테리어" aria-pressed="false">홈/인테리어</button>
+        <button type="button" class="chip" data-category="출산/유아" aria-pressed="false">출산/유아</button>
+        <button type="button" class="chip" data-category="반려동물" aria-pressed="false">반려동물</button>
+        <button type="button" class="chip" data-category="스포츠/레저" aria-pressed="false">스포츠/레저</button>
+        <button type="button" class="chip" data-category="문구/도서" aria-pressed="false">문구/도서</button>
+        <button type="button" class="chip" data-category="자동차/공구" aria-pressed="false">자동차/공구</button>
+        <button type="button" class="chip" data-category="완구/취미" aria-pressed="false">완구/취미</button>
       </div>
     </section>
 
@@ -125,6 +133,11 @@
       <div class="feed-empty" id="dealEmptyFilter" hidden>
         <strong>조건에 맞는 핫딜이 없어요</strong>
         <p>검색어나 분류를 바꿔 보세요.</p>
+      </div>
+      <div class="feed-empty" id="dealEmptyCategory" hidden>
+        <div class="feed-empty-icon" aria-hidden="true">🧺</div>
+        <strong>아직 등록된 특가가 없어요.</strong>
+        <p>곧 검증된 최저가로 채울게요!</p>
       </div>
 
       <section class="toss-deals toss-in-feed" id="tossDeals" aria-label="토스쇼핑 제휴 바로가기">
@@ -173,6 +186,7 @@
   var countEl = document.getElementById('dealCount');
   var readyEl = document.getElementById('dealEmptyReady');
   var emptyEl = document.getElementById('dealEmptyFilter');
+  var emptyCatEl = document.getElementById('dealEmptyCategory');
   var pagEl = document.getElementById('dealPagination');
   var tossEl = document.getElementById('tossDeals');
   var feedSheet = listEl.closest ? listEl.closest('.feed-sheet') : listEl.parentNode;
@@ -218,12 +232,31 @@
     });
   }
 
+  var CAT_CLASS = {
+    '가전/디지털': 'digital',
+    '생활/주방': 'living',
+    '식품': 'food',
+    '뷰티': 'beauty',
+    '패션/잡화': 'fashion',
+    '홈/인테리어': 'home',
+    '출산/유아': 'baby',
+    '반려동물': 'pet',
+    '스포츠/레저': 'sports',
+    '문구/도서': 'book',
+    '자동차/공구': 'auto',
+    '완구/취미': 'toy'
+  };
+
   function catClass(cat) {
-    if (cat === '가전/디지털') return 'digital';
-    if (cat === '생활/주방') return 'living';
-    if (cat === '식품') return 'food';
-    if (cat === '뷰티') return 'beauty';
-    return '';
+    return CAT_CLASS[cat] || '';
+  }
+
+  function hasDealsInCategory(cat) {
+    if (cat === '전체') return deals.length > 0;
+    for (var i = 0; i < deals.length; i++) {
+      if (String(deals[i].category || '기타').trim() === cat) return true;
+    }
+    return false;
   }
 
   function formatDate(value) {
@@ -340,6 +373,7 @@
       listEl.innerHTML = '';
       readyEl.hidden = false;
       emptyEl.hidden = true;
+      if (emptyCatEl) emptyCatEl.hidden = true;
       if (pagEl) pagEl.hidden = true;
       countEl.textContent = '0개 · 매일 갱신';
       placeToss(0, readyEl);
@@ -353,9 +387,11 @@
     if (state.page !== pageFromUrl()) syncUrl(state.page);
     var start = (state.page - 1) * PAGE;
     var visible = filtered.slice(start, start + PAGE);
+    var noCategoryDeals = filtered.length === 0 && state.category !== '전체' && !hasDealsInCategory(state.category);
     listEl.innerHTML = visible.map(dealHtml).join('');
-    emptyEl.hidden = filtered.length !== 0;
-    placeToss(visible.length, filtered.length ? null : emptyEl);
+    emptyEl.hidden = filtered.length !== 0 || noCategoryDeals;
+    if (emptyCatEl) emptyCatEl.hidden = !noCategoryDeals;
+    placeToss(visible.length, filtered.length ? null : (noCategoryDeals ? emptyCatEl : emptyEl));
     renderPagination(totalPages, filtered.length);
     var isFiltered = state.category !== '전체' || state.query.trim() !== '';
     if (isFiltered) {
