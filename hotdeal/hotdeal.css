@@ -267,12 +267,14 @@ img { max-width: 100%; }
 .hero-warn {
   color: var(--toss-emph);
   font-weight: 700;
-  white-space: nowrap;
   text-decoration-line: underline;
   text-decoration-style: solid;
   text-decoration-color: var(--toss-underline);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+.hero-note {
+  white-space: nowrap;
 }
 .hero-disclosure {
   margin-top: 8px;
