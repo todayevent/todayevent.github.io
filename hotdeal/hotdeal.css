@@ -428,6 +428,16 @@ img { max-width: 100%; }
   white-space: nowrap;
 }
 .deal-cta:hover { opacity: .88; }
+/* 핫딜 [공유] 버튼은 옆 [최저가 보기 →] 버튼(실측 32px)과 높이·글자·패딩·모서리를 똑같이 맞춘다. */
+.deal-actions .share-mini {
+  min-height: 32px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: -.01em;
+}
+.deal-actions .share-mini .share-ico { font-size: 12px; }
 
 /* Feed empty states */
 .feed-empty {

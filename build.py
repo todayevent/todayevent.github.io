@@ -208,7 +208,7 @@ def hw_row_html(ev, today):
         )
     actions += (
         f'<button type="button" class="hw-btn share-mini" data-share-url="{url}" data-share-title="{title}" '
-        f'data-share-meta="{esc(hw_share_meta(ev))}" aria-label="{title} 공유">'
+        f'data-share-meta="{esc(hw_share_meta(ev))}" data-share-note="{esc(SITE_PROMO_NOTE)}" aria-label="{title} 공유">'
         f'<span class="share-ico" aria-hidden="true">🔗</span>공유</button>'
     )
     note = f'<p class="hw-note">{esc(ev.get("note"))}</p>' if ev.get("note") else ""
@@ -227,6 +227,11 @@ def hw_row_html(ev, today):
         + f'        <div class="hw-actions">{actions}</div>\n'
         f'      </article>'
     )
+
+
+# 이벤트(1분컷·앱·로그인 500+) [공유] 버튼이 복사·공유하는 문구 맨 아래에 붙는 사이트 홍보 1줄.
+# /hotdeal/ 공유 문구(쿠팡 파트너스 링크 + 대가성 문구)에는 넣지 않는다.
+SITE_PROMO_NOTE = "오늘의 줍줍노트: https://todayevent.github.io/"
 
 
 def share_meta_for(ev):
@@ -272,7 +277,7 @@ def row_html(ev, today):
         f'        </div>\n'
         f'        <div class="row-bottom">\n'
         f'          <div class="ev-meta">{meta}</div>\n'
-        f'          <button type="button" class="share-mini" data-share-url="{url}" data-share-title="{title}" data-share-meta="{esc(share_meta_for(ev))}" aria-label="{title} 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>\n'
+        f'          <button type="button" class="share-mini" data-share-url="{url}" data-share-title="{title}" data-share-meta="{esc(share_meta_for(ev))}" data-share-note="{esc(SITE_PROMO_NOTE)}" aria-label="{title} 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>\n'
         f'          <a class="ev-link" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{title} 공식 페이지 열기">{action_label(d)}</a>\n'
         f'        </div>\n'
         f'      </article>'
