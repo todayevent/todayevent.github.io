@@ -87,11 +87,17 @@
     </div>
   </header>
 
-  <main style="display:flex;flex-direction:column;gap:10px;">
+  <main style="display:flex;flex-direction:column;gap:8px;">
     <section class="hero" aria-labelledby="hotdealHeading">
-      <span class="kicker">🔥 오늘의 줍줍노트 핫딜·특가</span>
-      <h1 id="hotdealHeading">오늘의 핫딜·특가</h1>
-      <p>타사 시세·단위 가격을 교차 비교해 정가만 부풀린 가짜 핫딜은 제외하고 올립니다. 검증된 제휴 링크만 소개하며, 가격·재고는 수시로 변동될 수 있어요.</p>
+      <div class="hero-title">
+        <span class="kicker">🔥 오늘의 줍줍노트 핫딜·특가</span>
+        <h1 id="hotdealHeading">오늘의 핫딜·특가</h1>
+      </div>
+      <p class="hero-intro">타사 시세·단위 가격을 교차 비교해 가짜 핫딜은 제외합니다. <strong class="hero-warn">특가 특성상 가격 변동이 있을 수 있어요.</strong></p>
+      <div class="hero-disclosure" aria-label="제휴 대가성 문구">
+        <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <p class="toss-tab-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>
     </section>
 
     <div class="event-panel" id="panelDeals">
@@ -123,11 +129,6 @@
       </div>
 
       <section class="feed-sheet" aria-label="오늘의 핫딜 목록">
-        <div class="affiliate-notice" aria-label="제휴 대가성 문구">
-          <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-          <p class="toss-tab-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-        </div>
-        <p class="toss-honest">토스 상품은 PC 웹에서 원화 가격이 안 보여 커뮤니티 확인 참고가로 표시합니다. <strong class="toss-honest-em">특가 특성상 가격 변동이 있을 수 있어요.</strong> '30일 내 최저가'·하루특가·선착순특가(평점 4.5+·리뷰 1,000+)만 골랐어요.</p>
         <div id="dealList"></div>
         <div class="feed-empty" id="dealEmptyReady">
           <div class="feed-empty-icon" aria-hidden="true">🛍️</div>
