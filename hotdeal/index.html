@@ -87,6 +87,11 @@
     </div>
   </header>
 
+  <nav class="sub-tabs" id="hotdealSubTabs" role="tablist" aria-label="핫딜 종류">
+    <button type="button" class="sub-tab active" id="subtabCoupang" role="tab" aria-selected="true" aria-controls="panelCoupang" data-subtab="coupang">쿠팡</button>
+    <button type="button" class="sub-tab" id="subtabToss" role="tab" aria-selected="false" aria-controls="panelToss" data-subtab="toss" tabindex="-1">토스</button>
+  </nav>
+
   <main style="display:flex;flex-direction:column;gap:10px;">
     <section class="hero" aria-labelledby="hotdealHeading">
       <span class="kicker">🔥 오늘의 줍줍노트 핫딜·특가</span>
@@ -94,70 +99,89 @@
       <p>타사 시세·단위 가격을 교차 비교해 정가만 부풀린 가짜 핫딜은 제외하고 올립니다. 검증된 제휴 링크만 소개하며, 가격·재고는 수시로 변동될 수 있어요.</p>
     </section>
 
-    <section class="hotdeal-tools" aria-label="핫딜 검색 및 분류">
-      <div class="search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-        <input type="search" id="dealSearch" class="search-input" placeholder="상품명·분류·판매처 검색" aria-label="핫딜 검색" autocomplete="off">
-      </div>
-      <div class="chips" id="dealChips" role="group" aria-label="핫딜 분류">
-        <button type="button" class="chip active" data-category="전체" aria-pressed="true">전체</button>
-        <button type="button" class="chip" data-category="가전/디지털" aria-pressed="false">가전/디지털</button>
-        <button type="button" class="chip" data-category="생활/주방" aria-pressed="false">생활/주방</button>
-        <button type="button" class="chip" data-category="식품" aria-pressed="false">식품</button>
-        <button type="button" class="chip" data-category="뷰티" aria-pressed="false">뷰티</button>
-        <button type="button" class="chip" data-category="패션/잡화" aria-pressed="false">패션/잡화</button>
-        <button type="button" class="chip" data-category="홈/인테리어" aria-pressed="false">홈/인테리어</button>
-        <button type="button" class="chip" data-category="출산/유아" aria-pressed="false">출산/유아</button>
-        <button type="button" class="chip" data-category="반려동물" aria-pressed="false">반려동물</button>
-        <button type="button" class="chip" data-category="스포츠/레저" aria-pressed="false">스포츠/레저</button>
-        <button type="button" class="chip" data-category="문구/도서" aria-pressed="false">문구/도서</button>
-        <button type="button" class="chip" data-category="자동차/공구" aria-pressed="false">자동차/공구</button>
-        <button type="button" class="chip" data-category="완구/취미" aria-pressed="false">완구/취미</button>
-      </div>
-    </section>
+    <div class="event-panel" id="panelCoupang" role="tabpanel" aria-labelledby="subtabCoupang">
+      <section class="hotdeal-tools" aria-label="핫딜 검색 및 분류">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input type="search" id="dealSearch" class="search-input" placeholder="상품명·분류·판매처 검색" aria-label="핫딜 검색" autocomplete="off">
+        </div>
+        <div class="chips" id="dealChips" role="group" aria-label="핫딜 분류">
+          <button type="button" class="chip active" data-category="전체" aria-pressed="true">전체</button>
+          <button type="button" class="chip" data-category="가전/디지털" aria-pressed="false">가전/디지털</button>
+          <button type="button" class="chip" data-category="생활/주방" aria-pressed="false">생활/주방</button>
+          <button type="button" class="chip" data-category="식품" aria-pressed="false">식품</button>
+          <button type="button" class="chip" data-category="뷰티" aria-pressed="false">뷰티</button>
+          <button type="button" class="chip" data-category="패션/잡화" aria-pressed="false">패션/잡화</button>
+          <button type="button" class="chip" data-category="홈/인테리어" aria-pressed="false">홈/인테리어</button>
+          <button type="button" class="chip" data-category="출산/유아" aria-pressed="false">출산/유아</button>
+          <button type="button" class="chip" data-category="반려동물" aria-pressed="false">반려동물</button>
+          <button type="button" class="chip" data-category="스포츠/레저" aria-pressed="false">스포츠/레저</button>
+          <button type="button" class="chip" data-category="문구/도서" aria-pressed="false">문구/도서</button>
+          <button type="button" class="chip" data-category="자동차/공구" aria-pressed="false">자동차/공구</button>
+          <button type="button" class="chip" data-category="완구/취미" aria-pressed="false">완구/취미</button>
+        </div>
+      </section>
 
-    <div class="section-head">
-      <h2>오늘의 핫딜</h2>
-      <span id="dealCount" aria-live="polite">0개 · 매일 갱신</span>
+      <div class="section-head">
+        <h2>오늘의 핫딜</h2>
+        <span id="dealCount" aria-live="polite">0개 · 매일 갱신</span>
+      </div>
+
+      <section class="feed-sheet" aria-label="오늘의 핫딜 목록">
+        <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <div id="dealList"></div>
+        <div class="feed-empty" id="dealEmptyReady">
+          <div class="feed-empty-icon" aria-hidden="true">🛍️</div>
+          <strong>오늘의 핫딜을 준비하고 있어요</strong>
+          <p class="feed-empty-main">매일 엄선된 상품 소개와 최저가 링크가 여기에 올라옵니다.</p>
+          <p class="feed-empty-sub">가격·재고·제휴 링크를 직접 확인한 상품만 정직하게 올릴게요. 아래 토스쇼핑 특가 바로가기도 함께 확인해 보세요.</p>
+        </div>
+        <div class="feed-empty" id="dealEmptyFilter" hidden>
+          <strong>조건에 맞는 핫딜이 없어요</strong>
+          <p>검색어나 분류를 바꿔 보세요.</p>
+        </div>
+        <div class="feed-empty" id="dealEmptyCategory" hidden>
+          <div class="feed-empty-icon" aria-hidden="true">🧺</div>
+          <strong>아직 등록된 특가가 없어요.</strong>
+          <p>곧 검증된 최저가로 채울게요!</p>
+        </div>
+
+        <section class="toss-deals toss-in-feed" id="tossDeals" aria-label="토스쇼핑 제휴 바로가기">
+          <div class="toss-banners">
+            <a class="toss-banner blue" href="https://toss.shopping/_m/d8mHn8Sn" target="_blank" rel="sponsored noopener noreferrer">
+              <span class="toss-brand">토스</span>
+              <span class="toss-label">선착순 특가</span>
+              <span class="toss-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="toss-banner amber" href="https://toss.shopping/_m/z9N8QY7f" target="_blank" rel="sponsored noopener noreferrer">
+              <span class="toss-brand">토스</span>
+              <span class="toss-label">최저가 보상</span>
+              <span class="toss-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <p class="toss-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </section>
+      </section>
+
+      <nav class="deal-pagination" id="dealPagination" aria-label="핫딜 목록 페이지" hidden></nav>
     </div>
 
-    <section class="feed-sheet" aria-label="오늘의 핫딜 목록">
-      <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <div id="dealList"></div>
-      <div class="feed-empty" id="dealEmptyReady">
-        <div class="feed-empty-icon" aria-hidden="true">🛍️</div>
-        <strong>오늘의 핫딜을 준비하고 있어요</strong>
-        <p class="feed-empty-main">매일 엄선된 상품 소개와 최저가 링크가 여기에 올라옵니다.</p>
-        <p class="feed-empty-sub">가격·재고·제휴 링크를 직접 확인한 상품만 정직하게 올릴게요. 아래 토스쇼핑 특가 바로가기도 함께 확인해 보세요.</p>
+    <div class="event-panel" id="panelToss" role="tabpanel" aria-labelledby="subtabToss" hidden>
+      <div class="section-head">
+        <h2>오늘의 토스 특가</h2>
+        <span id="tossCount" aria-live="polite">0개 · 매일 갱신</span>
       </div>
-      <div class="feed-empty" id="dealEmptyFilter" hidden>
-        <strong>조건에 맞는 핫딜이 없어요</strong>
-        <p>검색어나 분류를 바꿔 보세요.</p>
-      </div>
-      <div class="feed-empty" id="dealEmptyCategory" hidden>
-        <div class="feed-empty-icon" aria-hidden="true">🧺</div>
-        <strong>아직 등록된 특가가 없어요.</strong>
-        <p>곧 검증된 최저가로 채울게요!</p>
-      </div>
-
-      <section class="toss-deals toss-in-feed" id="tossDeals" aria-label="토스쇼핑 제휴 바로가기">
-        <div class="toss-banners">
-          <a class="toss-banner blue" href="https://toss.shopping/_m/d8mHn8Sn" target="_blank" rel="sponsored noopener noreferrer">
-            <span class="toss-brand">토스</span>
-            <span class="toss-label">선착순 특가</span>
-            <span class="toss-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="toss-banner amber" href="https://toss.shopping/_m/z9N8QY7f" target="_blank" rel="sponsored noopener noreferrer">
-            <span class="toss-brand">토스</span>
-            <span class="toss-label">최저가 보상</span>
-            <span class="toss-arrow" aria-hidden="true">→</span>
-          </a>
+      <section class="feed-sheet" aria-label="토스쇼핑 최저가 특가 목록">
+        <p class="toss-tab-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <p class="toss-honest">토스 PC 웹 정책상 정확한 원화 가격은 앱에서만 확인 가능해요. '30일 내 최저가'·평점·배송 조건이 확인된 특가만 골랐습니다.</p>
+        <div id="tossList"></div>
+        <div class="feed-empty" id="tossEmpty" hidden>
+          <div class="feed-empty-icon" aria-hidden="true">💙</div>
+          <strong>토스 특가를 준비하고 있어요</strong>
+          <p>직접 확인한 '30일 내 최저가' 특가가 여기에 올라옵니다.</p>
         </div>
-        <p class="toss-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </section>
-    </section>
-
-    <nav class="deal-pagination" id="dealPagination" aria-label="핫딜 목록 페이지" hidden></nav>
+    </div>
 
     <section class="info-note" aria-label="안내">
       <strong>솔직하게 안내드려요:</strong> 이 페이지의 핫딜 카드는 가격·재고·제휴 링크를 직접 확인한 상품만 올립니다. 상품 가격·재고·혜택은 판매처 사정에 따라 달라질 수 있고, 각 링크는 제휴(어필리에이트) 링크로 일정액의 수수료를 제공받을 수 있습니다. 이벤트 목록은 <a href="/">오늘의 줍줍노트 홈</a>, 생활 꿀팁은 <a href="/guide/">꿀팁 가이드</a>에서 확인하세요.
@@ -190,10 +214,27 @@
   var pagEl = document.getElementById('dealPagination');
   var tossEl = document.getElementById('tossDeals');
   var feedSheet = listEl.closest ? listEl.closest('.feed-sheet') : listEl.parentNode;
+  var tossListEl = document.getElementById('tossList');
+  var tossCountEl = document.getElementById('tossCount');
+  var tossEmptyEl = document.getElementById('tossEmpty');
+  var subTabsEl = document.getElementById('hotdealSubTabs');
+  var panelCoupang = document.getElementById('panelCoupang');
+  var panelToss = document.getElementById('panelToss');
   var PAGE = 20;
-  var deals = [];
+  var allDeals = [];
+  var coupangDeals = [];
+  var tossDeals = [];
   var updatedAt = '';
+  var activeTab = 'coupang';
   var state = { category: '전체', query: '', page: 1 };
+
+  var COUPANG_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+  var TOSS_NOTE = '이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+
+  function isTossDeal(d) {
+    var m = String((d && (d.merchant || d.source)) || '').trim();
+    return m === '토스쇼핑' || m === '토스';
+  }
 
   function sortDeals(list) {
     return list.map(function (d, i) { return { d: d, i: i }; })
@@ -214,11 +255,25 @@
     }
   }
 
+  function tabFromUrl() {
+    try {
+      return new URLSearchParams(window.location.search).get('tab') === 'toss' ? 'toss' : 'coupang';
+    } catch (e) {
+      return 'coupang';
+    }
+  }
+
   function syncUrl(page) {
     try {
       var url = new URL(window.location.href);
-      if (page > 1) url.searchParams.set('page', String(page));
-      else url.searchParams.delete('page');
+      if (activeTab === 'toss') {
+        url.searchParams.set('tab', 'toss');
+        url.searchParams.delete('page');
+      } else {
+        url.searchParams.delete('tab');
+        if (page > 1) url.searchParams.set('page', String(page));
+        else url.searchParams.delete('page');
+      }
       var next = url.pathname + (url.search || '') + (url.hash || '');
       if (next !== (window.location.pathname + window.location.search + window.location.hash)) {
         window.history.replaceState(null, '', next);
@@ -252,9 +307,9 @@
   }
 
   function hasDealsInCategory(cat) {
-    if (cat === '전체') return deals.length > 0;
-    for (var i = 0; i < deals.length; i++) {
-      if (String(deals[i].category || '기타').trim() === cat) return true;
+    if (cat === '전체') return coupangDeals.length > 0;
+    for (var i = 0; i < coupangDeals.length; i++) {
+      if (String(coupangDeals[i].category || '기타').trim() === cat) return true;
     }
     return false;
   }
@@ -266,16 +321,19 @@
   }
 
   function dealHtml(d) {
+    var isToss = isTossDeal(d);
     var url = escapeHtml(d.url);
     var title = escapeHtml(d.title);
     var cat = escapeHtml(d.category || '기타');
+    var sourceName = d.source || d.merchant || '';
     var top = '<span class="deal-cat ' + catClass(d.category) + '">' + cat + '</span>';
-    if (d.source) top += '<span class="deal-source">' + escapeHtml(d.source) + '</span>';
+    if (sourceName) top += '<span class="deal-source">' + escapeHtml(sourceName) + '</span>';
     if (d.badge) top += '<span class="deal-hot">' + escapeHtml(d.badge) + '</span>';
 
     var pricing = '';
     if (d.discount) pricing += '<span class="deal-discount">' + escapeHtml(d.discount) + '</span>';
     if (d.price) pricing += '<span class="deal-price">' + escapeHtml(d.price) + '</span>';
+    else if (d.priceText) pricing += '<span class="deal-app-price">' + escapeHtml(d.priceText) + '</span>';
     if (d.originalPrice) pricing += '<span class="deal-orig">' + escapeHtml(d.originalPrice) + '</span>';
 
     var metaBits = [];
@@ -283,10 +341,17 @@
     if (d.deadline) metaBits.push('~' + escapeHtml(formatDate(d.deadline)) + '까지');
 
     var shareMeta = [];
-    if (d.price) shareMeta.push(d.price);
-    if (d.discount) shareMeta.push(d.discount + ' 할인');
-    var shareNote = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+    if (isToss) {
+      if (d.badge) shareMeta.push(d.badge);
+      if (d.priceText) shareMeta.push(d.priceText);
+    } else {
+      if (d.price) shareMeta.push(d.price);
+      if (d.discount) shareMeta.push(d.discount + ' 할인');
+    }
+    var shareNote = isToss ? TOSS_NOTE : COUPANG_NOTE;
     var shareBtn = '<button type="button" class="share-mini" data-share-url="' + url + '" data-share-title="' + title + '" data-share-meta="' + escapeHtml(shareMeta.join(' · ')) + '" data-share-note="' + escapeHtml(shareNote) + '" aria-label="' + title + ' 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>';
+    var ctaLabel = isToss ? '앱에서 확인 →' : '최저가 보기 →';
+    var ctaAria = isToss ? '앱에서 확인하기' : '최저가 확인하기';
 
     return '<article class="deal-item" data-id="' + escapeHtml(d.id || '') + '">' +
       '<div class="deal-item-top">' + top + '</div>' +
@@ -296,7 +361,7 @@
       '<div class="deal-item-bottom">' +
         '<span class="deal-meta">' + metaBits.join(' · ') + '</span>' +
         '<div class="deal-actions">' + shareBtn +
-        '<a class="deal-cta" href="' + url + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="' + title + ' 최저가 확인하기">최저가 보기 →</a></div>' +
+        '<a class="deal-cta" href="' + url + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="' + title + ' ' + ctaAria + '">' + ctaLabel + '</a></div>' +
       '</div>' +
     '</article>';
   }
@@ -305,7 +370,7 @@
     var cat = String(d.category || '기타').trim();
     if (state.category !== '전체' && cat !== state.category) return false;
     if (state.query) {
-      var hay = [d.title, d.category, d.source, d.note, d.badge, d.price, d.discount]
+      var hay = [d.title, d.category, d.source, d.merchant, d.note, d.badge, d.price, d.priceText, d.discount]
         .join(' ').toLowerCase();
       var terms = state.query.toLowerCase().split(/\s+/).filter(Boolean);
       for (var i = 0; i < terms.length; i++) {
@@ -369,7 +434,7 @@
   }
 
   function render(scroll) {
-    if (!deals.length) {
+    if (!coupangDeals.length) {
       listEl.innerHTML = '';
       readyEl.hidden = false;
       emptyEl.hidden = true;
@@ -380,11 +445,11 @@
       return;
     }
     readyEl.hidden = true;
-    var filtered = deals.filter(matches);
+    var filtered = coupangDeals.filter(matches);
     var totalPages = Math.max(1, Math.ceil(filtered.length / PAGE));
     if (state.page < 1) state.page = 1;
     if (state.page > totalPages) state.page = totalPages;
-    if (state.page !== pageFromUrl()) syncUrl(state.page);
+    if (state.page !== pageFromUrl() && activeTab === 'coupang') syncUrl(state.page);
     var start = (state.page - 1) * PAGE;
     var visible = filtered.slice(start, start + PAGE);
     var noCategoryDeals = filtered.length === 0 && state.category !== '전체' && !hasDealsInCategory(state.category);
@@ -395,14 +460,50 @@
     renderPagination(totalPages, filtered.length);
     var isFiltered = state.category !== '전체' || state.query.trim() !== '';
     if (isFiltered) {
-      countEl.textContent = filtered.length + '개 표시 · 전체 ' + deals.length + '개';
+      countEl.textContent = filtered.length + '개 표시 · 전체 ' + coupangDeals.length + '개';
     } else {
-      countEl.textContent = deals.length + '개' + (updatedAt ? ' · ' + formatDate(updatedAt) + ' 기준' : '');
+      countEl.textContent = coupangDeals.length + '개' + (updatedAt ? ' · ' + formatDate(updatedAt) + ' 기준' : '');
     }
     if (scroll) {
-      var topEl = document.querySelector('.section-head') || feedSheet;
+      var topEl = document.querySelector('#panelCoupang .section-head') || feedSheet;
       if (topEl && topEl.scrollIntoView) topEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  }
+
+  function renderToss() {
+    if (!tossListEl) return;
+    if (!tossDeals.length) {
+      tossListEl.innerHTML = '';
+      if (tossEmptyEl) tossEmptyEl.hidden = false;
+      if (tossCountEl) tossCountEl.textContent = '0개 · 매일 갱신';
+      return;
+    }
+    if (tossEmptyEl) tossEmptyEl.hidden = true;
+    tossListEl.innerHTML = tossDeals.map(dealHtml).join('');
+    if (tossCountEl) {
+      tossCountEl.textContent = tossDeals.length + '개' + (updatedAt ? ' · ' + formatDate(updatedAt) + ' 기준' : '');
+    }
+  }
+
+  function applyTabUi() {
+    var btns = subTabsEl ? subTabsEl.querySelectorAll('.sub-tab') : [];
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-subtab') === activeTab;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      btns[i].setAttribute('tabindex', on ? '0' : '-1');
+    }
+    if (panelCoupang) panelCoupang.hidden = activeTab !== 'coupang';
+    if (panelToss) panelToss.hidden = activeTab !== 'toss';
+  }
+
+  function setTab(tab) {
+    activeTab = tab === 'toss' ? 'toss' : 'coupang';
+    state.page = 1;
+    applyTabUi();
+    syncUrl(state.page);
+    if (activeTab === 'toss') renderToss();
+    else render();
   }
 
   function goPage(page) {
@@ -414,7 +515,7 @@
   function setQuery(value) {
     state.query = value || '';
     state.page = 1;
-    syncUrl(1);
+    if (activeTab === 'coupang') syncUrl(1);
     render();
   }
 
@@ -428,7 +529,7 @@
       if (!chip) return;
       state.category = chip.getAttribute('data-category') || '전체';
       state.page = 1;
-      syncUrl(1);
+      if (activeTab === 'coupang') syncUrl(1);
       chips.forEach(function (c) {
         var on = c === chip;
         c.classList.toggle('active', on);
@@ -446,9 +547,40 @@
       goPage(p);
     });
   }
+  if (subTabsEl) {
+    subTabsEl.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.sub-tab') : null;
+      if (!btn) return;
+      var tab = btn.getAttribute('data-subtab') === 'toss' ? 'toss' : 'coupang';
+      if (tab === activeTab) return;
+      setTab(tab);
+    });
+    subTabsEl.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+      var btns = subTabsEl.querySelectorAll('.sub-tab');
+      if (!btns.length) return;
+      var idx = 0;
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute('data-subtab') === activeTab) idx = i;
+      }
+      var next = idx;
+      if (e.key === 'ArrowLeft') next = (idx - 1 + btns.length) % btns.length;
+      else if (e.key === 'ArrowRight') next = (idx + 1) % btns.length;
+      else if (e.key === 'Home') next = 0;
+      else next = btns.length - 1;
+      e.preventDefault();
+      var tab = btns[next].getAttribute('data-subtab') === 'toss' ? 'toss' : 'coupang';
+      if (tab === activeTab) return;
+      setTab(tab);
+      btns[next].focus();
+    });
+  }
   window.addEventListener('popstate', function () {
+    activeTab = tabFromUrl();
     state.page = pageFromUrl();
-    render(false);
+    applyTabUi();
+    if (activeTab === 'toss') renderToss();
+    else render(false);
   });
 
   function loadDeals() {
@@ -460,24 +592,31 @@
         return res.json();
       })
       .then(function (data) {
+        var list = [];
         if (Array.isArray(data)) {
-          deals = data;
+          list = data;
           updatedAt = '';
         } else if (data && Array.isArray(data.deals)) {
-          deals = data.deals;
+          list = data.deals;
           updatedAt = data.updatedAt || '';
-        } else {
-          deals = [];
         }
-        deals = sortDeals(deals);
+        allDeals = sortDeals(list);
+        coupangDeals = allDeals.filter(function (d) { return !isTossDeal(d); });
+        tossDeals = allDeals.filter(isTossDeal);
         state.page = pageFromUrl();
+        activeTab = tabFromUrl();
+        applyTabUi();
         render();
+        renderToss();
       })
       .catch(function (err) {
         if (window.console) console.warn('deals.json을 불러오지 못해 준비 중 안내를 표시합니다.', err);
       });
   }
 
+  activeTab = tabFromUrl();
+  state.page = pageFromUrl();
+  applyTabUi();
   render();
   loadDeals();
 })();
