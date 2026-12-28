@@ -747,25 +747,7 @@ img { max-width: 100%; }
   white-space: nowrap;
 }
 
-/* Affiliate area — clearly separated below the calculators */
-.calc-ads {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 12px;
-  padding-top: 16px;
-  border-top: 1px dashed var(--border);
-  min-width: 0;
-}
-.ads-title {
-  margin: 0 2px;
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: -.015em;
-  color: var(--muted);
-}
-
-/* Toss Shopping sharelink — ultra-compact side-by-side 2-column button cards */
+/* Toss Shopping sharelink — ultra-compact side-by-side 2-column button cards (above the calculators) */
 .toss-deals {
   padding: 5px 6px;
   background: linear-gradient(135deg, #edf4ff 0%, #fff6e6 100%);
