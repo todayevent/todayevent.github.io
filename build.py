@@ -100,11 +100,11 @@ def assert_four_tab_nav(html):
             raise SystemExit(f"index.html is missing the 4-tab nav link: {link}")
 
 
-# 메인 이벤트 탭 안의 2개 서브탭(1분컷 이벤트 | 앱·로그인 500+ 이벤트).
+# 메인 이벤트 탭 안의 2개 서브탭(1분컷 | 앱·로그인 500+).
 # build.py는 목록만 다시 쓰므로 서브탭과 패널 골격은 그대로 남아야 한다.
 SUBTAB_MARKERS = (
-    'data-subtab="cut">1분컷 이벤트</button>',
-    'data-subtab="hw" tabindex="-1">앱·로그인 500+ 이벤트</button>',
+    'data-subtab="cut">1분컷</button>',
+    'data-subtab="hw" tabindex="-1">앱·로그인 500+</button>',
     'id="panelCut"',
     'id="panelHw"',
 )
