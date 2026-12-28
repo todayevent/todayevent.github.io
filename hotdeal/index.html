@@ -312,8 +312,8 @@
     }
     var shareNote = isToss ? TOSS_NOTE : COUPANG_NOTE;
     var shareBtn = '<button type="button" class="share-mini" data-share-url="' + url + '" data-share-title="' + title + '" data-share-meta="' + escapeHtml(shareMeta.join(' · ')) + '" data-share-note="' + escapeHtml(shareNote) + '" aria-label="' + title + ' 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>';
-    var ctaLabel = isToss ? '앱에서 확인 →' : '최저가 보기 →';
-    var ctaAria = isToss ? '앱에서 확인하기' : '최저가 확인하기';
+    var ctaLabel = '최저가 보기 →';
+    var ctaAria = '최저가 확인하기';
 
     return '<article class="deal-item" data-id="' + escapeHtml(d.id || '') + '">' +
       '<div class="deal-item-top">' + top + '</div>' +
