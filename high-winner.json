@@ -596,5 +596,60 @@
     "infoUrl": "https://www.shinhancard.com/pconts/html/benefit/event/2014952_2239.html",
     "note": "이벤트 응모 후 기간 내 슈퍼SOL 등록 본인 명의 개인 신용/체크카드로 결제 · 법인·선불·오픈뱅킹 계좌결제 등 제외 · 탈회 시 제외.",
     "updatedAt": "2026-12-28"
+  },
+  {
+    "id": "hana-newborn-savings",
+    "organizer": "하나은행",
+    "title": "신생아 위한 NEW 적금 출시 알림 이벤트 — 알림 신청하고 경품 받자",
+    "prize": "크리스피바바 양털이불 1명 · 양털 블랭킷 10명 · 양띠 별돌이 인형 100명 · 파리바게뜨 실키롤케익 200명 · 메가커피 HOT카푸치노 2,027명",
+    "winners": "2,338명 추첨",
+    "winnerCount": 2338,
+    "deadline": "2027-01-05",
+    "deadlineText": "01/05",
+    "announceDate": "2027-01-31 이내 (문자·하나원큐 쿠폰함)",
+    "tags": [
+      "로그인",
+      "앱 필요"
+    ],
+    "url": "https://m.hanabank.com/cont/event/new/event01/1529657_152465.jsp",
+    "infoUrl": "https://m.hanabank.com/cont/event/new/event01/1529657_152465.jsp",
+    "note": "이벤트 기간 2026.12.08~2027.01.05 · 하나원큐에서 '출시 알림 신청' 하면 응모 완료(하나원큐 정상 회원) · 양떼목장 코드를 친구에게 공유하면 추천 인원에 따라 당첨확률 최대 6배(최대 5명) · 대상은 2027년 출산예정이거나 미성년 가족이 있는 고객.",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "id": "samsung-2027-samsale-alarm",
+    "organizer": "삼성전자 (삼성닷컴)",
+    "title": "2027 삼성전자 세일 페스타 알림신청 이벤트 — 투썸플레이스 아메리카노 1,000명",
+    "prize": "투썸플레이스 아메리카노 R 모바일 상품권 1매",
+    "winners": "1,000명 추첨",
+    "winnerCount": 1000,
+    "deadline": "2026-12-31",
+    "deadlineText": "12/31 17:00",
+    "announceDate": "2027-02-18부터 순차 발송",
+    "tags": [
+      "로그인"
+    ],
+    "url": "https://www.samsung.com/sec/event/2027-samsungsale/alarm/?eventNo=35878",
+    "infoUrl": "https://www.samsung.com/sec/event/2027-samsungsale/alarm/?eventNo=35878",
+    "note": "이벤트 기간 2026.12.28 10:00~12.31 17:00 · 삼성닷컴 회원만 참여 · 개인정보 수집·이용 + 마케팅/광고 활용 + 광고성 정보 수신에 모두 동의해야 지급 대상 · 쿠폰 유효기간 60일 · 알림 신청 후 300만원 이상 결제 시 올리브영 3만원 선착순 1,000명은 별도 구매 혜택.",
+    "updatedAt": "2026-12-28"
+  },
+  {
+    "id": "shinhansec-2027-stock",
+    "organizer": "신한투자증권",
+    "title": "2027 국내주식 사전 알림 이벤트 — 카카오톡 채널 추가하고 요아정 받자",
+    "prize": "요아정 5천원 금액권",
+    "winners": "1,000명 추첨",
+    "winnerCount": 1000,
+    "deadline": "2027-01-03",
+    "deadlineText": "01/03",
+    "announceDate": "2027-01-11 (개별 안내)",
+    "tags": [
+      "SNS 미션"
+    ],
+    "url": "https://www.instagram.com/p/Dhe3PIjKJ9o/",
+    "infoUrl": "https://pf.kakao.com/_xdnLFd/posts",
+    "note": "인스타그램 프로필 링크 → 이벤트 페이지에서 '요아정 쿠폰 응모하기' 클릭 → 신한투자증권 카카오톡 채널 추가 & 설문 입력 · 기간 2026.12.27~2027.01.03 · 당첨자 발표 2027.01.11 개별 안내 · 발표일까지 채널 친구 유지해야 지급.",
+    "updatedAt": "2026-12-28"
   }
 ]
