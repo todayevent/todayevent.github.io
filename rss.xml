@@ -6,7 +6,14 @@
     <description>로그인 없이 참여하는 무로그인 퀴즈·단순응모 이벤트를 마감 빠른 순으로 정리하고, 오늘의 핫딜·특가와 꿀팁 가이드, 생활 계산기를 함께 제공합니다.</description>
     <language>ko</language>
     <atom:link href="https://todayevent.github.io/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 28 Dec 2026 19:10:40 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>생활 계산기 모음 9종 — 퇴직금·실업급여·주휴수당·연차수당·전월세 전환 등</title>
+      <link>https://todayevent.github.io/calc/</link>
+      <guid isPermaLink="true">https://todayevent.github.io/calc/</guid>
+      <description>퇴직금·실업급여(구직급여)·주휴수당·연차수당·전월세 전환율까지 2026·2027년 최신 기준으로 입력 즉시 계산되는 무료 생활 계산기 9종을 한 페이지에 모았습니다. 주식 물타기·단가 비교·할인 실구매가·예·적금 세후 이자 계산기도 함께. 오늘의 줍줍노트 계산기 모음.</description>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>2027년 연말정산 간소화 서비스 조회 방법 — 1월 15일 개통·일괄제공 동의·누락 의료비</title>
       <link>https://todayevent.github.io/guide/year-end-tax-simplified-2027.html</link>
@@ -26,13 +33,6 @@
       <link>https://todayevent.github.io/hotdeal/</link>
       <guid isPermaLink="true">https://todayevent.github.io/hotdeal/</guid>
       <description>매일 엄선한 핫딜과 실시간 최저가 링크를 한곳에. 토스쇼핑 선착순 특가·최저가 보상, 쿠팡 골드박스 일일특가를 바로 확인하세요. 오늘의 줍줍노트의 핫딜·특가 코너입니다. 현재 51종의 핫딜을 실었습니다.</description>
-      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>생활 계산기 모음 9종 — 퇴직금·실업급여·주휴수당·연차수당·전월세 전환 등</title>
-      <link>https://todayevent.github.io/calc/</link>
-      <guid isPermaLink="true">https://todayevent.github.io/calc/</guid>
-      <description>퇴직금·실업급여(구직급여)·주휴수당·연차수당·전월세 전환율까지 2026·2027년 최신 기준으로 입력 즉시 계산되는 무료 생활 계산기 9종을 한 페이지에 모았습니다. 주식 물타기·단가 비교·할인 실구매가·예·적금 세후 이자 계산기도 함께. 오늘의 줍줍노트 계산기 모음.</description>
       <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
