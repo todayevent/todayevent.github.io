@@ -286,14 +286,28 @@ img { max-width: 100%; }
 }
 .chip:active { transform: scale(.97); }
 .chip.active { background: var(--text); color: var(--surface); border-color: var(--text); }
-.chip:focus-visible, .search-input:focus-visible, .deal-more:focus-visible {
+.chip:focus-visible, .search-input:focus-visible, .page-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.deal-more {
-  align-self: center;
+/* Numbered pagination */
+.deal-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 2px 2px;
+  min-width: 0;
+}
+.deal-pagination[hidden] { display: none; }
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
   min-height: 40px;
-  padding: 0 22px;
+  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -302,12 +316,32 @@ img { max-width: 100%; }
   font: inherit;
   font-size: 13px;
   font-weight: 700;
+  letter-spacing: -.01em;
   cursor: pointer;
-  transition: border-color .12s ease, color .12s ease, transform .08s ease;
+  transition: border-color .12s ease, color .12s ease, background .12s ease, transform .08s ease;
+  -webkit-tap-highlight-color: transparent;
 }
-.deal-more:hover { border-color: var(--accent); color: var(--accent); }
-.deal-more:active { transform: scale(.98); }
-.deal-more[hidden] { display: none; }
+.page-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.page-btn:active:not(:disabled) { transform: scale(.97); }
+.page-btn.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--surface);
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(16,24,40,.22);
+}
+.page-btn.active:hover:not(:disabled) { border-color: var(--text); color: var(--surface); }
+.page-btn:disabled { opacity: .4; cursor: default; box-shadow: none; }
+.page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  min-height: 40px;
+  color: var(--faint);
+  font-size: 13px;
+  font-weight: 700;
+}
 
 /* Data-driven hotdeal feed */
 .feed-sheet {
@@ -573,4 +607,7 @@ img { max-width: 100%; }
 @media (max-width: 359px) {
   .wrap { padding-left: 10px; padding-right: 10px; }
   .hero { padding-left: 14px; padding-right: 14px; }
+  .deal-pagination { gap: 4px; }
+  .page-btn { min-width: 36px; min-height: 38px; padding: 0 9px; font-size: 12.5px; }
+  .page-ellipsis { min-height: 38px; }
 }

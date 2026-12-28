@@ -39,7 +39,7 @@
       "description": "매일 엄선한 핫딜과 실시간 최저가 링크를 한곳에서 정리한 오늘의 줍줍노트 핫딜·특가 코너입니다.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "isPartOf": {
         "@type": "WebSite",
         "name": "오늘의 줍줍노트",
@@ -142,7 +142,7 @@
       </section>
     </section>
 
-    <button type="button" class="deal-more" id="dealMore" hidden>더보기</button>
+    <nav class="deal-pagination" id="dealPagination" aria-label="핫딜 목록 페이지" hidden></nav>
 
     <section class="info-note" aria-label="안내">
       <strong>솔직하게 안내드려요:</strong> 이 페이지의 핫딜 카드는 가격·재고·제휴 링크를 직접 확인한 상품만 올립니다. 상품 가격·재고·혜택은 판매처 사정에 따라 달라질 수 있고, 각 링크는 제휴(어필리에이트) 링크로 일정액의 수수료를 제공받을 수 있습니다. 이벤트 목록은 <a href="/">오늘의 줍줍노트 홈</a>, 생활 꿀팁은 <a href="/guide/">꿀팁 가이드</a>에서 확인하세요.
@@ -170,13 +170,44 @@
   var countEl = document.getElementById('dealCount');
   var readyEl = document.getElementById('dealEmptyReady');
   var emptyEl = document.getElementById('dealEmptyFilter');
-  var moreBtn = document.getElementById('dealMore');
+  var pagEl = document.getElementById('dealPagination');
   var tossEl = document.getElementById('tossDeals');
   var feedSheet = listEl.closest ? listEl.closest('.feed-sheet') : listEl.parentNode;
-  var PAGE = 12;
+  var PAGE = 20;
   var deals = [];
   var updatedAt = '';
-  var state = { category: '전체', query: '', shown: PAGE };
+  var state = { category: '전체', query: '', page: 1 };
+
+  function sortDeals(list) {
+    return list.map(function (d, i) { return { d: d, i: i }; })
+      .sort(function (a, b) {
+        var av = String(a.d.verifiedAt || ''), bv = String(b.d.verifiedAt || '');
+        if (av !== bv) return av < bv ? 1 : -1;
+        return a.i - b.i;
+      })
+      .map(function (x) { return x.d; });
+  }
+
+  function pageFromUrl() {
+    try {
+      var p = parseInt(new URLSearchParams(window.location.search).get('page'), 10);
+      return (isFinite(p) && p > 0) ? p : 1;
+    } catch (e) {
+      return 1;
+    }
+  }
+
+  function syncUrl(page) {
+    try {
+      var url = new URL(window.location.href);
+      if (page > 1) url.searchParams.set('page', String(page));
+      else url.searchParams.delete('page');
+      var next = url.pathname + (url.search || '') + (url.hash || '');
+      if (next !== (window.location.pathname + window.location.search + window.location.hash)) {
+        window.history.replaceState(null, '', next);
+      }
+    } catch (e) {}
+  }
 
   function escapeHtml(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
@@ -251,36 +282,93 @@
     }
   }
 
-  function render() {
+  function pageItems(current, total) {
+    var out = [];
+    if (total <= 7) {
+      for (var i = 1; i <= total; i++) out.push(i);
+      return out;
+    }
+    out.push(1);
+    var start = Math.max(2, current - 1);
+    var end = Math.min(total - 1, current + 1);
+    if (start > 2) out.push('…');
+    for (var j = start; j <= end; j++) out.push(j);
+    if (end < total - 1) out.push('…');
+    out.push(total);
+    return out;
+  }
+
+  function renderPagination(totalPages, totalCount) {
+    if (!pagEl) return;
+    if (!totalCount) {
+      pagEl.hidden = true;
+      pagEl.innerHTML = '';
+      return;
+    }
+    pagEl.hidden = false;
+    var html = '';
+    html += '<button type="button" class="page-btn page-nav" data-page="' + (state.page - 1) + '"' +
+      (state.page <= 1 ? ' disabled aria-disabled="true"' : '') + ' aria-label="이전 페이지">‹ 이전</button>';
+    var items = pageItems(state.page, totalPages);
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it === '…') {
+        html += '<span class="page-ellipsis" aria-hidden="true">…</span>';
+      } else {
+        var on = it === state.page;
+        html += '<button type="button" class="page-btn page-num' + (on ? ' active' : '') + '" data-page="' + it + '"' +
+          (on ? ' aria-current="page"' : '') + ' aria-label="' + it + '페이지">' + it + '</button>';
+      }
+    }
+    html += '<button type="button" class="page-btn page-nav" data-page="' + (state.page + 1) + '"' +
+      (state.page >= totalPages ? ' disabled aria-disabled="true"' : '') + ' aria-label="다음 페이지">다음 ›</button>';
+    pagEl.innerHTML = html;
+  }
+
+  function render(scroll) {
     if (!deals.length) {
       listEl.innerHTML = '';
       readyEl.hidden = false;
       emptyEl.hidden = true;
-      moreBtn.hidden = true;
+      if (pagEl) pagEl.hidden = true;
       countEl.textContent = '0개 · 매일 갱신';
       placeToss(0, readyEl);
       return;
     }
     readyEl.hidden = true;
     var filtered = deals.filter(matches);
-    var visible = filtered.slice(0, state.shown);
+    var totalPages = Math.max(1, Math.ceil(filtered.length / PAGE));
+    if (state.page < 1) state.page = 1;
+    if (state.page > totalPages) state.page = totalPages;
+    if (state.page !== pageFromUrl()) syncUrl(state.page);
+    var start = (state.page - 1) * PAGE;
+    var visible = filtered.slice(start, start + PAGE);
     listEl.innerHTML = visible.map(dealHtml).join('');
     emptyEl.hidden = filtered.length !== 0;
     placeToss(visible.length, filtered.length ? null : emptyEl);
-    var remaining = filtered.length - visible.length;
-    moreBtn.hidden = remaining <= 0;
-    moreBtn.textContent = '더보기 (' + remaining + '개)';
+    renderPagination(totalPages, filtered.length);
     var isFiltered = state.category !== '전체' || state.query.trim() !== '';
     if (isFiltered) {
       countEl.textContent = filtered.length + '개 표시 · 전체 ' + deals.length + '개';
     } else {
       countEl.textContent = deals.length + '개' + (updatedAt ? ' · ' + formatDate(updatedAt) + ' 기준' : '');
     }
+    if (scroll) {
+      var topEl = document.querySelector('.section-head') || feedSheet;
+      if (topEl && topEl.scrollIntoView) topEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function goPage(page) {
+    state.page = page;
+    syncUrl(page);
+    render(true);
   }
 
   function setQuery(value) {
     state.query = value || '';
-    state.shown = PAGE;
+    state.page = 1;
+    syncUrl(1);
     render();
   }
 
@@ -293,7 +381,8 @@
       var chip = e.target.closest ? e.target.closest('.chip') : null;
       if (!chip) return;
       state.category = chip.getAttribute('data-category') || '전체';
-      state.shown = PAGE;
+      state.page = 1;
+      syncUrl(1);
       chips.forEach(function (c) {
         var on = c === chip;
         c.classList.toggle('active', on);
@@ -302,9 +391,19 @@
       render();
     });
   }
-  if (moreBtn) {
-    moreBtn.addEventListener('click', function () { state.shown += PAGE; render(); });
+  if (pagEl) {
+    pagEl.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.page-btn') : null;
+      if (!btn || btn.disabled) return;
+      var p = parseInt(btn.getAttribute('data-page'), 10);
+      if (!isFinite(p) || p === state.page) return;
+      goPage(p);
+    });
   }
+  window.addEventListener('popstate', function () {
+    state.page = pageFromUrl();
+    render(false);
+  });
 
   function loadDeals() {
     var d = new Date();
@@ -324,6 +423,8 @@
         } else {
           deals = [];
         }
+        deals = sortDeals(deals);
+        state.page = pageFromUrl();
         render();
       })
       .catch(function (err) {
