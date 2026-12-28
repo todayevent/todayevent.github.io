@@ -183,6 +183,11 @@
         </a>
       </article>
 
+      <section class="coupang-deals" id="guideCoupang" aria-label="쿠팡 파트너스 골드박스 특가 배너">
+        <a href="https://link.coupang.com/a/jOMHn3wBa0" target="_blank" rel="sponsored noopener" referrerpolicy="unsafe-url"><img src="https://ads-partners.coupang.com/banners/1072985?trackingCode=AF2507357&subId=&traceId=V0-301-969b06e95b87326d-I1072985&w=728&h=90" alt="쿠팡 골드박스 특가 보기"></a>
+        <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </section>
+
       <article class="guide-card" data-category="포인트·돈 관리">
         <a class="guide-card-link" href="hidden-money-check.html">
           <span class="badge money">포인트·돈 관리</span>
@@ -232,11 +237,6 @@
     </section>
   </main>
 
-  <section class="coupang-deals" id="guideCoupang" aria-label="쿠팡 파트너스 골드박스 특가 배너">
-    <a href="https://link.coupang.com/a/jOMHn3wBa0" target="_blank" rel="sponsored noopener" referrerpolicy="unsafe-url"><img src="https://ads-partners.coupang.com/banners/1072985?trackingCode=AF2507357&subId=&traceId=V0-301-969b06e95b87326d-I1072985&w=728&h=90" alt="쿠팡 골드박스 특가 보기"></a>
-    <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </section>
-
   <footer class="footer">
     <nav class="footer-links" aria-label="사이트 안내">
       <a href="/">이벤트 목록</a>
@@ -259,6 +259,7 @@
   var moreBtn = document.getElementById('guideMore');
   var empty = document.getElementById('guideEmpty');
   var countEl = document.getElementById('guideCount');
+  var banner = document.getElementById('guideCoupang');
   var PAGE = 6;
   var state = { category: '전체', query: '', shown: PAGE };
 
@@ -281,10 +282,22 @@
     return true;
   }
 
+  // 쿠팡 배너는 필터·더보기 뒤에도 눈에 보이는 카드 2장째 바로 뒤에 둔다.
+  function placeBanner(visible) {
+    if (!banner) return;
+    if (!visible.length) { banner.hidden = true; return; }
+    banner.hidden = false;
+    var anchor = visible[Math.min(1, visible.length - 1)];
+    if (anchor.nextElementSibling !== banner) {
+      anchor.parentNode.insertBefore(banner, anchor.nextElementSibling);
+    }
+  }
+
   function render() {
     var matched = cards.filter(matches);
     var visible = matched.slice(0, state.shown);
     cards.forEach(function (card) { card.hidden = visible.indexOf(card) === -1; });
+    placeBanner(visible);
     var filtered = state.category !== '전체' || state.query.trim() !== '';
     if (empty) empty.hidden = matched.length !== 0;
     if (moreBtn) {

@@ -71,6 +71,17 @@ def sort_key(ev, today):
     return (2, -d, ev.get("title", ""))
 
 
+# 쿠팡 파트너스 골드박스 728×90 배너. 공정위 필수 문구를 배너 박스 안에 함께 붙여 둔다.
+# index.html 스크립트(render)와 같은 규칙으로 이벤트 5번째 행 바로 뒤에 1개만 넣는다.
+COUPANG_BANNER_HTML = (
+    '      <section class="coupang-deals coupang-inline" aria-label="쿠팡 파트너스 골드박스 특가 배너">\n'
+    '        <a href="https://link.coupang.com/a/jOMHn3wBa0" target="_blank" rel="sponsored noopener" referrerpolicy="unsafe-url"><img src="https://ads-partners.coupang.com/banners/1072985?trackingCode=AF2507357&subId=&traceId=V0-301-969b06e95b87326d-I1072985&w=728&h=90" alt="쿠팡 골드박스 특가 보기"></a>\n'
+    '        <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>\n'
+    '      </section>'
+)
+BANNER_AFTER_ROW = 5
+
+
 def row_html(ev, today):
     d = days_left(ev.get("deadline"), today)
     cls, label = badge_for(ev, d)
@@ -107,6 +118,7 @@ def main():
     today = datetime.now(KST).date()
     ordered = sorted(events, key=lambda ev: sort_key(ev, today))
     row_blocks = [row_html(ev, today) for ev in ordered]
+    row_blocks.insert(min(BANNER_AFTER_ROW, len(row_blocks)), COUPANG_BANNER_HTML)
     rows = "\n".join(row_blocks)
 
     html = INDEX_PATH.read_text(encoding="utf-8")
