@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>계산기 모음 — 주식 물타기·단가 비교·실구매가·예적금 이자 | 오늘의 줍줍노트</title>
+<meta name="description" content="주식 물타기·평단가, 단가(가성비) 비교, 할인율·실구매가, 예·적금 세후 이자까지 입력하는 즉시 계산되는 무료 계산기 4종을 한 페이지에 모았습니다. 오늘의 줍줍노트 계산기 모음.">
+<link rel="canonical" href="https://todayevent.github.io/calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 줍줍노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="계산기 모음 — 주식 물타기·단가 비교·실구매가·예적금 이자 | 오늘의 줍줍노트">
+<meta property="og:description" content="주식 물타기·평단가, 단가(가성비) 비교, 할인율·실구매가, 예·적금 세후 이자 계산기를 한 페이지에서 바로 계산하세요.">
+<meta property="og:url" content="https://todayevent.github.io/calc/">
+<meta property="og:image" content="https://todayevent.github.io/assets/banner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="351">
+<meta property="og:image:alt" content="오늘의 줍줍노트 일러스트 — 노트, 선물상자, 커피, 물음표 말풍선">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="계산기 모음 — 주식 물타기·단가 비교·실구매가·예적금 이자 | 오늘의 줍줍노트">
+<meta name="twitter:description" content="주식 물타기·평단가, 단가(가성비) 비교, 할인율·실구매가, 예·적금 세후 이자를 입력 즉시 계산하는 무료 계산기 4종.">
+<meta name="twitter:image" content="https://todayevent.github.io/assets/banner.png">
+<meta name="twitter:image:alt" content="오늘의 줍줍노트 일러스트 — 노트, 선물상자, 커피, 물음표 말풍선">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="calc.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://todayevent.github.io/calc/#webapp",
+      "name": "오늘의 줍줍노트 계산기 모음",
+      "url": "https://todayevent.github.io/calc/",
+      "description": "주식 물타기·평단가 계산기, 단가(가성비) 비교 계산기, 할인율·실구매가 계산기, 예·적금 세후 이자 계산기를 제공하는 무료 웹 계산기입니다.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "주식 물타기·평단가 계산기",
+        "단가(가성비) 비교 계산기",
+        "할인율·실구매가 계산기",
+        "예·적금 세후 이자 계산기"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "오늘의 줍줍노트",
+        "url": "https://todayevent.github.io/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "오늘의 줍줍노트",
+        "url": "https://todayevent.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://todayevent.github.io/assets/icon.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "오늘의 줍줍노트", "item": "https://todayevent.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "계산기 모음", "item": "https://todayevent.github.io/calc/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <div class="head-top">
+      <a class="brand" href="/" aria-label="오늘의 줍줍노트 홈으로">
+        <img class="brand-icon" src="../assets/icon.png" alt="" width="56" height="56" decoding="async">
+        <span class="brand-text">
+          <span class="brand-name">오늘의 줍줍노트</span>
+          <span class="brand-sub">계산기 모음</span>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="주요 메뉴">
+        <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>
+        <a href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>
+        <a href="/guide/"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>
+        <a href="/calc/" aria-current="page"><span class="nav-ico" aria-hidden="true">🧮</span>계산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="display:flex;flex-direction:column;gap:12px;min-width:0;">
+    <section class="hero" aria-labelledby="calcHeading">
+      <span class="kicker">🧮 오늘의 줍줍노트 계산기</span>
+      <h1 id="calcHeading">계산기 모음</h1>
+      <p>주식 물타기·평단가, 단가 비교, 할인 실구매가, 예·적금 세후 이자를 입력하는 즉시 계산합니다. 로그인·설치 없이 바로 쓰세요.</p>
+    </section>
+
+    <div class="calc-tabs" role="tablist" aria-label="계산기 선택">
+      <button type="button" class="calc-tab" role="tab" id="tab-stock" aria-controls="panel-stock" aria-selected="true" tabindex="0" data-tool="stock">주식 물타기</button>
+      <button type="button" class="calc-tab" role="tab" id="tab-unit" aria-controls="panel-unit" aria-selected="false" tabindex="-1" data-tool="unit">단가 비교</button>
+      <button type="button" class="calc-tab" role="tab" id="tab-discount" aria-controls="panel-discount" aria-selected="false" tabindex="-1" data-tool="discount">실구매가</button>
+      <button type="button" class="calc-tab" role="tab" id="tab-interest" aria-controls="panel-interest" aria-selected="false" tabindex="-1" data-tool="interest">예·적금 이자</button>
+    </div>
+
+    <!-- 1. 주식 물타기·평단가 -->
+    <section class="calc-panel" id="panel-stock" role="tabpanel" aria-labelledby="tab-stock" data-panel="stock">
+      <header class="calc-head">
+        <span class="badge money">주식·평단</span>
+        <h2>주식 물타기·평단가 계산기</h2>
+        <p>추가 매수 후 새 평균단가와 평단가 변화, 현재가 기준 손익·본전 회복에 필요한 상승률을 계산합니다.</p>
+      </header>
+
+      <form class="calc-form" id="form-stock" autocomplete="off" novalidate>
+        <div class="field-grid">
+          <label class="field" for="stockAvg">
+            <span class="field-label">현재 보유 평단가</span>
+            <span class="input-wrap has-unit">
+              <input id="stockAvg" data-share="avg" type="number" inputmode="decimal" min="0" step="any" value="52000" placeholder="예: 52000">
+              <span class="unit" aria-hidden="true">원</span>
+            </span>
+          </label>
+          <label class="field" for="stockQty">
+            <span class="field-label">현재 보유 수량</span>
+            <span class="input-wrap has-unit">
+              <input id="stockQty" data-share="qty" type="number" inputmode="decimal" min="0" step="any" value="100" placeholder="예: 100">
+              <span class="unit" aria-hidden="true">주</span>
+            </span>
+          </label>
+          <label class="field" for="stockAddPrice">
+            <span class="field-label">추가 매수 단가</span>
+            <span class="input-wrap has-unit">
+              <input id="stockAddPrice" data-share="add_price" type="number" inputmode="decimal" min="0" step="any" value="45000" placeholder="예: 45000">
+              <span class="unit" aria-hidden="true">원</span>
+            </span>
+          </label>
+          <label class="field" for="stockAddQty">
+            <span class="field-label">추가 매수 수량</span>
+            <span class="input-wrap has-unit">
+              <input id="stockAddQty" data-share="add_qty" type="number" inputmode="decimal" min="0" step="any" value="50" placeholder="예: 50">
+              <span class="unit" aria-hidden="true">주</span>
+            </span>
+          </label>
+          <label class="field" for="stockPrice">
+            <span class="field-label">현재가 (선택)</span>
+            <span class="input-wrap has-unit">
+              <input id="stockPrice" data-share="price" type="number" inputmode="decimal" min="0" step="any" value="46000" placeholder="비우면 손익 생략">
+              <span class="unit" aria-hidden="true">원</span>
+            </span>
+          </label>
+          <label class="field" for="stockFee">
+            <span class="field-label">수수료+거래세율 (선택)</span>
+            <span class="input-wrap has-unit">
+              <input id="stockFee" data-share="fee" type="number" inputmode="decimal" min="0" step="any" value="0" placeholder="기본 0">
+              <span class="unit" aria-hidden="true">%</span>
+            </span>
+          </label>
+        </div>
+        <div class="steppers" role="group" aria-label="추가 매수 수량 빠른 조절">
+          <button type="button" class="stepper" data-step="-10" data-target="stockAddQty">−10주</button>
+          <button type="button" class="stepper" data-step="-1" data-target="stockAddQty">−1주</button>
+          <button type="button" class="stepper" data-step="1" data-target="stockAddQty">+1주</button>
+          <button type="button" class="stepper" data-step="10" data-target="stockAddQty">+10주</button>
+        </div>
+      </form>
+
+      <div class="calc-result" id="res-stock" aria-live="polite">
+        <div class="result-hero">
+          <span class="result-label">물타기 후 새 평균단가</span>
+          <strong class="result-big" id="stockNewAvg">49,666.67원</strong>
+          <span class="result-delta" id="stockChange">−2,333.33원 (−4.49%)</span>
+        </div>
+        <dl class="result-grid">
+          <div class="result-tile"><dt>총 보유 수량</dt><dd id="stockTotalQty">150주</dd></div>
+          <div class="result-tile"><dt>총 매수금액</dt><dd id="stockTotalCost">7,450,000원</dd></div>
+          <div class="result-tile"><dt>평가금액</dt><dd id="stockEval">6,900,000원</dd></div>
+          <div class="result-tile"><dt>평가손익</dt><dd id="stockProfit">−550,000원</dd></div>
+          <div class="result-tile"><dt>수익률</dt><dd id="stockProfitPct">−7.38%</dd></div>
+          <div class="result-tile"><dt>본전 회복 필요 상승률</dt><dd id="stockRecovery">+7.97%</dd></div>
+        </dl>
+        <p class="result-note" id="stockFeeNote" hidden></p>
+        <p class="result-note" id="stockNote">본전가 = 새 평단가 49,666.67원 · 현재가 46,000원 기준입니다.</p>
+      </div>
+
+      <div class="calc-actions">
+        <button type="button" class="btn" data-action="example" data-tool="stock">예시 채우기</button>
+        <button type="button" class="btn" data-action="reset" data-tool="stock">초기화</button>
+        <button type="button" class="btn btn-primary" data-action="copy" data-tool="stock">링크 복사</button>
+      </div>
+
+      <p class="calc-example"><strong>예시</strong>평단 52,000원·100주 보유, 45,000원·50주 추가 매수 → 새 평단 49,666.67원(4.49% 하락), 현재가 46,000원이면 본전까지 +7.97%</p>
+
+      <details class="formula">
+        <summary>계산 공식 보기</summary>
+        <div class="formula-body">
+          <p><strong>새 평단가</strong> = (기존 평단가 × 기존 수량 + 추가 단가 × 추가 수량 × (1 + 수수료·세율 ÷ 100)) ÷ (기존 수량 + 추가 수량)</p>
+          <p><strong>평단가 변화</strong> = 새 평단가 − 기존 평단가 · 변화율 = 변화 ÷ 기존 평단가 × 100</p>
+          <p><strong>총 매수금액</strong> = 기존 평단가 × 기존 수량 + 추가 단가 × 추가 수량 × (1 + 수수료·세율 ÷ 100)</p>
+          <p><strong>현재가 입력 시</strong> 평가금액 = 현재가 × 총 보유 수량 · 평가손익 = 평가금액 − 총 매수금액 · 수익률 = 평가손익 ÷ 총 매수금액 × 100</p>
+          <p><strong>본전 회복 필요 상승률</strong> = (새 평단가 − 현재가) ÷ 현재가 × 100</p>
+          <p>수수료·세율은 추가 매수금액에만 반영하며, 기본값은 0%입니다.</p>
+        </div>
+      </details>
+
+      <p class="calc-warn">단순 계산 참고용이며 투자 권유가 아닙니다. 실제 체결·수수료·세금은 증권사 기준을 확인하세요.</p>
+    </section>
+
+    <!-- 2. 단가(가성비) 비교 -->
+    <section class="calc-panel" id="panel-unit" role="tabpanel" aria-labelledby="tab-unit" data-panel="unit" hidden>
+      <header class="calc-head">
+        <span class="badge life">생활·쇼핑</span>
+        <h2>단가(가성비) 비교 계산기</h2>
+        <p>가격과 용량·매수·길이를 넣으면 100g·100ml·1개·10매·10m당 단가로 어느 상품이 얼마나 더 싼지 알려드려요.</p>
+      </header>
+
+      <form class="calc-form" id="form-unit" autocomplete="off" novalidate>
+        <div class="compare-grid">
+          <fieldset class="compare-card compare-a">
+            <legend class="compare-title"><span class="pill-a" aria-hidden="true">A</span>상품 A</legend>
+            <label class="field" for="unitAPrice">
+              <span class="field-label">가격</span>
+              <span class="input-wrap has-unit">
+                <input id="unitAPrice" data-share="a_price" type="number" inputmode="decimal" min="0" step="any" value="3200" placeholder="원">
+                <span class="unit" aria-hidden="true">원</span>
+              </span>
+            </label>
+            <div class="field-pair">
+              <label class="field" for="unitAAmount">
+                <span class="field-label">용량·매수·길이</span>
+                <span class="input-wrap">
+                  <input id="unitAAmount" data-share="a_amt" type="number" inputmode="decimal" min="0" step="any" value="500" placeholder="예: 500">
+                </span>
+              </label>
+              <label class="field" for="unitAUnit">
+                <span class="field-label">단위</span>
+                <span class="input-wrap is-select">
+                  <select id="unitAUnit" data-share="a_unit" aria-label="상품 A 단위">
+                    <option value="g" selected>g</option>
+                    <option value="kg">kg</option>
+                    <option value="ml">ml</option>
+                    <option value="L">L</option>
+                    <option value="ea">개</option>
+                    <option value="sheet">매</option>
+                    <option value="m">m</option>
+                  </select>
+                </span>
+              </label>
+            </div>
+            <label class="field" for="unitABundle">
+              <span class="field-label">묶음 개수</span>
+              <span class="input-wrap">
+                <input id="unitABundle" data-share="a_bundle" type="number" inputmode="decimal" min="0" step="any" value="1" placeholder="기본 1">
+              </span>
+            </label>
+          </fieldset>
+
+          <fieldset class="compare-card compare-b">
+            <legend class="compare-title"><span class="pill-b" aria-hidden="true">B</span>상품 B</legend>
+            <label class="field" for="unitBPrice">
+              <span class="field-label">가격</span>
+              <span class="input-wrap has-unit">
+                <input id="unitBPrice" data-share="b_price" type="number" inputmode="decimal" min="0" step="any" value="4100" placeholder="원">
+                <span class="unit" aria-hidden="true">원</span>
+              </span>
+            </label>
+            <div class="field-pair">
+              <label class="field" for="unitBAmount">
+                <span class="field-label">용량·매수·길이</span>
+                <span class="input-wrap">
+                  <input id="unitBAmount" data-share="b_amt" type="number" inputmode="decimal" min="0" step="any" value="1" placeholder="예: 1">
+                </span>
+              </label>
+              <label class="field" for="unitBUnit">
+                <span class="field-label">단위</span>
+                <span class="input-wrap is-select">
+                  <select id="unitBUnit" data-share="b_unit" aria-label="상품 B 단위">
+                    <option value="g">g</option>
+                    <option value="kg" selected>kg</option>
+                    <option value="ml">ml</option>
+                    <option value="L">L</option>
+                    <option value="ea">개</option>
+                    <option value="sheet">매</option>
+                    <option value="m">m</option>
+                  </select>
+                </span>
+              </label>
+            </div>
+            <label class="field" for="unitBBundle">
+              <span class="field-label">묶음 개수</span>
+              <span class="input-wrap">
+                <input id="unitBBundle" data-share="b_bundle" type="number" inputmode="decimal" min="0" step="any" value="1" placeholder="기본 1">
+              </span>
+            </label>
+          </fieldset>
+        </div>
+      </form>
+
+      <div class="calc-result" id="res-unit" aria-live="polite">
+        <div class="result-hero">
+          <span class="result-label">가성비 승자</span>
+          <strong class="result-big" id="unitWinner">상품 B가 더 싸요</strong>
+          <span class="result-delta" id="unitDelta">100g당 230원 저렴 · 35.9% 절약</span>
+        </div>
+        <dl class="result-grid result-grid-2">
+          <div class="result-tile">
+            <dt><span id="unitALabel">상품 A · 100g당</span></dt>
+            <dd><span id="unitAResult">640원</span><span class="tile-sub" id="unitATotal">총 500g</span></dd>
+          </div>
+          <div class="result-tile">
+            <dt><span id="unitBLabel">상품 B · 100g당</span></dt>
+            <dd><span id="unitBResult">410원</span><span class="tile-sub" id="unitBTotal">총 1,000g</span></dd>
+          </div>
+        </dl>
+        <p class="result-note" id="unitNote">단가가 낮은 쪽이 같은 양을 더 적은 돈으로 사는 쪽이에요. 단가는 소수 둘째 자리까지 반올림합니다.</p>
+      </div>
+
+      <div class="calc-actions">
+        <button type="button" class="btn" data-action="example" data-tool="unit">예시 채우기</button>
+        <button type="button" class="btn" data-action="reset" data-tool="unit">초기화</button>
+        <button type="button" class="btn btn-primary" data-action="copy" data-tool="unit">링크 복사</button>
+      </div>
+
+      <p class="calc-example"><strong>예시</strong>A 500g 3,200원 vs B 1kg 4,100원 → 100g당 A 640원, B 410원 → B가 100g당 230원(35.9%) 더 저렴</p>
+
+      <details class="formula">
+        <summary>계산 공식 보기</summary>
+        <div class="formula-body">
+          <p><strong>총량</strong> = 1개 용량 × 묶음 개수 (kg는 ×1,000g, L는 ×1,000ml로 환산)</p>
+          <p><strong>기준 단위당 가격</strong> = 가격 ÷ 총량 × 기준량 (100g · 100ml · 1개 · 10매 · 10m)</p>
+          <p><strong>단가 차이</strong> = 비싼 쪽 단위가격 − 싼 쪽 단위가격 · 차이율 = 차이 ÷ 비싼 쪽 단위가격 × 100</p>
+          <p>g·kg(무게), ml·L(부피), 개(개수), 매(장수), m(길이)처럼 같은 종류의 단위끼리만 비교합니다.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3. 할인율·실구매가 -->
+    <section class="calc-panel" id="panel-discount" role="tabpanel" aria-labelledby="tab-discount" data-panel="discount" hidden>
+      <header class="calc-head">
+        <span class="badge safety">쇼핑·할인</span>
+        <h2>할인율·실구매가 계산기</h2>
+        <p>정가에 기본 할인·쿠폰·카드할인·배송비·적립 포인트를 모두 반영한 최종 결제금액과 체감 실구매가를 계산합니다.</p>
+      </header>
+
+      <form class="calc-form" id="form-discount" autocomplete="off" novalidate>
+        <div class="field-grid">
+          <label class="field" for="discPrice">
+            <span class="field-label">정가</span>
+            <span class="input-wrap has-unit">
+              <input id="discPrice" data-share="list_price" type="number" inputmode="decimal" min="0" step="any" value="39900" placeholder="예: 39900">
+              <span class="unit" aria-hidden="true">원</span>
+            </span>
+          </label>
+          <label class="field" for="discBase">
+            <span class="field-label">기본 할인율</span>
+            <span class="input-wrap has-unit">
+              <input id="discBase" data-share="base_rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="20" placeholder="예: 20">
+              <span class="unit" aria-hidden="true">%</span>
+            </span>
+          </label>
+          <label class="field" for="discCoupon">
+            <span class="field-label">정액 쿠폰</span>
+            <span class="input-wrap has-unit">
+              <input id="discCoupon" data-share="coupon" type="number" inputmode="decimal" min="0" step="any" value="3000" placeholder="예: 3000">
+              <span class="unit" aria-hidden="true">원</span>
+            </span>
+          </label>
+          <label class="field" for="discCard">
+            <span class="field-label">추가 카드할인</span>
+            <span class="input-wrap has-unit">
+              <input id="discCard" data-share="card_rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="5" placeholder="예: 5">
+              <span class="unit" aria-hidden="true">%</span>
+            </span>
+          </label>
+          <label class="field" for="discShip">
+            <span class="field-label">배송비</span>
+            <span class="input-wrap has-unit">
+              <input id="discShip" data-share="ship" type="number" inputmode="decimal" min="0" step="any" value="0" placeholder="예: 3000">
+              <span class="unit" aria-hidden="true">원</span>
+            </span>
+          </label>
+          <label class="field" for="discPoints">
+            <span class="field-label">적립 포인트</span>
+            <span class="input-wrap has-unit">
+              <input id="discPoints" data-share="point" type="number" inputmode="decimal" min="0" step="any" value="1500" placeholder="예: 1500">
+              <span class="unit" aria-hidden="true">원</span>
+            </span>
+          </label>
+        </div>
+      </form>
+
+      <div class="calc-result" id="res-discount" aria-live="polite">
+        <div class="result-hero">
+          <span class="result-label">최종 결제금액</span>
+          <strong class="result-big" id="discFinal">27,474원</strong>
+          <span class="result-delta" id="discEffectiveBadge">체감 실구매가 25,974원 (적립 포인트 반영)</span>
+        </div>
+        <dl class="result-grid">
+          <div class="result-tile"><dt>체감 실구매가</dt><dd id="discEffective">25,974원</dd></div>
+          <div class="result-tile"><dt>총 절약 금액</dt><dd id="discSaved">13,926원</dd></div>
+          <div class="result-tile"><dt>실제 총 할인율</dt><dd id="discSavedPct">34.9%</dd></div>
+          <div class="result-tile"><dt>적립 포인트</dt><dd id="discPointsOut">1,500원</dd></div>
+        </dl>
+        <ul class="breakdown" aria-label="할인 내역">
+          <li><span>정가</span><span id="discBdPrice">39,900원</span></li>
+          <li><span id="discBdBaseLabel">기본 할인 (20%)</span><span id="discBdBase">−7,980원</span></li>
+          <li><span>정액 쿠폰</span><span id="discBdCoupon">−3,000원</span></li>
+          <li><span id="discBdCardLabel">추가 카드할인 (5%)</span><span id="discBdCard">−1,446원</span></li>
+          <li><span>배송비</span><span id="discBdShip">+0원</span></li>
+          <li class="total"><span>최종 결제금액</span><span id="discBdFinal">27,474원</span></li>
+        </ul>
+        <p class="result-note" id="discNote">총 절약 = 정가 − 상품 결제금액 + 적립 포인트이며, 배송비는 최종 결제금액과 체감 실구매가에만 반영합니다.</p>
+      </div>
+
+      <div class="calc-actions">
+        <button type="button" class="btn" data-action="example" data-tool="discount">예시 채우기</button>
+        <button type="button" class="btn" data-action="reset" data-tool="discount">초기화</button>
+        <button type="button" class="btn btn-primary" data-action="copy" data-tool="discount">링크 복사</button>
+      </div>
+
+      <p class="calc-example"><strong>예시</strong>정가 39,900원 · 20% 할인 · 쿠폰 3,000원 · 카드 5% → 최종 27,474원, 포인트 1,500원 반영 시 체감 25,974원(총 34.9% 할인)</p>
+
+      <details class="formula">
+        <summary>계산 공식 보기</summary>
+        <div class="formula-body">
+          <p><strong>기본 할인 후</strong> = 정가 × (1 − 기본 할인율 ÷ 100)</p>
+          <p><strong>쿠폰 적용 후</strong> = max(0, 기본 할인 후 − 정액 쿠폰)</p>
+          <p><strong>카드 할인 후</strong> = 쿠폰 적용 후 × (1 − 추가 카드할인 ÷ 100)</p>
+          <p><strong>최종 결제금액</strong> = 카드 할인 후 + 배송비</p>
+          <p><strong>체감 실구매가</strong> = 최종 결제금액 − 적립 포인트</p>
+          <p><strong>총 절약 금액</strong> = 정가 − (최종 결제금액 − 배송비) + 적립 포인트 · 실제 총 할인율 = 총 절약 금액 ÷ 정가 × 100</p>
+          <p>적용 순서는 기본 할인 → 정액 쿠폰 → 추가 카드할인 → 배송비입니다. 실제 결제 화면의 적용 순서가 다르면 결과가 조금 달라질 수 있습니다.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 4. 예·적금 세후 이자 -->
+    <section class="calc-panel" id="panel-interest" role="tabpanel" aria-labelledby="tab-interest" data-panel="interest" hidden>
+      <header class="calc-head">
+        <span class="badge money">예금·적금</span>
+        <h2>예·적금 세후 이자 계산기</h2>
+        <p>예금(일시납)과 정액적금(매월 납입)의 세전 이자, 이자소득세, 세후 이자, 만기 수령액을 계산합니다.</p>
+      </header>
+
+      <form class="calc-form" id="form-interest" autocomplete="off" novalidate>
+        <div class="seg" role="group" aria-label="예금·적금 선택">
+          <button type="button" class="seg-btn" data-int-mode="deposit" aria-pressed="true">예금(일시납)</button>
+          <button type="button" class="seg-btn" data-int-mode="savings" aria-pressed="false">정액적금(매월 납입)</button>
+        </div>
+        <input type="hidden" id="intMode" data-share="mode" value="deposit">
+        <div class="field-grid">
+          <label class="field" for="intPrincipal">
+            <span class="field-label" id="intPrincipalLabel">원금</span>
+            <span class="input-wrap has-unit">
+              <input id="intPrincipal" data-share="principal" type="number" inputmode="decimal" min="0" step="any" value="10000000" placeholder="예: 10000000">
+              <span class="unit" aria-hidden="true">원</span>
+            </span>
+          </label>
+          <label class="field" for="intRate">
+            <span class="field-label">연 이자율</span>
+            <span class="input-wrap has-unit">
+              <input id="intRate" data-share="rate" type="number" inputmode="decimal" min="0" step="any" value="3.5" placeholder="예: 3.5">
+              <span class="unit" aria-hidden="true">%</span>
+            </span>
+          </label>
+          <label class="field" for="intMonths">
+            <span class="field-label">기간</span>
+            <span class="input-wrap has-unit">
+              <input id="intMonths" data-share="months" type="number" inputmode="numeric" min="0" step="1" value="12" placeholder="예: 12">
+              <span class="unit" aria-hidden="true">개월</span>
+            </span>
+          </label>
+          <label class="field" for="intMethod">
+            <span class="field-label">이자방식</span>
+            <span class="input-wrap is-select">
+              <select id="intMethod" data-share="method" aria-label="이자방식">
+                <option value="simple" selected>단리</option>
+                <option value="compound">월복리</option>
+              </select>
+            </span>
+          </label>
+          <label class="field field-wide" for="intTax">
+            <span class="field-label">과세유형</span>
+            <span class="input-wrap is-select">
+              <select id="intTax" data-share="tax" aria-label="과세유형">
+                <option value="15.4" selected>일반과세 (15.4%)</option>
+                <option value="9.5">세금우대 (9.5%)</option>
+                <option value="0">비과세 (0%)</option>
+              </select>
+            </span>
+          </label>
+        </div>
+        <div class="steppers" role="group" aria-label="기간 빠른 선택">
+          <button type="button" class="stepper" data-months="6">6개월</button>
+          <button type="button" class="stepper" data-months="12">12개월</button>
+          <button type="button" class="stepper" data-months="24">24개월</button>
+          <button type="button" class="stepper" data-months="36">36개월</button>
+        </div>
+      </form>
+
+      <div class="calc-result" id="res-interest" aria-live="polite">
+        <div class="result-hero">
+          <span class="result-label" id="intHeroLabel">만기 수령액 (세후)</span>
+          <strong class="result-big" id="intMaturity">10,296,100원</strong>
+          <span class="result-delta" id="intHeroSub">일반과세 15.4% 반영 · 세후 이자 296,100원</span>
+        </div>
+        <dl class="result-grid">
+          <div class="result-tile"><dt>원금 합계</dt><dd id="intPrincipalTotal">10,000,000원</dd></div>
+          <div class="result-tile"><dt>세전 이자</dt><dd id="intPretax">350,000원</dd></div>
+          <div class="result-tile"><dt>이자소득세</dt><dd id="intTaxAmt">53,900원</dd></div>
+          <div class="result-tile"><dt>세후 이자</dt><dd id="intNet">296,100원</dd></div>
+        </dl>
+        <p class="result-note" id="intNote">단리는 원금에 기간 전체 이자율을 곱하는 방식입니다. 실제 은행 이자는 원 단위 절사·우대금리·과세 방식에 따라 달라질 수 있어요.</p>
+      </div>
+
+      <div class="calc-actions">
+        <button type="button" class="btn" data-action="example" data-tool="interest">예시 채우기</button>
+        <button type="button" class="btn" data-action="reset" data-tool="interest">초기화</button>
+        <button type="button" class="btn btn-primary" data-action="copy" data-tool="interest">링크 복사</button>
+      </div>
+
+      <p class="calc-example"><strong>예시</strong>원금 1,000만원·연 3.5%·12개월 단리 → 세전 이자 350,000원, 일반과세 15.4% 공제 후 만기 10,296,100원 / 월 50만원·12개월 적금 → 세후 만기 6,096,232원</p>
+
+      <details class="formula">
+        <summary>계산 공식 보기</summary>
+        <div class="formula-body">
+          <p><strong>예금 단리</strong> = 원금 × (연이자율 ÷ 100) × (개월 ÷ 12)</p>
+          <p><strong>예금 월복리</strong> = 원금 × ((1 + 연이자율 ÷ 100 ÷ 12)^개월 − 1)</p>
+          <p><strong>정액적금 단리</strong> = 월 납입액 × (연이자율 ÷ 100 ÷ 12) × 개월 × (개월 + 1) ÷ 2 (매월 초 납입 기준 표준 공식)</p>
+          <p><strong>이자소득세</strong> = 세전 이자 × 세율 (일반과세 15.4% · 세금우대 9.5% · 비과세 0%)</p>
+          <p><strong>세후 이자</strong> = 세전 이자 − 이자소득세 · 만기 수령액 = 원금 합계 + 세후 이자</p>
+          <p>세전 이자와 세금은 원 단위로 반올림하며, 적금은 단리만 적용됩니다.</p>
+        </div>
+      </details>
+    </section>
+
+    <aside class="calc-ads" aria-label="제휴 혜택">
+      <h2 class="ads-title">함께 보면 좋은 혜택</h2>
+      <section class="toss-deals" aria-label="토스쇼핑 제휴 바로가기">
+        <div class="toss-banners">
+          <a class="toss-banner blue" href="https://toss.shopping/_m/d8mHn8Sn" target="_blank" rel="sponsored noopener noreferrer">
+            <span class="toss-brand">토스</span>
+            <span class="toss-label">선착순 특가</span>
+            <span class="toss-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="toss-banner amber" href="https://toss.shopping/_m/z9N8QY7f" target="_blank" rel="sponsored noopener noreferrer">
+            <span class="toss-brand">토스</span>
+            <span class="toss-label">최저가 보상</span>
+            <span class="toss-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="toss-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </section>
+
+      <section class="coupang-deals" aria-label="쿠팡 파트너스 골드박스 특가 배너">
+        <a href="https://link.coupang.com/a/jOMHn3wBa0" target="_blank" rel="sponsored noopener" referrerpolicy="unsafe-url"><img src="https://ads-partners.coupang.com/banners/1072985?trackingCode=AF2507357&subId=&traceId=V0-301-969b06e95b87326d-I1072985&w=728&h=90" alt="쿠팡 골드박스 특가 보기"></a>
+        <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </section>
+    </aside>
+
+    <section class="info-note" aria-label="계산기 이용 안내">
+      <strong>이렇게 쓰세요:</strong> 값을 바꾸면 결과가 바로 바뀝니다. 주소 끝에 <code>#stock</code> <code>#unit</code> <code>#discount</code> <code>#interest</code>를 붙이면 해당 계산기로 바로 열리고, <strong>링크 복사</strong>를 누르면 지금 입력값 그대로 공유할 수 있어요. 모든 결과는 참고용이며 실제 결제·계약 조건은 각 사업자 기준을 확인하세요.
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="/">이벤트</a>
+      <a href="/hotdeal/">핫딜</a>
+      <a href="/guide/">꿀팁</a>
+      <a href="../about.html">사이트 소개</a>
+      <a href="../privacy.html">개인정보 처리 안내</a>
+    </nav>
+    <p class="disclaimer">계산 결과는 입력값을 기준으로 한 참고 수치이며, 실제 수수료·세금·금리·결제 조건은 각 사업자 기준과 다를 수 있습니다.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="calc.js" defer></script>
+</body>
+</html>

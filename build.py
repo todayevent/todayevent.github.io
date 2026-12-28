@@ -82,6 +82,21 @@ COUPANG_BANNER_HTML = (
 BANNER_AFTER_ROW = 5
 PAGE_SIZE = 20
 
+# 상단 4탭 내비게이션(이벤트 · 핫딜 · 꿀팁 · 계산기). build.py는 이벤트 목록·요약 숫자만
+# 다시 쓰므로 내비게이션은 그대로 남아야 한다. 혹시 사라지면 빌드를 멈추고 알린다.
+NAV_LINKS = (
+    'href="/" aria-current="page"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>',
+    'href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>',
+    'href="/guide/"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>',
+    'href="/calc/"><span class="nav-ico" aria-hidden="true">🧮</span>계산기</a>',
+)
+
+
+def assert_four_tab_nav(html):
+    for link in NAV_LINKS:
+        if link not in html:
+            raise SystemExit(f"index.html is missing the 4-tab nav link: {link}")
+
 
 def row_html(ev, today):
     d = days_left(ev.get("deadline"), today)
@@ -127,6 +142,7 @@ def main():
     rows = "\n".join(row_blocks)
 
     html = INDEX_PATH.read_text(encoding="utf-8")
+    assert_four_tab_nav(html)
     new_html, count = re.subn(
         r"(<!-- EVENTS_START -->).*?(<!-- EVENTS_END -->)",
         lambda m: m.group(1) + "\n" + rows + "\n    " + m.group(2),
@@ -146,6 +162,7 @@ def main():
     new_html = re.sub(r'(<div class="stat-value date" id="statUpdated">)[^<]*(</div>)', rf"\g<1>{latest.replace('-', '.')}\g<2>", new_html, count=1)
     new_html = re.sub(r'(<span id="listCount">)[^<]*(</span>)', rf"\g<1>{len(events)}개\g<2>", new_html, count=1)
 
+    assert_four_tab_nav(new_html)
     INDEX_PATH.write_text(new_html, encoding="utf-8")
     print(f"Built index.html: {len(events)} events, ongoing={ongoing}, urgent={urgent}, updated={latest} (KST {today})")
 
