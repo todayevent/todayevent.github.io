@@ -407,12 +407,12 @@ def build_rss(events, high, today):
     calc_desc = read_meta_description(calc_path.read_text(encoding="utf-8")) if calc_path.exists() else ""
     if not calc_desc:
         calc_desc = (
-            "주식 물타기·평단가, 단가(가성비) 비교, 할인율·실구매가, 예·적금 세후 이자까지 "
-            "입력 즉시 계산되는 무료 생활 계산기 4종을 한 페이지에 모았습니다."
+            "퇴직금·실업급여(구직급여)·주휴수당·연차수당·전월세 전환부터 주식 물타기·단가 비교·할인 실구매가·"
+            "예·적금 세후 이자까지 입력 즉시 계산되는 무료 생활 계산기 9종을 한 페이지에 모았습니다."
         )
     items.append(
         {
-            "title": "생활 계산기 모음 4종 — 주식 물타기·단가 비교·실구매가·예적금 이자",
+            "title": "생활 계산기 모음 9종 — 퇴직금·실업급여·주휴수당·연차수당·전월세 전환 등",
             "link": SITE_URL + "calc/",
             "guid": SITE_URL + "calc/",
             "description": calc_desc,

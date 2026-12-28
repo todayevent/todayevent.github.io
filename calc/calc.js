@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var TOOLS = ['stock', 'unit', 'discount', 'interest'];
+  var TOOLS = ['stock', 'unit', 'discount', 'interest', 'severance', 'jobseek', 'weekly', 'annual', 'rent'];
 
   /* 단위 정보 — kg는 g, L는 ml로 자동 환산하고 기준량(100g·100ml·1개·10매·10m)당 가격을 계산한다. */
   var UNIT_INFO = {
@@ -16,11 +16,34 @@
 
   var TAX_LABELS = { '15.4': '일반과세 15.4%', '9.5': '세금우대 9.5%', '0': '비과세 0%' };
 
+  /* 2026·2027 최저시급(고용노동부 고시 제2025-47호·제2026-60호)과 구직급여 상·하한 */
+  var MIN_WAGE = { y2026: 10320, y2027: 10700 };
+  var JOBSEEK = {
+    '2026': { minWage: 10320, upper: 68100, amendmentUpper: null },
+    '2027': { minWage: 10700, upper: 68100, amendmentUpper: 70568 }
+  };
+  var JOBSEEK_DAYS = {
+    lt1: [120, 120], y1to3: [150, 180], y3to5: [180, 210], y5to10: [210, 240], gte10: [240, 270]
+  };
+  var JOBSEEK_TENURE_LABEL = {
+    lt1: '1년 미만', y1to3: '1년 이상 3년 미만', y3to5: '3년 이상 5년 미만', y5to10: '5년 이상 10년 미만', gte10: '10년 이상'
+  };
+  var JOBSEEK_AGE_LABEL = { under50: '50세 미만', over50: '50세 이상·장애인' };
+
+  /* 주택임대차보호법 시행령 제9조: 기준금리(2026.11.26 3.25%) + 2.0%p = 5.25% (연 10%와 중 낮은 쪽) */
+  var RENT_CAP = 5.25;
+  var ANNUAL_WAGE_DEFAULT = { monthly: '3000000', hourly: '12000' };
+
   var DEFAULTS = {
     stock: { avg: '52000', qty: '100', add_price: '45000', add_qty: '50', price: '46000', fee: '0' },
     unit: { a_price: '3200', a_amt: '500', a_unit: 'g', a_bundle: '1', b_price: '4100', b_amt: '1', b_unit: 'kg', b_bundle: '1' },
     discount: { list_price: '39900', base_rate: '20', coupon: '3000', card_rate: '5', ship: '0', point: '1500' },
-    interest: { mode: 'deposit', principal: '10000000', rate: '3.5', months: '12', method: 'simple', tax: '15.4' }
+    interest: { mode: 'deposit', principal: '10000000', rate: '3.5', months: '12', method: 'simple', tax: '15.4' },
+    severance: { wage: '9000000', days3: '92', tenure: '1095' },
+    jobseek: { wage: '9000000', days3: '92', hours: '8', tenure: 'y3to5', age: 'under50', year: '2026' },
+    weekly: { wage: '10320', hours: '20' },
+    annual: { mode: 'monthly', wage: '3000000', hours: '8', days: '5' },
+    rent: { dir: 'd2r', rate: '5.25', dFrom: '100000000', dTo: '70000000', base: '30000000', monthly: '500000' }
   };
 
   var INTEREST_PRINCIPAL_DEFAULT = { deposit: '10000000', savings: '500000' };
@@ -210,6 +233,110 @@
     return {
       mode: mode, principal: principal, rate: rate, months: months, method: method, taxRate: taxRate,
       principalTotal: principalTotal, pretaxRaw: pretaxRaw, pretax: pretax, tax: tax, net: net, maturity: maturity
+    };
+  }
+
+  /* ---------- 5. 퇴직금 ---------- */
+
+  function calcSeverance(i) {
+    var wage3 = Math.max(0, toNum(i.wage));
+    var days3 = Math.max(0, Math.round(toNum(i.days3)));
+    var tenure = Math.max(0, Math.round(toNum(i.tenure)));
+    var valid = wage3 > 0 && days3 > 0 && tenure > 0;
+    var dailyAvg = days3 > 0 ? wage3 / days3 : 0;
+    var thirty = dailyAvg * 30;
+    var eligible = tenure >= 365;
+    var amount = (valid && eligible) ? dailyAvg * 30 * tenure / 365 : 0;
+    return {
+      wage3: wage3, days3: days3, tenure: tenure, valid: valid, eligible: eligible,
+      dailyAvg: dailyAvg, thirty: thirty, years: tenure / 365, amount: amount
+    };
+  }
+
+  /* ---------- 6. 실업급여(구직급여) ---------- */
+
+  function calcJobseek(i) {
+    var year = i.year === '2027' ? '2027' : '2026';
+    var cfg = JOBSEEK[year];
+    var wage3 = Math.max(0, toNum(i.wage));
+    var days3 = Math.max(0, Math.round(toNum(i.days3)));
+    var hours = clamp(toNum(i.hours), 0, 24);
+    var tenureKey = JOBSEEK_DAYS[i.tenure] ? i.tenure : 'y3to5';
+    var ageKey = i.age === 'over50' ? 'over50' : 'under50';
+    var valid = wage3 > 0 && days3 > 0 && hours > 0;
+    var base = days3 > 0 ? wage3 / days3 : 0;
+    var sixty = base * 0.6;
+    var lower = Math.floor(cfg.minWage * hours * 0.8 + 1e-9);
+    var upper = cfg.upper;
+    var capped = Math.min(sixty, upper);
+    var daily = valid ? Math.max(capped, lower) : 0;
+    var band = 'normal';
+    if (valid) {
+      if (capped <= lower) band = 'lower';
+      else if (sixty > upper) band = 'upper';
+    }
+    var days = JOBSEEK_DAYS[tenureKey][ageKey === 'over50' ? 1 : 0];
+    return {
+      year: year, config: cfg, wage3: wage3, days3: days3, hours: hours,
+      tenureKey: tenureKey, ageKey: ageKey, valid: valid,
+      base: base, sixty: sixty, lower: lower, upper: upper,
+      daily: daily, days: days, total: daily * days, band: band
+    };
+  }
+
+  /* ---------- 7. 주휴수당 ---------- */
+
+  function calcWeekly(i) {
+    var wage = Math.max(0, toNum(i.wage));
+    var hours = Math.max(0, toNum(i.hours));
+    var eligible = hours >= 15;
+    var cappedHours = Math.min(hours, 40);
+    var holidayHours = eligible ? (cappedHours / 40) * 8 : 0;
+    var pay = holidayHours * wage;
+    var monthly = pay * 365 / 7 / 12;
+    var weeklyTotal = cappedHours * wage + pay;
+    return {
+      wage: wage, hours: hours, eligible: eligible, cappedHours: cappedHours,
+      holidayHours: holidayHours, pay: pay, monthly: monthly,
+      weeklyTotal: weeklyTotal, baseHours: hours + holidayHours
+    };
+  }
+
+  /* ---------- 8. 연차수당 ---------- */
+
+  function calcAnnual(i) {
+    var mode = i.mode === 'hourly' ? 'hourly' : 'monthly';
+    var wage = Math.max(0, toNum(i.wage));
+    var hours = Math.max(0, toNum(i.hours));
+    var days = Math.max(0, toNum(i.days));
+    var hourly = mode === 'hourly' ? wage : wage / 209;
+    var daily = hourly * hours;
+    var valid = wage > 0 && hours > 0 && days > 0;
+    return { mode: mode, wage: wage, hours: hours, days: days, hourly: hourly, daily: daily, amount: daily * days, valid: valid };
+  }
+
+  /* ---------- 9. 전월세 전환 ---------- */
+
+  function calcRent(i) {
+    var dir = i.dir === 'r2d' ? 'r2d' : 'd2r';
+    var rate = Math.max(0, toNum(i.rate));
+    var valid = rate > 0;
+    if (dir === 'r2d') {
+      var base = Math.max(0, toNum(i.base));
+      var monthlyIn = Math.max(0, toNum(i.monthly));
+      var extra = valid ? monthlyIn * 12 / (rate / 100) : 0;
+      return {
+        dir: dir, rate: rate, valid: valid, base: base, monthlyIn: monthlyIn,
+        extra: extra, deposit: base + extra, yearly: monthlyIn * 12
+      };
+    }
+    var from = Math.max(0, toNum(i.dFrom));
+    var to = Math.max(0, toNum(i.dTo));
+    var converted = Math.max(0, from - to);
+    var monthly = valid ? converted * (rate / 100) / 12 : 0;
+    return {
+      dir: dir, rate: rate, valid: valid, from: from, to: to,
+      converted: converted, monthly: monthly, yearly: monthly * 12
     };
   }
 
@@ -462,6 +589,209 @@
     setText('intNote', note);
   }
 
+  /* ---------- 5~9. 신규 계산기 업데이트 ---------- */
+
+  function applyJobYearUi(year) {
+    year = year === '2027' ? '2027' : '2026';
+    var hidden = $('jobYear');
+    if (hidden) hidden.value = year;
+    document.querySelectorAll('.seg-btn[data-job-year]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-job-year') === year ? 'true' : 'false');
+    });
+  }
+
+  function updateSeverance() {
+    var r = calcSeverance({ wage: val('sevWage'), days3: val('sevDays3'), tenure: val('sevTenure') });
+    var tileIds = ['sevDaily', 'sevThirty', 'sevWageOut', 'sevDays3Out', 'sevTenureOut', 'sevYears'];
+    if (!r.valid) {
+      setText('sevResult', '—');
+      setText('sevSub', '3개월 임금총액과 재직일수를 입력하면 바로 계산됩니다');
+      tileIds.forEach(function (id) { setText(id, '—'); });
+      setText('sevNote', '퇴직금 = 1일 평균임금 × 30일 × 재직일수 ÷ 365. 지급 조건은 계속근로 1년 이상, 4주 평균 주 15시간 이상입니다.');
+      return;
+    }
+    setText('sevDaily', fmtWon(r.dailyAvg));
+    setText('sevThirty', fmtWon(r.thirty));
+    setText('sevWageOut', fmtWon(r.wage3));
+    setText('sevDays3Out', fmtNum(r.days3, 0) + '일');
+    setText('sevTenureOut', fmtNum(r.tenure, 0) + '일');
+    setText('sevYears', fmtNum(r.years, 2) + '년');
+    if (!r.eligible) {
+      setText('sevResult', '0원');
+      setText('sevSub', '재직 365일(1년) 미만 — 법정 퇴직금 지급 대상이 아니에요');
+      setText('sevNote', '퇴직금은 계속근로 1년 이상, 4주 평균 1주 15시간 이상 근로자에게 지급됩니다(근로자퇴직급여 보장법 제4조·제8조).');
+      return;
+    }
+    setText('sevResult', fmtWonInt(r.amount));
+    setText('sevSub', '1일 평균임금 ' + fmtWon(r.dailyAvg) + ' × 30일 × ' + fmtNum(r.years, 2) + '년');
+    setText('sevNote', '1일 평균임금 = 퇴직 전 3개월 임금총액 ' + fmtWon(r.wage3) + ' ÷ ' + fmtNum(r.days3, 0) + '일 · 세전 기준 추정치입니다.');
+  }
+
+  function updateJobseek() {
+    var year = val('jobYear') === '2027' ? '2027' : '2026';
+    var r = calcJobseek({
+      year: year, wage: val('jobWage'), days3: val('jobDays3'), hours: val('jobHours'),
+      tenure: selVal('jobTenure'), age: selVal('jobAge')
+    });
+    var tileIds = ['jobDaily', 'jobBase', 'jobSixty', 'jobUpper', 'jobLower', 'jobDays'];
+    if (!r.valid) {
+      setText('jobTotal', '—');
+      setText('jobSub', '퇴직 전 3개월 임금총액과 근로시간을 입력하면 바로 계산됩니다');
+      tileIds.forEach(function (id) { setText(id, '—'); });
+      setText('jobNote', '1일 구직급여 = max(하한액, min(기초일액 × 60%, 상한액)) · 실업 신고 후 7일은 대기기간으로 지급하지 않아요.');
+      return;
+    }
+    var bandLabel = r.band === 'lower' ? '하한액 적용' : (r.band === 'upper' ? '상한액 적용' : '평균임금 60% 적용');
+    setText('jobTotal', fmtWonInt(r.total));
+    setText('jobSub', '1일 ' + fmtWonInt(r.daily) + ' × ' + r.days + '일 · ' + bandLabel + ' · ' + JOBSEEK_AGE_LABEL[r.ageKey] + ' · ' + JOBSEEK_TENURE_LABEL[r.tenureKey]);
+    setText('jobDaily', fmtWonInt(r.daily));
+    setText('jobBase', fmtWonInt(r.base));
+    setText('jobSixty', fmtWonInt(r.sixty));
+    setText('jobUpper', fmtWonInt(r.upper));
+    setText('jobLower', fmtWonInt(r.lower));
+    setText('jobDays', r.days + '일');
+    var note;
+    if (r.year === '2027') {
+      note = '2027년 이직: 최저시급 10,700원 기준 하한액 ' + fmtWonInt(Math.floor(10700 * r.hours * 0.8 + 1e-9)) + '원이 확정됐습니다. 상한액을 하한의 103%(약 70,568원)로 올리는 시행령 개정안은 2026.12.29 기준 공포 전이라 현행 시행령(상한 68,100원)으로 계산했어요 — 8시간 근무자는 하한 68,480원이 적용됩니다.';
+    } else {
+      note = '2026년 이직: 최저시급 10,320원 기준 하한 ' + fmtWonInt(Math.floor(10320 * r.hours * 0.8 + 1e-9)) + '원(1일 ' + fmtNum(r.hours, 2) + '시간) · 상한 68,100원(기초일액 113,500원 × 60%)입니다. 실업 신고 후 7일은 대기기간으로 지급하지 않아요.';
+    }
+    if (r.hours !== 8) note += ' 하한액은 1일 소정근로시간에 비례합니다.';
+    setText('jobNote', note);
+  }
+
+  function updateWeekly() {
+    var r = calcWeekly({ wage: val('weeklyWage'), hours: val('weeklyHours') });
+    var tileIds = ['weeklyHolidayHours', 'weeklyMonthly', 'weeklyTotal', 'weeklyHoursOut', 'weeklyWageOut', 'weeklyBaseHours'];
+    if (r.wage <= 0 || r.hours <= 0) {
+      setText('weeklyPay', '—');
+      setText('weeklySub', '시급과 1주 소정근로시간을 입력하면 바로 계산됩니다');
+      tileIds.forEach(function (id) { setText(id, '—'); });
+      setText('weeklyNote', '주 15시간 이상 + 소정근로일 개근 시 주휴수당이 발생합니다(5인 미만 사업장도 적용).');
+      return;
+    }
+    setText('weeklyHolidayHours', fmtNum(r.holidayHours, 2) + '시간');
+    setText('weeklyMonthly', fmtWonInt(r.monthly));
+    setText('weeklyTotal', fmtWonInt(r.weeklyTotal));
+    setText('weeklyHoursOut', fmtNum(r.hours, 2) + '시간');
+    setText('weeklyWageOut', fmtWon(r.wage));
+    setText('weeklyBaseHours', fmtNum(r.baseHours, 2) + '시간');
+    if (!r.eligible) {
+      setText('weeklyPay', '0원');
+      setText('weeklySub', '주 15시간 미만 — 주휴수당 지급 대상이 아니에요');
+      setText('weeklyNote', '주휴수당은 4주 평균 1주 소정근로시간이 15시간 이상이고 소정근로일을 개근해야 발생합니다(근로기준법 제18조 제3항·제55조).');
+      return;
+    }
+    setText('weeklyPay', fmtWon(r.pay));
+    setText('weeklySub', '주휴시간 ' + fmtNum(r.holidayHours, 2) + '시간 × 시급 ' + fmtWon(r.wage) + ' · 월 환산 약 ' + fmtWonInt(r.monthly) + '원');
+    var note = '주 15시간 이상 + 소정근로일 개근 시 지급됩니다(5인 미만 사업장도 적용). 월 환산은 평균 4.345주(365÷7÷12) 기준이에요.';
+    if (r.hours > 40) note = '주 40시간을 넘는 시간은 연장수당이 제외되고 주휴시간은 최대 8시간(40시간 기준)으로 계산했습니다. ' + note;
+    setText('weeklyNote', note);
+  }
+
+  function applyAnnualModeUi(mode) {
+    mode = mode === 'hourly' ? 'hourly' : 'monthly';
+    var hidden = $('annualMode');
+    if (hidden) hidden.value = mode;
+    document.querySelectorAll('.seg-btn[data-annual-mode]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-annual-mode') === mode ? 'true' : 'false');
+    });
+    setText('annualWageLabel', mode === 'hourly' ? '시급 (통상시급)' : '월 통상임금 (기본급 + 고정수당)');
+    var el = $('annualWage');
+    if (el) el.placeholder = mode === 'hourly' ? '예: 12000' : '예: 3000000';
+  }
+
+  function setAnnualMode(mode, opts) {
+    mode = mode === 'hourly' ? 'hourly' : 'monthly';
+    var hidden = $('annualMode');
+    var prev = hidden ? hidden.value : 'monthly';
+    if (prev !== mode && !(opts && opts.keepWage)) {
+      var el = $('annualWage');
+      var cur = el ? el.value.trim() : '';
+      var prevDefault = ANNUAL_WAGE_DEFAULT[prev === 'hourly' ? 'hourly' : 'monthly'];
+      if (el && (cur === '' || cur === prevDefault)) el.value = ANNUAL_WAGE_DEFAULT[mode];
+    }
+    applyAnnualModeUi(mode);
+    updateAnnual();
+  }
+
+  function updateAnnual() {
+    var mode = val('annualMode') === 'hourly' ? 'hourly' : 'monthly';
+    var r = calcAnnual({ mode: mode, wage: val('annualWage'), hours: val('annualHours'), days: val('annualDays') });
+    var tileIds = ['annualHourly', 'annualDaily', 'annualDaysOut', 'annualHoursOut'];
+    if (!r.valid) {
+      setText('annualAmount', '—');
+      setText('annualSub', '임금·소정근로시간·미사용 연차일수를 입력하면 바로 계산됩니다');
+      tileIds.forEach(function (id) { setText(id, '—'); });
+      setText('annualNote', '연차수당 = 통상시급 × 1일 소정근로시간 × 미사용 연차일수.');
+      return;
+    }
+    setText('annualHourly', fmtWon(r.hourly));
+    setText('annualDaily', fmtWon(r.daily));
+    setText('annualDaysOut', fmtNum(r.days, 2) + '일');
+    setText('annualHoursOut', fmtNum(r.hours, 2) + '시간');
+    setText('annualAmount', fmtWonInt(r.amount));
+    setText('annualSub', '1일 통상임금 ' + fmtWonInt(r.daily) + '원 × ' + fmtNum(r.days, 2) + '일 · 통상시급 ' + fmtWonInt(r.hourly) + '원');
+    setText('annualNote', mode === 'hourly'
+      ? '시급제는 입력한 시급이 통상시급입니다. 1일 통상임금 = 시급 × 1일 소정근로시간.'
+      : '월급제는 월 통상임금 ÷ 209시간(주 40시간 기준)으로 통상시급을 구합니다. 통상임금은 기본급과 정기적·일률적으로 지급되는 고정수당을 말해요.');
+  }
+
+  function applyRentDirUi(dir) {
+    dir = dir === 'r2d' ? 'r2d' : 'd2r';
+    var hidden = $('rentDir');
+    if (hidden) hidden.value = dir;
+    document.querySelectorAll('.seg-btn[data-rent-dir]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-rent-dir') === dir ? 'true' : 'false');
+    });
+    var d2rFields = $('rentD2rFields');
+    var r2dFields = $('rentR2dFields');
+    if (d2rFields) d2rFields.hidden = dir !== 'd2r';
+    if (r2dFields) r2dFields.hidden = dir !== 'r2d';
+    setText('rentHeroLabel', dir === 'r2d' ? '월세 → 전세 환산 보증금' : '보증금 → 월세 전환 시 월세');
+  }
+
+  function updateRent() {
+    var dir = val('rentDir') === 'r2d' ? 'r2d' : 'd2r';
+    var r = calcRent({
+      dir: dir, rate: val('rentRate'),
+      dFrom: val('rentDFrom'), dTo: val('rentDTo'), base: val('rentBase'), monthly: val('rentMonthly')
+    });
+    var sub = $('rentSub');
+    if (sub) sub.className = 'result-delta';
+    if (!r.valid) {
+      setText('rentResult', '—');
+      setText('rentSub', '전환율을 0보다 크게 입력하면 바로 계산됩니다');
+      ['rentT1', 'rentT2', 'rentT3', 'rentT4'].forEach(function (id) { setText(id, '—'); });
+      setText('rentNote', '연 전환율을 입력하세요. 2026.11.26 기준 법정 상한은 연 ' + RENT_CAP + '%입니다.');
+      return;
+    }
+    setText('rentT3', '연 ' + fmtNum(r.rate, 2) + '%');
+    if (dir === 'r2d') {
+      setText('rentResult', fmtWonInt(r.deposit));
+      setText('rentSub', '기존 보증금 ' + fmtWonInt(r.base) + ' + 월세 ' + fmtWonInt(r.monthlyIn) + '의 환산 ' + fmtWonInt(r.extra) + '원');
+      setText('rentT1Label', '추가로 올라가는 보증금');
+      setText('rentT1', fmtWonInt(r.extra));
+      setText('rentT2', fmtWonInt(r.yearly));
+      setText('rentT4Label', '기존 보증금');
+      setText('rentT4', fmtWonInt(r.base));
+    } else {
+      setText('rentResult', fmtWonInt(r.monthly));
+      setText('rentSub', '보증금 ' + fmtWonInt(r.converted) + '원 전환 · 연 ' + fmtNum(r.rate, 2) + '% 적용 · 연간 ' + fmtWonInt(r.yearly) + '원');
+      setText('rentT1Label', '월세로 전환되는 보증금');
+      setText('rentT1', fmtWonInt(r.converted));
+      setText('rentT2', fmtWonInt(r.yearly));
+      setText('rentT4Label', '남는 보증금');
+      setText('rentT4', fmtWonInt(r.to));
+    }
+    if (r.rate > RENT_CAP + 1e-9) {
+      setText('rentNote', '입력한 전환율 연 ' + fmtNum(r.rate, 2) + '%는 2026.11.26 기준 법정 상한 ' + RENT_CAP + '%(한국은행 기준금리 3.25% + 2.0%p)를 넘습니다. 상한을 초과하는 월세는 효력이 없어요(주택임대차보호법 제7조의2).');
+      if (sub) sub.className = 'result-delta is-up';
+    } else {
+      setText('rentNote', '2026.11.26 기준 한국은행 기준금리 3.25% + 2.0%p = 법정 전환율 상한 연 ' + RENT_CAP + '%입니다. 은행 대출금리 기준 비율(연 10%)과 비교해 낮은 쪽을 적용해요.');
+    }
+  }
+
   /* ---------- 탭·해시 라우팅 ---------- */
 
   var currentTool = 'stock';
@@ -471,6 +801,11 @@
     else if (tool === 'unit') updateUnit();
     else if (tool === 'discount') updateDiscount();
     else if (tool === 'interest') updateInterest();
+    else if (tool === 'severance') updateSeverance();
+    else if (tool === 'jobseek') updateJobseek();
+    else if (tool === 'weekly') updateWeekly();
+    else if (tool === 'annual') updateAnnual();
+    else if (tool === 'rent') updateRent();
   }
 
   function updateAll() {
@@ -478,6 +813,11 @@
     updateUnit();
     updateDiscount();
     updateInterest();
+    updateSeverance();
+    updateJobseek();
+    updateWeekly();
+    updateAnnual();
+    updateRent();
   }
 
   function activateTool(tool, opts) {
@@ -510,6 +850,9 @@
       if (key in defs) el.value = defs[key];
     });
     if (tool === 'interest') applyInterestModeUi('deposit');
+    if (tool === 'annual') applyAnnualModeUi(val('annualMode'));
+    if (tool === 'jobseek') applyJobYearUi(val('jobYear'));
+    if (tool === 'rent') applyRentDirUi(val('rentDir'));
     update(tool);
   }
 
@@ -526,6 +869,9 @@
       }
     });
     if (tool === 'interest') applyInterestModeUi(val('intMode') === 'savings' ? 'savings' : 'deposit');
+    if (tool === 'annual') applyAnnualModeUi(val('annualMode'));
+    if (tool === 'jobseek') applyJobYearUi(val('jobYear'));
+    if (tool === 'rent') applyRentDirUi(val('rentDir'));
     update(tool);
   }
 
@@ -601,6 +947,9 @@
     if (t === 'interest') {
       applyInterestModeUi(val('intMode') === 'savings' ? 'savings' : 'deposit');
     }
+    if (t === 'annual') applyAnnualModeUi(val('annualMode'));
+    if (t === 'jobseek') applyJobYearUi(val('jobYear'));
+    if (t === 'rent') applyRentDirUi(val('rentDir'));
     return t;
   }
 
@@ -667,6 +1016,57 @@
       });
     });
 
+    document.querySelectorAll('.seg-btn[data-annual-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setAnnualMode(btn.getAttribute('data-annual-mode'));
+      });
+    });
+    document.querySelectorAll('.seg-btn[data-job-year]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyJobYearUi(btn.getAttribute('data-job-year'));
+        updateJobseek();
+      });
+    });
+    document.querySelectorAll('.seg-btn[data-rent-dir]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyRentDirUi(btn.getAttribute('data-rent-dir'));
+        updateRent();
+      });
+    });
+
+    document.querySelectorAll('[data-weekly-rate]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var input = $('weeklyWage');
+        if (!input) return;
+        input.value = btn.getAttribute('data-weekly-rate');
+        updateWeekly();
+      });
+    });
+    document.querySelectorAll('[data-weekly-hours]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var input = $('weeklyHours');
+        if (!input) return;
+        input.value = btn.getAttribute('data-weekly-hours');
+        updateWeekly();
+      });
+    });
+    document.querySelectorAll('[data-sev-years]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var input = $('sevTenure');
+        if (!input) return;
+        input.value = String(Math.round(toNum(btn.getAttribute('data-sev-years')) * 365));
+        updateSeverance();
+      });
+    });
+    document.querySelectorAll('[data-rent-rate]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var input = $('rentRate');
+        if (!input) return;
+        input.value = btn.getAttribute('data-rent-rate');
+        updateRent();
+      });
+    });
+
     document.addEventListener('click', function (e) {
       var btn = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
       if (!btn) return;
@@ -689,10 +1089,19 @@
 
   window.CalcCore = {
     UNIT_INFO: UNIT_INFO,
+    MIN_WAGE: MIN_WAGE,
+    JOBSEEK: JOBSEEK,
+    JOBSEEK_DAYS: JOBSEEK_DAYS,
+    RENT_CAP: RENT_CAP,
     calcStock: calcStock,
     calcUnit: calcUnit,
     calcDiscount: calcDiscount,
-    calcInterest: calcInterest
+    calcInterest: calcInterest,
+    calcSeverance: calcSeverance,
+    calcJobseek: calcJobseek,
+    calcWeekly: calcWeekly,
+    calcAnnual: calcAnnual,
+    calcRent: calcRent
   };
   window.CalcApp = {
     activateTool: activateTool,
