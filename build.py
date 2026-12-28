@@ -30,7 +30,7 @@ RSS_URL = SITE_URL + "rss.xml"
 SITE_NAME = "오늘의 줍줍노트"
 RSS_CHANNEL_DESC = (
     "로그인 없이 참여하는 무로그인 퀴즈·단순응모 이벤트를 마감 빠른 순으로 정리하고, "
-    "오늘의 핫딜·특가와 꿀팁 가이드, 생활 계산기를 함께 제공합니다."
+    "오늘의 핫딜·특가와 꿀팁 가이드, 생활 계산기, 손익 비교표, 2027 생활 캘린더, 무료 체크리스트를 함께 제공합니다."
 )
 RSS_ALTERNATE_LINK = (
     '<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍노트" '
@@ -100,21 +100,37 @@ COUPANG_BANNER_HTML = (
 BANNER_AFTER_ROW = 5
 PAGE_SIZE = 20
 
-# 상단 5탭 내비게이션(이벤트 · 핫딜 · 꿀팁 · 계산기 · 테스트). build.py는 이벤트 목록·요약 숫자만
-# 다시 쓰므로 내비게이션은 그대로 남아야 한다. 혹시 사라지면 빌드를 멈추고 알린다.
+# 상단 8탭 내비게이션(이벤트 · 핫딜 · 꿀팁 · 계산기 · 테스트 · 비교표 · 캘린더 · 체크).
+# build.py는 이벤트 목록·요약 숫자만 다시 쓰므로 내비게이션은 그대로 남아야 한다.
+# 4칸 × 2줄 그리드(390·320px 꽉 찬 배치)이므로 링크 중 하나라도 사라지면 빌드를 멈추고 알린다.
+CALC_ICON_SVG = (
+    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<rect x="4" y="2.5" width="16" height="19" rx="3"/>'
+    '<rect x="7.5" y="5.5" width="9" height="4" rx="1"/>'
+    '<circle cx="9" cy="13.5" r=".9" fill="currentColor" stroke="none"/>'
+    '<circle cx="12" cy="13.5" r=".9" fill="currentColor" stroke="none"/>'
+    '<circle cx="15" cy="13.5" r=".9" fill="currentColor" stroke="none"/>'
+    '<circle cx="9" cy="17.5" r=".9" fill="currentColor" stroke="none"/>'
+    '<circle cx="12" cy="17.5" r=".9" fill="currentColor" stroke="none"/>'
+    '<circle cx="15" cy="17.5" r=".9" fill="currentColor" stroke="none"/></svg>'
+)
 NAV_LINKS = (
     'href="/" aria-current="page"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>',
     'href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>',
     'href="/guide/"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>',
-    'href="/calc/"><span class="nav-ico" aria-hidden="true">🧮</span>계산기</a>',
+    f'href="/calc/"><span class="nav-ico" aria-hidden="true">{CALC_ICON_SVG}</span>계산기</a>',
     'href="/quiz/"><span class="nav-ico" aria-hidden="true">🧪</span>테스트</a>',
+    'href="/compare/"><span class="nav-ico" aria-hidden="true">📊</span>비교표</a>',
+    'href="/calendar/"><span class="nav-ico" aria-hidden="true">🗓️</span>캘린더</a>',
+    'href="/checklist/"><span class="nav-ico" aria-hidden="true">✅</span>체크</a>',
 )
 
 
-def assert_five_tab_nav(html):
+def assert_eight_tab_nav(html):
     for link in NAV_LINKS:
         if link not in html:
-            raise SystemExit(f"index.html is missing the 5-tab nav link: {link}")
+            raise SystemExit(f"index.html is missing the 8-tab nav link: {link[:60]}")
 
 
 # 메인 이벤트 탭 안의 2개 서브탭(간편 응모 | 앱·로그인 500+).
@@ -422,6 +438,26 @@ def build_rss(events, high, today):
         }
     )
 
+    extra_sections = (
+        ("compare", "10초 손익 비교표 — 쿠팡 와우 vs 네이버 멤버십 · 알뜰폰 vs 통신 3사 · 카페 커피 vs 홈카페",
+         "쿠팡 와우·네이버 멤버십 손익분기점, 알뜰폰 vs 통신 3사 요금 차액 절약액, 카페 커피 vs 편의점·홈카페 절약액을 입력 즉시 계산하는 무료 비교표 3종. 공식 요금 기준·투자·가입 권유 아님 안내 포함.", 3),
+        ("calendar", "2027 돈 되는 생활 캘린더 — 연말정산·자동차세 연납·종합소득세·재산세 일정",
+         "2027년 연말정산 간소화 서비스(1월 15일 예정), 자동차세 1월 연납, 종합소득세·근로장려금·부가세·재산세 납부 일정과 공휴일을 공식 출처로 정리하고 마감 임박 무로그인 이벤트를 자동 연동한 생활 달력.", 4),
+        ("checklist", "무료 1초 체크리스트 — 연말정산 서류 · 이사 전후 · 해외여행 짐",
+         "연말정산 서류, 이사 전후, 해외여행 짐 체크리스트 3종을 로그인·회원가입 없이 브라우저에만 저장해 확인하는 무료 체크리스트. 진행률·인쇄·공유 지원.", 5),
+    )
+    for slug, title, desc, pr in extra_sections:
+        items.append(
+            {
+                "title": title,
+                "link": SITE_URL + slug + "/",
+                "guid": SITE_URL + slug + "/",
+                "description": desc,
+                "pubDate": kst_date_only(today.isoformat(), today),
+                "priority": pr,
+            }
+        )
+
     for i, article in enumerate(read_guide_articles(today)):
         article["priority"] = 10 + i
         items.append(article)
@@ -607,7 +643,7 @@ def main():
     html = ensure_share_bar(html)
     html = ensure_naver_verification(html)
     html = ensure_rss_alternate(html)
-    assert_five_tab_nav(html)
+    assert_eight_tab_nav(html)
     assert_event_subtabs(html)
     new_html, count = re.subn(
         r"(<!-- EVENTS_START -->).*?(<!-- EVENTS_END -->)",
@@ -643,7 +679,7 @@ def main():
     new_html = ensure_share_bar(new_html)
     new_html = ensure_naver_verification(new_html)
     new_html = ensure_rss_alternate(new_html)
-    assert_five_tab_nav(new_html)
+    assert_eight_tab_nav(new_html)
     assert_event_subtabs(new_html)
     INDEX_PATH.write_text(new_html, encoding="utf-8")
     rss_items = build_rss(events, high, today)

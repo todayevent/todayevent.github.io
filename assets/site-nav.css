@@ -1,0 +1,136 @@
+/* 전 페이지 공통 상단 8탭 내비게이션(4칸 × 2줄 그리드) + 더 둘러보기 빠른 링크.
+   기존 페이지별 .top-nav 규칙 뒤에 로드해 4열 그리드로 덮어쓴다. */
+.top-nav {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 2px;
+  width: 100%;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+  align-self: stretch;
+}
+.top-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 34px;
+  padding: 0 4px;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .12s ease, color .12s ease;
+}
+.top-nav a .nav-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+.top-nav a .nav-ico svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+}
+.top-nav a:hover { background: var(--surface-2); color: var(--accent); }
+.top-nav a[aria-current="page"] {
+  background: var(--text);
+  color: var(--surface);
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(16,24,40,.22);
+}
+.top-nav a[aria-current="page"]:hover { background: var(--text); color: var(--surface); }
+.top-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 480px) {
+  .top-nav { gap: 2px; padding: 3px; }
+  .top-nav a { min-height: 34px; padding: 0 3px; gap: 2px; font-size: 12px; }
+  .top-nav a .nav-ico { font-size: 12px; }
+  .top-nav a .nav-ico svg { width: 12px; height: 12px; }
+}
+@media (max-width: 380px) {
+  .top-nav a { min-height: 33px; padding: 0 2px; gap: 2px; font-size: 11.5px; }
+  .top-nav a .nav-ico { font-size: 11px; }
+  .top-nav a .nav-ico svg { width: 11px; height: 11px; }
+}
+@media (max-width: 340px) {
+  .top-nav { gap: 1px; padding: 2px; }
+  .top-nav a { min-height: 32px; padding: 0 1px; gap: 1px; font-size: 10.8px; letter-spacing: -.03em; }
+  .top-nav a .nav-ico { font-size: 10.5px; }
+  .top-nav a .nav-ico svg { width: 11px; height: 11px; }
+}
+
+.ql-ico {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+.kicker-ico {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+.kicker-ico svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+/* 빠른 바로가기: 이벤트·핫딜·꿀팁·계산기·테스트·비교표·캘린더·체크리스트 */
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  min-width: 0;
+  box-sizing: border-box;
+}
+.quick-title {
+  width: 100%;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--muted);
+}
+.quick-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 calc(25% - 6px);
+  min-height: 38px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color .12s ease, color .12s ease;
+  box-sizing: border-box;
+}
+.quick-links a:hover { border-color: var(--accent); color: var(--accent); }
+.quick-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

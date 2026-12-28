@@ -144,7 +144,7 @@
       mate: { code: 'PTSG', line: '당신이 최저가를 찾으면 상대는 시간을 아껴 줘요. 혼자 vs 같이의 균형도 딱.' },
       rival: { code: 'FDSA', line: '알림이 울릴 때마다 상대는 바로 지르고, 당신의 계획표는 그때마다 흔들려요. 그래도 둘 다 싸게는 사요.' },
       rec: { label: '🔥 핫딜', desc: '직접 검증한 최저가 핫딜만 골라 담았어요. 당신의 비교 본능이 좋아할 목록.', href: '/hotdeal/', cta: '오늘의 핫딜 보러 가기' },
-      more: [{ t: '🧮 계산기', href: '/calc/' }, { t: '🎁 간편 응모', href: '/' }]
+      more: [{ t: '계산기', href: '/calc/' }, { t: '🎁 간편 응모', href: '/' }]
     },
     PDSG: {
       emoji: '🧾', name: '동네 공구단 총무',
@@ -154,7 +154,7 @@
       mate: { code: 'PTSA', line: '당신이 최저가로 쟁여 오면 상대는 시간을 아끼는 쪽. 서로 부족한 걸 정확히 채워요.' },
       rival: { code: 'FDSG', line: '상대는 특가만 보면 바로 뿌리고, 당신은 그걸 쫓아다니다 공구방이 세 개로 늘어요.' },
       rec: { label: '🎁 간편 응모', desc: '로그인 없이 간단하게 참여하는 이벤트를 골라 가족·친구와 같이 나눠 보세요.', href: '/', cta: '간편 응모 보러 가기' },
-      more: [{ t: '🔥 핫딜', href: '/hotdeal/' }, { t: '🧮 계산기', href: '/calc/' }]
+      more: [{ t: '🔥 핫딜', href: '/hotdeal/' }, { t: '계산기', href: '/calc/' }]
     },
     PDEA: {
       emoji: '🧳', name: '혼자 떠나는 가성비 여행 설계사',
@@ -163,7 +163,7 @@
       caution: '준비에 너무 진심이라 정작 떠나서 즉흥이 잘 안 돼요.',
       mate: { code: 'PTEG', line: '당신이 동선과 가격을 짜면, 상대는 시간을 아끼는 법을 아니까 여행이 거침없이 굴러가요.' },
       rival: { code: 'FDEA', line: '상대는 꽂히면 당일 결제부터 눌러요. 예약표는 둘째 치고 일정이 먼저 날아가요.' },
-      rec: { label: '🧮 계산기', desc: '할인 실구매가·단가 비교·예적금 이자까지 입력하는 즉시 계산해요.', href: '/calc/', cta: '생활 계산기 써 보기' },
+      rec: { label: '계산기', desc: '할인 실구매가·단가 비교·예적금 이자까지 입력하는 즉시 계산해요.', href: '/calc/', cta: '생활 계산기 써 보기' },
       more: [{ t: '🔥 핫딜', href: '/hotdeal/' }, { t: '💡 꿀팁', href: '/guide/' }]
     },
     PDEG: {
@@ -174,7 +174,7 @@
       mate: { code: 'PTEA', line: '당신이 가성비를 찾아 주면 상대는 편하게 즐기는 법을 알려 줘요.' },
       rival: { code: 'FDEG', line: '상대는 세일 알림만 울리면 여행을 떠나요. 당신의 계획표가 반나절 만에 바뀌어요.' },
       rec: { label: '💡 꿀팁', desc: '어디서 돈이 새는지, 2026·2027 기준으로 정리한 생활 꿀팁을 모았어요.', href: '/guide/', cta: '꿀팁 가이드 보러 가기' },
-      more: [{ t: '🔥 핫딜', href: '/hotdeal/' }, { t: '🧮 계산기', href: '/calc/' }]
+      more: [{ t: '🔥 핫딜', href: '/hotdeal/' }, { t: '계산기', href: '/calc/' }]
     },
     PTSA: {
       emoji: '🐷', name: '무소음 적금 머신',
@@ -183,7 +183,7 @@
       caution: '귀찮음을 돈으로 해결하다 보니 새는 구독료·수수료를 놓쳐요.',
       mate: { code: 'PDSG', line: '상대가 최저가를 챙겨 오고 당신은 시간을 아껴요. 같은 계획형이라 속도도 맞아요.' },
       rival: { code: 'FTSA', line: '상대는 즉흥 배달을 시키고, 당신은 그 배달비를 보며 적금을 다시 계산해요.' },
-      rec: { label: '🧮 계산기', desc: '예·적금 세후 이자부터 단가 비교까지, 당신의 저축을 계산해 드려요.', href: '/calc/', cta: '생활 계산기 써 보기' },
+      rec: { label: '계산기', desc: '예·적금 세후 이자부터 단가 비교까지, 당신의 저축을 계산해 드려요.', href: '/calc/', cta: '생활 계산기 써 보기' },
       more: [{ t: '💡 카드 포인트 현금화', href: '/guide/card-point-cashout.html' }, { t: '🎁 간편 응모', href: '/' }]
     },
     PTSG: {
@@ -204,7 +204,7 @@
       mate: { code: 'PDEA', line: '당신이 즐김을 고르면 상대가 가성비로 받쳐 줘요. 계산대에서 균형이 맞아요.' },
       rival: { code: 'FTEA', line: '상대는 느낌대로 구독하고 당신은 계획대로 구독해요. 합치면 구독 서비스가 두 배예요.' },
       rec: { label: '🔥 핫딜', desc: '가성비 좋은 핫딜을 발견해 조금 더 편하게 즐겨 보세요.', href: '/hotdeal/', cta: '오늘의 핫딜 보러 가기' },
-      more: [{ t: '🧮 계산기', href: '/calc/' }, { t: '💡 꿀팁', href: '/guide/' }]
+      more: [{ t: '계산기', href: '/calc/' }, { t: '💡 꿀팁', href: '/guide/' }]
     },
     PTEG: {
       emoji: '⚡', name: '효율 만렙 팀플레이어',
@@ -214,7 +214,7 @@
       mate: { code: 'PDEA', line: '한 명이 가성비를 챙기고 한 명이 시간을 아끼니 여행·모임 준비가 완벽해요.' },
       rival: { code: 'FTEG', line: "'일단 가자!' 두 글자에 당신이 짜 둔 예약·계획이 통째로 날아가요." },
       rec: { label: '💡 꿀팁', desc: '시간도 돈도 아끼는 2026·2027 기준 생활 꿀팁을 모았어요.', href: '/guide/', cta: '꿀팁 가이드 보러 가기' },
-      more: [{ t: '🧮 계산기', href: '/calc/' }, { t: '🎁 간편 응모', href: '/' }]
+      more: [{ t: '계산기', href: '/calc/' }, { t: '🎁 간편 응모', href: '/' }]
     },
     FDSA: {
       emoji: '🎯', name: '즉흥 최저가 저격수',
@@ -224,7 +224,7 @@
       mate: { code: 'FTSG', line: '당신은 최저가로, 상대는 편하게. 즉흥 여행의 속도도 잘 맞아요.' },
       rival: { code: 'PDSA', line: '알림이 울릴 때마다 당신은 지르고, 상대의 계획표는 그때마다 흔들려요. 그래도 둘 다 싸게는 사요.' },
       rec: { label: '🔥 핫딜', desc: '최저가 검증까지 끝낸 오늘의 핫딜이에요. 빠른 손가락은 덤.', href: '/hotdeal/', cta: '오늘의 핫딜 보러 가기' },
-      more: [{ t: '🎁 간편 응모', href: '/' }, { t: '🧮 계산기', href: '/calc/' }]
+      more: [{ t: '🎁 간편 응모', href: '/' }, { t: '계산기', href: '/calc/' }]
     },
     FDSG: {
       emoji: '🧚', name: '단톡방 특가 요정',
@@ -244,7 +244,7 @@
       mate: { code: 'FTEG', line: '당신이 찾아낸 체험을 상대는 더 빠르게 실현해요. 날개 달린 조합.' },
       rival: { code: 'PDEA', line: '당신은 당일 결제부터 누르고, 상대가 짜 둔 예약표는 일정보다 먼저 날아가요.' },
       rec: { label: '💡 꿀팁', desc: '지르기 전에 꼭 보면 좋은 생활 꿀팁을 모았어요.', href: '/guide/', cta: '꿀팁 가이드 보러 가기' },
-      more: [{ t: '🔥 핫딜', href: '/hotdeal/' }, { t: '🧮 계산기', href: '/calc/' }]
+      more: [{ t: '🔥 핫딜', href: '/hotdeal/' }, { t: '계산기', href: '/calc/' }]
     },
     FDEG: {
       emoji: '🏖️', name: '세일 따라가는 여행 메이트',
@@ -263,7 +263,7 @@
       caution: '혼자 편하게 챙기다 보면 같이 나눌 재미는 조금 아쉬워요.',
       mate: { code: 'FDSG', line: '당신이 편하게 사면 상대가 단톡방에서 특가를 찾아 줘요.' },
       rival: { code: 'PTSA', line: '당신은 즉흥 배달을 시키고, 상대는 그 배달비를 보며 적금을 다시 계산해요.' },
-      rec: { label: '🧮 계산기', desc: '배달비·단가까지 계산해 편하게, 알뜰하게 쓸 수 있어요.', href: '/calc/', cta: '생활 계산기 써 보기' },
+      rec: { label: '계산기', desc: '배달비·단가까지 계산해 편하게, 알뜰하게 쓸 수 있어요.', href: '/calc/', cta: '생활 계산기 써 보기' },
       more: [{ t: '🔥 핫딜', href: '/hotdeal/' }, { t: '💡 통신비 절약 꿀팁', href: '/guide/telecom-bill-savings.html' }]
     },
     FTSG: {
@@ -274,7 +274,7 @@
       mate: { code: 'FDSA', line: '당신이 편하게 사면 상대가 최저가로 받쳐 줘요. 속도도 잘 맞아요.' },
       rival: { code: 'PTSG', line: "'아까우니까 같이 쓰자'가 둘 다 통해서, 계산서가 두 배로 나와요." },
       rec: { label: '🎁 간편 응모', desc: '로그인 없이 1분, 같이 나눌 무료 이벤트를 골라 보세요.', href: '/', cta: '간편 응모 보러 가기' },
-      more: [{ t: '🔥 핫딜', href: '/hotdeal/' }, { t: '🧮 계산기', href: '/calc/' }]
+      more: [{ t: '🔥 핫딜', href: '/hotdeal/' }, { t: '계산기', href: '/calc/' }]
     },
     FTEA: {
       emoji: '📦', name: '느낌대로 구독하는 경험 수집가',
@@ -284,7 +284,7 @@
       mate: { code: 'FDEG', line: '당신이 혼자서도 신나게 즐기면, 상대가 같이 할 사람을 불러와요.' },
       rival: { code: 'PTEA', line: '당신은 느낌대로 구독하고 상대는 계획대로 구독해요. 합치면 구독 서비스가 두 배예요.' },
       rec: { label: '💡 꿀팁', desc: '구독료 점검부터 돈 새는 구멍 막기까지, 생활 꿀팁을 모았어요.', href: '/guide/', cta: '꿀팁 가이드 보러 가기' },
-      more: [{ t: '🧮 계산기', href: '/calc/' }, { t: '🔥 핫딜', href: '/hotdeal/' }]
+      more: [{ t: '계산기', href: '/calc/' }, { t: '🔥 핫딜', href: '/hotdeal/' }]
     },
     FTEG: {
       emoji: '🚀', name: '즉흥 여행 발사대',
@@ -404,7 +404,7 @@
       summary: '딱 평균만큼 아끼는 무난한 생활러예요.',
       desc: '기본은 하는데 딱 한 끗이 아쉬워요. 실구매가 계산기로 할인·포인트를 계산하면 바로 등급이 올라가요.',
       rec: {
-        label: '🧮 계산기',
+        label: '계산기',
         desc: '할인 실구매가·단가 비교·예적금 이자까지 입력하는 즉시 계산해요.',
         href: '/calc/',
         cta: '생활 계산기 써 보기'
