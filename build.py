@@ -11,15 +11,31 @@ events.json만 갱신해도 사이트 내용은 바로 바뀝니다. 이 스크�
 """
 import json
 import re
+import subprocess
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
-from html import escape
+from email.utils import format_datetime
+from html import escape, unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 EVENTS_PATH = ROOT / "events.json"
 HIGH_WINNER_PATH = ROOT / "high-winner.json"
 INDEX_PATH = ROOT / "index.html"
+RSS_PATH = ROOT / "rss.xml"
 KST = timezone(timedelta(hours=9))
+
+SITE_URL = "https://todayevent.github.io/"
+RSS_URL = SITE_URL + "rss.xml"
+SITE_NAME = "오늘의 줍줍노트"
+RSS_CHANNEL_DESC = (
+    "로그인 없이 참여하는 무로그인 퀴즈·단순응모 이벤트를 마감 빠른 순으로 정리하고, "
+    "오늘의 핫딜·특가와 꿀팁 가이드, 생활 계산기를 함께 제공합니다."
+)
+RSS_ALTERNATE_LINK = (
+    '<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍노트" '
+    'href="https://todayevent.github.io/rss.xml" />'
+)
 
 
 def days_left(deadline, today):
@@ -153,6 +169,257 @@ def ensure_naver_verification(html):
     if NAVER_VERIFICATION_META not in html:
         raise SystemExit("index.html is missing the Naver verification meta tag")
     return html
+
+
+# 네이버 서치어드바이저 RSS 제출용 <link rel="alternate"> 1줄(구글 canonical 바로 아래).
+def ensure_rss_alternate(html):
+    if RSS_ALTERNATE_LINK not in html:
+        canonical = '<link rel="canonical" href="https://todayevent.github.io/">'
+        if canonical not in html:
+            raise SystemExit("index.html is missing the canonical link for the RSS alternate link")
+        html = html.replace(canonical, canonical + "\n" + RSS_ALTERNATE_LINK, 1)
+    if RSS_ALTERNATE_LINK not in html:
+        raise SystemExit("index.html is missing the RSS alternate link")
+    return html
+
+
+# ---------------------------------------------------------------------------
+# rss.xml (RSS 2.0, UTF-8, KST +0900) 생성
+# - 메인 /, /hotdeal/, /calc/ + guide/*.html 발행 글 전체(guide/index.html 허브 제외)
+# - 가이드 제목·설명·발행일은 각 글 HTML(JSON-LD Article / meta)에서 직접 읽는다.
+#   새 가이드 HTML이 guide/에 추가되고 build.py가 돌면 rss.xml도 함께 최신화된다.
+# ---------------------------------------------------------------------------
+TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
+META_DESC_RE = re.compile(r'<meta name="description" content="([^"]*)"')
+CANONICAL_RE = re.compile(r'<link rel="canonical" href="([^"]+)"')
+PUBLISHED_RE = re.compile(r'<meta property="article:published_time" content="([^"]+)"')
+JSONLD_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+GUIDE_CARD_HREF_RE = re.compile(r'class="guide-card-link" href="([^"]+)"')
+DATE_ONLY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def html_text(value):
+    return unescape(value or "").strip()
+
+
+def read_title(html):
+    m = TITLE_RE.search(html)
+    return html_text(m.group(1)) if m else ""
+
+
+def read_meta_description(html):
+    m = META_DESC_RE.search(html)
+    return html_text(m.group(1)) if m else ""
+
+
+def strip_site_suffix(title):
+    return re.sub(r"\s*\|\s*" + re.escape(SITE_NAME) + r"$", "", title).strip()
+
+
+def parse_date_value(value):
+    """YYYY-MM-DD 또는 ISO 8601 -> (KST datetime, 시각 포함 여부)."""
+    value = (value or "").strip()
+    if not value:
+        return None, False
+    try:
+        if DATE_ONLY_RE.match(value):
+            y, m, d = map(int, value.split("-"))
+            return datetime(y, m, d, tzinfo=KST), False
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=KST)
+        return dt.astimezone(KST), True
+    except ValueError:
+        return None, False
+
+
+def git_commit_datetime(rel_path, first=True):
+    """해당 파일을 처음 추가한 커밋(또는 마지막 커밋) 시각(KST). git이 없으면 None."""
+    cmd = ["git", "log"]
+    if first:
+        cmd.append("--diff-filter=A")
+    cmd += ["--format=%ct", "--", rel_path]
+    if first:
+        cmd.append("--reverse")
+    try:
+        out = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=10, check=False)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    for token in out.stdout.split():
+        if token.isdigit():
+            return datetime.fromtimestamp(int(token), tz=KST)
+    return None
+
+
+def kst_date_only(value, fallback_date=None):
+    """날짜(YYYY-MM-DD)만 있는 값 -> 그날 09:00:00 KST."""
+    dt, _ = parse_date_value(value)
+    if dt is None:
+        dt = datetime(fallback_date.year, fallback_date.month, fallback_date.day, tzinfo=KST)
+    return dt.replace(hour=9, minute=0, second=0, microsecond=0)
+
+
+def guide_pubdate(value, rel_path):
+    """가이드 발행일: 시각이 있으면 그대로, 날짜만 있으면 같은 날 첫 커밋 시각(없으면 09:00 KST)."""
+    dt, has_time = parse_date_value(value)
+    if dt is not None and has_time:
+        return dt
+    if dt is not None:
+        commit_dt = git_commit_datetime(rel_path, first=True)
+        if commit_dt is not None and commit_dt.date() == dt.date():
+            return commit_dt
+        return dt.replace(hour=9, minute=0, second=0, microsecond=0)
+    return None
+
+
+def read_guide_articles(today):
+    guide_dir = ROOT / "guide"
+    if not guide_dir.is_dir():
+        return []
+    hub = guide_dir / "index.html"
+    page_order = {}
+    if hub.exists():
+        for i, href in enumerate(GUIDE_CARD_HREF_RE.findall(hub.read_text(encoding="utf-8"))):
+            page_order[href] = i
+    articles = []
+    for path in sorted(guide_dir.glob("*.html")):
+        if path.name == "index.html":
+            continue
+        html = path.read_text(encoding="utf-8")
+        canon_m = CANONICAL_RE.search(html)
+        link = html_text(canon_m.group(1)) if canon_m else f"{SITE_URL}guide/{path.name}"
+        headline = None
+        published = None
+        for block in JSONLD_RE.findall(html):
+            try:
+                data = json.loads(block)
+            except json.JSONDecodeError:
+                continue
+            nodes = data.get("@graph") if isinstance(data, dict) and isinstance(data.get("@graph"), list) else [data]
+            for node in nodes:
+                if not isinstance(node, dict):
+                    continue
+                node_type = node.get("@type")
+                if node_type == "Article" or (isinstance(node_type, list) and "Article" in node_type):
+                    headline = headline or node.get("headline")
+                    published = published or node.get("datePublished")
+        title = html_text(headline) or strip_site_suffix(read_title(html)) or path.stem
+        if not published:
+            pm = PUBLISHED_RE.search(html)
+            published = html_text(pm.group(1)) if pm else today.isoformat()
+        description = read_meta_description(html)
+        rel_path = path.relative_to(ROOT).as_posix()
+        pub_dt = guide_pubdate(published, rel_path) or kst_date_only(published, today)
+        articles.append(
+            {
+                "title": title,
+                "link": link,
+                "guid": link,
+                "description": description,
+                "pubDate": pub_dt,
+                "order": page_order.get(path.name, 10000 + len(articles)),
+            }
+        )
+    # 최신 발행순, 같은 시각이면 /guide/ 허브 카드 순서 유지
+    articles.sort(key=lambda a: (-a["pubDate"].timestamp(), a["order"]))
+    return articles
+
+
+def build_rss(events, high, today):
+    items = []
+    main_html = INDEX_PATH.read_text(encoding="utf-8")
+    main_title = read_title(main_html) or "오늘의 줍줍노트 — 무로그인 퀴즈·단순응모 마감순 정리"
+    main_dates = [ev.get("updatedAt") for ev in list(events) + list(high) if ev.get("updatedAt")]
+    main_date = max(main_dates) if main_dates else today.isoformat()
+    main_desc = (
+        f"간편 응모 {len(events)}건과 앱·로그인 500+ {len(high)}건을 마감 빠른 순으로 정리했습니다. "
+        "로그인 없이 참여하는 무로그인 퀴즈·단순응모·투표·서명·설문 이벤트의 경품·당첨 인원·발표일을 한눈에 확인하세요."
+    )
+    items.append(
+        {
+            "title": main_title,
+            "link": SITE_URL,
+            "guid": SITE_URL,
+            "description": main_desc,
+            "pubDate": kst_date_only(main_date, today),
+            "priority": 0,
+        }
+    )
+
+    hot_path = ROOT / "hotdeal" / "index.html"
+    deals_path = ROOT / "hotdeal" / "deals.json"
+    hot_deals = []
+    hot_date = today.isoformat()
+    if deals_path.exists():
+        deals_data = json.loads(deals_path.read_text(encoding="utf-8"))
+        if isinstance(deals_data, dict):
+            hot_deals = deals_data.get("deals") or []
+            hot_date = deals_data.get("updatedAt") or hot_date
+    hot_desc = read_meta_description(hot_path.read_text(encoding="utf-8")) if hot_path.exists() else ""
+    if len(hot_deals):
+        hot_desc = (hot_desc + f" 현재 {len(hot_deals)}종의 핫딜을 실었습니다.").strip()
+    if not hot_desc:
+        hot_desc = "매일 엄선한 핫딜과 실시간 최저가 링크를 한곳에 정리했습니다."
+    items.append(
+        {
+            "title": "오늘의 핫딜·특가",
+            "link": SITE_URL + "hotdeal/",
+            "guid": SITE_URL + "hotdeal/",
+            "description": hot_desc,
+            "pubDate": kst_date_only(hot_date, today),
+            "priority": 1,
+        }
+    )
+
+    calc_path = ROOT / "calc" / "index.html"
+    calc_commit = git_commit_datetime("calc/index.html", first=False)
+    calc_date = calc_commit.date().isoformat() if calc_commit else today.isoformat()
+    calc_desc = read_meta_description(calc_path.read_text(encoding="utf-8")) if calc_path.exists() else ""
+    if not calc_desc:
+        calc_desc = (
+            "주식 물타기·평단가, 단가(가성비) 비교, 할인율·실구매가, 예·적금 세후 이자까지 "
+            "입력 즉시 계산되는 무료 생활 계산기 4종을 한 페이지에 모았습니다."
+        )
+    items.append(
+        {
+            "title": "생활 계산기 모음 4종 — 주식 물타기·단가 비교·실구매가·예적금 이자",
+            "link": SITE_URL + "calc/",
+            "guid": SITE_URL + "calc/",
+            "description": calc_desc,
+            "pubDate": kst_date_only(calc_date, today),
+            "priority": 2,
+        }
+    )
+
+    for i, article in enumerate(read_guide_articles(today)):
+        article["priority"] = 10 + i
+        items.append(article)
+
+    # 섹션 페이지와 가이드를 발행일 최신순으로 정렬(같으면 섹션 → 허브 카드 순).
+    items.sort(key=lambda it: (-it["pubDate"].timestamp(), it["priority"]))
+
+    rss = ET.Element("rss", {"version": "2.0", "xmlns:atom": "http://www.w3.org/2005/Atom"})
+    channel = ET.SubElement(rss, "channel")
+    ET.SubElement(channel, "title").text = SITE_NAME
+    ET.SubElement(channel, "link").text = SITE_URL
+    ET.SubElement(channel, "description").text = RSS_CHANNEL_DESC
+    ET.SubElement(channel, "language").text = "ko"
+    ET.SubElement(channel, "atom:link", {"href": RSS_URL, "rel": "self", "type": "application/rss+xml"})
+    last_build = max(it["pubDate"] for it in items) if items else datetime(today.year, today.month, today.day, tzinfo=KST)
+    ET.SubElement(channel, "lastBuildDate").text = format_datetime(last_build.astimezone(KST))
+    for it in items:
+        item = ET.SubElement(channel, "item")
+        ET.SubElement(item, "title").text = it["title"]
+        ET.SubElement(item, "link").text = it["link"]
+        ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = it["guid"]
+        ET.SubElement(item, "description").text = it["description"]
+        ET.SubElement(item, "pubDate").text = format_datetime(it["pubDate"].astimezone(KST))
+
+    ET.indent(rss, space="  ")
+    body = ET.tostring(rss, encoding="unicode")
+    xml_text = '<?xml version="1.0" encoding="UTF-8"?>\n' + body + "\n"
+    RSS_PATH.write_text(xml_text, encoding="utf-8")
+    return len(items)
 
 
 HW_TAG_CLASS = {
@@ -307,6 +574,7 @@ def main():
     html = INDEX_PATH.read_text(encoding="utf-8")
     html = ensure_share_bar(html)
     html = ensure_naver_verification(html)
+    html = ensure_rss_alternate(html)
     assert_four_tab_nav(html)
     assert_event_subtabs(html)
     new_html, count = re.subn(
@@ -341,13 +609,16 @@ def main():
 
     new_html = ensure_share_bar(new_html)
     new_html = ensure_naver_verification(new_html)
+    new_html = ensure_rss_alternate(new_html)
     assert_four_tab_nav(new_html)
     assert_event_subtabs(new_html)
     INDEX_PATH.write_text(new_html, encoding="utf-8")
+    rss_items = build_rss(events, high, today)
     print(
         f"Built index.html: {len(events)} events, high-winner={len(high)}, "
         f"ongoing={ongoing}, urgent={urgent}, updated={latest} (KST {today})"
     )
+    print(f"Built rss.xml: {rss_items} items (RSS 2.0, KST +0900)")
 
 
 if __name__ == "__main__":

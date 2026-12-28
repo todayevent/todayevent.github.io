@@ -17,7 +17,8 @@
 | `hotdeal/index.html`, `hotdeal/hotdeal.css` | 핫딜·특가 페이지(`/hotdeal/`)와 스타일. 상단 토스쇼핑 제휴 바로가기 2개는 HTML에 고정 |
 | `hotdeal/deals.json` | 핫딜 상품 데이터(JSON). 검증된 상품만 추가하며, 비어 있으면 준비 중 안내를 표시합니다 |
 | `sitemap.xml`, `robots.txt` | 검색엔진 색인용 파일 |
-| `build.py` | `events.json` 기준으로 `index.html`의 정적 초기 목록과 요약 숫자를 다시 만드는 보조 스크립트 |
+| `rss.xml` | 네이버 서치어드바이저 제출용 RSS 2.0 피드(메인·핫딜·계산기·꿀팁 가이드 전체). `build.py`가 자동 생성합니다 |
+| `build.py` | `events.json` 기준으로 `index.html`의 정적 초기 목록과 요약 숫자를 다시 만들고, `rss.xml`을 최신 가이드·이벤트 기준으로 다시 생성하는 보조 스크립트 |
 | `assets/banner.png` | 사이트 대표 일러스트 배너 (헤더 배너·`og:image`/`twitter:image` 겸용, 1200×351) |
 | `assets/icon.png` | 사이트 아이콘 (헤더 로고·파비콘, 256×256) |
 | `assets/apple-touch-icon.png` | iOS 홈 화면 아이콘 (180×180) |
@@ -106,7 +107,7 @@
 ## 업데이트 방법
 
 1. `events.json`에 이벤트를 추가·수정·삭제합니다.
-2. (선택) `python3 build.py`를 실행하면 `index.html`의 정적 초기 목록과 요약 숫자가 현재 한국 날짜 기준으로 다시 생성됩니다. 실행하지 않아도 브라우저에서 JavaScript가 `events.json`을 불러와 실시간으로 목록을 갱신합니다.
+2. (선택) `python3 build.py`를 실행하면 `index.html`의 정적 초기 목록과 요약 숫자가 현재 한국 날짜 기준으로 다시 생성되고, `rss.xml`(RSS 2.0, KST +0900)도 메인·`/hotdeal/`·`/calc/`·`guide/*.html` 전체를 읽어 함께 최신화됩니다. 실행하지 않아도 브라우저에서 JavaScript가 `events.json`을 불러와 실시간으로 목록을 갱신합니다.
 3. 변경 사항을 커밋하고 `main` 브랜치에 푸시하면 GitHub Pages에 반영됩니다.
 
 ## 공개 원칙
