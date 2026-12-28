@@ -183,6 +183,36 @@ def ensure_rss_alternate(html):
     return html
 
 
+# Google Analytics 4 (gtag.js) 방문 통계. 모든 페이지 <head> 맨 위에 정확히 1회만 둔다.
+GA4_ID = "G-P83LCD21WN"
+GA4_SNIPPET = (
+    '  <!-- Google tag (gtag.js) -->\n'
+    f'  <script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>\n'
+    '  <script>\n'
+    '    window.dataLayer = window.dataLayer || [];\n'
+    '    function gtag(){dataLayer.push(arguments);}\n'
+    "    gtag('js', new Date());\n"
+    f"    gtag('config', '{GA4_ID}');\n"
+    '  </script>'
+)
+
+
+def ensure_ga4(html):
+    # 스니펫 하나에 측정 ID가 2번(src + config) 나오므로 2 = 정상, 0 = 미설치, 그 외/많으면 중복.
+    gtag_count = html.count("googletagmanager.com/gtag/js?id=" + GA4_ID)
+    id_count = html.count(GA4_ID)
+    if gtag_count == 1 and id_count == 2:
+        return html
+    if id_count != 0:
+        raise SystemExit("index.html has a duplicated or partial GA4 snippet")
+    if "<head>" not in html:
+        raise SystemExit("index.html is missing <head> for the GA4 snippet")
+    html = html.replace("<head>", "<head>\n" + GA4_SNIPPET, 1)
+    if html.count(GA4_ID) != 2 or html.count("googletagmanager.com/gtag/js?id=" + GA4_ID) != 1:
+        raise SystemExit("GA4 snippet insertion failed")
+    return html
+
+
 # ---------------------------------------------------------------------------
 # rss.xml (RSS 2.0, UTF-8, KST +0900) 생성
 # - 메인 /, /hotdeal/, /calc/ + guide/*.html 발행 글 전체(guide/index.html 허브 제외)
@@ -572,6 +602,7 @@ def main():
     hw_rows = "\n".join(hw_row_html(ev, today) for ev in hw_ordered[:PAGE_SIZE])
 
     html = INDEX_PATH.read_text(encoding="utf-8")
+    html = ensure_ga4(html)
     html = ensure_share_bar(html)
     html = ensure_naver_verification(html)
     html = ensure_rss_alternate(html)
@@ -607,6 +638,7 @@ def main():
     new_html = re.sub(r'(<span id="listCount">)[^<]*(</span>)', rf"\g<1>{len(events)}개\g<2>", new_html, count=1)
     new_html = re.sub(r'(<span id="hwListCount">)[^<]*(</span>)', rf"\g<1>{len(high)}개\g<2>", new_html, count=1)
 
+    new_html = ensure_ga4(new_html)
     new_html = ensure_share_bar(new_html)
     new_html = ensure_naver_verification(new_html)
     new_html = ensure_rss_alternate(new_html)
