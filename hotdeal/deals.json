@@ -2,6 +2,45 @@
   "updatedAt": "2026-12-28",
   "deals": [
     {
+      "id": "coupang-comet-kitchen-towel-2ply-200-4",
+      "title": "코멧 천연펄프 키친타올 2겹 200매, 4롤, 1개",
+      "category": "생활/주방",
+      "source": "쿠팡",
+      "badge": "로켓배송",
+      "price": "3,990원",
+      "originalPrice": "9,500원",
+      "discount": "58%",
+      "note": "200매 4롤(총 800매) 구성이라 100매당 약 499원꼴입니다. 헤이딜 기준 최근 90일 최저가(역대 최저 구간)로 확인됐습니다.",
+      "url": "https://link.coupang.com/a/jQj8vvcfhA",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "coupang-roundlab-pine-cica-sunscreen-40",
+      "title": "라운드랩 소나무 진정 시카 선크림 SPF50+ PA++++, 40ml, 1개",
+      "category": "뷰티",
+      "source": "쿠팡",
+      "badge": "로켓배송",
+      "price": "13,250원",
+      "originalPrice": "24,000원",
+      "discount": "44%",
+      "note": "40ml 1개 구성으로 정가 24,000원에서 44% 내려 13,250원입니다. 역대 최저가(13,040원)와 210원 차이인 최저가권 가격입니다.",
+      "url": "https://link.coupang.com/a/jQkaQtSzDg",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "coupang-powerade-zero-600ml-20",
+      "title": "파워에이드 제로, 600ml, 20개",
+      "category": "식품",
+      "source": "쿠팡",
+      "badge": "로켓배송",
+      "price": "14,890원",
+      "originalPrice": "29,400원",
+      "discount": "49%",
+      "note": "600ml 20개(총 12L) 구성으로 개당 약 745원, 100ml당 약 124원꼴입니다. 33일 평균 19,486원보다 24% 낮은 최저가 수준입니다.",
+      "url": "https://link.coupang.com/a/jQkeu888po",
+      "verifiedAt": "2026-12-28"
+    },
+    {
       "id": "coupang-xiaomi-mijia-humidifier-ii-4l",
       "title": "샤오미 미지아 대용량 가습기 II 4L, MJJSQ06DY",
       "category": "가전/디지털",
