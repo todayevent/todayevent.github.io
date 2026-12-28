@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""events.json(1분컷 이벤트)과 high-winner.json(앱·로그인 500+ 이벤트)을 기준으로
+"""events.json(간편 응모 이벤트)과 high-winner.json(앱·로그인 500+ 이벤트)을 기준으로
 index.html의 정적 목록(검색 노출용)과 요약 숫자를 갱신합니다.
 
 사용법:
@@ -100,20 +100,21 @@ COUPANG_BANNER_HTML = (
 BANNER_AFTER_ROW = 5
 PAGE_SIZE = 20
 
-# 상단 4탭 내비게이션(이벤트 · 핫딜 · 꿀팁 · 계산기). build.py는 이벤트 목록·요약 숫자만
+# 상단 5탭 내비게이션(이벤트 · 핫딜 · 꿀팁 · 계산기 · 퀴즈). build.py는 이벤트 목록·요약 숫자만
 # 다시 쓰므로 내비게이션은 그대로 남아야 한다. 혹시 사라지면 빌드를 멈추고 알린다.
 NAV_LINKS = (
     'href="/" aria-current="page"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>',
     'href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>',
     'href="/guide/"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>',
     'href="/calc/"><span class="nav-ico" aria-hidden="true">🧮</span>계산기</a>',
+    'href="/quiz/"><span class="nav-ico" aria-hidden="true">🎯</span>퀴즈</a>',
 )
 
 
-def assert_four_tab_nav(html):
+def assert_five_tab_nav(html):
     for link in NAV_LINKS:
         if link not in html:
-            raise SystemExit(f"index.html is missing the 4-tab nav link: {link}")
+            raise SystemExit(f"index.html is missing the 5-tab nav link: {link}")
 
 
 # 메인 이벤트 탭 안의 2개 서브탭(간편 응모 | 앱·로그인 500+).
@@ -526,7 +527,7 @@ def hw_row_html(ev, today):
     )
 
 
-# 이벤트(1분컷·앱·로그인 500+) [공유] 버튼이 복사·공유하는 문구 맨 아래에 붙는 사이트 홍보 1줄.
+# 이벤트(간편 응모·앱·로그인 500+) [공유] 버튼이 복사·공유하는 문구 맨 아래에 붙는 사이트 홍보 1줄.
 # /hotdeal/ 공유 문구(쿠팡 파트너스 링크 + 대가성 문구)에는 넣지 않는다.
 SITE_PROMO_NOTE = "오늘의 줍줍노트: https://todayevent.github.io/"
 
@@ -606,7 +607,7 @@ def main():
     html = ensure_share_bar(html)
     html = ensure_naver_verification(html)
     html = ensure_rss_alternate(html)
-    assert_four_tab_nav(html)
+    assert_five_tab_nav(html)
     assert_event_subtabs(html)
     new_html, count = re.subn(
         r"(<!-- EVENTS_START -->).*?(<!-- EVENTS_END -->)",
@@ -642,7 +643,7 @@ def main():
     new_html = ensure_share_bar(new_html)
     new_html = ensure_naver_verification(new_html)
     new_html = ensure_rss_alternate(new_html)
-    assert_four_tab_nav(new_html)
+    assert_five_tab_nav(new_html)
     assert_event_subtabs(new_html)
     INDEX_PATH.write_text(new_html, encoding="utf-8")
     rss_items = build_rss(events, high, today)
