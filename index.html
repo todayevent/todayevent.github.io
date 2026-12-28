@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google-site-verification" content="AqbaOCsPT1JjDfMwFLn4PfGN-3UmJYy6llRPB5SL3qw" />
+<meta name="naver-site-verification" content="bd0d36e91e203d7e8b96494fb52dc17eee239d47" />
 <meta name="color-scheme" content="light dark">
 <title>오늘의 줍줍노트 — 무로그인 퀴즈·단순응모 마감순 정리</title>
 <meta name="description" content="오늘의 줍줍노트는 로그인 없이 참여하는 무로그인 퀴즈와 단순응모 이벤트를 마감 빠른 순으로 정리합니다. 공공기관·기업의 무로그인 퀴즈·단순응모·투표·서명·설문 이벤트의 경품·당첨 인원·발표일을 한눈에 확인하세요.">
@@ -655,6 +656,7 @@
   "inLanguage": "ko-KR"
 }
 </script>
+<link rel="stylesheet" href="/assets/share-bar.css">
 </head>
 <body>
 <div class="wrap">
@@ -678,6 +680,17 @@
       </nav>
     </div>
   </header>
+
+  <!-- SHARE_BAR_START -->
+  <div class="share-bar" data-share-bar>
+    <div class="share-actions" role="group" aria-label="공유하기">
+      <button type="button" class="share-btn share-btn-primary" data-share-action="share"><span class="share-ico" aria-hidden="true">🔗</span>공유하기</button>
+      <button type="button" class="share-btn" data-share-action="copy"><span class="share-ico" aria-hidden="true">📋</span>링크 복사</button>
+    </div>
+    <p class="share-fav"><strong>매일 업데이트!</strong> ⭐ 홈 화면에 추가·즐겨찾기 해 두면 편해요</p>
+    <div class="share-toast" role="status" aria-live="polite"></div>
+  </div>
+  <!-- SHARE_BAR_END -->
 
   <section aria-labelledby="statsTitle">
     <h2 id="statsTitle" class="sr-only">진행 현황</h2>
@@ -1277,5 +1290,6 @@
   loadEvents();
 })();
 </script>
+<script src="/assets/share-bar.js" defer></script>
 </body>
 </html>

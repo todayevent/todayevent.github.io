@@ -79,6 +79,7 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/share-bar.css">
 </head>
 <body>
 <div class="wrap article-wrap">
@@ -99,6 +100,17 @@
       </nav>
     </div>
   </header>
+
+  <!-- SHARE_BAR_START -->
+  <div class="share-bar" data-share-bar>
+    <div class="share-actions" role="group" aria-label="공유하기">
+      <button type="button" class="share-btn share-btn-primary" data-share-action="share"><span class="share-ico" aria-hidden="true">🔗</span>공유하기</button>
+      <button type="button" class="share-btn" data-share-action="copy"><span class="share-ico" aria-hidden="true">📋</span>링크 복사</button>
+    </div>
+    <p class="share-fav"><strong>매일 업데이트!</strong> ⭐ 홈 화면에 추가·즐겨찾기 해 두면 편해요</p>
+    <div class="share-toast" role="status" aria-live="polite"></div>
+  </div>
+  <!-- SHARE_BAR_END -->
 
   <nav class="back-row" aria-label="돌아가기">
     <a class="back-pill" href="/guide/">← 꿀팁 가이드</a>
@@ -279,5 +291,6 @@
     <p class="disclaimer">각 이벤트의 마감·당첨 조건·경품 내용은 공식 페이지 기준이며 변경될 수 있습니다.</p>
   </footer>
 </div>
+<script src="/assets/share-bar.js" defer></script>
 </body>
 </html>

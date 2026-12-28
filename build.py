@@ -98,6 +98,58 @@ def assert_four_tab_nav(html):
             raise SystemExit(f"index.html is missing the 4-tab nav link: {link}")
 
 
+# 전 페이지 공통 공유·링크 복사 바(assets/share-bar.css, assets/share-bar.js).
+# build.py는 이벤트 목록만 다시 쓰므로 공유 바는 그대로 남아야 한다. 혹시 빠졌으면
+# 다시 넣고, 그래도 없으면 빌드를 멈춘다(멱등).
+SHARE_BAR_START = "<!-- SHARE_BAR_START -->"
+SHARE_BAR_CSS = '<link rel="stylesheet" href="/assets/share-bar.css">'
+SHARE_BAR_JS = '<script src="/assets/share-bar.js" defer></script>'
+SHARE_BAR_HTML = (
+    '  <!-- SHARE_BAR_START -->\n'
+    '  <div class="share-bar" data-share-bar>\n'
+    '    <div class="share-actions" role="group" aria-label="공유하기">\n'
+    '      <button type="button" class="share-btn share-btn-primary" data-share-action="share"><span class="share-ico" aria-hidden="true">🔗</span>공유하기</button>\n'
+    '      <button type="button" class="share-btn" data-share-action="copy"><span class="share-ico" aria-hidden="true">📋</span>링크 복사</button>\n'
+    '    </div>\n'
+    '    <p class="share-fav"><strong>매일 업데이트!</strong> ⭐ 홈 화면에 추가·즐겨찾기 해 두면 편해요</p>\n'
+    '    <div class="share-toast" role="status" aria-live="polite"></div>\n'
+    '  </div>\n'
+    '  <!-- SHARE_BAR_END -->'
+)
+
+
+def ensure_share_bar(html):
+    if not (ROOT / "assets/share-bar.css").exists() or not (ROOT / "assets/share-bar.js").exists():
+        raise SystemExit("assets/share-bar.css or assets/share-bar.js is missing")
+    if SHARE_BAR_START not in html:
+        anchor = "\n  </header>\n\n"
+        if html.count(anchor) != 1:
+            raise SystemExit("index.html is missing the site header close for the share bar")
+        html = html.replace(anchor, anchor + SHARE_BAR_HTML + "\n\n", 1)
+    if SHARE_BAR_CSS not in html:
+        html = html.replace("</head>", SHARE_BAR_CSS + "\n</head>", 1)
+    if SHARE_BAR_JS not in html:
+        html = html.replace("</body>", SHARE_BAR_JS + "\n</body>", 1)
+    if SHARE_BAR_START not in html or SHARE_BAR_CSS not in html or SHARE_BAR_JS not in html:
+        raise SystemExit("index.html is missing the share bar")
+    return html
+
+
+# 네이버 서치어드바이저 HTML 인증 메타 태그(구글 인증 태그 바로 아래).
+GOOGLE_VERIFICATION_META = '<meta name="google-site-verification" content="AqbaOCsPT1JjDfMwFLn4PfGN-3UmJYy6llRPB5SL3qw" />'
+NAVER_VERIFICATION_META = '<meta name="naver-site-verification" content="bd0d36e91e203d7e8b96494fb52dc17eee239d47" />'
+
+
+def ensure_naver_verification(html):
+    if NAVER_VERIFICATION_META not in html:
+        if GOOGLE_VERIFICATION_META not in html:
+            raise SystemExit("index.html is missing the Google verification meta tag")
+        html = html.replace(GOOGLE_VERIFICATION_META, GOOGLE_VERIFICATION_META + "\n" + NAVER_VERIFICATION_META, 1)
+    if NAVER_VERIFICATION_META not in html:
+        raise SystemExit("index.html is missing the Naver verification meta tag")
+    return html
+
+
 def row_html(ev, today):
     d = days_left(ev.get("deadline"), today)
     cls, label = badge_for(ev, d)
@@ -142,6 +194,8 @@ def main():
     rows = "\n".join(row_blocks)
 
     html = INDEX_PATH.read_text(encoding="utf-8")
+    html = ensure_share_bar(html)
+    html = ensure_naver_verification(html)
     assert_four_tab_nav(html)
     new_html, count = re.subn(
         r"(<!-- EVENTS_START -->).*?(<!-- EVENTS_END -->)",
@@ -162,6 +216,8 @@ def main():
     new_html = re.sub(r'(<div class="stat-value date" id="statUpdated">)[^<]*(</div>)', rf"\g<1>{latest.replace('-', '.')}\g<2>", new_html, count=1)
     new_html = re.sub(r'(<span id="listCount">)[^<]*(</span>)', rf"\g<1>{len(events)}개\g<2>", new_html, count=1)
 
+    new_html = ensure_share_bar(new_html)
+    new_html = ensure_naver_verification(new_html)
     assert_four_tab_nav(new_html)
     INDEX_PATH.write_text(new_html, encoding="utf-8")
     print(f"Built index.html: {len(events)} events, ongoing={ongoing}, urgent={urgent}, updated={latest} (KST {today})")
