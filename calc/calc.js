@@ -654,7 +654,7 @@
     if (r.year === '2027') {
       note = '2027년 이직: 최저시급 10,700원 기준 하한액 ' + fmtWonInt(Math.floor(10700 * r.hours * 0.8 + 1e-9)) + '원이 확정됐습니다. 상한액을 하한의 103%(약 70,568원)로 올리는 시행령 개정안은 2026.12.29 기준 공포 전이라 현행 시행령(상한 68,100원)으로 계산했어요 — 8시간 근무자는 하한 68,480원이 적용됩니다.';
     } else {
-      note = '2026년 이직: 최저시급 10,320원 기준 하한 ' + fmtWonInt(Math.floor(10320 * r.hours * 0.8 + 1e-9)) + '원(1일 ' + fmtNum(r.hours, 2) + '시간) · 상한 68,100원(기초일액 113,500원 × 60%)입니다. 실업 신고 후 7일은 대기기간으로 지급하지 않아요.';
+      note = '2026년 이직: 최저시급 10,320원 기준 하한 ' + fmtWonInt(Math.floor(10320 * r.hours * 0.8 + 1e-9)) + '(1일 ' + fmtNum(r.hours, 2) + '시간) · 상한 68,100원(기초일액 113,500원 × 60%)입니다. 실업 신고 후 7일은 대기기간으로 지급하지 않아요.';
     }
     if (r.hours !== 8) note += ' 하한액은 1일 소정근로시간에 비례합니다.';
     setText('jobNote', note);
@@ -683,7 +683,7 @@
       return;
     }
     setText('weeklyPay', fmtWon(r.pay));
-    setText('weeklySub', '주휴시간 ' + fmtNum(r.holidayHours, 2) + '시간 × 시급 ' + fmtWon(r.wage) + ' · 월 환산 약 ' + fmtWonInt(r.monthly) + '원');
+    setText('weeklySub', '주휴시간 ' + fmtNum(r.holidayHours, 2) + '시간 × 시급 ' + fmtWon(r.wage) + ' · 월 환산 약 ' + fmtWonInt(r.monthly));
     var note = '주 15시간 이상 + 소정근로일 개근 시 지급됩니다(5인 미만 사업장도 적용). 월 환산은 평균 4.345주(365÷7÷12) 기준이에요.';
     if (r.hours > 40) note = '주 40시간을 넘는 시간은 연장수당이 제외되고 주휴시간은 최대 8시간(40시간 기준)으로 계산했습니다. ' + note;
     setText('weeklyNote', note);
@@ -731,7 +731,7 @@
     setText('annualDaysOut', fmtNum(r.days, 2) + '일');
     setText('annualHoursOut', fmtNum(r.hours, 2) + '시간');
     setText('annualAmount', fmtWonInt(r.amount));
-    setText('annualSub', '1일 통상임금 ' + fmtWonInt(r.daily) + '원 × ' + fmtNum(r.days, 2) + '일 · 통상시급 ' + fmtWonInt(r.hourly) + '원');
+    setText('annualSub', '1일 통상임금 ' + fmtWonInt(r.daily) + ' × ' + fmtNum(r.days, 2) + '일 · 통상시급 ' + fmtWonInt(r.hourly));
     setText('annualNote', mode === 'hourly'
       ? '시급제는 입력한 시급이 통상시급입니다. 1일 통상임금 = 시급 × 1일 소정근로시간.'
       : '월급제는 월 통상임금 ÷ 209시간(주 40시간 기준)으로 통상시급을 구합니다. 통상임금은 기본급과 정기적·일률적으로 지급되는 고정수당을 말해요.');
@@ -769,7 +769,7 @@
     setText('rentT3', '연 ' + fmtNum(r.rate, 2) + '%');
     if (dir === 'r2d') {
       setText('rentResult', fmtWonInt(r.deposit));
-      setText('rentSub', '기존 보증금 ' + fmtWonInt(r.base) + ' + 월세 ' + fmtWonInt(r.monthlyIn) + '의 환산 ' + fmtWonInt(r.extra) + '원');
+      setText('rentSub', '기존 보증금 ' + fmtWonInt(r.base) + ' + 월세 ' + fmtWonInt(r.monthlyIn) + '의 환산 ' + fmtWonInt(r.extra));
       setText('rentT1Label', '추가로 올라가는 보증금');
       setText('rentT1', fmtWonInt(r.extra));
       setText('rentT2', fmtWonInt(r.yearly));
@@ -777,7 +777,7 @@
       setText('rentT4', fmtWonInt(r.base));
     } else {
       setText('rentResult', fmtWonInt(r.monthly));
-      setText('rentSub', '보증금 ' + fmtWonInt(r.converted) + '원 전환 · 연 ' + fmtNum(r.rate, 2) + '% 적용 · 연간 ' + fmtWonInt(r.yearly) + '원');
+      setText('rentSub', '보증금 ' + fmtWonInt(r.converted) + ' 전환 · 연 ' + fmtNum(r.rate, 2) + '% 적용 · 연간 ' + fmtWonInt(r.yearly));
       setText('rentT1Label', '월세로 전환되는 보증금');
       setText('rentT1', fmtWonInt(r.converted));
       setText('rentT2', fmtWonInt(r.yearly));
