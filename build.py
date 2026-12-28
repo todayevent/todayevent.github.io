@@ -72,7 +72,7 @@ def sort_key(ev, today):
 
 
 # 쿠팡 파트너스 골드박스 728×90 배너. 공정위 필수 문구를 배너 박스 안에 함께 붙여 둔다.
-# index.html 스크립트(render)와 같은 규칙으로 이벤트 5번째 행 바로 뒤에 1개만 넣는다.
+# index.html 스크립트(render)와 같은 규칙으로 첫 페이지 이벤트 5번째 행 바로 뒤에 1개만 넣는다(20개씩 페이지).
 COUPANG_BANNER_HTML = (
     '      <section class="coupang-deals coupang-inline" aria-label="쿠팡 파트너스 골드박스 특가 배너">\n'
     '        <a href="https://link.coupang.com/a/jOMHn3wBa0" target="_blank" rel="sponsored noopener" referrerpolicy="unsafe-url"><img src="https://ads-partners.coupang.com/banners/1072985?trackingCode=AF2507357&subId=&traceId=V0-301-969b06e95b87326d-I1072985&w=728&h=90" alt="쿠팡 골드박스 특가 보기"></a>\n'
@@ -80,6 +80,7 @@ COUPANG_BANNER_HTML = (
     '      </section>'
 )
 BANNER_AFTER_ROW = 5
+PAGE_SIZE = 20
 
 
 def row_html(ev, today):
@@ -117,8 +118,12 @@ def main():
         raise SystemExit("events.json must be a JSON array")
     today = datetime.now(KST).date()
     ordered = sorted(events, key=lambda ev: sort_key(ev, today))
-    row_blocks = [row_html(ev, today) for ev in ordered]
-    row_blocks.insert(min(BANNER_AFTER_ROW, len(row_blocks)), COUPANG_BANNER_HTML)
+    # 정적 HTML 스냅샷은 첫 페이지(20개)만 싣는다. 브라우저 스크립트가 events.json을
+    # 읽어 현재 페이지에 맞춰 다시 그리므로 페이지 번호·개수 규칙은 index.html과 같다.
+    first_page = ordered[:PAGE_SIZE]
+    row_blocks = [row_html(ev, today) for ev in first_page]
+    if row_blocks:
+        row_blocks.insert(min(BANNER_AFTER_ROW, len(row_blocks)), COUPANG_BANNER_HTML)
     rows = "\n".join(row_blocks)
 
     html = INDEX_PATH.read_text(encoding="utf-8")
@@ -139,6 +144,7 @@ def main():
     new_html = re.sub(r'(<div class="stat-value" id="statOngoing">)\d+(</div>)', rf"\g<1>{ongoing}\g<2>", new_html, count=1)
     new_html = re.sub(r'(<div class="stat-value" id="statUrgent">)\d+(</div>)', rf"\g<1>{urgent}\g<2>", new_html, count=1)
     new_html = re.sub(r'(<div class="stat-value date" id="statUpdated">)[^<]*(</div>)', rf"\g<1>{latest.replace('-', '.')}\g<2>", new_html, count=1)
+    new_html = re.sub(r'(<span id="listCount">)[^<]*(</span>)', rf"\g<1>{len(events)}개\g<2>", new_html, count=1)
 
     INDEX_PATH.write_text(new_html, encoding="utf-8")
     print(f"Built index.html: {len(events)} events, ongoing={ongoing}, urgent={urgent}, updated={latest} (KST {today})")

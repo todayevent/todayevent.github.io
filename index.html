@@ -289,9 +289,61 @@
   }
   .chip:active { transform: scale(.97); }
   .chip.active { background: var(--text); color: var(--surface); border-color: var(--text); }
-  .chip:focus-visible, .ev-title:focus-visible, .ev-link:focus-visible, .search-input:focus-visible {
+  .chip:focus-visible, .ev-title:focus-visible, .ev-link:focus-visible, .search-input:focus-visible, .page-btn:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
+  }
+  /* Numbered pagination */
+  .event-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 2px 2px;
+    min-width: 0;
+  }
+  .event-pagination[hidden] { display: none; }
+  .page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    cursor: pointer;
+    transition: border-color .12s ease, color .12s ease, background .12s ease, transform .08s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .page-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .page-btn:active:not(:disabled) { transform: scale(.97); }
+  .page-btn.active {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--surface);
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(16,24,40,.22);
+  }
+  .page-btn.active:hover:not(:disabled) { border-color: var(--text); color: var(--surface); }
+  .page-btn:disabled { opacity: .4; cursor: default; box-shadow: none; }
+  .page-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    min-height: 40px;
+    color: var(--faint);
+    font-size: 13px;
+    font-weight: 700;
   }
   .list-head {
     display: flex;
@@ -583,6 +635,9 @@
     .event-row { padding-left: 11px; padding-right: 11px; }
     .coupang-deals.coupang-inline { margin: 8px; }
     .stat { padding-left: 2px; padding-right: 2px; }
+    .event-pagination { gap: 4px; }
+    .page-btn { min-width: 36px; min-height: 38px; padding: 0 9px; font-size: 12.5px; }
+    .page-ellipsis { min-height: 38px; }
   }
 </style>
 <script type="application/ld+json">
@@ -669,7 +724,7 @@
 
   <div class="list-head">
     <h2>이벤트 목록</h2>
-    <span class="list-meta"><span id="listCount">17개</span> · 마감 빠른 순</span>
+    <span class="list-meta"><span id="listCount">61개</span> · 마감 빠른 순</span>
   </div>
 
   <section class="sheet" aria-label="이벤트 목록">
@@ -879,420 +934,12 @@
           <a class="ev-link" href="https://www.smdnewsroom.co.kr/spc-event-2026-1210/" target="_blank" rel="noopener noreferrer" aria-label="가로세로 낱말 퍼즐 공식 페이지 열기">참여</a>
         </div>
       </article>
-      <article class="event-row" data-id="gov-normal">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/ELzF1DEjgGU" target="_blank" rel="noopener noreferrer" title="국가정상화 프로젝트 만족도 조사">국가정상화 프로젝트 만족도 조사</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">대한민국 정부</span><span class="prize">상품권·편의점권</span><span>200명</span><span>발표 1/8 · 문자</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/ELzF1DEjgGU" target="_blank" rel="noopener noreferrer" aria-label="국가정상화 프로젝트 만족도 조사 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="mpm-slogan">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/8KdmBcTRjYg" target="_blank" rel="noopener noreferrer" title="국민추천제 홍보문구 만들기 이벤트">국민추천제 홍보문구 만들기 이벤트</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">인사혁신처</span><span class="prize">커피 쿠폰·우수작 시상(10만/5만원)</span><span>165명</span><span>발표 2027년 1월 중</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/8KdmBcTRjYg" target="_blank" rel="noopener noreferrer" aria-label="국민추천제 홍보문구 만들기 이벤트 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="seoul-edu-1">
-        <div class="row-top">
-          <a class="ev-title" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" title="기본교육 EVENT 01 (교육비전)">기본교육 EVENT 01 (교육비전)</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">서울시교육청</span><span class="prize">치킨·커피</span><span>165명</span><span>발표 1/8 11시</span></div>
-          <a class="ev-link" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" aria-label="기본교육 EVENT 01 (교육비전) 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="seoul-edu-2">
-        <div class="row-top">
-          <a class="ev-title" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" title="기본교육 EVENT 02 (짝꿍 맞추기)">기본교육 EVENT 02 (짝꿍 맞추기)</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">서울시교육청</span><span class="prize">케이크·커피</span><span>165명</span><span>발표 1/8 11시</span></div>
-          <a class="ev-link" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" aria-label="기본교육 EVENT 02 (짝꿍 맞추기) 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="seoul-edu-3">
-        <div class="row-top">
-          <a class="ev-title" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" title="기본교육 EVENT 03 (정책방향)">기본교육 EVENT 03 (정책방향)</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">서울시교육청</span><span class="prize">피자·커피</span><span>165명</span><span>발표 1/8 11시</span></div>
-          <a class="ev-link" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" aria-label="기본교육 EVENT 03 (정책방향) 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="ace-etf">
-        <div class="row-top">
-          <a class="ev-title" href="https://www.aceetf.co.kr/cs/notice/7544" target="_blank" rel="noopener noreferrer" title="미국AI TOP6 Plus 초성 퀴즈">미국AI TOP6 Plus 초성 퀴즈</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">ACE ETF</span><span class="prize">투썸 케이크·음료</span><span>100명</span><span>발표 1/7</span></div>
-          <a class="ev-link" href="https://www.aceetf.co.kr/cs/notice/7544" target="_blank" rel="noopener noreferrer" aria-label="미국AI TOP6 Plus 초성 퀴즈 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="korail-best">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/1sMoU0ZbSt3" target="_blank" rel="noopener noreferrer" title="베스트 서비스 국민투표">베스트 서비스 국민투표</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">코레일</span><span class="prize">아메리카노</span><span>500명</span><span>발표 1/8 · 문자</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/1sMoU0ZbSt3" target="_blank" rel="noopener noreferrer" aria-label="베스트 서비스 국민투표 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="seoul-winter">
-        <div class="row-top">
-          <a class="ev-title" href="https://campaign.daum-kg.net/seoul24open/" target="_blank" rel="noopener noreferrer" title="서울윈터페스티벌 스탬프 투어">서울윈터페스티벌 스탬프 투어</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">서울특별시·다음</span><span class="prize">BBQ 황금올리브치킨+콜라 1.25L·투썸 아메리카노 R</span><span>160명</span><span>발표 2027-01-08 11:00</span></div>
-          <a class="ev-link" href="https://campaign.daum-kg.net/seoul24open/" target="_blank" rel="noopener noreferrer" aria-label="서울윈터페스티벌 스탬프 투어 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="motie-tongsang">
-        <div class="row-top">
-          <a class="ev-title" href="https://tongsangnews.kr/common/post/event.html" target="_blank" rel="noopener noreferrer" title="월간 통상 12월 퀴즈">월간 통상 12월 퀴즈</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">산업통상부</span><span class="prize">커피 기프티콘</span><span>10명</span><span>발표 문자 안내</span></div>
-          <a class="ev-link" href="https://tongsangnews.kr/common/post/event.html" target="_blank" rel="noopener noreferrer" aria-label="월간 통상 12월 퀴즈 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="kepco-quiz">
-        <div class="row-top">
-          <a class="ev-title" href="https://kepcoquiz.kr/" target="_blank" rel="noopener noreferrer" title="전력퀴즈 (2차)">전력퀴즈 (2차)</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">한국전력</span><span class="prize">투썸 아메리카노</span><span>100명</span><span>발표 1/7 · 문자</span></div>
-          <a class="ev-link" href="https://kepcoquiz.kr/" target="_blank" rel="noopener noreferrer" aria-label="전력퀴즈 (2차) 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="vegemil-webzine">
-        <div class="row-top">
-          <a class="ev-title" href="https://www.vegemil.co.kr/webzine/Q4_2026/event/2" target="_blank" rel="noopener noreferrer" title="정식품 웹진 4분기 낱말 퀴즈 이벤트">정식품 웹진 4분기 낱말 퀴즈 이벤트</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">정식품</span><span class="prize">백화점 상품권 5만원·넬보스코 쿠키 3종 세트·GS25 5천원권</span><span>미표기</span><span>발표 2027년 1분기 웹진</span></div>
-          <a class="ev-link" href="https://www.vegemil.co.kr/webzine/Q4_2026/event/2" target="_blank" rel="noopener noreferrer" aria-label="정식품 웹진 4분기 낱말 퀴즈 이벤트 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="cheonan-mascot">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/8CLfitHlb5c" target="_blank" rel="noopener noreferrer" title="천안흥타령관 캐릭터 이름을 지어줄래?">천안흥타령관 캐릭터 이름을 지어줄래?</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">천안흥타령관(천안박물관)</span><span class="prize">배달상품권 2만원권·화제의 토스트 상품권 5천원권</span><span>22명</span><span>발표 2027-01-08</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/8CLfitHlb5c" target="_blank" rel="noopener noreferrer" aria-label="천안흥타령관 캐릭터 이름을 지어줄래? 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="tongil-plus-survey">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/59eD6Nhi0bG" target="_blank" rel="noopener noreferrer" title="통일플러스센터 홈페이지 2026년도 만족도 설문조사">통일플러스센터 홈페이지 2026년도 만족도 설문조사</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">통일부 통일플러스센터</span><span class="prize">스타벅스 아메리카노 Tall 모바일 상품권</span><span>50명</span><span>발표 2026-12-31</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/59eD6Nhi0bG" target="_blank" rel="noopener noreferrer" aria-label="통일플러스센터 홈페이지 2026년도 만족도 설문조사 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="happyedu-quiz">
-        <div class="row-top">
-          <a class="ev-title" href="https://happyedu.moe.go.kr/happy/happyEventPopup.do?nttId=44319" target="_blank" rel="noopener noreferrer" title="행복한교육 2026 겨울호 빈칸 퀴즈">행복한교육 2026 겨울호 빈칸 퀴즈</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">교육부</span><span class="prize">모바일 상품권</span><span>추첨</span><span>발표 개별 안내</span></div>
-          <a class="ev-link" href="https://happyedu.moe.go.kr/happy/happyEventPopup.do?nttId=44319" target="_blank" rel="noopener noreferrer" aria-label="행복한교육 2026 겨울호 빈칸 퀴즈 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="aviation-open">
-        <div class="row-top">
-          <a class="ev-title" href="https://www.aviation.or.kr/kor/51/event" target="_blank" rel="noopener noreferrer" title="홈페이지 오픈 댓글 이벤트">홈페이지 오픈 댓글 이벤트</a>
-          <span class="dday soon">D-3</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">국립항공박물관</span><span class="prize">투썸 아메리카노</span><span>100명</span><span>발표 1/6 · 문자</span></div>
-          <a class="ev-link" href="https://www.aviation.or.kr/kor/51/event" target="_blank" rel="noopener noreferrer" aria-label="홈페이지 오픈 댓글 이벤트 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="kjdi-quiz">
-        <div class="row-top">
-          <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSexYEPikhLbbbAys4K_UfFzZ0Aefb_NIMwJ9pQpbVC2iDSvAQ/viewform" target="_blank" rel="noopener noreferrer" title="한국지역정보개발원 초성퀴즈 (지역정보화 152호)">한국지역정보개발원 초성퀴즈 (지역정보화 152호)</a>
-          <span class="dday normal">D-6</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">한국지역정보개발원</span><span class="prize">도미노피자 기프트콘</span><span>6명</span><span>발표 개별 안내</span></div>
-          <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSexYEPikhLbbbAys4K_UfFzZ0Aefb_NIMwJ9pQpbVC2iDSvAQ/viewform" target="_blank" rel="noopener noreferrer" aria-label="한국지역정보개발원 초성퀴즈 (지역정보화 152호) 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="gwangmyeong-talk">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/j36IRASjSb" target="_blank" rel="noopener noreferrer" title="2027년 광명시 시민과의 대화 사전 설문조사">2027년 광명시 시민과의 대화 사전 설문조사</a>
-          <span class="dday normal">D-11</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">광명시</span><span class="prize">커피 쿠폰</span><span>50명</span><span>발표 개별 안내</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/j36IRASjSb" target="_blank" rel="noopener noreferrer" aria-label="2027년 광명시 시민과의 대화 사전 설문조사 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="soodal-quiz">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/APdqZKtiNhC" target="_blank" rel="noopener noreferrer" title="[수달코리아] 신제품 &#x27;멀티 스프레이&#x27; 출시 기념 퀴즈 이벤트">[수달코리아] 신제품 &#x27;멀티 스프레이&#x27; 출시 기념 퀴즈 이벤트</a>
-          <span class="dday normal">D-11</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">수달코리아</span><span class="prize">스타벅스 모바일 상품권 5만원·3만원 + 멀티 스프레이</span><span>108명</span><span>발표 미정</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/APdqZKtiNhC" target="_blank" rel="noopener noreferrer" aria-label="[수달코리아] 신제품 &#x27;멀티 스프레이&#x27; 출시 기념 퀴즈 이벤트 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="keit-techfocus-quiz">
-        <div class="row-top">
-          <a class="ev-title" href="https://www.techfocus.kr/quiz.php" target="_blank" rel="noopener noreferrer" title="《테크 포커스》 vol.38 독자 퀴즈 이벤트">《테크 포커스》 vol.38 독자 퀴즈 이벤트</a>
-          <span class="dday normal">D-12</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">한국산업기술기획평가원(KEIT)</span><span class="prize">모바일 커피 교환권</span><span>20명</span><span>발표 미정 (개별 안내)</span></div>
-          <a class="ev-link" href="https://www.techfocus.kr/quiz.php" target="_blank" rel="noopener noreferrer" aria-label="《테크 포커스》 vol.38 독자 퀴즈 이벤트 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="kyowon-winter">
-        <div class="row-top">
-          <a class="ev-title" href="https://www.kyowonedu.com/KEP/EVT/2026/WINTERCODE.jsp" target="_blank" rel="noopener noreferrer" title="겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라!">겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라!</a>
-          <span class="dday normal">D-13</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">교원 빨간펜</span><span class="prize">도미노피자·투썸 케이크·스타벅스 카페라떼</span><span>35명</span><span>발표 2027-01-20</span></div>
-          <a class="ev-link" href="https://www.kyowonedu.com/KEP/EVT/2026/WINTERCODE.jsp" target="_blank" rel="noopener noreferrer" aria-label="겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라! 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="kdn-ai-talk-quiz">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/1MRbjaNBase" target="_blank" rel="noopener noreferrer" title="KD&amp;U 12월호 AI 톡톡 Ep.6 퀴즈 이벤트">KD&amp;U 12월호 AI 톡톡 Ep.6 퀴즈 이벤트</a>
-          <span class="dday normal">D-18</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">한전KDN</span><span class="prize">1만원 상당 커피 기프티콘</span><span>10명</span><span>발표 미정</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/1MRbjaNBase" target="_blank" rel="noopener noreferrer" aria-label="KD&amp;U 12월호 AI 톡톡 Ep.6 퀴즈 이벤트 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="kdn-life-quiz">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/KDYgEkmi1HF" target="_blank" rel="noopener noreferrer" title="KD&amp;U KDN LIFE 탐구생활 Ep.12 퀴즈 이벤트">KD&amp;U KDN LIFE 탐구생활 Ep.12 퀴즈 이벤트</a>
-          <span class="dday normal">D-18</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">한전KDN</span><span class="prize">1만원 상당 커피 기프티콘</span><span>10명</span><span>발표 미정</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/KDYgEkmi1HF" target="_blank" rel="noopener noreferrer" aria-label="KD&amp;U KDN LIFE 탐구생활 Ep.12 퀴즈 이벤트 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="i815-timeline">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/JF5JNqldAvq" target="_blank" rel="noopener noreferrer" title="독립기념관 웹진 겨울호 「독립 타임라인을 맞혀라!」">독립기념관 웹진 겨울호 「독립 타임라인을 맞혀라!」</a>
-          <span class="dday normal">D-25</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">독립기념관</span><span class="prize">커피 기프티콘</span><span>10명</span><span>발표 2027-01-25</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/JF5JNqldAvq" target="_blank" rel="noopener noreferrer" aria-label="독립기념관 웹진 겨울호 「독립 타임라인을 맞혀라!」 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="icouncil-survey-166">
-        <div class="row-top">
-          <a class="ev-title" href="https://www.icouncil.go.kr/main/vote/voteApplyForm.do?vote_seq=100" target="_blank" rel="noopener noreferrer" title="인천의정소식 166호 독자 설문조사">인천의정소식 166호 독자 설문조사</a>
-          <span class="dday normal">D-33</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">인천광역시의회</span><span class="prize">커피 기프티콘</span><span>6명</span><span>발표 167호 발간 시</span></div>
-          <a class="ev-link" href="https://www.icouncil.go.kr/main/vote/voteApplyForm.do?vote_seq=100" target="_blank" rel="noopener noreferrer" aria-label="인천의정소식 166호 독자 설문조사 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="icouncil-quiz-166">
-        <div class="row-top">
-          <a class="ev-title" href="https://www.icouncil.go.kr/quiz/quizEntryRegForm.do?quiz_seq=80" target="_blank" rel="noopener noreferrer" title="인천의정소식 166호 독자 이벤트 — 의회 속 숨은 공간 찾기">인천의정소식 166호 독자 이벤트 — 의회 속 숨은 공간 찾기</a>
-          <span class="dday normal">D-33</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">인천광역시의회</span><span class="prize">커피 기프티콘</span><span>6명</span><span>발표 167호 발간 시</span></div>
-          <a class="ev-link" href="https://www.icouncil.go.kr/quiz/quizEntryRegForm.do?quiz_seq=80" target="_blank" rel="noopener noreferrer" aria-label="인천의정소식 166호 독자 이벤트 — 의회 속 숨은 공간 찾기 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="bio-emoji-quiz">
-        <div class="row-top">
-          <a class="ev-title" href="https://ehistory.cafe24.com/wp/bio202612/" target="_blank" rel="noopener noreferrer" title="2026 생물지기 겨울호 이모지 퀴즈">2026 생물지기 겨울호 이모지 퀴즈</a>
-          <span class="dday normal">D-60</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">국립생물자원관</span><span class="prize">컬쳐랜드 전국편의점금액권 2만원권</span><span>15명</span><span>발표 2027-03-15</span></div>
-          <a class="ev-link" href="https://ehistory.cafe24.com/wp/bio202612/" target="_blank" rel="noopener noreferrer" aria-label="2026 생물지기 겨울호 이모지 퀴즈 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="khmc-propose-quiz">
-        <div class="row-top">
-          <a class="ev-title" href="https://ehistory.cafe24.com/wp/propose_vol460/" target="_blank" rel="noopener noreferrer" title="경희의료원 웹진 「프러포즈」 2026 겨울호 퀴즈&amp;독자후기">경희의료원 웹진 「프러포즈」 2026 겨울호 퀴즈&amp;독자후기</a>
-          <span class="dday normal">D-60</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">경희의료원</span><span class="prize">스타벅스 커피 세트</span><span>10명</span><span>발표 개별 안내</span></div>
-          <a class="ev-link" href="https://ehistory.cafe24.com/wp/propose_vol460/" target="_blank" rel="noopener noreferrer" aria-label="경희의료원 웹진 「프러포즈」 2026 겨울호 퀴즈&amp;독자후기 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row is-closed" data-id="restylane-event">
-        <div class="row-top">
-          <a class="ev-title" href="https://dorestylane.com/gainyourconfidence/" target="_blank" rel="noopener noreferrer" title="&#x27;차주영 레스틸렌&#x27; 검색 이벤트">&#x27;차주영 레스틸렌&#x27; 검색 이벤트</a>
-          <span class="dday closed">종료</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">레스틸렌(갈더마코리아)</span><span class="prize">그랜드하얏트 서울 숙박권·할리스 아메리카노</span><span>101명</span><span>발표 2027-01-04 개별 · 문자</span></div>
-          <a class="ev-link" href="https://dorestylane.com/gainyourconfidence/" target="_blank" rel="noopener noreferrer" aria-label="&#x27;차주영 레스틸렌&#x27; 검색 이벤트 공식 페이지 열기">바로가기</a>
-        </div>
-      </article>
-      <article class="event-row is-closed" data-id="gangnam-cf-survey">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/JWE3vkc5d1B" target="_blank" rel="noopener noreferrer" title="12월 &lt;홍보 이벤트 만족도 조사&gt;">12월 &lt;홍보 이벤트 만족도 조사&gt;</a>
-          <span class="dday closed">종료</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">강남문화재단</span><span class="prize">모바일 기프티콘</span><span>추첨(인원 미공지)</span><span>발표 12/28</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/JWE3vkc5d1B" target="_blank" rel="noopener noreferrer" aria-label="12월 &lt;홍보 이벤트 만족도 조사&gt; 공식 페이지 열기">바로가기</a>
-        </div>
-      </article>
-      <article class="event-row is-closed" data-id="busan-edu-best">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/ACscBoq8Alf" target="_blank" rel="noopener noreferrer" title="2026 부산경제진흥원 BEST 지원사업 투표 이벤트">2026 부산경제진흥원 BEST 지원사업 투표 이벤트</a>
-          <span class="dday closed">종료</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">부산경제진흥원</span><span class="prize">투썸플레이스 뉴욕치즈 피스 + 아메리카노 R 2잔</span><span>20명</span><span>발표 미정</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/ACscBoq8Alf" target="_blank" rel="noopener noreferrer" aria-label="2026 부산경제진흥원 BEST 지원사업 투표 이벤트 공식 페이지 열기">바로가기</a>
-        </div>
-      </article>
-      <article class="event-row is-closed" data-id="drugsafe-survey">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.drugsafe.or.kr/v/lPACrd9aG38LAVw86CJQ" target="_blank" rel="noopener noreferrer" title="2026년 마약청정 대한민국 정보시스템 만족도 조사">2026년 마약청정 대한민국 정보시스템 만족도 조사</a>
-          <span class="dday closed">종료</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">한국의약품안전관리원·식약처</span><span class="prize">기프티콘 3,000원</span><span>40명</span><span>발표 미정</span></div>
-          <a class="ev-link" href="https://form.drugsafe.or.kr/v/lPACrd9aG38LAVw86CJQ" target="_blank" rel="noopener noreferrer" aria-label="2026년 마약청정 대한민국 정보시스템 만족도 조사 공식 페이지 열기">바로가기</a>
-        </div>
-      </article>
-      <article class="event-row is-closed" data-id="nmc-survey">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/A2bCh8gFUVm" target="_blank" rel="noopener noreferrer" title="2026년도 국립박물관문화재단 누리집 만족도 조사">2026년도 국립박물관문화재단 누리집 만족도 조사</a>
-          <span class="dday closed">종료</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">국립박물관문화재단</span><span class="prize">커피 기프티콘</span><span>추첨</span><span>발표 2027-01-04</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/A2bCh8gFUVm" target="_blank" rel="noopener noreferrer" aria-label="2026년도 국립박물관문화재단 누리집 만족도 조사 공식 페이지 열기">바로가기</a>
-        </div>
-      </article>
-      <article class="event-row is-closed" data-id="gunpo-youth-survey">
-        <div class="row-top">
-          <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSdD2wJFjaMRCBYGZ_iV0GRqnH9alv7943j5bpcsoavk7TjopQ/viewform" target="_blank" rel="noopener noreferrer" title="2026년도 군포시청소년재단 온라인 소통채널 2차 만족도 조사">2026년도 군포시청소년재단 온라인 소통채널 2차 만족도 조사</a>
-          <span class="dday closed">종료</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">군포시청소년재단</span><span class="prize">모바일 온누리상품권 1만원권</span><span>30명</span><span>발표 미정</span></div>
-          <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdD2wJFjaMRCBYGZ_iV0GRqnH9alv7943j5bpcsoavk7TjopQ/viewform" target="_blank" rel="noopener noreferrer" aria-label="2026년도 군포시청소년재단 온라인 소통채널 2차 만족도 조사 공식 페이지 열기">바로가기</a>
-        </div>
-      </article>
-      <article class="event-row is-closed" data-id="ulsan-police-survey">
-        <div class="row-top">
-          <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSdH4o6PAso4q4MoyLq2t8rBkcs0Mj0KF-jJQVKVrYJ18YCHhw/viewform" target="_blank" rel="noopener noreferrer" title="2027년 울산경찰 홍보 활동을 위한 인식도 설문조사">2027년 울산경찰 홍보 활동을 위한 인식도 설문조사</a>
-          <span class="dday closed">종료</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">울산경찰청</span><span class="prize">경찰차 레고·롤린더 달력</span><span>30명</span><span>발표 2027년 1월 중 개별 연락</span></div>
-          <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdH4o6PAso4q4MoyLq2t8rBkcs0Mj0KF-jJQVKVrYJ18YCHhw/viewform" target="_blank" rel="noopener noreferrer" aria-label="2027년 울산경찰 홍보 활동을 위한 인식도 설문조사 공식 페이지 열기">바로가기</a>
-        </div>
-      </article>
-      <article class="event-row is-closed" data-id="kcomics-survey">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/OpDyFxnDr2" target="_blank" rel="noopener noreferrer" title="2027년 한국만화영상진흥원 SNS에 바라는 점은? 설문">2027년 한국만화영상진흥원 SNS에 바라는 점은? 설문</a>
-          <span class="dday closed">종료</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">한국만화영상진흥원</span><span class="prize">아메리카노 커피 쿠폰</span><span>20명</span><span>발표 12/29</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/OpDyFxnDr2" target="_blank" rel="noopener noreferrer" aria-label="2027년 한국만화영상진흥원 SNS에 바라는 점은? 설문 공식 페이지 열기">바로가기</a>
-        </div>
-      </article>
-      <article class="event-row is-closed" data-id="daegu-quiz">
-        <div class="row-top">
-          <a class="ev-title" href="https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=384" target="_blank" rel="noopener noreferrer" title="대구광역시 금주의 QUIZ 제384회">대구광역시 금주의 QUIZ 제384회</a>
-          <span class="dday closed">종료</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">대구광역시</span><span class="prize">모바일 상품권 5,000원</span><span>10명</span><span>발표 12/28 발표</span></div>
-          <a class="ev-link" href="https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=384" target="_blank" rel="noopener noreferrer" aria-label="대구광역시 금주의 QUIZ 제384회 공식 페이지 열기">바로가기</a>
-        </div>
-      </article>
-      <article class="event-row is-closed" data-id="seongnam-quiz">
-        <div class="row-top">
-          <a class="ev-title" href="https://forms.gle/N9G5fJgRE18RRhTb9" target="_blank" rel="noopener noreferrer" title="장애인식개선 낱말퀴즈 「행복을 잇는 가로세로 퀴즈」">장애인식개선 낱말퀴즈 「행복을 잇는 가로세로 퀴즈」</a>
-          <span class="dday closed">종료</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">성남시장애인가족지원센터</span><span class="prize">다이소 모바일 상품권 5,000원</span><span>200명(선착순)</span><span>발표 12/29 발송</span></div>
-          <a class="ev-link" href="https://forms.gle/N9G5fJgRE18RRhTb9" target="_blank" rel="noopener noreferrer" aria-label="장애인식개선 낱말퀴즈 「행복을 잇는 가로세로 퀴즈」 공식 페이지 열기">바로가기</a>
-        </div>
-      </article>
-      <article class="event-row is-closed" data-id="newsmin-awards">
-        <div class="row-top">
-          <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSeSlLE-1vvtmiibKz3KdaGo_nnvn5nK6UT7SMPJJo0XHsz3kw/viewform" target="_blank" rel="noopener noreferrer" title="제11회 뉴스민 어워즈 2026 올해의 좋은 기사 투표">제11회 뉴스민 어워즈 2026 올해의 좋은 기사 투표</a>
-          <span class="dday closed">종료</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">뉴스민</span><span class="prize">커피 쿠폰·도서 「2026 KINN 리포트」</span><span>30명</span><span>발표 12/28</span></div>
-          <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeSlLE-1vvtmiibKz3KdaGo_nnvn5nK6UT7SMPJJo0XHsz3kw/viewform" target="_blank" rel="noopener noreferrer" aria-label="제11회 뉴스민 어워즈 2026 올해의 좋은 기사 투표 공식 페이지 열기">바로가기</a>
-        </div>
-      </article>
-      <article class="event-row is-closed" data-id="jeju-data">
-        <div class="row-top">
-          <a class="ev-title" href="https://form.naver.com/response/6HNYBNx9kx1" target="_blank" rel="noopener noreferrer" title="제주 관광 데이터 한 판!">제주 관광 데이터 한 판!</a>
-          <span class="dday closed">종료</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">제주관광공사</span><span class="prize">네이버페이 1만원</span><span>50명</span><span>발표 12/28</span></div>
-          <a class="ev-link" href="https://form.naver.com/response/6HNYBNx9kx1" target="_blank" rel="noopener noreferrer" aria-label="제주 관광 데이터 한 판! 공식 페이지 열기">바로가기</a>
-        </div>
-      </article>
-      <article class="event-row is-closed" data-id="edu-youth">
-        <div class="row-top">
-          <a class="ev-title" href="https://campaign.daum-kg.net/shineyouth/" target="_blank" rel="noopener noreferrer" title="청년의 오늘이 더 빛날 수 있도록">청년의 오늘이 더 빛날 수 있도록</a>
-          <span class="dday closed">종료</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">교육부·다음</span><span class="prize">투썸 아메리카노</span><span>100명</span><span>발표 12/31</span></div>
-          <a class="ev-link" href="https://campaign.daum-kg.net/shineyouth/" target="_blank" rel="noopener noreferrer" aria-label="청년의 오늘이 더 빛날 수 있도록 공식 페이지 열기">바로가기</a>
-        </div>
-      </article>
-      <article class="event-row is-closed" data-id="kindo-wish">
-        <div class="row-top">
-          <a class="ev-title" href="https://kindohwish.co.kr/" target="_blank" rel="noopener noreferrer" title="킨도 꿈꾸는 소원트리">킨도 꿈꾸는 소원트리</a>
-          <span class="dday closed">종료</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">킨도</span><span class="prize">시그니엘 서울 라운지 2인 이용권·메가커피 아이스아메리카노</span><span>301명</span><span>발표 12/29</span></div>
-          <a class="ev-link" href="https://kindohwish.co.kr/" target="_blank" rel="noopener noreferrer" aria-label="킨도 꿈꾸는 소원트리 공식 페이지 열기">바로가기</a>
-        </div>
-      </article>
     <!-- EVENTS_END -->
     </div>
     <div class="empty" id="emptyState" hidden>조건에 맞는 이벤트가 없어요. 검색어나 분류를 바꿔 보세요.</div>
   </section>
+
+  <nav class="event-pagination" id="eventPagination" aria-label="이벤트 목록 페이지" hidden></nav>
 
   <footer class="footer">
     <nav class="footer-links" aria-label="사이트 안내">
@@ -1316,9 +963,33 @@
   var statOngoing = document.getElementById('statOngoing');
   var statUrgent = document.getElementById('statUrgent');
   var statUpdated = document.getElementById('statUpdated');
+  var pagEl = document.getElementById('eventPagination');
   var events = [];
   var activeFilter = '전체';
   var query = '';
+  var PAGE = 20;
+  var page = 1;
+
+  function pageFromUrl() {
+    try {
+      var p = parseInt(new URLSearchParams(window.location.search).get('page'), 10);
+      return (isFinite(p) && p > 0) ? p : 1;
+    } catch (e) {
+      return 1;
+    }
+  }
+
+  function syncUrl(p) {
+    try {
+      var url = new URL(window.location.href);
+      if (p > 1) url.searchParams.set('page', String(p));
+      else url.searchParams.delete('page');
+      var next = url.pathname + (url.search || '') + (url.hash || '');
+      if (next !== (window.location.pathname + window.location.search + window.location.hash)) {
+        window.history.replaceState(null, '', next);
+      }
+    } catch (e) {}
+  }
 
   function seoulToday() {
     try {
@@ -1442,7 +1113,50 @@
     '</article>';
   }
 
-  function render() {
+  function pageItems(current, total) {
+    var out = [];
+    if (total <= 7) {
+      for (var i = 1; i <= total; i++) out.push(i);
+      return out;
+    }
+    out.push(1);
+    var start = Math.max(2, current - 1);
+    var end = Math.min(total - 1, current + 1);
+    if (start > 2) out.push('…');
+    for (var j = start; j <= end; j++) out.push(j);
+    if (end < total - 1) out.push('…');
+    out.push(total);
+    return out;
+  }
+
+  function renderPagination(totalPages, totalCount) {
+    if (!pagEl) return;
+    if (!totalCount) {
+      pagEl.hidden = true;
+      pagEl.innerHTML = '';
+      return;
+    }
+    pagEl.hidden = false;
+    var html = '';
+    html += '<button type="button" class="page-btn page-nav" data-page="' + (page - 1) + '"' +
+      (page <= 1 ? ' disabled aria-disabled="true"' : '') + ' aria-label="이전 페이지">‹ 이전</button>';
+    var items = pageItems(page, totalPages);
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it === '…') {
+        html += '<span class="page-ellipsis" aria-hidden="true">…</span>';
+      } else {
+        var on = it === page;
+        html += '<button type="button" class="page-btn page-num' + (on ? ' active' : '') + '" data-page="' + it + '"' +
+          (on ? ' aria-current="page"' : '') + ' aria-label="' + it + '페이지">' + it + '</button>';
+      }
+    }
+    html += '<button type="button" class="page-btn page-nav" data-page="' + (page + 1) + '"' +
+      (page >= totalPages ? ' disabled aria-disabled="true"' : '') + ' aria-label="다음 페이지">다음 ›</button>';
+    pagEl.innerHTML = html;
+  }
+
+  function render(scroll) {
     if (!events.length) return;
     var today = seoulToday();
     var sorted = sortEvents(today);
@@ -1460,11 +1174,18 @@
     var latest = sorted.map(function (ev) { return ev.updatedAt; }).filter(Boolean).sort().pop();
     if (latest) statUpdated.textContent = latest.replace(/-/g, '.');
 
-    var rows = shown.map(function (ev) { return rowHtml(ev, today); });
-    // 쿠팡 골드박스 배너는 눈에 보이는 이벤트 5번째 행 바로 뒤에 둔다(5개 이하면 마지막 행 뒤).
+    var totalPages = Math.max(1, Math.ceil(shown.length / PAGE));
+    if (page < 1) page = 1;
+    if (page > totalPages) page = totalPages;
+    if (page !== pageFromUrl()) syncUrl(page);
+    var start = (page - 1) * PAGE;
+    var visible = shown.slice(start, start + PAGE);
+    var rows = visible.map(function (ev) { return rowHtml(ev, today); });
+    // 쿠팡 골드박스 배너는 현재 페이지에서 눈에 보이는 이벤트 5번째 행 바로 뒤에 둔다(5개 이하면 마지막 행 뒤, 행이 없으면 숨김).
     if (rows.length) rows.splice(Math.min(5, rows.length), 0, COUPANG_BANNER_HTML);
     listEl.innerHTML = rows.join('');
     listCountEl.textContent = shown.length + '개';
+    renderPagination(totalPages, shown.length);
     if (!shown.length) {
       if (activeFilter === '종료') {
         var hasClosed = sorted.some(function (ev) {
@@ -1479,6 +1200,16 @@
       }
     }
     emptyEl.hidden = shown.length > 0;
+    if (scroll) {
+      var topEl = document.querySelector('.list-head') || listEl;
+      if (topEl && topEl.scrollIntoView) topEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function goPage(p) {
+    page = p;
+    syncUrl(p);
+    render(true);
   }
 
   function loadEvents() {
@@ -1491,6 +1222,7 @@
       .then(function (data) {
         if (Array.isArray(data) && data.length) {
           events = data;
+          page = pageFromUrl();
           render();
         }
       })
@@ -1503,6 +1235,8 @@
     var chip = e.target.closest ? e.target.closest('.chip') : null;
     if (!chip) return;
     activeFilter = chip.getAttribute('data-filter');
+    page = 1;
+    syncUrl(1);
     var chips = chipsEl.querySelectorAll('.chip');
     for (var i = 0; i < chips.length; i++) {
       var on = chips[i] === chip;
@@ -1514,7 +1248,23 @@
 
   searchEl.addEventListener('input', function () {
     query = searchEl.value.trim().toLowerCase();
+    page = 1;
+    syncUrl(1);
     render();
+  });
+
+  if (pagEl) {
+    pagEl.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.page-btn') : null;
+      if (!btn || btn.disabled) return;
+      var p = parseInt(btn.getAttribute('data-page'), 10);
+      if (!isFinite(p) || p === page) return;
+      goPage(p);
+    });
+  }
+  window.addEventListener('popstate', function () {
+    page = pageFromUrl();
+    render(false);
   });
 
   loadEvents();
