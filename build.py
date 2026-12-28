@@ -100,14 +100,14 @@ COUPANG_BANNER_HTML = (
 BANNER_AFTER_ROW = 5
 PAGE_SIZE = 20
 
-# 상단 5탭 내비게이션(이벤트 · 핫딜 · 꿀팁 · 계산기 · 퀴즈). build.py는 이벤트 목록·요약 숫자만
+# 상단 5탭 내비게이션(이벤트 · 핫딜 · 꿀팁 · 계산기 · 테스트). build.py는 이벤트 목록·요약 숫자만
 # 다시 쓰므로 내비게이션은 그대로 남아야 한다. 혹시 사라지면 빌드를 멈추고 알린다.
 NAV_LINKS = (
     'href="/" aria-current="page"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>',
     'href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>',
     'href="/guide/"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>',
     'href="/calc/"><span class="nav-ico" aria-hidden="true">🧮</span>계산기</a>',
-    'href="/quiz/"><span class="nav-ico" aria-hidden="true">🎯</span>퀴즈</a>',
+    'href="/quiz/"><span class="nav-ico" aria-hidden="true">🧪</span>테스트</a>',
 )
 
 
