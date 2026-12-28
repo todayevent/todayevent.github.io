@@ -1,39 +1,39 @@
-/* 공유하기 · 링크 복사 (전 페이지 공통). 마크업의 [data-share-bar] 안에서만 동작한다. */
+/* 개별 이벤트·핫딜 카드 공유 버튼 (전 페이지 공통).
+   [data-share-url] 버튼을 누르면 navigator.share()(모바일) 또는 클립보드 복사(PC·폴백) 후
+   하단 토스트를 2초 표시한다. 상단 공유 바([data-share-bar])는 더 이상 사용하지 않는다. */
 (function () {
-  var bar = document.querySelector('[data-share-bar]');
-  if (!bar) return;
-
-  var toastEl = bar.querySelector('.share-toast');
+  var toastEl = null;
   var toastTimer = null;
   var toastClearTimer = null;
   var COPY_MSG = '복사됐어요! 카톡방에 붙여넣기 하세요';
   var COPY_FAIL = '복사가 안 됐어요. 주소창의 링크를 길게 눌러 복사해 주세요';
+  var SHARE_DONE = '공유 완료!';
 
-  function cleanUrl() {
-    try {
-      var u = new URL(window.location.href);
-      u.hash = '';
-      var drop = [];
-      u.searchParams.forEach(function (value, key) {
-        if (/^(utm_|fbclid$|gclid$|igshid$|naver_bbs_cd$|ref$|ref_src$|spm$)/i.test(key)) drop.push(key);
-      });
-      for (var i = 0; i < drop.length; i++) u.searchParams.delete(drop[i]);
-      return u.toString();
-    } catch (e) {
-      return window.location.href.split('#')[0];
+  function getToast() {
+    if (toastEl && document.body.contains(toastEl)) return toastEl;
+    toastEl = document.querySelector('[data-share-toast]');
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.className = 'share-toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      toastEl.setAttribute('data-share-toast', '');
+      document.body.appendChild(toastEl);
     }
+    return toastEl;
   }
 
   function showToast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add('is-show');
+    var el = getToast();
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
     if (toastTimer) clearTimeout(toastTimer);
     if (toastClearTimer) clearTimeout(toastClearTimer);
     toastTimer = setTimeout(function () {
-      toastEl.classList.remove('is-show');
+      el.classList.remove('is-show');
       toastClearTimer = setTimeout(function () {
-        if (!toastEl.classList.contains('is-show')) toastEl.textContent = '';
+        if (!el.classList.contains('is-show')) el.textContent = '';
       }, 240);
     }, 2000);
   }
@@ -59,47 +59,53 @@
     }
   }
 
-  function copyLink() {
-    var url = cleanUrl();
+  function buildShare(btn) {
+    var title = btn.getAttribute('data-share-title') || document.title;
+    var meta = btn.getAttribute('data-share-meta') || '';
+    var url = btn.getAttribute('data-share-url') || '';
+    var note = btn.getAttribute('data-share-note') || '';
+    var lines = [title];
+    if (meta) lines.push(meta);
+    if (url) lines.push(url);
+    if (note) lines.push(note);
+    return { title: title, text: lines.join('\n') };
+  }
+
+  function copyText(text) {
     var done = function () { showToast(COPY_MSG); };
     var fail = function () {
-      if (fallbackCopy(url)) done();
+      if (fallbackCopy(text)) done();
       else showToast(COPY_FAIL);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done).catch(fail);
+      navigator.clipboard.writeText(text).then(done).catch(fail);
     } else {
       fail();
     }
   }
 
-  function shareLink() {
-    var url = cleanUrl();
-    var title = document.title;
-    var desc = '';
-    var meta = document.querySelector('meta[name="description"]');
-    if (meta) desc = meta.getAttribute('content') || '';
+  function shareButton(btn) {
+    var data = buildShare(btn);
     if (navigator.share) {
       try {
-        navigator.share({ title: title, text: desc || title, url: url }).then(function () {
-          showToast('공유 완료!');
+        navigator.share({ title: data.title, text: data.text }).then(function () {
+          showToast(SHARE_DONE);
         }).catch(function (err) {
           if (err && err.name === 'AbortError') return;
-          copyLink();
+          copyText(data.text);
         });
       } catch (e) {
-        copyLink();
+        copyText(data.text);
       }
     } else {
-      copyLink();
+      copyText(data.text);
     }
   }
 
-  bar.addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('[data-share-action]') : null;
-    if (!btn || !bar.contains(btn)) return;
-    var action = btn.getAttribute('data-share-action');
-    if (action === 'share') shareLink();
-    else if (action === 'copy') copyLink();
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-share-url]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    shareButton(btn);
   });
 })();

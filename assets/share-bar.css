@@ -92,3 +92,32 @@
   .share-btn { padding: 0 7px; font-size: 12.5px; }
   .share-fav { font-size: 10.5px; }
 }
+
+/* 개별 이벤트·핫딜 카드 공유 미니 버튼 (상단 공유 바 제거 후 카드 안에서 사용) */
+.share-mini {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #e3e8ef);
+  background: var(--surface-2, #f7f8fa);
+  color: var(--muted, #5d6673);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .12s ease, color .12s ease, transform .08s ease;
+}
+.share-mini .share-ico { font-size: 12.5px; line-height: 1; }
+.share-mini:hover { border-color: var(--accent, #1f6feb); color: var(--accent, #1f6feb); }
+.share-mini:active { transform: scale(.97); }
+.share-mini:focus-visible { outline: 2px solid var(--accent, #1f6feb); outline-offset: 2px; }

@@ -87,17 +87,6 @@
     </div>
   </header>
 
-  <!-- SHARE_BAR_START -->
-  <div class="share-bar" data-share-bar>
-    <div class="share-actions" role="group" aria-label="공유하기">
-      <button type="button" class="share-btn share-btn-primary" data-share-action="share"><span class="share-ico" aria-hidden="true">🔗</span>공유하기</button>
-      <button type="button" class="share-btn" data-share-action="copy"><span class="share-ico" aria-hidden="true">📋</span>링크 복사</button>
-    </div>
-    <p class="share-fav"><strong>매일 업데이트!</strong> ⭐ 홈 화면에 추가·즐겨찾기 해 두면 편해요</p>
-    <div class="share-toast" role="status" aria-live="polite"></div>
-  </div>
-  <!-- SHARE_BAR_END -->
-
   <main style="display:flex;flex-direction:column;gap:10px;">
     <section class="hero" aria-labelledby="hotdealHeading">
       <span class="kicker">🔥 오늘의 줍줍노트 핫딜·특가</span>
@@ -123,6 +112,7 @@
       <h2>오늘의 핫딜</h2>
       <span id="dealCount" aria-live="polite">0개 · 매일 갱신</span>
     </div>
+    <p class="section-sub">타사 시세·단위 가격을 교차 비교해 정가만 부풀린 가짜 핫딜은 제외하고 올립니다. (가격·재고는 수시로 변동될 수 있어요.)</p>
 
     <section class="feed-sheet" aria-label="오늘의 핫딜 목록">
       <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -260,6 +250,12 @@
     if (d.verifiedAt) metaBits.push('확인 ' + escapeHtml(formatDate(d.verifiedAt)));
     if (d.deadline) metaBits.push('~' + escapeHtml(formatDate(d.deadline)) + '까지');
 
+    var shareMeta = [];
+    if (d.price) shareMeta.push(d.price);
+    if (d.discount) shareMeta.push(d.discount + ' 할인');
+    var shareNote = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+    var shareBtn = '<button type="button" class="share-mini" data-share-url="' + url + '" data-share-title="' + title + '" data-share-meta="' + escapeHtml(shareMeta.join(' · ')) + '" data-share-note="' + escapeHtml(shareNote) + '" aria-label="' + title + ' 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>';
+
     return '<article class="deal-item" data-id="' + escapeHtml(d.id || '') + '">' +
       '<div class="deal-item-top">' + top + '</div>' +
       '<a class="deal-title" href="' + url + '" target="_blank" rel="sponsored noopener noreferrer">' + title + '</a>' +
@@ -267,7 +263,8 @@
       (d.note ? '<p class="deal-note">' + escapeHtml(d.note) + '</p>' : '') +
       '<div class="deal-item-bottom">' +
         '<span class="deal-meta">' + metaBits.join(' · ') + '</span>' +
-        '<a class="deal-cta" href="' + url + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="' + title + ' 최저가 확인하기">최저가 보기 →</a>' +
+        '<div class="deal-actions">' + shareBtn +
+        '<a class="deal-cta" href="' + url + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="' + title + ' 최저가 확인하기">최저가 보기 →</a></div>' +
       '</div>' +
     '</article>';
   }
