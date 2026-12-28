@@ -14,6 +14,8 @@
   --btn-fg: #ffffff;
   --today: #b42318;
   --today-bg: #feeceb;
+  --toss-emph: #b42318;
+  --toss-underline: rgba(93,102,115,.55);
   --shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.04);
   --safety-bg: #eaf2ff;
   --safety-text: #175cd3;
@@ -58,6 +60,8 @@
     --btn-fg: #0e1116;
     --today: #ff8f85;
     --today-bg: rgba(255,123,114,.16);
+    --toss-emph: #ff9c94;
+    --toss-underline: rgba(169,178,191,.55);
     --shadow: none;
     --safety-bg: rgba(124,176,255,.16);
     --safety-text: #9cc5ff;
@@ -695,6 +699,15 @@ img { max-width: 100%; }
   font-size: 11px;
   line-height: 1.55;
   color: var(--muted);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--toss-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.toss-honest-em {
+  color: var(--toss-emph);
+  font-weight: 700;
 }
 .deal-app-price {
   display: inline-flex;
