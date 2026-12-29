@@ -801,5 +801,161 @@
     "infoUrl": "https://www.shinhancard.com/pconts/html/benefit/event/2014978_2239.html",
     "note": "응모기간 2026.12.01~12.31, 납부기간 2026.12.01~2027.02.28 · 신한 개인 신용카드로 아파트 관리비·도시가스·전화요금·전기요금 자동납부를 신규 신청하고 항목별 5천원 이상 납부한 고객 중 추첨 · 최근 6개월 내 해당 항목 납부 이력(체크 포함)·같은 이벤트 수혜 이력 없는 고객만 · 신한BC/체크/법인/가족/선불카드 제외 · 추첨은 캐시백 지급 대상 고객 중 진행 · 응모 클릭 후 취소 불가.",
     "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "nhcard-nhpay-action-2026",
+    "organizer": "NH농협카드",
+    "title": "NH pay × 박지훈 ACTION — 캐치 이용하고 신세계·올리브영·다이소 상품권 받자",
+    "prize": "신세계 모바일상품권 5만원 100명 · 올리브영 모바일상품권 1만원 500명 · 다이소 모바일상품권 3천원 1,000명",
+    "winners": "1,600명 추첨",
+    "winnerCount": 1600,
+    "deadline": "2026-12-31",
+    "deadlineText": "12/31",
+    "announceDate": "개별 안내",
+    "tags": [
+      "로그인",
+      "앱 필요",
+      "구매 인증"
+    ],
+    "url": "https://nhpay.nonghyup.com/gatewayin?menu_scid=BN600001F&NAVIGATE_TYPE=1&EVT_CRT_SQNO=6597",
+    "infoUrl": "https://www.newspim.com/news/view/20261109000172",
+    "note": "이벤트 기간 2026.11.06~12.31 · NH농협 신용·체크카드 보유 NH pay 가입자 대상 · NH pay 앱에서 이벤트 응모 후 '캐치' 기능 1회 이상 이용 + 기간 내 온·오프라인 합산 1만원 이상 결제 시 추첨 대상 · 1인 1회 · CGV 3천원 즉시할인·유튜브 댓글 이벤트는 별도.",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "shinhan-soltravel-yearend-2026",
+    "organizer": "신한은행",
+    "title": "SOL트래블 체크로 연말 혜택 쏠쏠! — 마이신한포인트 최대 3만P",
+    "prize": "마이신한포인트 3만P 1,026명 · 마이신한포인트 1만P 700명 · 투썸플레이스 아메리카노 300명",
+    "winners": "2,026명 추첨",
+    "winnerCount": 2026,
+    "deadline": "2026-12-31",
+    "deadlineText": "12/31",
+    "announceDate": "",
+    "tags": [
+      "로그인",
+      "앱 필요",
+      "구매 인증"
+    ],
+    "url": "https://nssol.shinhan.com/link.html?evntSeq=11402&pr_id=SP1301H0012F01",
+    "infoUrl": "https://www.newspim.com/news/view/20261201000172",
+    "note": "이벤트 기간 2026.12.01~12.31 · 만 19세 이상 · SOL트래블 체크(마스터)·SOL트립앤샵 체크(VISA) · 신한 슈퍼SOL 앱 이벤트 페이지에서 응모 후 ① 대상 카드 첫 발급(1만P 700명) ② 국내외 누적 3만원 이상 결제(3만P 1,026명) ③ 해외 결제 부족금액 자동결제 서비스 이용(투썸 300명) 조건 충족 시 중복 참여 가능.",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "kb-isa-2027-season1",
+    "organizer": "KB증권",
+    "title": "2027 중개형 ISA 순입금 이벤트 시즌1 — 안마의자·에어드레서 등 2,027명 추첨",
+    "prize": "안마의자·버즈프로 등 1,352명 · 삼성 에어드레서·공기청정기·백화점 상품권·네이버페이 포인트 등 675명",
+    "winners": "2,027명 추첨",
+    "winnerCount": 2027,
+    "deadline": "2027-02-28",
+    "deadlineText": "02/28",
+    "announceDate": "2027년 4월 지급 안내",
+    "tags": [
+      "로그인",
+      "구매 인증"
+    ],
+    "url": "https://welcomemable.kbsec.com/",
+    "infoUrl": "https://www.etnews.com/20261202000041",
+    "note": "이벤트 기간 2026.12.01~2027.02.28 · KB증권 중개형 ISA 신규 개설·기존 계좌 순입금 고객 대상(이벤트 신청 필수) · 2026년 12월·2027년 1월 순입금 및 연간 납입한도 소진 고객 각각 추첨해 총 2,027명 증정 · 혜택은 2027년 3월 한 달간 출금 없이 잔고 유지해야 지급 · 순입금액 구간별 백화점 상품권(최대 140만원)은 별도 지급.",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "adot-weekly-mission-w2",
+    "organizer": "SK텔레콤 (에이닷올)",
+    "title": "에이닷올 위클리 미션 2주차 — 대화 미션 하면 올리브영 3,000원",
+    "prize": "올리브영 상품권 3,000원권 30,000명",
+    "winners": "30,000명 추첨",
+    "winnerCount": 30000,
+    "deadline": "2027-01-03",
+    "deadlineText": "01/03",
+    "announceDate": "2027-01-11 이후 발송",
+    "tags": [
+      "로그인",
+      "앱 필요"
+    ],
+    "url": "https://all.adot.ai/web/relay/lounge/event/weekly",
+    "infoUrl": "https://all.adot.ai/web/relay/lounge/event/weekly",
+    "note": "미션 기간 2026.12.28~2027.01.03 · 에이닷올 가입 회원(만 14세 이상) · 에이닷올 앱 > 이벤트 > 주간 미션 > 2주차 대화 미션에서 AI와 대화하고 응모 확인 · 앱에서만 참여 가능(PC·모바일 웹 불가) · 1인 1회 · 1주차 메가커피(4만명)·3주차 네이버페이(3만명)는 주차별 별도 미션 · 기존 에이닷올 회원가입 이벤트와 별개.",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "kt-eeumcube-genietv-2027",
+    "organizer": "KT",
+    "title": "이음큐브 론칭 기념 <말하는 대로> 지니 TV 경품 이벤트 — 스타벅스 아메리카노 950명",
+    "prize": "스타벅스 아메리카노 쿠폰 950명 · 이마트 5만원 상품권 20명 · 투썸플레이스 케이크 교환권 20명 · 정관장 홍삼세트(10만원 상당) 10명",
+    "winners": "1,000명 추첨",
+    "winnerCount": 1000,
+    "deadline": "2027-01-31",
+    "deadlineText": "01/31",
+    "announceDate": "2027-02-17",
+    "tags": [
+      "로그인",
+      "앱 필요"
+    ],
+    "url": "https://ax.kt.com/eeumcube",
+    "infoUrl": "https://ax.kt.com/eeumcube",
+    "note": "이벤트 기간 2026.12.15~2027.01.31 · 지니 TV 고객 중 '모두의 AI' 지원 셋톱박스(지니 TV 셋톱박스 3/4/A/A2 등 순차 송출) 이용자만 · 지니 TV에서 '지니야~'로 질문한 뒤 첫 화면 이음큐브 메뉴 또는 팝업 이벤트 배너에서 휴대폰 번호 입력해 응모 · 당첨 안내 2027.02.17.",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "nh-bank-remittance-winter",
+    "organizer": "NH농협은행",
+    "title": "NH 해외송금 윈터페스타 — 국민관광상품권 100만원·NH멤버스 포인트",
+    "prize": "국민관광상품권 100만원 1명 · NH멤버스 포인트 30만P 3명 · 5만P 10명 · 5천P 500명",
+    "winners": "514명 추첨",
+    "winnerCount": 514,
+    "deadline": "2027-02-28",
+    "deadlineText": "02/28",
+    "announceDate": "2027년 3월 문자 안내",
+    "tags": [
+      "로그인",
+      "앱 필요",
+      "구매 인증"
+    ],
+    "url": "https://www.facebook.com/nhnonghyupbank/posts/pfbid02AEFgvJxkMsknofBYQYaA2NGmBHMcKgyJ3dAdTYsqpUgYNhUM3c28MgSTHr6Bushrl",
+    "infoUrl": "https://www.yna.co.kr/view/AKR20261207045000002",
+    "note": "이벤트 기간 2026.12.07~2027.02.28 · NH올원뱅크 또는 개인스마트뱅킹으로 건당 미화 500달러 상당액 이상 해외송금한 개인 고객 · 거래 후 해당 앱 이벤트 페이지에서 응모(1인 1회, 거래 횟수 많을수록 당첨 확률↑) · 당첨자는 2027년 3월 중 개별 문자 안내.",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "emart-3333-2nd",
+    "organizer": "이마트",
+    "title": "이마트 창립 33주년 삼삼초월 고객감사제 2탄 — 행운의 3,333명 경품행사",
+    "prize": "이마트콘 5만원 100명 · 2만원 200명 · 1만원 300명 · 3천원 2,733명",
+    "winners": "3,333명 추첨",
+    "winnerCount": 3333,
+    "deadline": "2026-12-30",
+    "deadlineText": "12/30",
+    "announceDate": "2027-01-08",
+    "tags": [
+      "로그인",
+      "앱 필요",
+      "구매 인증"
+    ],
+    "url": "https://eapp.emart.com/news/notice_view.do?seq=72695",
+    "infoUrl": "https://store.emart.com/news/leaflet.do",
+    "note": "행사기간 2026.12.24~12.30 · 행사기간 내 이마트에서 3만원 이상 결제 후 이마트앱 이벤트 페이지에서 응모 · 경품은 이마트콘(1등 5만원 100명·2등 2만원 200명·3등 1만원 300명·4등 3천원 2,733명), 발표 2027.01.08 · 룰렛 할인쿠폰(매일 선착순 2만명)·e머니 룰렛(매일 선착순 10만명)은 별도.",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "dobong-carbon-mileage-2027",
+    "organizer": "서울특별시 도봉구 (탄소공감마일리지)",
+    "title": "탄소공(Zero)감(減) 비법 공모 연계 — 신규 인증회원 모바일 상품권 추첨",
+    "prize": "5,000원 상당 모바일 상품권 (차수별 500명씩 총 1,000명)",
+    "winners": "1,000명 추첨",
+    "winnerCount": 1000,
+    "deadline": "2027-01-18",
+    "deadlineText": "01/18",
+    "announceDate": "2027-01 다섯째 주 (2차)",
+    "tags": [
+      "로그인",
+      "앱 필요"
+    ],
+    "url": "https://zero-c-mileage.dobong.go.kr/m/page/information.asp",
+    "infoUrl": "https://zero-c-mileage.dobong.go.kr/m/page/information.asp",
+    "note": "이벤트 기간 2026.11.30~2027.01.18 · 도봉구민 및 도봉구 생활권자(학교·직장·소상공인) · 탄소공감마일리지 신규 가입 후 인증받은 회원(기존 회원 인증 전환 포함) · 1차(11.30~12.20)·2차(12.21~1.18) 차수별 500명씩 총 1,000명 추첨, 1·2차 중복 당첨 불가 · 2차 발표 2027년 1월 다섯째 주 예정.",
+    "updatedAt": "2026-12-29"
   }
 ]
