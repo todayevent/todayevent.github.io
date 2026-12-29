@@ -186,9 +186,6 @@ img { max-width: 100%; }
 @media (max-width: 380px) {
   .top-nav a { padding: 0 7px; gap: 2px; font-size: 12px; }
   .top-nav a .nav-ico { font-size: 12px; }
-  .hero { padding: 9px 11px; }
-  .hero h1 { font-size: 16.5px; }
-  .hero p { font-size: 12px; }
 }
 @media (max-width: 340px) {
   .top-nav { display: flex; width: 100%; gap: 2px; padding: 3px; }
@@ -217,6 +214,11 @@ img { max-width: 100%; }
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--muted);
+}
+@media (max-width: 380px) {
+  .hero { padding: 9px 11px; }
+  .hero h1 { font-size: 16.5px; }
+  .hero p { font-size: 12px; }
 }
 
 /* Tool tabs — 9 pills: clean 3×3 grid on mobile, wrapping pill row on desktop */
