@@ -36,9 +36,14 @@
 <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="줍줍노트">
 <link rel="stylesheet" href="/assets/share-bar.css">
 <link rel="stylesheet" href="../assets/extra.css">
 <link rel="stylesheet" href="/assets/site-nav.css">
+  <link rel="stylesheet" href="/assets/a2hs.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -77,6 +82,7 @@
           <span class="brand-sub">2027 생활 캘린더</span>
         </span>
       </a>
+      <button type="button" class="pin-btn" id="pinHomeBtn" aria-haspopup="dialog" aria-controls="pinModal">📌 홈 화면 추가</button>
       <nav class="top-nav" aria-label="주요 메뉴">
         <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>
         <a href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>
@@ -742,5 +748,6 @@
   }
 })();
 </script>
+<script src="/assets/a2hs.js" defer></script>
 </body>
 </html>
