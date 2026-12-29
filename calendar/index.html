@@ -112,24 +112,12 @@
       <p class="toss-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
-    <section class="card" id="urgent" aria-labelledby="urgentHeading">
-      <div class="card-head">
-        <span class="card-ico" aria-hidden="true">⏰</span>
-        <div>
-          <h2 id="urgentHeading">마감 임박 무로그인 이벤트</h2>
-          <p class="card-sub">오늘의 줍줍노트 이벤트 목록에서 마감 빠른 순으로 자동 표시</p>
-        </div>
-      </div>
-      <div class="urgent-list" id="urgentList" aria-live="polite">
-        <p class="hint" id="urgentLoading">마감 임박 이벤트를 불러오는 중이에요…</p>
-      </div>
-      <div class="btn-row">
-        <a class="btn" href="/">🎁 전체 무로그인 이벤트 보기 →</a>
-        <a class="btn" href="/hotdeal/">🔥 오늘의 핫딜 보기</a>
-      </div>
-    </section>
+    <div class="sub-tabs" role="tablist" aria-label="캘린더 구분 선택">
+      <button type="button" class="sub-tab" role="tab" id="tab-monthly" aria-controls="monthly" aria-selected="true" data-subtab="monthly"><span class="tab-ico" aria-hidden="true">📅</span>2027 월별 일정</button>
+      <button type="button" class="sub-tab" role="tab" id="tab-urgent" aria-controls="urgent" aria-selected="false" tabindex="-1" data-subtab="urgent"><span class="tab-ico" aria-hidden="true">⏰</span>마감 임박</button>
+    </div>
 
-    <section class="card" aria-labelledby="calListHeading">
+    <section class="card" id="monthly" role="tabpanel" aria-labelledby="tab-monthly" data-subtab-panel="monthly">
       <div class="card-head">
         <span class="card-ico" aria-hidden="true">📅</span>
         <div>
@@ -560,6 +548,23 @@
       </ul>
     </section>
 
+    <section class="card" id="urgent" role="tabpanel" aria-labelledby="tab-urgent" data-subtab-panel="urgent" hidden>
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true">⏰</span>
+        <div>
+          <h2 id="urgentHeading">마감 임박 무로그인 이벤트</h2>
+          <p class="card-sub">오늘의 줍줍노트 이벤트 목록에서 마감 빠른 순으로 자동 표시</p>
+        </div>
+      </div>
+      <div class="urgent-list" id="urgentList" aria-live="polite">
+        <p class="hint" id="urgentLoading">마감 임박 이벤트를 불러오는 중이에요…</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="/">🎁 전체 무로그인 이벤트 보기 →</a>
+        <a class="btn" href="/hotdeal/">🔥 오늘의 핫딜 보기</a>
+      </div>
+    </section>
+
     <button type="button" class="share-btn" data-share-url="https://todayevent.github.io/calendar/" data-share-title="2027 돈 되는 생활 캘린더 — 오늘의 줍줍노트" data-share-meta="연말정산 1/15 개통 예정 · 자동차세 1월 연납 · 종합소득세 5월 · 재산세 7·9월 · 공휴일까지" data-share-note="무로그인 이벤트·최저가 핫딜·생활 계산기 👉 https://todayevent.github.io/"><span class="share-ico" aria-hidden="true">💬</span> 카톡으로 2027 캘린더 공유하기</button>
 
     <section class="coupang-deals" aria-label="쿠팡 파트너스 골드박스 특가 배너">
@@ -606,6 +611,42 @@
 <script src="/assets/share-bar.js" defer></script>
 <script>
 (function () {
+  // 0) 상단 서브탭 — 한 번에 한 섹션만 표시 (스크롤 0번)
+  var subTabs = Array.prototype.slice.call(document.querySelectorAll('.sub-tab'));
+  var subPanels = Array.prototype.slice.call(document.querySelectorAll('[data-subtab-panel]'));
+
+  function hasPanel(id) {
+    return subPanels.some(function (p) { return p.getAttribute('data-subtab-panel') === id; });
+  }
+  function selectSubTab(id, push) {
+    if (!hasPanel(id)) return;
+    subTabs.forEach(function (btn) {
+      var on = btn.getAttribute('data-subtab') === id;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+    });
+    subPanels.forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-subtab-panel') !== id;
+    });
+    if (push && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    }
+  }
+  if (subTabs.length) {
+    subTabs.forEach(function (btn) {
+      btn.addEventListener('click', function () { selectSubTab(btn.getAttribute('data-subtab'), true); });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var i = subTabs.indexOf(btn);
+        var next = e.key === 'ArrowRight' ? (i + 1) % subTabs.length : (i - 1 + subTabs.length) % subTabs.length;
+        subTabs[next].focus();
+        selectSubTab(subTabs[next].getAttribute('data-subtab'), true);
+      });
+    });
+    var initial = String(location.hash || '').replace('#', '');
+    selectSubTab(hasPanel(initial) ? initial : 'monthly', false);
+  }
+
   // 1) 월별 필터
   var chipWrap = document.getElementById('calChips');
   var chips = chipWrap ? Array.prototype.slice.call(chipWrap.querySelectorAll('.mchip')) : [];

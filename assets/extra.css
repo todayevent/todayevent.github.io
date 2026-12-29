@@ -319,6 +319,52 @@ input[type="range"] { width: 100%; height: 24px; margin: 0; accent-color: var(--
 .chk-tab { min-height: 38px; padding: 0 4px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; }
 .chk-tab.active { background: var(--text); color: var(--surface); font-weight: 800; }
 .chk-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 상단 서브탭 (/compare/ 3탭 · /calendar/ 2탭) — /quiz/ 3탭과 같은 둥근 검은 알약 */
+.sub-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.sub-tab {
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease, transform .08s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.sub-tab .tab-ico { margin-right: 3px; font-size: 12px; line-height: 1; }
+.sub-tab:hover { color: var(--text); background: var(--surface-2); }
+.sub-tab:active { transform: scale(.98); }
+.sub-tab[aria-selected="true"] {
+  background: var(--text);
+  color: var(--surface);
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(16,24,40,.22);
+}
+.sub-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) {
+  .sub-tab[aria-selected="true"] { box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+}
 .chk-progress { margin-top: 4px; }
 .chk-progress-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .chk-progress-head strong { font-size: 12.5px; font-weight: 800; }
@@ -372,12 +418,18 @@ input[type="range"] { width: 100%; height: 24px; margin: 0; accent-color: var(--
   .cal-date { flex-basis: 46px; }
   .cal-day { font-size: 13.5px; }
   .chk-tab { font-size: 11.2px; }
+  .sub-tab { font-size: 11.5px; padding: 0 2px; letter-spacing: -.03em; }
+  .sub-tab .tab-ico { margin-right: 2px; font-size: 11px; }
   .cmp-table th, .cmp-table td { padding: 7px 4px; font-size: 11.3px; }
+}
+@media (max-width: 340px) {
+  .sub-tab { font-size: 11.5px; min-height: 40px; }
+  .sub-tab .tab-ico { display: none; }
 }
 
 @media print {
   body { background: #fff; color: #000; }
-  .site-head, .hero .kicker, .chk-tabs, .btn-row, .coupang-deals, .info-note, .quick-links, .back-home, .footer, .share-toast, .privacy-note { display: none !important; }
+  .site-head, .hero .kicker, .chk-tabs, .sub-tabs, .btn-row, .coupang-deals, .info-note, .quick-links, .back-home, .footer, .share-toast, .privacy-note { display: none !important; }
   .wrap { max-width: none; padding: 0; }
   .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
   .chk-item { break-inside: avoid; }

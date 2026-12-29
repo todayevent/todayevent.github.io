@@ -120,8 +120,14 @@
       <p class="toss-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
+    <div class="sub-tabs" role="tablist" aria-label="비교표 종류 선택">
+      <button type="button" class="sub-tab" role="tab" id="tab-membership" aria-controls="membership" aria-selected="true" data-subtab="membership"><span class="tab-ico" aria-hidden="true">🛒</span>멤버십</button>
+      <button type="button" class="sub-tab" role="tab" id="tab-mvno" aria-controls="mvno" aria-selected="false" tabindex="-1" data-subtab="mvno"><span class="tab-ico" aria-hidden="true">📱</span>알뜰폰</button>
+      <button type="button" class="sub-tab" role="tab" id="tab-coffee" aria-controls="coffee" aria-selected="false" tabindex="-1" data-subtab="coffee"><span class="tab-ico" aria-hidden="true">☕</span>커피</button>
+    </div>
+
     <!-- 1. 쿠팡 와우 vs 네이버 멤버십 -->
-    <section class="card" id="membership" aria-labelledby="memHeading">
+    <section class="card" id="membership" role="tabpanel" aria-labelledby="tab-membership" data-subtab-panel="membership">
       <div class="card-head">
         <span class="card-ico" aria-hidden="true">🛒</span>
         <div>
@@ -196,7 +202,7 @@
     </section>
 
     <!-- 2. 알뜰폰 vs 통신 3사 -->
-    <section class="card" id="mvno" aria-labelledby="mvnoHeading">
+    <section class="card" id="mvno" role="tabpanel" aria-labelledby="tab-mvno" data-subtab-panel="mvno" hidden>
       <div class="card-head">
         <span class="card-ico" aria-hidden="true">📱</span>
         <div>
@@ -232,7 +238,7 @@
     </section>
 
     <!-- 3. 카페 커피 vs 편의점/홈카페 -->
-    <section class="card" id="coffee" aria-labelledby="coffeeHeading">
+    <section class="card" id="coffee" role="tabpanel" aria-labelledby="tab-coffee" data-subtab-panel="coffee" hidden>
       <div class="card-head">
         <span class="card-ico" aria-hidden="true">☕</span>
         <div>
@@ -319,6 +325,42 @@
   function $(id) { return document.getElementById(id); }
   function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
   function signed(n) { return (n > 0 ? '+' : n < 0 ? '-' : '') + won(Math.abs(n)); }
+
+  // 0) 상단 서브탭 — 한 번에 비교 카드 1개만 표시 (스크롤 0번)
+  var subTabs = Array.prototype.slice.call(document.querySelectorAll('.sub-tab'));
+  var subPanels = Array.prototype.slice.call(document.querySelectorAll('[data-subtab-panel]'));
+
+  function hasPanel(id) {
+    return subPanels.some(function (p) { return p.getAttribute('data-subtab-panel') === id; });
+  }
+  function selectSubTab(id, push) {
+    if (!hasPanel(id)) return;
+    subTabs.forEach(function (btn) {
+      var on = btn.getAttribute('data-subtab') === id;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+    });
+    subPanels.forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-subtab-panel') !== id;
+    });
+    if (push && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    }
+  }
+  if (subTabs.length) {
+    subTabs.forEach(function (btn) {
+      btn.addEventListener('click', function () { selectSubTab(btn.getAttribute('data-subtab'), true); });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var i = subTabs.indexOf(btn);
+        var next = e.key === 'ArrowRight' ? (i + 1) % subTabs.length : (i - 1 + subTabs.length) % subTabs.length;
+        subTabs[next].focus();
+        selectSubTab(subTabs[next].getAttribute('data-subtab'), true);
+      });
+    });
+    var initial = String(location.hash || '').replace('#', '');
+    selectSubTab(hasPanel(initial) ? initial : 'membership', false);
+  }
 
   // 1) 쿠팡 와우 / 네이버 멤버십
   var segWow = $('segWow'), segNaver = $('segNaver'), calcWow = $('calcWow'), calcNaver = $('calcNaver');

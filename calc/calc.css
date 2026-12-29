@@ -186,6 +186,9 @@ img { max-width: 100%; }
 @media (max-width: 380px) {
   .top-nav a { padding: 0 7px; gap: 2px; font-size: 12px; }
   .top-nav a .nav-ico { font-size: 12px; }
+  .hero { padding: 9px 11px; }
+  .hero h1 { font-size: 16.5px; }
+  .hero p { font-size: 12px; }
 }
 @media (max-width: 340px) {
   .top-nav { display: flex; width: 100%; gap: 2px; padding: 3px; }
@@ -193,42 +196,27 @@ img { max-width: 100%; }
   .top-nav a .nav-ico { display: none; }
 }
 
-/* Hero */
+/* Hero — /compare/·/calendar/와 동일한 초슬림 1줄 히어로 */
 .hero {
-  padding: 11px 14px 12px;
+  padding: 10px 12px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
   box-shadow: var(--shadow);
-}
-.hero .kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px 2.5px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 10.5px;
-  font-weight: 800;
-  line-height: 1.35;
-  letter-spacing: -.01em;
+  min-width: 0;
 }
 .hero h1 {
-  margin: 5px 0 0;
-  font-size: 21px;
+  margin: 0;
+  font-size: 17.5px;
   font-weight: 800;
   letter-spacing: -.03em;
-  line-height: 1.22;
+  line-height: 1.3;
 }
 .hero p {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   font-size: 12.5px;
-  line-height: 1.55;
+  line-height: 1.45;
   color: var(--muted);
-}
-@media (min-width: 640px) {
-  .hero h1 { font-size: 23px; }
 }
 
 /* Tool tabs — 9 pills: clean 3×3 grid on mobile, wrapping pill row on desktop */
