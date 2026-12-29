@@ -153,7 +153,7 @@
           <div class="feed-empty-icon" aria-hidden="true">🛍️</div>
           <strong>오늘의 핫딜을 준비하고 있어요</strong>
           <p class="feed-empty-main">매일 엄선된 상품 소개와 최저가 링크가 여기에 올라옵니다.</p>
-          <p class="feed-empty-sub">가격·재고·제휴 링크를 직접 확인한 상품만 정직하게 올릴게요. 아래 토스쇼핑 특가 바로가기도 함께 확인해 보세요.</p>
+          <p class="feed-empty-sub">가격·재고·제휴 링크를 직접 확인한 상품만 정직하게 올릴게요.</p>
         </div>
         <div class="feed-empty" id="dealEmptyFilter" hidden>
           <strong>조건에 맞는 핫딜이 없어요</strong>
@@ -164,22 +164,6 @@
           <strong>아직 등록된 특가가 없어요.</strong>
           <p>곧 검증된 최저가로 채울게요!</p>
         </div>
-
-        <section class="toss-deals toss-in-feed" id="tossDeals" aria-label="토스쇼핑 제휴 바로가기">
-          <div class="toss-banners">
-            <a class="toss-banner blue" href="https://toss.shopping/_m/d8mHn8Sn" target="_blank" rel="sponsored noopener noreferrer">
-              <span class="toss-brand">토스</span>
-              <span class="toss-label">선착순 특가</span>
-              <span class="toss-arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="toss-banner amber" href="https://toss.shopping/_m/z9N8QY7f" target="_blank" rel="sponsored noopener noreferrer">
-              <span class="toss-brand">토스</span>
-              <span class="toss-label">최저가 보상</span>
-              <span class="toss-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-          <p class="toss-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-        </section>
       </section>
 
       <nav class="deal-pagination" id="dealPagination" aria-label="핫딜 목록 페이지" hidden></nav>
@@ -220,7 +204,6 @@
   var emptyEl = document.getElementById('dealEmptyFilter');
   var emptyCatEl = document.getElementById('dealEmptyCategory');
   var pagEl = document.getElementById('dealPagination');
-  var tossEl = document.getElementById('tossDeals');
   var feedSheet = listEl.closest ? listEl.closest('.feed-sheet') : listEl.parentNode;
   var PAGE = 20;
   var deals = [];
@@ -379,15 +362,6 @@
     return true;
   }
 
-  function placeToss(visibleCount, emptyTarget) {
-    if (!tossEl) return;
-    if (visibleCount > 0) {
-      var cards = listEl.querySelectorAll('.deal-item');
-      listEl.insertBefore(tossEl, cards[5] || null);
-    } else if (emptyTarget) {
-      feedSheet.insertBefore(tossEl, emptyTarget.nextSibling);
-    }
-  }
 
   function pageItems(current, total) {
     var out = [];
@@ -440,7 +414,6 @@
       if (emptyCatEl) emptyCatEl.hidden = true;
       if (pagEl) pagEl.hidden = true;
       countEl.textContent = '0개 · 매일 갱신';
-      placeToss(0, readyEl);
       return;
     }
     readyEl.hidden = true;
@@ -455,7 +428,6 @@
     listEl.innerHTML = visible.map(dealHtml).join('');
     emptyEl.hidden = filtered.length !== 0 || noCategoryDeals;
     if (emptyCatEl) emptyCatEl.hidden = !noCategoryDeals;
-    placeToss(visible.length, filtered.length ? null : (noCategoryDeals ? emptyCatEl : emptyEl));
     renderPagination(totalPages, filtered.length);
     var isFiltered = state.category !== '전체' || state.query.trim() !== '' || state.maxPrice > 0;
     if (isFiltered) {
