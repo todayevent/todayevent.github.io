@@ -1,0 +1,44 @@
+[
+  {
+    "id": "npay-benefit-all",
+    "title": "네이버페이 혜택 모아보기",
+    "summary": "새 소식·이벤트·쿠폰·카드 혜택 모아보기",
+    "url": "https://mkt-npay.naver.com/npay/event/?onlineCode=ALL"
+  },
+  {
+    "id": "npay-app-fieldpay",
+    "title": "네이버페이 앱 현장결제·페이펫",
+    "summary": "현장결제 적립·해외결제·페이펫 키우기",
+    "url": "https://campaign2.naver.com/npay/naverpayapp/"
+  },
+  {
+    "id": "npay-convenience-mission",
+    "title": "네이버페이 편의점 결제미션",
+    "summary": "편의점 결제 미션 달성 시 최대 5,000원 적립",
+    "url": "https://campaign2.naver.com/npay/conmission/"
+  },
+  {
+    "id": "npay-apple-first",
+    "title": "네이버페이 × App Store 첫결제 1,000원 적립",
+    "summary": "App Store 생애 첫 결제 시 1,000원 즉시 적립 · 2027.12.31까지",
+    "url": "https://campaign2.naver.com/npay/applefirst/"
+  },
+  {
+    "id": "kakaopay-events",
+    "title": "카카오페이 이벤트 모아보기",
+    "summary": "페이머니·카드·브랜드별 결제 혜택 모아보기",
+    "url": "https://gauntlet.kakaopay.com/events"
+  },
+  {
+    "id": "npay-payment-benefit",
+    "title": "네이버페이 결제 혜택 목록",
+    "summary": "결제 전 확인하는 할인·적립 이벤트 모아보기",
+    "url": "https://pay.naver.com/benefit/payment/list"
+  },
+  {
+    "id": "okcashbag-benefit",
+    "title": "OK캐쉬백 쇼핑 적립·브랜드 혜택",
+    "summary": "쇼핑 적립·할인쿠폰·오!퀴즈 포인트 혜택",
+    "url": "https://www.okcashbag.com/"
+  }
+]

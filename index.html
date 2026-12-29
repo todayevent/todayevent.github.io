@@ -794,6 +794,131 @@
     overflow-wrap: anywhere;
   }
 
+  /* ===== 쿠폰·포인트 하단 상시 포인트·혜택 (always-points.json) ===== */
+  .always-points {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    margin-top: 2px;
+  }
+  .always-head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px 3px 0;
+    min-width: 0;
+  }
+  .always-head h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.35;
+  }
+  .always-sub {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .always-sheet {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .always-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 12px 11px 14px;
+    border-bottom: 1px solid var(--divider);
+    min-width: 0;
+  }
+  .always-row:last-child { border-bottom: 0; }
+  .always-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .always-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+  }
+  .always-badge {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    margin-top: 1px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+  .always-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    line-height: 1.35;
+    color: var(--text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .always-title:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .always-sum {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .always-go {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 30px;
+    padding: 0;
+    border-radius: 999px;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform .08s ease, opacity .12s ease;
+  }
+  .always-go:hover { opacity: .88; }
+  .always-go:active { transform: scale(.97); }
+  .always-title:focus-visible, .always-go:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @media (max-width: 350px) {
+    .always-row { gap: 6px; padding: 10px 10px 10px 12px; }
+    .always-go { width: 56px; font-size: 11.5px; }
+  }
+
   /* ===== 앱·로그인 500+ 이벤트 ===== */
   .hw-chips { margin: 0; padding: 4px 2px; }
   .hw-chips .chip { min-width: 44px; min-height: 44px; padding: 0 14px; font-size: 13px; }
@@ -1809,6 +1934,87 @@
   </section>
 
   <nav class="event-pagination coupon-page" id="couponPagination" aria-label="쿠폰·포인트 목록 페이지" hidden></nav>
+
+  <!-- ALWAYS_POINTS_START -->
+  <section class="always-points" aria-labelledby="alwaysPointsTitle">
+    <div class="always-head">
+      <h2 id="alwaysPointsTitle">🔄 상시 포인트·혜택</h2>
+      <p class="always-sub">매일·상시로 챙길 수 있는 공식 혜택 페이지</p>
+    </div>
+    <div class="always-sheet">
+      <article class="always-row" data-id="npay-benefit-all">
+        <div class="always-main">
+          <div class="always-top">
+            <span class="always-badge">상시</span>
+            <a class="always-title" href="https://mkt-npay.naver.com/npay/event/?onlineCode=ALL" target="_blank" rel="noopener noreferrer">네이버페이 혜택 모아보기</a>
+          </div>
+          <p class="always-sum">새 소식·이벤트·쿠폰·카드 혜택 모아보기</p>
+        </div>
+        <a class="always-go" href="https://mkt-npay.naver.com/npay/event/?onlineCode=ALL" target="_blank" rel="noopener noreferrer" aria-label="네이버페이 혜택 모아보기 공식 페이지 바로가기">바로가기</a>
+      </article>
+      <article class="always-row" data-id="npay-app-fieldpay">
+        <div class="always-main">
+          <div class="always-top">
+            <span class="always-badge">상시</span>
+            <a class="always-title" href="https://campaign2.naver.com/npay/naverpayapp/" target="_blank" rel="noopener noreferrer">네이버페이 앱 현장결제·페이펫</a>
+          </div>
+          <p class="always-sum">현장결제 적립·해외결제·페이펫 키우기</p>
+        </div>
+        <a class="always-go" href="https://campaign2.naver.com/npay/naverpayapp/" target="_blank" rel="noopener noreferrer" aria-label="네이버페이 앱 현장결제·페이펫 공식 페이지 바로가기">바로가기</a>
+      </article>
+      <article class="always-row" data-id="npay-convenience-mission">
+        <div class="always-main">
+          <div class="always-top">
+            <span class="always-badge">상시</span>
+            <a class="always-title" href="https://campaign2.naver.com/npay/conmission/" target="_blank" rel="noopener noreferrer">네이버페이 편의점 결제미션</a>
+          </div>
+          <p class="always-sum">편의점 결제 미션 달성 시 최대 5,000원 적립</p>
+        </div>
+        <a class="always-go" href="https://campaign2.naver.com/npay/conmission/" target="_blank" rel="noopener noreferrer" aria-label="네이버페이 편의점 결제미션 공식 페이지 바로가기">바로가기</a>
+      </article>
+      <article class="always-row" data-id="npay-apple-first">
+        <div class="always-main">
+          <div class="always-top">
+            <span class="always-badge">상시</span>
+            <a class="always-title" href="https://campaign2.naver.com/npay/applefirst/" target="_blank" rel="noopener noreferrer">네이버페이 × App Store 첫결제 1,000원 적립</a>
+          </div>
+          <p class="always-sum">App Store 생애 첫 결제 시 1,000원 즉시 적립 · 2027.12.31까지</p>
+        </div>
+        <a class="always-go" href="https://campaign2.naver.com/npay/applefirst/" target="_blank" rel="noopener noreferrer" aria-label="네이버페이 × App Store 첫결제 1,000원 적립 공식 페이지 바로가기">바로가기</a>
+      </article>
+      <article class="always-row" data-id="kakaopay-events">
+        <div class="always-main">
+          <div class="always-top">
+            <span class="always-badge">상시</span>
+            <a class="always-title" href="https://gauntlet.kakaopay.com/events" target="_blank" rel="noopener noreferrer">카카오페이 이벤트 모아보기</a>
+          </div>
+          <p class="always-sum">페이머니·카드·브랜드별 결제 혜택 모아보기</p>
+        </div>
+        <a class="always-go" href="https://gauntlet.kakaopay.com/events" target="_blank" rel="noopener noreferrer" aria-label="카카오페이 이벤트 모아보기 공식 페이지 바로가기">바로가기</a>
+      </article>
+      <article class="always-row" data-id="npay-payment-benefit">
+        <div class="always-main">
+          <div class="always-top">
+            <span class="always-badge">상시</span>
+            <a class="always-title" href="https://pay.naver.com/benefit/payment/list" target="_blank" rel="noopener noreferrer">네이버페이 결제 혜택 목록</a>
+          </div>
+          <p class="always-sum">결제 전 확인하는 할인·적립 이벤트 모아보기</p>
+        </div>
+        <a class="always-go" href="https://pay.naver.com/benefit/payment/list" target="_blank" rel="noopener noreferrer" aria-label="네이버페이 결제 혜택 목록 공식 페이지 바로가기">바로가기</a>
+      </article>
+      <article class="always-row" data-id="okcashbag-benefit">
+        <div class="always-main">
+          <div class="always-top">
+            <span class="always-badge">상시</span>
+            <a class="always-title" href="https://www.okcashbag.com/" target="_blank" rel="noopener noreferrer">OK캐쉬백 쇼핑 적립·브랜드 혜택</a>
+          </div>
+          <p class="always-sum">쇼핑 적립·할인쿠폰·오!퀴즈 포인트 혜택</p>
+        </div>
+        <a class="always-go" href="https://www.okcashbag.com/" target="_blank" rel="noopener noreferrer" aria-label="OK캐쉬백 쇼핑 적립·브랜드 혜택 공식 페이지 바로가기">바로가기</a>
+      </article>
+    </div>
+  </section>
+  <!-- ALWAYS_POINTS_END -->
   </div>
 
   <nav class="quick-links" aria-label="오늘의 줍줍노트 바로가기">

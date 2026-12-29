@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent
 EVENTS_PATH = ROOT / "events.json"
 HIGH_WINNER_PATH = ROOT / "high-winner.json"
 COUPONS_PATH = ROOT / "coupons.json"
+ALWAYS_POINTS_PATH = ROOT / "always-points.json"
 INDEX_PATH = ROOT / "index.html"
 RSS_PATH = ROOT / "rss.xml"
 KST = timezone(timedelta(hours=9))
@@ -639,6 +640,46 @@ def row_html(ev, today):
     )
 
 
+def always_point_html(item):
+    """상시 포인트·혜택 바로가기 1줄 카드: 상시 배지 + 제목 + 1줄 요약 + [바로가기] 버튼."""
+    url = esc(item.get("url"))
+    title = esc(item.get("title"))
+    summary = esc(item.get("summary"))
+    return (
+        f'      <article class="always-row" data-id="{esc(item.get("id"))}">\n'
+        f'        <div class="always-main">\n'
+        f'          <div class="always-top">\n'
+        f'            <span class="always-badge">상시</span>\n'
+        f'            <a class="always-title" href="{url}" target="_blank" rel="noopener noreferrer">{title}</a>\n'
+        f'          </div>\n'
+        f'          <p class="always-sum">{summary}</p>\n'
+        f'        </div>\n'
+        f'        <a class="always-go" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{title} 공식 페이지 바로가기">바로가기</a>\n'
+        f'      </article>'
+    )
+
+
+def always_points_section(items):
+    """쿠폰·포인트 탭 맨 아래에 붙는 상시 포인트·혜택 섹션 HTML."""
+    for item in items:
+        if not str(item.get("id") or "") or not str(item.get("title") or "") or not str(item.get("summary") or ""):
+            raise SystemExit(f"always-points.json item is missing id/title/summary: {item}")
+        if not str(item.get("url") or "").startswith("https://"):
+            raise SystemExit(f"always-points.json item must use an https URL: {item.get('id')}")
+    rows = "\n".join(always_point_html(item) for item in items)
+    return (
+        '  <section class="always-points" aria-labelledby="alwaysPointsTitle">\n'
+        '    <div class="always-head">\n'
+        '      <h2 id="alwaysPointsTitle">🔄 상시 포인트·혜택</h2>\n'
+        '      <p class="always-sub">매일·상시로 챙길 수 있는 공식 혜택 페이지</p>\n'
+        '    </div>\n'
+        '    <div class="always-sheet">\n'
+        f'{rows}\n'
+        '    </div>\n'
+        '  </section>'
+    )
+
+
 def main():
     events = json.loads(EVENTS_PATH.read_text(encoding="utf-8"))
     if not isinstance(events, list):
@@ -714,6 +755,20 @@ def main():
     if coupon_count != 1:
         raise SystemExit("COUPON_EVENTS_START / COUPON_EVENTS_END markers not found in index.html")
 
+    always_points = json.loads(ALWAYS_POINTS_PATH.read_text(encoding="utf-8"))
+    if not isinstance(always_points, list) or not always_points:
+        raise SystemExit("always-points.json must be a non-empty JSON array")
+    always_section = always_points_section(always_points)
+    new_html, always_count = re.subn(
+        r"(<!-- ALWAYS_POINTS_START -->).*?(<!-- ALWAYS_POINTS_END -->)",
+        lambda m: m.group(1) + "\n" + always_section + "\n  " + m.group(2),
+        new_html,
+        count=1,
+        flags=re.S,
+    )
+    if always_count != 1:
+        raise SystemExit("ALWAYS_POINTS_START / ALWAYS_POINTS_END markers not found in index.html")
+
     ongoing = sum(1 for ev in ordered if (days_left(ev.get("deadline"), today) is None or days_left(ev.get("deadline"), today) >= 0))
     urgent = sum(1 for ev in ordered if (days_left(ev.get("deadline"), today) is not None and 0 <= days_left(ev.get("deadline"), today) <= 3))
     latest = max((ev.get("updatedAt") for ev in ordered if ev.get("updatedAt")), default=today.isoformat())
@@ -735,7 +790,7 @@ def main():
     rss_items = build_rss(events, high, coupons, today)
     print(
         f"Built index.html: {len(events)} events, high-winner={len(high)}, coupons={len(coupons)}, "
-        f"ongoing={ongoing}, urgent={urgent}, updated={latest} (KST {today})"
+        f"always-points={len(always_points)}, ongoing={ongoing}, urgent={urgent}, updated={latest} (KST {today})"
     )
     print(f"Built rss.xml: {rss_items} items (RSS 2.0, KST +0900)")
 

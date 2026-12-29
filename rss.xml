@@ -6,7 +6,14 @@
     <description>로그인 없이 참여하는 무로그인 퀴즈·단순응모 이벤트를 마감 빠른 순으로 정리하고, 오늘의 핫딜·특가와 꿀팁 가이드, 생활 계산기, 손익 비교표, 2027 생활 캘린더, 무료 체크리스트를 함께 제공합니다.</description>
     <language>ko</language>
     <atom:link href="https://todayevent.github.io/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 29 Dec 2026 14:26:57 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 19:17:20 +0900</lastBuildDate>
+    <item>
+      <title>2027년 최저임금 월급 2,236,300원 — 시급 10,700원·주휴수당·알바 급여 계산 방법</title>
+      <link>https://todayevent.github.io/guide/minimum-wage-2027.html</link>
+      <guid isPermaLink="true">https://todayevent.github.io/guide/minimum-wage-2027.html</guid>
+      <description>2027년 최저임금은 시간급 10,700원, 월급(월 환산액) 2,236,300원입니다. 고용노동부 고시 제2026-60호 기준으로 2026년(10,320원) 대비 인상률 3.68%, 주휴수당 계산법과 알바 시급별 월급, 최저임금에 산입되는 임금과 위반 시 벌칙까지 정리했습니다.</description>
+      <pubDate>Tue, 29 Dec 2026 19:17:20 +0900</pubDate>
+    </item>
     <item>
       <title>자동차 검사 유효기간 조회 방법 — 만료일 전 90일~후 31일·과태료 4만~60만 원·검사 주기</title>
       <link>https://todayevent.github.io/guide/car-inspection-period-check.html</link>
@@ -61,13 +68,6 @@
       <link>https://todayevent.github.io/checklist/</link>
       <guid isPermaLink="true">https://todayevent.github.io/checklist/</guid>
       <description>연말정산 서류, 이사 전후, 해외여행 짐 체크리스트 3종을 로그인·회원가입 없이 브라우저에만 저장해 확인하는 무료 체크리스트. 진행률·인쇄·공유 지원.</description>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>2027년 최저임금 월급 2,236,300원 — 시급 10,700원·주휴수당·알바 급여 계산 방법</title>
-      <link>https://todayevent.github.io/guide/minimum-wage-2027.html</link>
-      <guid isPermaLink="true">https://todayevent.github.io/guide/minimum-wage-2027.html</guid>
-      <description>2027년 최저임금은 시간급 10,700원, 월급(월 환산액) 2,236,300원입니다. 고용노동부 고시 제2026-60호 기준으로 2026년(10,320원) 대비 인상률 3.68%, 주휴수당 계산법과 알바 시급별 월급, 최저임금에 산입되는 임금과 위반 시 벌칙까지 정리했습니다.</description>
       <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
