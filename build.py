@@ -25,6 +25,8 @@ COUPONS_PATH = ROOT / "coupons.json"
 ALWAYS_POINTS_PATH = ROOT / "always-points.json"
 CVS_PATH = ROOT / "cvs.json"
 CVS_INDEX_PATH = ROOT / "cvs" / "index.html"
+SALES_PATH = ROOT / "sales.json"
+SALE_INDEX_PATH = ROOT / "sale" / "index.html"
 SITEMAP_PATH = ROOT / "sitemap.xml"
 INDEX_PATH = ROOT / "index.html"
 RSS_PATH = ROOT / "rss.xml"
@@ -105,8 +107,8 @@ COUPANG_BANNER_HTML = (
 BANNER_AFTER_ROW = 5
 PAGE_SIZE = 20
 
-# 상단 8탭 내비게이션(이벤트 · 핫딜 · 꿀팁 · 계산기 · 테스트 · 편의점 · 캘린더 · 체크).
-# 2026-12-29 비교표 자리 → 🏪 편의점(/cvs/)으로 교체. 비교표(/compare/)는 footer-links·더 둘러보기와 sitemap에 남긴다.
+# 상단 8탭 내비게이션 최종 순서(1줄: 이벤트·핫딜·편의점·세일 / 2줄: 계산기·캘린더·테스트·꿀팁).
+# 2026-12-29 🏷️ 세일(/sale/) 신설과 함께 비교표·체크는 상단 8탭에서 내리고 footer-links·더 둘러보기와 sitemap에 남긴다.
 # build.py는 이벤트 목록·요약 숫자만 다시 쓰므로 내비게이션은 그대로 남아야 한다.
 # 4칸 × 2줄 그리드(390·320px 꽉 찬 배치)이므로 링크 중 하나라도 사라지면 빌드를 멈추고 알린다.
 CALC_ICON_SVG = (
@@ -124,12 +126,12 @@ CALC_ICON_SVG = (
 NAV_LINKS = (
     'href="/" aria-current="page"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>',
     'href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>',
-    'href="/guide/"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>',
-    f'href="/calc/"><span class="nav-ico" aria-hidden="true">{CALC_ICON_SVG}</span>계산기</a>',
-    'href="/quiz/"><span class="nav-ico" aria-hidden="true">🧪</span>테스트</a>',
     'href="/cvs/"><span class="nav-ico" aria-hidden="true">🏪</span>편의점</a>',
+    'href="/sale/"><span class="nav-ico" aria-hidden="true">🏷️</span>세일</a>',
+    f'href="/calc/"><span class="nav-ico" aria-hidden="true">{CALC_ICON_SVG}</span>계산기</a>',
     'href="/calendar/"><span class="nav-ico" aria-hidden="true">🗓️</span>캘린더</a>',
-    'href="/checklist/"><span class="nav-ico" aria-hidden="true">✅</span>체크</a>',
+    'href="/quiz/"><span class="nav-ico" aria-hidden="true">🧪</span>테스트</a>',
+    'href="/guide/"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>',
 )
 
 
@@ -447,6 +449,8 @@ def build_rss(events, high, coupons, today):
     )
 
     extra_sections = (
+        ("sale", "브랜드 세일 총정리 — 올리브영·버거킹·스타벅스·이마트 등 진행 중·예정 세일",
+         "올리브영·버거킹·KFC·배스킨라빈스·무신사·29CM·W컨셉·이마트·롯데마트·다이소 등 공식 페이지에서 확인한 최신 브랜드 세일을 기간·혜택과 함께 정리했습니다. 카테고리별로 골라 보고 공식 페이지로 바로 이동하세요.", 6),
         ("cvs", "2026년 12월 편의점 1+1·2+1 총정리 — CU·세븐일레븐·이마트24",
          "CU·세븐일레븐·이마트24 12월 인기 1+1·2+1 행사 상품을 정가와 개당 가격으로 정리했습니다. 음료·간식·간편식·생필품을 브랜드별로 비교하고 GS25는 우리동네GS 앱 안내를 확인하세요.", 6),
         ("compare", "10초 손익 비교표 — 쿠팡 와우 vs 네이버 멤버십 · 알뜰폰 vs 통신 3사 · 카페 커피 vs 홈카페",
@@ -807,25 +811,132 @@ def build_cvs_page(data):
     return counts
 
 
+SALE_CATEGORIES = ("뷰티", "외식·카페", "패션·쇼핑", "마트·생활")
+SALE_STATUSES = ("진행중", "예정", "상시")
+SALE_STATUS_CLASS = {"진행중": "is-ongoing", "예정": "is-upcoming", "상시": "is-always"}
+SALE_START = "<!-- SALE_ITEMS_START -->"
+SALE_END = "<!-- SALE_ITEMS_END -->"
+
+
+def load_sales():
+    """sales.json(공식 확인 브랜드 세일 목록)을 검증하고 그대로 돌려준다.
+    새 행사는 sales.json만 고친 뒤 build.py를 돌리면 /sale/ 정적 스냅샷·sitemap·rss가 갱신된다."""
+    if not SALES_PATH.exists():
+        raise SystemExit("sales.json is missing")
+    data = json.loads(SALES_PATH.read_text(encoding="utf-8"))
+    if not isinstance(data, list) or not data:
+        raise SystemExit("sales.json must be a non-empty JSON array")
+    seen = set()
+    for it in data:
+        if not isinstance(it, dict):
+            raise SystemExit("sales.json item must be an object")
+        iid = str(it.get("id") or "").strip()
+        if not iid or iid in seen:
+            raise SystemExit(f"sales.json item id is missing or duplicated: {iid!r}")
+        seen.add(iid)
+        for key in ("brand", "title", "periodLabel", "summary", "updatedAt"):
+            if not str(it.get(key) or "").strip():
+                raise SystemExit(f"sales.json item is missing {key}: {iid}")
+        if it.get("category") not in SALE_CATEGORIES:
+            raise SystemExit(f"sales.json item has unknown category: {iid} -> {it.get('category')!r}")
+        if it.get("status") not in SALE_STATUSES:
+            raise SystemExit(f"sales.json item has unknown status: {iid} -> {it.get('status')!r}")
+        dl = it.get("deadline")
+        if dl is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(dl)):
+            raise SystemExit(f"sales.json item deadline must be YYYY-MM-DD or null: {iid} -> {dl!r}")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(it["updatedAt"])):
+            raise SystemExit(f"sales.json item updatedAt must be YYYY-MM-DD: {iid} -> {it['updatedAt']!r}")
+        url = str(it.get("url") or "")
+        if not url.startswith("https://"):
+            raise SystemExit(f"sales.json item must use an https URL: {iid}")
+        if any(bad in url for bad in ("link.coupang.com", "toss.shopping", "utm_source=", "utm_medium=")):
+            raise SystemExit(f"sales.json item must link to an official page, not an affiliate/tracking link: {iid}")
+    return data
+
+
+def sale_item_html(it):
+    badge_cls = SALE_STATUS_CLASS[it["status"]]
+    brand = esc(it["brand"])
+    title = esc(it["title"])
+    period = esc(it["periodLabel"])
+    summary = esc(it["summary"])
+    url = esc(it["url"])
+    category = esc(it["category"])
+    status = esc(it["status"])
+    hay = esc(" ".join(str(it[k]) for k in ("brand", "title", "category", "summary", "periodLabel")))
+    return (
+        f'      <article class="sale-item" data-category="{category}" data-status="{status}" data-brand="{brand}" data-hay="{hay}">\n'
+        f'        <div class="sale-item-top">\n'
+        f'          <span class="sale-badge {badge_cls}">{status}</span>\n'
+        f'          <span class="sale-cat">{category}</span>\n'
+        f'          <a class="sale-go" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{brand} {title} 공식 페이지 바로가기">바로가기</a>\n'
+        f'        </div>\n'
+        f'        <h3 class="sale-name"><span class="sale-brand">{brand}</span><span class="sale-sep" aria-hidden="true"> · </span>{title}</h3>\n'
+        f'        <p class="sale-period"><span class="sale-period-k">기간</span> {period}</p>\n'
+        f'        <p class="sale-sum">{summary}</p>\n'
+        f'      </article>'
+    )
+
+
+def build_sale_page(sales):
+    """sale/index.html 정적 스냅샷(검색 크롤러용)을 sales.json에서 다시 쓴다. 브라우저 스크립트는 DOM 카드를 필터링만 한다."""
+    if not SALE_INDEX_PATH.exists():
+        raise SystemExit("sale/index.html is missing")
+    html = SALE_INDEX_PATH.read_text(encoding="utf-8")
+    rows = "\n".join(sale_item_html(it) for it in sales)
+    html, n = re.subn(
+        re.escape(SALE_START) + r".*?" + re.escape(SALE_END),
+        lambda m: SALE_START + "\n" + rows + "\n      " + SALE_END,
+        html,
+        count=1,
+        flags=re.S,
+    )
+    if n != 1:
+        raise SystemExit("SALE_ITEMS_START / SALE_ITEMS_END markers not found in sale/index.html")
+    stamp = max(str(it["updatedAt"]) for it in sales).replace("-", ".")
+    for pattern, value in (
+        (r'(<span id="saleUpdated">)[^<]*(</span>)', stamp),
+        (r'(<span id="saleTotalCount">)\d+(</span>)', str(len(sales))),
+        (r'(<span id="saleCount" aria-live="polite">)\d+(개</span>)', str(len(sales))),
+    ):
+        html, c = re.subn(pattern, lambda m, v=value: f"{m.group(1)}{v}{m.group(2)}", html, count=1)
+        if c != 1:
+            raise SystemExit(f"sale/index.html snapshot marker not found: {pattern}")
+    html = ensure_ga4(html)
+    if '/sale/" aria-current="page"' not in html or '>🏷️</span>세일</a>' not in html:
+        raise SystemExit("sale/index.html is missing the 8-tab nav current link")
+    SALE_INDEX_PATH.write_text(html, encoding="utf-8")
+    return len(sales)
+
+
 def ensure_sitemap():
-    """sitemap.xml에 /cvs/를 추가하되 /compare/ 항목은 절대 지우지 않는다(멱등)."""
+    """sitemap.xml에 /cvs/·/sale/를 추가하되 /compare/·/checklist/ 항목은 절대 지우지 않는다(멱등)."""
     if not SITEMAP_PATH.exists():
         raise SystemExit("sitemap.xml is missing")
     text = SITEMAP_PATH.read_text(encoding="utf-8")
-    if "<loc>https://todayevent.github.io/compare/</loc>" not in text:
-        raise SystemExit("sitemap.xml is missing /compare/")
-    if "<loc>https://todayevent.github.io/cvs/</loc>" not in text:
-        entry = (
-            "  <url>\n"
-            "    <loc>https://todayevent.github.io/cvs/</loc>\n"
-            f"    <lastmod>{(datetime.now(KST)).date().isoformat()}</lastmod>\n"
-            "    <changefreq>weekly</changefreq>\n"
-            "    <priority>0.9</priority>\n"
-            "  </url>\n"
-        )
-        if "</urlset>" not in text:
-            raise SystemExit("sitemap.xml has no closing urlset tag")
-        text = text.replace("</urlset>", entry + "</urlset>", 1)
+    for required in ("compare", "checklist", "cvs", "sale"):
+        if f"<loc>https://todayevent.github.io/{required}/</loc>" not in text and required == "compare":
+            raise SystemExit("sitemap.xml is missing /compare/")
+        if f"<loc>https://todayevent.github.io/{required}/</loc>" not in text and required == "checklist":
+            raise SystemExit("sitemap.xml is missing /checklist/")
+    changed = False
+    today_stamp = (datetime.now(KST)).date().isoformat()
+    for slug in ("cvs", "sale"):
+        loc = f"<loc>https://todayevent.github.io/{slug}/</loc>"
+        if loc not in text:
+            entry = (
+                "  <url>\n"
+                f"    {loc}\n"
+                f"    <lastmod>{today_stamp}</lastmod>\n"
+                "    <changefreq>weekly</changefreq>\n"
+                "    <priority>0.9</priority>\n"
+                "  </url>\n"
+            )
+            if "</urlset>" not in text:
+                raise SystemExit("sitemap.xml has no closing urlset tag")
+            text = text.replace("</urlset>", entry + "</urlset>", 1)
+            changed = True
+    if changed:
         SITEMAP_PATH.write_text(text, encoding="utf-8")
     return True
 
@@ -932,6 +1043,8 @@ def main():
 
     cvs_data = load_cvs()
     cvs_counts = build_cvs_page(cvs_data)
+    sales_data = load_sales()
+    sale_count = build_sale_page(sales_data)
     ensure_sitemap()
 
     new_html = ensure_ga4(new_html)
@@ -951,6 +1064,7 @@ def main():
         f"Built cvs/index.html: {len(cvs_data['items'])} items (CU {cvs_counts['cu']} · 세븐 {cvs_counts['seven']} "
         f"· 이마트24 {cvs_counts['emart24']}), month={cvs_data['month']}, updatedAt={cvs_data['updatedAt']}"
     )
+    print(f"Built sale/index.html: {sale_count} brand sales")
 
 
 if __name__ == "__main__":
