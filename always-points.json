@@ -40,5 +40,35 @@
     "title": "OK캐쉬백 쇼핑 적립·브랜드 혜택",
     "summary": "쇼핑 적립·할인쿠폰·오!퀴즈 포인트 혜택",
     "url": "https://www.okcashbag.com/"
+  },
+  {
+    "id": "monimo-app",
+    "title": "모니모 (삼성금융 통합앱)",
+    "summary": "모이는 금융, 커지는 혜택 — 삼성금융 통합앱",
+    "url": "https://www.monimo.com/"
+  },
+  {
+    "id": "lpoint-membership",
+    "title": "L.POINT 엘포인트",
+    "summary": "롯데멤버스 포인트 — 이달 혜택·쿠폰상점·롯데체크인",
+    "url": "https://www.lpoint.com/"
+  },
+  {
+    "id": "shinhan-solpay",
+    "title": "신한 SOL페이 (신한카드)",
+    "summary": "포인트 적립·간편결제·이벤트·맞춤 추천을 앱에서 한번에",
+    "url": "https://www.shinhancard.com/pconts/html/main.html"
+  },
+  {
+    "id": "hpoint-membership",
+    "title": "H.Point 현대백화점그룹 통합멤버십",
+    "summary": "쇼핑·여행·문화 혜택과 포인트 적립·사용",
+    "url": "https://www.h-point.co.kr/cu/main/index.nhd"
+  },
+  {
+    "id": "kbpay-intro",
+    "title": "KB Pay (KB국민카드)",
+    "summary": "앱에서 카드·포인트 결제 — 매일 새로운 혜택과 이벤트",
+    "url": "https://card.kbcard.com/SVC/DVIEW/HSCMCXPRISVC0127"
   }
 ]
