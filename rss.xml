@@ -3,7 +3,7 @@
   <channel>
     <title>오늘의 줍줍노트</title>
     <link>https://todayevent.github.io/</link>
-    <description>로그인 없이 참여하는 무로그인 퀴즈·단순응모 이벤트를 마감 빠른 순으로 정리하고, 오늘의 핫딜·특가와 꿀팁 가이드, 생활 계산기, 손익 비교표, 2027 생활 캘린더, 무료 체크리스트를 함께 제공합니다.</description>
+    <description>로그인 없이 참여하는 무로그인 퀴즈·단순응모 이벤트를 마감 빠른 순으로 정리하고, 오늘의 핫딜·특가와 꿀팁 가이드, 생활 계산기, 편의점 1+1·2+1 행사, 손익 비교표, 2027 생활 캘린더, 무료 체크리스트를 함께 제공합니다.</description>
     <language>ko</language>
     <atom:link href="https://todayevent.github.io/rss.xml" rel="self" type="application/rss+xml" />
     <lastBuildDate>Tue, 29 Dec 2026 19:17:20 +0900</lastBuildDate>
@@ -68,6 +68,13 @@
       <link>https://todayevent.github.io/checklist/</link>
       <guid isPermaLink="true">https://todayevent.github.io/checklist/</guid>
       <description>연말정산 서류, 이사 전후, 해외여행 짐 체크리스트 3종을 로그인·회원가입 없이 브라우저에만 저장해 확인하는 무료 체크리스트. 진행률·인쇄·공유 지원.</description>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>2026년 12월 편의점 1+1·2+1 총정리 — CU·세븐일레븐·이마트24</title>
+      <link>https://todayevent.github.io/cvs/</link>
+      <guid isPermaLink="true">https://todayevent.github.io/cvs/</guid>
+      <description>CU·세븐일레븐·이마트24 12월 인기 1+1·2+1 행사 상품을 정가와 개당 가격으로 정리했습니다. 음료·간식·간편식·생필품을 브랜드별로 비교하고 GS25는 우리동네GS 앱 안내를 확인하세요.</description>
       <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
     </item>
     <item>

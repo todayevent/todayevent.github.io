@@ -1,0 +1,496 @@
+{
+  "month": "2026-12",
+  "updatedAt": "2026-12-29",
+  "note": "각 사 공식 행사 목록(2026년 12월 29일 확인) 기준이에요. 점포별 재고·행사 여부가 다를 수 있고, 카드·앱·통신사 할인은 반영하지 않았어요. 일부 상품은 조기 품절될 수 있으니 방문 전 점포에 확인해 보세요.",
+  "gs25Notice": "GS25는 공식 웹 행사 목록을 내리고 '우리동네GS' 앱 전용으로 공개 중이에요. GS25 행사는 우리동네GS 앱에서 확인 가능해요.",
+  "items": [
+    {
+      "id": "cu-achijuce-abc-210",
+      "brand": "cu",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "서울 아침에주스 ABC 210ml",
+      "price": 2300,
+      "unitPrice": 1150
+    },
+    {
+      "id": "cu-denmark-strawberry-milk",
+      "brand": "cu",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "덴마크 딸기딸기우유 300ml",
+      "price": 2200,
+      "unitPrice": 1100,
+      "compareNote": "세븐일레븐도 1+1 동일가"
+    },
+    {
+      "id": "cu-chilsung-cider-zero-355",
+      "brand": "cu",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "칠성사이다 제로 355ml 캔",
+      "price": 2100,
+      "unitPrice": 1050,
+      "compareNote": "세븐일레븐은 2+1(개당 1,400원)"
+    },
+    {
+      "id": "cu-victoria-lemon-500",
+      "brand": "cu",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "웅진 빅토리아레몬 500ml",
+      "price": 1900,
+      "unitPrice": 950,
+      "compareNote": "이마트24도 1+1 동일가"
+    },
+    {
+      "id": "cu-coolpis-peach-300",
+      "brand": "cu",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "동원 쿨피스에이드 복숭아 300ml",
+      "price": 2200,
+      "unitPrice": 1100,
+      "compareNote": "3사 모두 1+1 동일가"
+    },
+    {
+      "id": "cu-yakult-zero-190",
+      "brand": "cu",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "hy 야쿠르트제로 190ml",
+      "price": 1200,
+      "unitPrice": 600
+    },
+    {
+      "id": "cu-maxbong-original-50",
+      "brand": "cu",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "CJ 맥스봉 오리지널 50g",
+      "price": 2200,
+      "unitPrice": 1100,
+      "compareNote": "세븐·이마트24보다 개당 100원 저렴"
+    },
+    {
+      "id": "cu-baf-wasakcorn-50",
+      "brand": "cu",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "바프 와삭콘 50g",
+      "price": 1000,
+      "unitPrice": 500
+    },
+    {
+      "id": "cu-maptaeng-clam-cup",
+      "brand": "cu",
+      "promo": "1+1",
+      "category": "식품",
+      "name": "삼양 맵탱 마늘조개라면 컵",
+      "price": 1800,
+      "unitPrice": 900
+    },
+    {
+      "id": "cu-bibigo-hanwoo-sagol-500",
+      "brand": "cu",
+      "promo": "1+1",
+      "category": "식품",
+      "name": "CJ 비비고 한우사골곰탕 500g",
+      "price": 3200,
+      "unitPrice": 1600,
+      "compareNote": "3사 모두 1+1 동일가"
+    },
+    {
+      "id": "cu-yangban-chaljinbap-130",
+      "brand": "cu",
+      "promo": "1+1",
+      "category": "식품",
+      "name": "동원 양반찰진밥 130g",
+      "price": 2000,
+      "unitPrice": 1000
+    },
+    {
+      "id": "cu-crio-new-misemo-toothbrush",
+      "brand": "cu",
+      "promo": "1+1",
+      "category": "생필품",
+      "name": "크리오 뉴미세모 칫솔",
+      "price": 2200,
+      "unitPrice": 1100
+    },
+    {
+      "id": "cu-chokngam-premium-24roll",
+      "brand": "cu",
+      "promo": "1+1",
+      "category": "생필품",
+      "name": "촉앤감 프리미엄 24롤",
+      "price": 35800,
+      "unitPrice": 17900
+    },
+    {
+      "id": "cu-supreme-burrito",
+      "brand": "cu",
+      "promo": "2+1",
+      "category": "식품",
+      "name": "슈퍼슈프림 부리또",
+      "price": 3700,
+      "unitPrice": 2467
+    },
+    {
+      "id": "cu-maxbong-cheese-50",
+      "brand": "cu",
+      "promo": "2+1",
+      "category": "간식",
+      "name": "CJ 맥스봉 치즈 50g",
+      "price": 2200,
+      "unitPrice": 1467,
+      "compareNote": "이마트24는 1+1(개당 1,200원)"
+    },
+    {
+      "id": "cu-hetbahn-hyeonmi-3pack",
+      "brand": "cu",
+      "promo": "2+1",
+      "category": "식품",
+      "name": "CJ 햇반 현미밥 130g × 3입",
+      "price": 6700,
+      "unitPrice": 4467,
+      "compareNote": "세븐일레븐은 1+1(개당 3,350원)"
+    },
+    {
+      "id": "cu-sunchuhu-chicken-180",
+      "brand": "cu",
+      "promo": "2+1",
+      "category": "간식",
+      "name": "순후추치킨 180g",
+      "price": 5600,
+      "unitPrice": 3733,
+      "compareNote": "세븐·이마트24보다 개당 600원 저렴"
+    },
+    {
+      "id": "seven-pepsi-zero-15l",
+      "brand": "seven",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "펩시콜라 제로 1.5L",
+      "price": 4200,
+      "unitPrice": 2100
+    },
+    {
+      "id": "seven-blackbarley-light-500",
+      "brand": "seven",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "하이트 블랙보리 라이트 500ml",
+      "price": 2200,
+      "unitPrice": 1100
+    },
+    {
+      "id": "seven-almondday-original-190",
+      "brand": "seven",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "남양 아몬드데이 오리지널 190ml",
+      "price": 1700,
+      "unitPrice": 850
+    },
+    {
+      "id": "seven-heyday-hyeonmi-3pack",
+      "brand": "seven",
+      "promo": "1+1",
+      "category": "식품",
+      "name": "CJ 햇반 현미밥 130g × 3입",
+      "price": 6700,
+      "unitPrice": 3350,
+      "compareNote": "CU·이마트24는 2+1(개당 4,467원) → 개당 1,117원 저렴"
+    },
+    {
+      "id": "seven-bibigo-gimjaban-20",
+      "brand": "seven",
+      "promo": "1+1",
+      "category": "식품",
+      "name": "CJ 비비고 한식간장김자반 20g",
+      "price": 3600,
+      "unitPrice": 1800,
+      "compareNote": "이마트24도 1+1 동일가"
+    },
+    {
+      "id": "seven-yangban-bokkeumkimchi-160",
+      "brand": "seven",
+      "promo": "1+1",
+      "category": "식품",
+      "name": "동원 양반 볶음김치(캔) 160g",
+      "price": 3400,
+      "unitPrice": 1700
+    },
+    {
+      "id": "seven-biogreek-yogurt-150",
+      "brand": "seven",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "바이오그릭 요거트 플레인 150g",
+      "price": 3900,
+      "unitPrice": 1950,
+      "compareNote": "이마트24도 1+1 동일가"
+    },
+    {
+      "id": "seven-uiseong-ttangcho-bar-65",
+      "brand": "seven",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "의성 매콤땡초바 65g",
+      "price": 2600,
+      "unitPrice": 1300,
+      "compareNote": "CU 1+1 동일가 · 이마트24는 2+1(개당 1,733원)"
+    },
+    {
+      "id": "seven-real-crispy-big-hotdog",
+      "brand": "seven",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "리얼바삭빅핫도그",
+      "price": 3200,
+      "unitPrice": 1600,
+      "compareNote": "CU·이마트24 개당 1,400~1,600원"
+    },
+    {
+      "id": "seven-charcoal-rib-frank-120",
+      "brand": "seven",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "CJ 숯불갈비맛후랑크 120g",
+      "price": 4000,
+      "unitPrice": 2000,
+      "compareNote": "CU가 개당 150원 저렴"
+    },
+    {
+      "id": "seven-jeju-milk-monaka-140",
+      "brand": "seven",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "제주우유모나카 140ml",
+      "price": 2500,
+      "unitPrice": 1250
+    },
+    {
+      "id": "seven-face-onetime-razor-6",
+      "brand": "seven",
+      "promo": "1+1",
+      "category": "생필품",
+      "name": "질레트 페이스 일회용면도기 6날",
+      "price": 3200,
+      "unitPrice": 1600
+    },
+    {
+      "id": "seven-kleenex-soft-24roll",
+      "brand": "seven",
+      "promo": "1+1",
+      "category": "생필품",
+      "name": "깨끗한나라 3겹소프트 24롤",
+      "price": 29800,
+      "unitPrice": 14900
+    },
+    {
+      "id": "seven-chocofudge-brownie-115",
+      "brand": "seven",
+      "promo": "2+1",
+      "category": "간식",
+      "name": "초코퍼지 브라우니 115g",
+      "price": 2800,
+      "unitPrice": 1867
+    },
+    {
+      "id": "seven-sajo-onebite-pizza-combi",
+      "brand": "seven",
+      "promo": "2+1",
+      "category": "간식",
+      "name": "사조 한입피자 콤비네이션 80g",
+      "price": 3000,
+      "unitPrice": 2000
+    },
+    {
+      "id": "seven-denmark-inpocket-cheese-20",
+      "brand": "seven",
+      "promo": "2+1",
+      "category": "간식",
+      "name": "덴마크 인포켓치즈 20g",
+      "price": 1800,
+      "unitPrice": 1200
+    },
+    {
+      "id": "seven-maxbong-big-sausage-150",
+      "brand": "seven",
+      "promo": "2+1",
+      "category": "간식",
+      "name": "CJ 맥스봉 빅소시지 150g",
+      "price": 4100,
+      "unitPrice": 2733,
+      "compareNote": "CU·이마트24는 1+1 · CU가 개당 1,950원으로 가장 저렴"
+    },
+    {
+      "id": "emart24-biogreek-yogurt-150",
+      "brand": "emart24",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "바이오그릭 요거트 플레인 150g",
+      "price": 3900,
+      "unitPrice": 1950,
+      "compareNote": "세븐일레븐도 1+1 동일가"
+    },
+    {
+      "id": "emart24-chilsung-cider-zero-15l",
+      "brand": "emart24",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "칠성사이다 제로 1.5L",
+      "price": 4200,
+      "unitPrice": 2100
+    },
+    {
+      "id": "emart24-zero-peach-500",
+      "brand": "emart24",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "제로복숭아 P 500ml",
+      "price": 2900,
+      "unitPrice": 1450,
+      "compareNote": "CU도 1+1 동일가"
+    },
+    {
+      "id": "emart24-achijuce-orange-210",
+      "brand": "emart24",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "서울 아침에주스 오렌지 210ml",
+      "price": 2300,
+      "unitPrice": 1150,
+      "compareNote": "CU 아침에주스 ABC도 1+1 2,300원"
+    },
+    {
+      "id": "emart24-bibigo-beef-seaweed-soup-500",
+      "brand": "emart24",
+      "promo": "1+1",
+      "category": "식품",
+      "name": "CJ 비비고 소고기미역국 500g",
+      "price": 8500,
+      "unitPrice": 4250,
+      "compareNote": "CU·세븐은 2+1(개당 5,667원) → 개당 1,417원 저렴"
+    },
+    {
+      "id": "emart24-dimsum-xiaolongbao-6",
+      "brand": "emart24",
+      "promo": "1+1",
+      "category": "식품",
+      "name": "딤섬 샤오롱바오 6입",
+      "price": 5900,
+      "unitPrice": 2950,
+      "compareNote": "CU도 1+1 동일가 · 세븐은 2+1(개당 3,933원)"
+    },
+    {
+      "id": "emart24-maxbong-big-sausage-150",
+      "brand": "emart24",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "CJ 맥스봉 빅소시지 150g",
+      "price": 4100,
+      "unitPrice": 2050,
+      "compareNote": "CU가 개당 100원 저렴(1+1 3,900원)"
+    },
+    {
+      "id": "emart24-cheonhajangsa-50",
+      "brand": "emart24",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "천하장사 50g",
+      "price": 2400,
+      "unitPrice": 1200,
+      "compareNote": "CU도 1+1 동일가"
+    },
+    {
+      "id": "emart24-post-cornfrite-cup-30",
+      "brand": "emart24",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "동서 포스트 콘푸라이트 컵 30g",
+      "price": 2200,
+      "unitPrice": 1100,
+      "compareNote": "CU는 2+1(개당 1,467원)"
+    },
+    {
+      "id": "emart24-mozza-sotteok-hotdog-100",
+      "brand": "emart24",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "바삭한 모짜소떡핫도그 100g",
+      "price": 3200,
+      "unitPrice": 1600,
+      "compareNote": "CU가 개당 200원 저렴"
+    },
+    {
+      "id": "emart24-unbleached-organic-pad-4",
+      "brand": "emart24",
+      "promo": "1+1",
+      "category": "생필품",
+      "name": "무표백 유기농 대형 4입",
+      "price": 3900,
+      "unitPrice": 1950,
+      "compareNote": "CU도 1+1 동일가"
+    },
+    {
+      "id": "emart24-face-onetime-razor-6",
+      "brand": "emart24",
+      "promo": "1+1",
+      "category": "생필품",
+      "name": "질레트 페이스 일회용면도기 6날",
+      "price": 3500,
+      "unitPrice": 1750,
+      "compareNote": "CU·세븐일레븐이 개당 150원 저렴"
+    },
+    {
+      "id": "emart24-kellogg-chex-choco-230",
+      "brand": "emart24",
+      "promo": "2+1",
+      "category": "간식",
+      "name": "켈로그 첵스초코 230g",
+      "price": 4800,
+      "unitPrice": 3200
+    },
+    {
+      "id": "emart24-hetbahn-210-6pack",
+      "brand": "emart24",
+      "promo": "2+1",
+      "category": "식품",
+      "name": "CJ 햇반 210g × 6입",
+      "price": 12900,
+      "unitPrice": 8600
+    },
+    {
+      "id": "emart24-maxbong-cheese-50",
+      "brand": "emart24",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "CJ 맥스봉 치즈 50g",
+      "price": 2400,
+      "unitPrice": 1200,
+      "compareNote": "1+1이라 3사 중 개당 가장 저렴 · CU·세븐은 2+1"
+    },
+    {
+      "id": "emart24-bibigo-cheongyang-mandu-4",
+      "brand": "emart24",
+      "promo": "2+1",
+      "category": "식품",
+      "name": "CJ 비비고 청양고기만두 4입",
+      "price": 5200,
+      "unitPrice": 3467,
+      "compareNote": "CU 2+1 4,900원(개당 3,267원)이 200원 저렴"
+    },
+    {
+      "id": "emart24-hetbahn-cheolpan-jeyuk-deopbap",
+      "brand": "emart24",
+      "promo": "2+1",
+      "category": "식품",
+      "name": "CJ 햇반 철판제육덮밥",
+      "price": 4800,
+      "unitPrice": 3200
+    }
+  ]
+}

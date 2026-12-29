@@ -23,6 +23,9 @@ EVENTS_PATH = ROOT / "events.json"
 HIGH_WINNER_PATH = ROOT / "high-winner.json"
 COUPONS_PATH = ROOT / "coupons.json"
 ALWAYS_POINTS_PATH = ROOT / "always-points.json"
+CVS_PATH = ROOT / "cvs.json"
+CVS_INDEX_PATH = ROOT / "cvs" / "index.html"
+SITEMAP_PATH = ROOT / "sitemap.xml"
 INDEX_PATH = ROOT / "index.html"
 RSS_PATH = ROOT / "rss.xml"
 KST = timezone(timedelta(hours=9))
@@ -32,7 +35,7 @@ RSS_URL = SITE_URL + "rss.xml"
 SITE_NAME = "오늘의 줍줍노트"
 RSS_CHANNEL_DESC = (
     "로그인 없이 참여하는 무로그인 퀴즈·단순응모 이벤트를 마감 빠른 순으로 정리하고, "
-    "오늘의 핫딜·특가와 꿀팁 가이드, 생활 계산기, 손익 비교표, 2027 생활 캘린더, 무료 체크리스트를 함께 제공합니다."
+    "오늘의 핫딜·특가와 꿀팁 가이드, 생활 계산기, 편의점 1+1·2+1 행사, 손익 비교표, 2027 생활 캘린더, 무료 체크리스트를 함께 제공합니다."
 )
 RSS_ALTERNATE_LINK = (
     '<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍노트" '
@@ -102,7 +105,8 @@ COUPANG_BANNER_HTML = (
 BANNER_AFTER_ROW = 5
 PAGE_SIZE = 20
 
-# 상단 8탭 내비게이션(이벤트 · 핫딜 · 꿀팁 · 계산기 · 테스트 · 비교표 · 캘린더 · 체크).
+# 상단 8탭 내비게이션(이벤트 · 핫딜 · 꿀팁 · 계산기 · 테스트 · 편의점 · 캘린더 · 체크).
+# 2026-12-29 비교표 자리 → 🏪 편의점(/cvs/)으로 교체. 비교표(/compare/)는 footer-links·더 둘러보기와 sitemap에 남긴다.
 # build.py는 이벤트 목록·요약 숫자만 다시 쓰므로 내비게이션은 그대로 남아야 한다.
 # 4칸 × 2줄 그리드(390·320px 꽉 찬 배치)이므로 링크 중 하나라도 사라지면 빌드를 멈추고 알린다.
 CALC_ICON_SVG = (
@@ -123,7 +127,7 @@ NAV_LINKS = (
     'href="/guide/"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>',
     f'href="/calc/"><span class="nav-ico" aria-hidden="true">{CALC_ICON_SVG}</span>계산기</a>',
     'href="/quiz/"><span class="nav-ico" aria-hidden="true">🧪</span>테스트</a>',
-    'href="/compare/"><span class="nav-ico" aria-hidden="true">📊</span>비교표</a>',
+    'href="/cvs/"><span class="nav-ico" aria-hidden="true">🏪</span>편의점</a>',
     'href="/calendar/"><span class="nav-ico" aria-hidden="true">🗓️</span>캘린더</a>',
     'href="/checklist/"><span class="nav-ico" aria-hidden="true">✅</span>체크</a>',
 )
@@ -443,6 +447,8 @@ def build_rss(events, high, coupons, today):
     )
 
     extra_sections = (
+        ("cvs", "2026년 12월 편의점 1+1·2+1 총정리 — CU·세븐일레븐·이마트24",
+         "CU·세븐일레븐·이마트24 12월 인기 1+1·2+1 행사 상품을 정가와 개당 가격으로 정리했습니다. 음료·간식·간편식·생필품을 브랜드별로 비교하고 GS25는 우리동네GS 앱 안내를 확인하세요.", 6),
         ("compare", "10초 손익 비교표 — 쿠팡 와우 vs 네이버 멤버십 · 알뜰폰 vs 통신 3사 · 카페 커피 vs 홈카페",
          "쿠팡 와우·네이버 멤버십 손익분기점, 알뜰폰 vs 통신 3사 요금 차액 절약액, 카페 커피 vs 편의점·홈카페 절약액을 입력 즉시 계산하는 무료 비교표 3종. 공식 요금 기준·투자·가입 권유 아님 안내 포함.", 3),
         ("calendar", "2027 돈 되는 생활 캘린더 — 연말정산·자동차세 연납·종합소득세·재산세 일정",
@@ -680,6 +686,150 @@ def always_points_section(items):
     )
 
 
+CVS_BRANDS = (("cu", "CU"), ("seven", "세븐일레븐"), ("emart24", "이마트24"))
+CVS_BRAND_KEYS = tuple(key for key, _ in CVS_BRANDS)
+CVS_PROMOS = ("1+1", "2+1")
+CVS_CATEGORIES = ("생필품", "식품", "음료", "간식")
+CVS_START = "<!-- CVS_ITEMS_START -->"
+CVS_END = "<!-- CVS_ITEMS_END -->"
+
+
+def load_cvs():
+    """cvs.json(편의점 1+1·2+1 월간 데이터)을 검증하고 그대로 돌려준다.
+    월간 스케줄이 cvs.json만 교체한 뒤 build.py를 돌려도 깨진 값이 올라가지 않게 막는다."""
+    if not CVS_PATH.exists():
+        raise SystemExit("cvs.json is missing")
+    data = json.loads(CVS_PATH.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise SystemExit("cvs.json must be a JSON object")
+    for key in ("month", "updatedAt", "note", "gs25Notice"):
+        if not str(data.get(key) or "").strip():
+            raise SystemExit(f"cvs.json is missing {key}")
+    if not re.fullmatch(r"\d{4}-\d{2}", str(data["month"])):
+        raise SystemExit(f"cvs.json month must be YYYY-MM: {data['month']}")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(data["updatedAt"])):
+        raise SystemExit(f"cvs.json updatedAt must be YYYY-MM-DD: {data['updatedAt']}")
+    items = data.get("items")
+    if not isinstance(items, list) or not items:
+        raise SystemExit("cvs.json items must be a non-empty array")
+    seen = set()
+    counts = {key: 0 for key in CVS_BRAND_KEYS}
+    for it in items:
+        if not isinstance(it, dict):
+            raise SystemExit("cvs.json item must be an object")
+        iid = str(it.get("id") or "").strip()
+        if not iid or iid in seen:
+            raise SystemExit(f"cvs.json item id is missing or duplicated: {iid!r}")
+        seen.add(iid)
+        if it.get("brand") not in CVS_BRAND_KEYS:
+            raise SystemExit(f"cvs.json item has unknown brand: {iid} -> {it.get('brand')!r}")
+        if it.get("promo") not in CVS_PROMOS:
+            raise SystemExit(f"cvs.json item has unknown promo: {iid} -> {it.get('promo')!r}")
+        if it.get("category") not in CVS_CATEGORIES:
+            raise SystemExit(f"cvs.json item has unknown category: {iid} -> {it.get('category')!r}")
+        if not str(it.get("name") or "").strip():
+            raise SystemExit(f"cvs.json item is missing name: {iid}")
+        price, unit = it.get("price"), it.get("unitPrice")
+        if isinstance(price, bool) or not isinstance(price, int) or price <= 0:
+            raise SystemExit(f"cvs.json item has invalid price: {iid} -> {price!r}")
+        if isinstance(unit, bool) or not isinstance(unit, int) or unit <= 0:
+            raise SystemExit(f"cvs.json item has invalid unitPrice: {iid} -> {unit!r}")
+        expected = round(price / 2) if it["promo"] == "1+1" else round(price * 2 / 3)
+        if unit != expected:
+            raise SystemExit(f"cvs.json unitPrice mismatch: {iid} {price}원 {it['promo']} -> {expected}원 (got {unit}원)")
+        counts[it["brand"]] += 1
+    for key, _ in CVS_BRANDS:
+        if counts[key] == 0:
+            raise SystemExit(f"cvs.json has no items for brand: {key}")
+    return data
+
+
+def cvs_item_html(it):
+    promo_cls = "is-11" if it["promo"] == "1+1" else "is-21"
+    unit_note = "개당 " + f"{int(it['unitPrice']):,}원"
+    note = f'\n        <p class="cvs-note">{esc(it.get("compareNote"))}</p>' if str(it.get("compareNote") or "").strip() else ""
+    return (
+        f'      <article class="cvs-item" data-brand="{esc(it["brand"])}" data-promo="{esc(it["promo"])}" data-category="{esc(it["category"])}" data-name="{esc(it["name"])}">\n'
+        f'        <div class="cvs-item-top">\n'
+        f'          <span class="cvs-badge {promo_cls}">{esc(it["promo"])}</span>\n'
+        f'          <span class="cvs-cat">{esc(it["category"])}</span>\n'
+        f'        </div>\n'
+        f'        <h3 class="cvs-name">{esc(it["name"])}</h3>\n'
+        f'        <p class="cvs-price"><span class="cvs-orig">정가 {int(it["price"]):,}원</span><span class="cvs-arrow" aria-hidden="true">→</span><strong class="cvs-unit">{unit_note}</strong></p>{note}\n'
+        f'      </article>'
+    )
+
+
+def build_cvs_page(data):
+    """cvs/index.html 정적 스냅샷(검색 크롤러용)을 cvs.json에서 다시 쓴다. 브라우저 스크립트는 DOM 카드를 필터링만 한다."""
+    if not CVS_INDEX_PATH.exists():
+        raise SystemExit("cvs/index.html is missing")
+    html = CVS_INDEX_PATH.read_text(encoding="utf-8")
+    items = data["items"]
+    rows = "\n".join(cvs_item_html(it) for it in items)
+    html, n = re.subn(
+        re.escape(CVS_START) + r".*?" + re.escape(CVS_END),
+        lambda m: CVS_START + "\n" + rows + "\n      " + CVS_END,
+        html,
+        count=1,
+        flags=re.S,
+    )
+    if n != 1:
+        raise SystemExit("CVS_ITEMS_START / CVS_ITEMS_END markers not found in cvs/index.html")
+    counts = {key: sum(1 for it in items if it["brand"] == key) for key in CVS_BRAND_KEYS}
+    ids = {"cu": "Cu", "seven": "Seven", "emart24": "Emart24"}
+    for key, suffix in ids.items():
+        html, c = re.subn(
+            rf'(<span class="cvs-tab-cnt" id="cvsTabCount{suffix}">)\d+(</span>)',
+            lambda m, value=counts[key]: f"{m.group(1)}{value}{m.group(2)}",
+            html,
+            count=1,
+        )
+        if c != 1:
+            raise SystemExit(f"cvs/index.html is missing cvsTabCount{suffix}")
+    year, month = str(data["month"]).split("-")
+    stamp = str(data["updatedAt"]).replace("-", ".")
+    for pattern, value in (
+        (r'(<span id="cvsMonthLabel">)[^<]*(</span>)', f"{year}년 {int(month)}월"),
+        (r'(<span id="cvsUpdated">)[^<]*(</span>)', stamp),
+        (r'(<span id="cvsTotalCount">)\d+(</span>)', str(len(items))),
+        (r'(<span id="cvsCount" aria-live="polite">)\d+(개</span>)', str(counts["cu"])),
+        (r'(<span id="cvsNoteText">)[^<]*(</span>)', esc(data["note"])),
+        (r'(<span id="cvsGs25Text">)[^<]*(</span>)', esc(data["gs25Notice"])),
+    ):
+        html, c = re.subn(pattern, lambda m, v=value: f"{m.group(1)}{v}{m.group(2)}", html, count=1)
+        if c != 1:
+            raise SystemExit(f"cvs/index.html snapshot marker not found: {pattern}")
+    html = ensure_ga4(html)
+    if '/cvs/" aria-current="page"' not in html or '>🏪</span>편의점</a>' not in html:
+        raise SystemExit("cvs/index.html is missing the 8-tab nav current link")
+    CVS_INDEX_PATH.write_text(html, encoding="utf-8")
+    return counts
+
+
+def ensure_sitemap():
+    """sitemap.xml에 /cvs/를 추가하되 /compare/ 항목은 절대 지우지 않는다(멱등)."""
+    if not SITEMAP_PATH.exists():
+        raise SystemExit("sitemap.xml is missing")
+    text = SITEMAP_PATH.read_text(encoding="utf-8")
+    if "<loc>https://todayevent.github.io/compare/</loc>" not in text:
+        raise SystemExit("sitemap.xml is missing /compare/")
+    if "<loc>https://todayevent.github.io/cvs/</loc>" not in text:
+        entry = (
+            "  <url>\n"
+            "    <loc>https://todayevent.github.io/cvs/</loc>\n"
+            f"    <lastmod>{(datetime.now(KST)).date().isoformat()}</lastmod>\n"
+            "    <changefreq>weekly</changefreq>\n"
+            "    <priority>0.9</priority>\n"
+            "  </url>\n"
+        )
+        if "</urlset>" not in text:
+            raise SystemExit("sitemap.xml has no closing urlset tag")
+        text = text.replace("</urlset>", entry + "</urlset>", 1)
+        SITEMAP_PATH.write_text(text, encoding="utf-8")
+    return True
+
+
 def main():
     events = json.loads(EVENTS_PATH.read_text(encoding="utf-8"))
     if not isinstance(events, list):
@@ -780,6 +930,10 @@ def main():
     new_html = re.sub(r'(<span id="hwListCount">)[^<]*(</span>)', rf"\g<1>{len(high)}개\g<2>", new_html, count=1)
     new_html = re.sub(r'(<span id="couponListCount">)[^<]*(</span>)', rf"\g<1>{len(coupons)}개\g<2>", new_html, count=1)
 
+    cvs_data = load_cvs()
+    cvs_counts = build_cvs_page(cvs_data)
+    ensure_sitemap()
+
     new_html = ensure_ga4(new_html)
     new_html = ensure_share_bar(new_html)
     new_html = ensure_naver_verification(new_html)
@@ -793,6 +947,10 @@ def main():
         f"always-points={len(always_points)}, ongoing={ongoing}, urgent={urgent}, updated={latest} (KST {today})"
     )
     print(f"Built rss.xml: {rss_items} items (RSS 2.0, KST +0900)")
+    print(
+        f"Built cvs/index.html: {len(cvs_data['items'])} items (CU {cvs_counts['cu']} · 세븐 {cvs_counts['seven']} "
+        f"· 이마트24 {cvs_counts['emart24']}), month={cvs_data['month']}, updatedAt={cvs_data['updatedAt']}"
+    )
 
 
 if __name__ == "__main__":
