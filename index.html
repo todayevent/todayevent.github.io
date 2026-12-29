@@ -793,6 +793,12 @@
     white-space: normal;
     overflow-wrap: anywhere;
   }
+  /* '상시' 정렬 활성: 시간제 쿠폰 목록·페이지 대신 상시 포인트·혜택을 목록 머리 바로 아래에 보여 준다. */
+  .coupon-panel.always-mode #couponSheet,
+  .coupon-panel.always-mode #couponPagination,
+  .coupon-panel.always-mode .always-head { display: none; }
+  .coupon-panel.always-mode .always-points { margin-top: 0; }
+  .always-row[hidden] { display: none; }
 
   /* ===== 쿠폰·포인트 하단 상시 포인트·혜택 (always-points.json) ===== */
   .always-points {
@@ -1735,15 +1741,16 @@
       <span class="chip-label" aria-hidden="true">정렬</span>
       <button type="button" class="chip sort-chip active" data-coupon-sort="deadline" aria-pressed="true">마감임박</button>
       <button type="button" class="chip sort-chip" data-coupon-sort="new" aria-pressed="false">신규</button>
+      <button type="button" class="chip sort-chip" data-coupon-sort="always" aria-pressed="false">상시</button>
     </div>
   </section>
 
   <div class="list-head">
-    <h2>쿠폰·포인트 목록</h2>
+    <h2 id="couponListHeadTitle">쿠폰·포인트 목록</h2>
     <span class="list-meta"><span id="couponListCount">14개</span> · <span id="couponSortMeta">마감 빠른 순</span></span>
   </div>
 
-  <section class="sheet" aria-label="쿠폰·포인트 목록">
+  <section class="sheet" id="couponSheet" aria-label="쿠폰·포인트 목록">
     <div id="couponList">
 <!-- COUPON_EVENTS_START -->
       <article class="event-row" data-id="kyochon-luckybox-dec">
@@ -2015,6 +2022,7 @@
     </div>
   </section>
   <!-- ALWAYS_POINTS_END -->
+  <div class="empty" id="alwaysEmpty" hidden>조건에 맞는 상시 혜택이 없어요. 검색어를 바꿔 보세요.</div>
   </div>
 
   <nav class="quick-links" aria-label="오늘의 줍줍노트 바로가기">
@@ -2075,6 +2083,8 @@
   var couponSearchEl = document.getElementById('couponSearchInput');
   var couponListCountEl = document.getElementById('couponListCount');
   var couponSortMetaEl = document.getElementById('couponSortMeta');
+  var couponListHeadEl = document.getElementById('couponListHeadTitle');
+  var alwaysEmptyEl = document.getElementById('alwaysEmpty');
   var couponPagEl = document.getElementById('couponPagination');
   var events = [];
   var hwEvents = [];
@@ -2090,10 +2100,10 @@
   var couponQuery = '';
   var cutSortMode = 'deadline'; // 'deadline' = 마감임박순(기본) | 'new' = 신규순
   var hwSortMode = 'deadline';  // 'deadline' = 마감임박순(기본) | 'new' = 신규순 | 'winners' = 추첨인원순
-  var couponSortMode = 'deadline'; // 'deadline' = 마감임박순(기본) | 'new' = 신규순
+  var couponSortMode = 'deadline'; // 'deadline' = 마감임박순(기본) | 'new' = 신규순 | 'always' = 상시 포인트·혜택
   var CUT_SORT_META = { deadline: '마감 빠른 순', 'new': '최신 등록 순' };
   var HW_SORT_META = { deadline: '마감 빠른 순', 'new': '최신 등록 순', winners: '당첨 인원 많은 순' };
-  var COUPON_SORT_META = { deadline: '마감 빠른 순', 'new': '최신 등록 순' };
+  var COUPON_SORT_META = { deadline: '마감 빠른 순', 'new': '최신 등록 순', always: '상시 혜택 모음' };
   var PAGE = 20;
   var cutPage = 1;
   var hwPage = 1;
@@ -2266,6 +2276,32 @@
       if (hay.indexOf(couponQuery) === -1) return false;
     }
     return true;
+  }
+
+  /* '상시' 정렬: 상시 포인트·혜택 카드(always-points.json 정적 HTML)를 검색어로 거른다. */
+  function setAlwaysRowsFilter(q) {
+    var rows = panelCoupon ? panelCoupon.querySelectorAll('.always-row') : [];
+    var visible = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var match = true;
+      if (q) {
+        var titleEl = rows[i].querySelector('.always-title');
+        var sumEl = rows[i].querySelector('.always-sum');
+        var hay = ((titleEl ? titleEl.textContent : '') + ' ' + (sumEl ? sumEl.textContent : '')).toLowerCase();
+        match = hay.indexOf(q) !== -1;
+      }
+      rows[i].hidden = !match;
+      if (match) visible++;
+    }
+    if (alwaysEmptyEl) alwaysEmptyEl.hidden = visible > 0;
+    return visible;
+  }
+
+  function applyCouponMode() {
+    var isAlways = couponSortMode === 'always';
+    if (panelCoupon) panelCoupon.classList.toggle('always-mode', isAlways);
+    if (couponListHeadEl) couponListHeadEl.textContent = isAlways ? '상시 포인트·혜택' : '쿠폰·포인트 목록';
+    if (!isAlways) setAlwaysRowsFilter('');
   }
 
   function matches(ev, today) {
@@ -2565,6 +2601,23 @@
   function renderCoupons(scroll) {
     if (!couponListEl) return;
     var today = seoulToday();
+    applyCouponMode();
+    if (couponSortMode === 'always') {
+      var alwaysShown = setAlwaysRowsFilter(couponQuery);
+      if (couponListCountEl) couponListCountEl.textContent = alwaysShown + '개';
+      if (couponSortMetaEl) couponSortMetaEl.textContent = COUPON_SORT_META.always;
+      if (couponPagEl) { couponPagEl.innerHTML = ''; couponPagEl.hidden = true; }
+      if (couponEmptyEl) couponEmptyEl.hidden = true;
+      if (activeTab === 'coupon') {
+        syncUrl();
+        updateStatsForTab();
+      }
+      if (scroll) {
+        var topElAlways = document.querySelector('#panelCoupon .list-head') || couponListEl;
+        if (topElAlways && topElAlways.scrollIntoView) topElAlways.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
     var sorted = sortCoupons(today);
     var shown = sorted.filter(function (ev) { return couponMatches(ev); });
     var totalPages = Math.max(1, Math.ceil(shown.length / PAGE));
@@ -2815,7 +2868,7 @@
       if (!chip) return;
       var mode = chip.getAttribute('data-coupon-sort');
       if (!mode) return;
-      couponSortMode = mode === 'new' ? 'new' : 'deadline';
+      couponSortMode = (mode === 'new' || mode === 'always') ? mode : 'deadline';
       couponPage = 1;
       var sortBtns = couponChipsEl.querySelectorAll('.sort-chip');
       for (var s = 0; s < sortBtns.length; s++) {
@@ -2823,7 +2876,16 @@
         sortBtns[s].classList.toggle('active', onS);
         sortBtns[s].setAttribute('aria-pressed', onS ? 'true' : 'false');
       }
-      if (couponLoaded) renderCoupons(false);
+      applyCouponMode();
+      if (couponLoaded || couponSortMode === 'always') {
+        renderCoupons(false);
+      } else {
+        // coupons.json을 아직 못 불러온 경우에도 정적 스냅샷 개수·meta만 되돌린다.
+        if (couponListCountEl) couponListCountEl.textContent = couponListEl.querySelectorAll('.event-row').length + '개';
+        if (couponSortMetaEl) couponSortMetaEl.textContent = COUPON_SORT_META[couponSortMode] || '마감 빠른 순';
+        if (couponPagEl) { couponPagEl.innerHTML = ''; couponPagEl.hidden = true; }
+        if (couponEmptyEl) couponEmptyEl.hidden = true;
+      }
       syncUrl();
     });
   }
@@ -2832,7 +2894,7 @@
     couponSearchEl.addEventListener('input', function () {
       couponQuery = couponSearchEl.value.trim().toLowerCase();
       couponPage = 1;
-      if (couponLoaded) renderCoupons(false);
+      if (couponLoaded || couponSortMode === 'always') renderCoupons(false);
       syncUrl();
     });
   }
