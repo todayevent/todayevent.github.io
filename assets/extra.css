@@ -89,28 +89,122 @@ img { max-width: 100%; }
 .brand-sub { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; line-height: 1.35; color: var(--muted); }
 main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .hero {
-  padding: 16px 16px 15px;
-  border-radius: 16px;
+  padding: 10px 12px;
+  border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--surface);
   box-shadow: var(--shadow);
   min-width: 0;
 }
-.kicker {
-  display: inline-flex;
-  align-items: center;
+.hero h1 { margin: 0; font-size: 17.5px; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; }
+.hero p { margin: 2px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+
+/* 토스쇼핑 쉐어링크 — 히어로 바로 아래 초슬림 2열 박스 (/quiz/·/calc/와 동일 규칙) */
+.toss-deals {
+  padding: 5px 6px;
+  background: linear-gradient(135deg, #edf4ff 0%, #fff6e6 100%);
+  border: 1px solid #cddcf3;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
   gap: 4px;
-  margin-bottom: 7px;
-  padding: 4px 9px;
+  min-width: 0;
+}
+.toss-banners {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+.toss-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  height: 38px;
+  padding: 0 7px;
+  border-radius: 10px;
+  border: 1.5px solid var(--toss-line);
+  background: var(--toss-bg);
+  color: var(--toss-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color .12s ease, transform .08s ease, box-shadow .12s ease;
+}
+.toss-banner.blue {
+  --toss-line: #9fc3ff;
+  --toss-bg: linear-gradient(160deg, #e8f2ff 0%, #ffffff 95%);
+  --toss-ink: #175cd3;
+  --toss-chip-bg: #d7e7ff;
+  --toss-chip-fg: #0f4aa8;
+}
+.toss-banner.amber {
+  --toss-line: #f3c56e;
+  --toss-bg: linear-gradient(160deg, #fff3d6 0%, #ffffff 95%);
+  --toss-ink: #8a4b00;
+  --toss-chip-bg: #fde4ae;
+  --toss-chip-fg: #8a4b00;
+}
+.toss-banner:hover { border-color: var(--toss-ink); box-shadow: 0 2px 10px rgba(16,24,40,.08); }
+.toss-banner:active { transform: scale(.98); }
+.toss-banner:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.toss-brand {
+  flex: 0 0 auto;
+  padding: 1.5px 5px 2px;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 11px;
+  background: var(--toss-chip-bg);
+  color: var(--toss-chip-fg);
+  font-size: 9.5px;
   font-weight: 800;
+  line-height: 1.25;
   letter-spacing: -.01em;
 }
-.hero h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.03em; line-height: 1.25; }
-.hero p { margin: 7px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.toss-label {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  color: var(--toss-ink);
+}
+.toss-arrow {
+  flex: 0 0 auto;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--toss-ink);
+}
+.toss-note {
+  margin: 0;
+  padding: 0 1px;
+  font-size: 10px;
+  line-height: 1.35;
+  letter-spacing: -.015em;
+  color: var(--muted);
+  opacity: .85;
+}
+@media (prefers-color-scheme: dark) {
+  .toss-deals {
+    background: linear-gradient(135deg, rgba(124,176,255,.12) 0%, rgba(245,184,75,.09) 100%);
+    border-color: rgba(255,255,255,.14);
+  }
+  .toss-banner.blue {
+    --toss-line: rgba(124,176,255,.55);
+    --toss-bg: linear-gradient(160deg, rgba(124,176,255,.18) 0%, rgba(124,176,255,.04) 95%);
+    --toss-ink: #a8ccff;
+    --toss-chip-bg: rgba(124,176,255,.24);
+    --toss-chip-fg: #bcd8ff;
+  }
+  .toss-banner.amber {
+    --toss-line: rgba(245,184,75,.55);
+    --toss-bg: linear-gradient(160deg, rgba(245,184,75,.18) 0%, rgba(245,184,75,.04) 95%);
+    --toss-ink: #f7c35a;
+    --toss-chip-bg: rgba(245,184,75,.24);
+    --toss-chip-fg: #ffd98a;
+  }
+  .toss-banner:hover { box-shadow: none; }
+}
 .card {
   padding: 14px;
   border-radius: 16px;
@@ -220,7 +314,7 @@ input[type="range"] { width: 100%; height: 24px; margin: 0; accent-color: var(--
 .cal-src { display: inline-block; margin-top: 5px; font-size: 10.5px; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
 /* 체크리스트 */
-.privacy-note { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--good-bg); color: var(--good); font-size: 11.5px; font-weight: 700; line-height: 1.5; }
+.privacy-note { display: flex; align-items: flex-start; gap: 6px; padding: 7px 10px; border-radius: 11px; background: var(--good-bg); color: var(--good); font-size: 11px; font-weight: 700; line-height: 1.45; }
 .chk-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 3px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); }
 .chk-tab { min-height: 38px; padding: 0 4px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; }
 .chk-tab.active { background: var(--text); color: var(--surface); font-weight: 800; }
@@ -270,8 +364,9 @@ input[type="range"] { width: 100%; height: 24px; margin: 0; accent-color: var(--
 
 @media (max-width: 380px) {
   .wrap { padding-left: 10px; padding-right: 10px; }
-  .hero { padding: 14px 13px; }
-  .hero h1 { font-size: 19px; }
+  .hero { padding: 9px 11px; }
+  .hero h1 { font-size: 16.5px; }
+  .hero p { font-size: 12px; }
   .card { padding: 12px; }
   .result-box .rv { font-size: 13.5px; }
   .cal-date { flex-basis: 46px; }
