@@ -451,8 +451,8 @@ def build_rss(events, high, coupons, today):
     extra_sections = (
         ("sale", "브랜드 세일 총정리 — 올리브영·버거킹·스타벅스·이마트 등 진행 중·예정 세일",
          "올리브영·버거킹·KFC·배스킨라빈스·무신사·29CM·W컨셉·이마트·롯데마트·다이소 등 공식 페이지에서 확인한 최신 브랜드 세일을 기간·혜택과 함께 정리했습니다. 카테고리별로 골라 보고 공식 페이지로 바로 이동하세요.", 6),
-        ("cvs", "2026년 12월 편의점 1+1·2+1 총정리 — CU·세븐일레븐·이마트24",
-         "CU·세븐일레븐·이마트24 12월 인기 1+1·2+1 행사 상품을 정가와 개당 가격으로 정리했습니다. 음료·간식·간편식·생필품을 브랜드별로 비교하고 GS25는 우리동네GS 앱 안내를 확인하세요.", 6),
+        ("cvs", "2026년 12월 편의점 1+1·2+1 총정리 — CU·GS25·세븐일레븐·이마트24",
+         "CU·GS25·세븐일레븐·이마트24 12월 인기 1+1·2+1 행사 상품을 정가와 개당 가격으로 정리했습니다. 음료·간식·간편식·생필품을 4대 편의점 브랜드별로 비교해 보세요.", 6),
         ("compare", "10초 손익 비교표 — 쿠팡 와우 vs 네이버 멤버십 · 알뜰폰 vs 통신 3사 · 카페 커피 vs 홈카페",
          "쿠팡 와우·네이버 멤버십 손익분기점, 알뜰폰 vs 통신 3사 요금 차액 절약액, 카페 커피 vs 편의점·홈카페 절약액을 입력 즉시 계산하는 무료 비교표 3종. 공식 요금 기준·투자·가입 권유 아님 안내 포함.", 3),
         ("calendar", "2027 돈 되는 생활 캘린더 — 연말정산·자동차세 연납·종합소득세·재산세 일정",
@@ -690,7 +690,7 @@ def always_points_section(items):
     )
 
 
-CVS_BRANDS = (("cu", "CU"), ("seven", "세븐일레븐"), ("emart24", "이마트24"))
+CVS_BRANDS = (("cu", "CU"), ("gs25", "GS25"), ("seven", "세븐일레븐"), ("emart24", "이마트24"))
 CVS_BRAND_KEYS = tuple(key for key, _ in CVS_BRANDS)
 CVS_PROMOS = ("1+1", "2+1")
 CVS_CATEGORIES = ("생필품", "식품", "음료", "간식")
@@ -781,7 +781,7 @@ def build_cvs_page(data):
     if n != 1:
         raise SystemExit("CVS_ITEMS_START / CVS_ITEMS_END markers not found in cvs/index.html")
     counts = {key: sum(1 for it in items if it["brand"] == key) for key in CVS_BRAND_KEYS}
-    ids = {"cu": "Cu", "seven": "Seven", "emart24": "Emart24"}
+    ids = {"cu": "Cu", "gs25": "Gs25", "seven": "Seven", "emart24": "Emart24"}
     for key, suffix in ids.items():
         html, c = re.subn(
             rf'(<span class="cvs-tab-cnt" id="cvsTabCount{suffix}">)\d+(</span>)',
@@ -1061,8 +1061,8 @@ def main():
     )
     print(f"Built rss.xml: {rss_items} items (RSS 2.0, KST +0900)")
     print(
-        f"Built cvs/index.html: {len(cvs_data['items'])} items (CU {cvs_counts['cu']} · 세븐 {cvs_counts['seven']} "
-        f"· 이마트24 {cvs_counts['emart24']}), month={cvs_data['month']}, updatedAt={cvs_data['updatedAt']}"
+        f"Built cvs/index.html: {len(cvs_data['items'])} items (CU {cvs_counts['cu']} · GS25 {cvs_counts['gs25']} "
+        f"· 세븐 {cvs_counts['seven']} · 이마트24 {cvs_counts['emart24']}), month={cvs_data['month']}, updatedAt={cvs_data['updatedAt']}"
     )
     print(f"Built sale/index.html: {sale_count} brand sales")
 

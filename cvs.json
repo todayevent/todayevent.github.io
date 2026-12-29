@@ -1,8 +1,8 @@
 {
   "month": "2026-12",
   "updatedAt": "2026-12-29",
-  "note": "각 사 공식 행사 목록(2026년 12월 29일 확인) 기준이에요. 점포별 재고·행사 여부가 다를 수 있고, 카드·앱·통신사 할인은 반영하지 않았어요. 일부 상품은 조기 품절될 수 있으니 방문 전 점포에 확인해 보세요.",
-  "gs25Notice": "GS25는 공식 웹 행사 목록을 내리고 '우리동네GS' 앱 전용으로 공개 중이에요. GS25 행사는 우리동네GS 앱에서 확인 가능해요.",
+  "note": "각 사 공식 행사 목록과 우리동네GS 앱 공개 집계(2026년 12월 29일 확인) 기준이에요. 점포별 재고·행사 여부가 다를 수 있고, 카드·앱·통신사 할인은 반영하지 않았어요. 일부 상품은 조기 품절될 수 있으니 방문 전 점포에 확인해 보세요.",
+  "gs25Notice": "GS25는 우리동네GS 앱 공개 집계 기준(2026년 12월 29일 확인)으로 정리했어요. 점포별 재고·행사 여부는 다를 수 있어요.",
   "items": [
     {
       "id": "cu-achijuce-abc-210",
@@ -51,7 +51,7 @@
       "name": "동원 쿨피스에이드 복숭아 300ml",
       "price": 2200,
       "unitPrice": 1100,
-      "compareNote": "3사 모두 1+1 동일가"
+      "compareNote": "4사 모두 1+1 동일가"
     },
     {
       "id": "cu-yakult-zero-190",
@@ -98,7 +98,7 @@
       "name": "CJ 비비고 한우사골곰탕 500g",
       "price": 3200,
       "unitPrice": 1600,
-      "compareNote": "3사 모두 1+1 동일가"
+      "compareNote": "4사 모두 1+1 동일가"
     },
     {
       "id": "cu-yangban-chaljinbap-130",
@@ -165,6 +165,174 @@
       "price": 5600,
       "unitPrice": 3733,
       "compareNote": "세븐·이마트24보다 개당 600원 저렴"
+    },
+    {
+      "id": "gs25-coca-cola-zero-500",
+      "brand": "gs25",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "코카콜라 제로 500ml",
+      "price": 2600,
+      "unitPrice": 1300,
+      "compareNote": "CU·세븐일레븐·이마트24도 1+1 동일가"
+    },
+    {
+      "id": "gs25-sprite-zero-500",
+      "brand": "gs25",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "코카 스프라이트 제로 500ml",
+      "price": 2400,
+      "unitPrice": 1200,
+      "compareNote": "CU·세븐일레븐·이마트24도 1+1 동일가"
+    },
+    {
+      "id": "gs25-coolpis-peach-300",
+      "brand": "gs25",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "동원 쿨피스에이드 복숭아 300ml",
+      "price": 2200,
+      "unitPrice": 1100,
+      "compareNote": "CU·세븐일레븐·이마트24도 1+1 동일가"
+    },
+    {
+      "id": "gs25-almondday-original-190",
+      "brand": "gs25",
+      "promo": "1+1",
+      "category": "음료",
+      "name": "남양 아몬드데이 오리지널 190ml",
+      "price": 1700,
+      "unitPrice": 850,
+      "compareNote": "CU·세븐일레븐도 1+1 동일가"
+    },
+    {
+      "id": "gs25-bibigo-hanwoo-sagol-500",
+      "brand": "gs25",
+      "promo": "1+1",
+      "category": "식품",
+      "name": "CJ 비비고 한우사골곰탕 500g",
+      "price": 3200,
+      "unitPrice": 1600,
+      "compareNote": "CU·세븐일레븐·이마트24도 1+1 동일가"
+    },
+    {
+      "id": "gs25-bibigo-sagol-500",
+      "brand": "gs25",
+      "promo": "1+1",
+      "category": "식품",
+      "name": "CJ 비비고 사골곰탕 500g",
+      "price": 2900,
+      "unitPrice": 1450,
+      "compareNote": "CU·세븐일레븐·이마트24도 1+1 동일가"
+    },
+    {
+      "id": "gs25-hetbahn-hyeonmi-130",
+      "brand": "gs25",
+      "promo": "1+1",
+      "category": "식품",
+      "name": "CJ 햇반 100%현미밥 130g",
+      "price": 2900,
+      "unitPrice": 1450,
+      "compareNote": "이마트24도 1+1 동일가"
+    },
+    {
+      "id": "gs25-ottogi-kimchi-albap",
+      "brand": "gs25",
+      "promo": "1+1",
+      "category": "식품",
+      "name": "오뚜기 톡톡김치알밥(컵밥)",
+      "price": 5400,
+      "unitPrice": 2700,
+      "compareNote": "세븐일레븐도 1+1 동일가"
+    },
+    {
+      "id": "gs25-hetbahn-chicken-mayo",
+      "brand": "gs25",
+      "promo": "1+1",
+      "category": "식품",
+      "name": "CJ 햇반 치킨마요덮밥(컵밥)",
+      "price": 4800,
+      "unitPrice": 2400,
+      "compareNote": "세븐일레븐·이마트24는 2+1(개당 3,200원) → 개당 800원 저렴"
+    },
+    {
+      "id": "gs25-maxbong-original-50",
+      "brand": "gs25",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "CJ 맥스봉 오리지널 50g",
+      "price": 2400,
+      "unitPrice": 1200,
+      "compareNote": "CU는 2,200원(개당 1,100원)으로 100원 저렴"
+    },
+    {
+      "id": "gs25-maeil-greek-yogurt-150",
+      "brand": "gs25",
+      "promo": "1+1",
+      "category": "간식",
+      "name": "매일 그릭요거트 플레인 150g",
+      "price": 3900,
+      "unitPrice": 1950
+    },
+    {
+      "id": "gs25-listerine-coolmint-750",
+      "brand": "gs25",
+      "promo": "1+1",
+      "category": "생필품",
+      "name": "리스테린 쿨민트 750ml",
+      "price": 12400,
+      "unitPrice": 6200
+    },
+    {
+      "id": "gs25-pongpong-dish-soap-12",
+      "brand": "gs25",
+      "promo": "1+1",
+      "category": "생필품",
+      "name": "퐁퐁 친환경 주방세제 1.2L(오렌지)",
+      "price": 6900,
+      "unitPrice": 3450,
+      "compareNote": "CU도 1+1 동일가"
+    },
+    {
+      "id": "gs25-seoul-banana-milk-300",
+      "brand": "gs25",
+      "promo": "2+1",
+      "category": "음료",
+      "name": "서울 바나나우유 300ml",
+      "price": 2100,
+      "unitPrice": 1400,
+      "compareNote": "CU·세븐일레븐도 2+1 동일가"
+    },
+    {
+      "id": "gs25-large-hetbahn-300",
+      "brand": "gs25",
+      "promo": "2+1",
+      "category": "식품",
+      "name": "CJ 큰햇반 300g",
+      "price": 3400,
+      "unitPrice": 2267,
+      "compareNote": "CU·세븐일레븐·이마트24도 2+1 동일가"
+    },
+    {
+      "id": "gs25-choco-home-run-ball-128",
+      "brand": "gs25",
+      "promo": "2+1",
+      "category": "간식",
+      "name": "해태 초코홈런볼 128g",
+      "price": 5000,
+      "unitPrice": 3333,
+      "compareNote": "CU·이마트24도 2+1 동일가"
+    },
+    {
+      "id": "gs25-listerine-coolmint-250",
+      "brand": "gs25",
+      "promo": "2+1",
+      "category": "생필품",
+      "name": "리스테린 쿨민트 250ml",
+      "price": 5000,
+      "unitPrice": 3333,
+      "compareNote": "CU·이마트24도 2+1 동일가"
     },
     {
       "id": "seven-pepsi-zero-15l",
@@ -471,7 +639,7 @@
       "name": "CJ 맥스봉 치즈 50g",
       "price": 2400,
       "unitPrice": 1200,
-      "compareNote": "1+1이라 3사 중 개당 가장 저렴 · CU·세븐은 2+1"
+      "compareNote": "1+1이라 4사 중 개당 가장 저렴 · CU·세븐·GS25는 2+1"
     },
     {
       "id": "emart24-bibigo-cheongyang-mandu-4",
