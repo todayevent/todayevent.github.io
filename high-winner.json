@@ -651,5 +651,155 @@
     "infoUrl": "https://pf.kakao.com/_xdnLFd/posts",
     "note": "인스타그램 프로필 링크 → 이벤트 페이지에서 '요아정 쿠폰 응모하기' 클릭 → 신한투자증권 카카오톡 채널 추가 & 설문 입력 · 기간 2026.12.27~2027.01.03 · 당첨자 발표 2027.01.11 개별 안내 · 발표일까지 채널 친구 유지해야 지급.",
     "updatedAt": "2026-12-28"
+  },
+  {
+    "id": "hyundai-myhyundai-push",
+    "organizer": "현대자동차 (마이현대)",
+    "title": "마이현대 앱 푸시 동의 이벤트 — 신세계 상품권·BBQ 치킨·CU 상품권",
+    "prize": "신세계 상품권 3만원 50명 · BBQ 황금올리브치킨+콜라 1.25L 100명 · CU 편의점 상품권 5천원 1,000명",
+    "winners": "1,150명 추첨",
+    "winnerCount": 1150,
+    "deadline": "2027-01-15",
+    "deadlineText": "01/15",
+    "announceDate": "2027-02-01",
+    "tags": [
+      "로그인",
+      "앱 필요"
+    ],
+    "url": "https://www.hyundai.com/kr/ko/event/event-myhyundai-push-notification-2026",
+    "infoUrl": "https://www.hyundai.com/kr/ko/event/event-myhyundai-push-notification-2026",
+    "note": "이벤트 기간 2026.12.10~2027.01.15 · 모든 회원 대상 · 이벤트 페이지 하단 [이벤트 참여하기] 누른 뒤 마이현대 앱에서 ‘이벤트/마케팅/혜택 알림’ 동의 · 계정당 1회 · 당첨자 발표일(2027.02.01)까지 알림 동의 유지 필수 · 참여 후 정보 변경·취소 불가.",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "daishin-newyear-quiz",
+    "organizer": "대신증권",
+    "title": "2027 새해 福 퀴즈 이벤트 — BHC 양념치킨·포카칩·불닭볶음면",
+    "prize": "BHC 양념치킨 세트 500명 · 오리온 포카칩 양파맛 5,000명 · 삼양 불닭볶음면컵 5,000명 · 양모 슬리퍼·담요 세트 5명 · 삭스타즈 양말 5명 · 금옥당 양갱 6구 세트 5명",
+    "winners": "10,015명 추첨",
+    "winnerCount": 10015,
+    "deadline": "2027-01-29",
+    "deadlineText": "01/29",
+    "announceDate": "2027-02-12",
+    "tags": [
+      "로그인",
+      "앱 필요"
+    ],
+    "url": "https://www.daishin.com/",
+    "infoUrl": "https://www.fnnews.com/news/202612231616482960",
+    "note": "이벤트 기간 2026.12.28~2027.01.29 · 대신증권 계좌 보유 고객만 · MTS 사이보스·크레온 앱 안 이벤트 페이지에서 참여 동의 후 새해 퀴즈 3문제 정답 제출 시 자동 응모 · 1인 1계좌 · 당첨자 발표 2027.02.12.",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "pukwan-kakao-newyear",
+    "organizer": "부관훼리",
+    "title": "카카오 간편가입·계정연동 새해 선물 이벤트 — 메가커피 아메리카노",
+    "prize": "메가커피 아메리카노 모바일 쿠폰 1,000명 (별도: 선착순 150명 중 15명 추첨 — 1등실 왕복승선권·업그레이드·여행상품권)",
+    "winners": "1,000명 추첨",
+    "winnerCount": 1000,
+    "deadline": "2027-01-03",
+    "deadlineText": "01/03",
+    "announceDate": "2027-01-06",
+    "tags": [
+      "로그인"
+    ],
+    "url": "https://www.pukwan.co.kr/WEB/002007/webcommunity/ma007/detail/487",
+    "infoUrl": "https://deal.modunow.com/e/b31b9b37c2/",
+    "note": "이벤트 기간 2026.12.18~2027.01.03 · 부관훼리 홈페이지 신규 회원은 카카오 간편가입, 기존 회원은 로그인 후 카카오 계정 연동 시 자동 응모 · 이벤트 시작 전 이미 연동한 회원 제외 · 회원 ID당 1인 1회 · 참여자 1,000명 미만이면 실제 참여 인원만큼 지급 · 선착순 150명 중 15명 추첨(승선권·여행상품권)은 별도.",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "tmoney-npay-auto",
+    "organizer": "티머니 × 네이버페이",
+    "title": "Npay 첫 충전! — Npay 자동충전 이용하고 Npay 포인트 1만원 받자",
+    "prize": "네이버페이 포인트 1만원 1,000명 (별도: 첫 충전 1,000원 충전쿠폰 전원)",
+    "winners": "1,000명 추첨",
+    "winnerCount": 1000,
+    "deadline": "2027-01-13",
+    "deadlineText": "01/13",
+    "announceDate": "2027-02-25",
+    "tags": [
+      "로그인",
+      "앱 필요"
+    ],
+    "url": "https://www.tmoney.co.kr/aeb/cmnctn/news/readNewsView.dev?bdSeqNo=4532",
+    "infoUrl": "https://pf.kakao.com/_zuLxexl/115591450",
+    "note": "이벤트 기간 2026.12.14~2027.01.13 · 모바일티머니 충전형 교통카드를 Npay 머니로 1만원 이상 첫 충전(이벤트 시작 전 Npay 충전 이력 없는 회원)한 뒤 같은 기간 Npay 자동충전 이용 시 자동 응모 · 첫 충전 쿠폰과 중복 가능 · 혜택 지급일까지 Npay 머니 자동충전 설정 유지 필수 · 당첨 포인트는 2027.02.25 일괄 적립 · 모바일티머니 최신 버전 필요.",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "cyberedu-newyear-wish",
+    "organizer": "사이버진로교육센터 (한국고용정보원)",
+    "title": "2027년 새해 소망 댓글 인증 이벤트 — 컴포즈커피 핫 아메리카노",
+    "prize": "컴포즈커피 핫 아메리카노 1,100명",
+    "winners": "1,100명 추첨",
+    "winnerCount": 1100,
+    "deadline": "2026-12-31",
+    "deadlineText": "12/31",
+    "announceDate": "2027-01-06",
+    "tags": [
+      "SNS 미션"
+    ],
+    "url": "https://www.instagram.com/p/DheNO1HzDMC/",
+    "infoUrl": "https://www.work.go.kr/cyberedu/main.do",
+    "note": "이벤트 기간 2026.12.28~12.31 · 인스타그램 @cyberedu_keis 팔로우 → 이벤트 게시물에 새해 소망 댓글 작성 후 캡처 → 사이버진로교육센터 홈페이지 팝업의 네이버 폼에 캡처 이미지 제출 · 비공개 계정은 확인이 안 돼 추첨에서 빠질 수 있음 · 발표 2027.01.06.",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "yes24-hanguk-sa-quiz",
+    "organizer": "예스24",
+    "title": "『흔한남매 방방곡곡 한국사 2』 퀴즈·댓글 이벤트 — YES포인트 1,000원",
+    "prize": "YES포인트 1,000원 700명",
+    "winners": "700명 추첨",
+    "winnerCount": 700,
+    "deadline": "2026-12-31",
+    "deadlineText": "12/31",
+    "announceDate": "2027-01-05",
+    "tags": [
+      "로그인"
+    ],
+    "url": "https://event.yes24.com/template?EventNo=278334",
+    "infoUrl": "https://deal.modunow.com/e/a891301fd6/",
+    "note": "이벤트 기간 2026.11.24~12.31 · 예스24 회원 로그인 후 이벤트 페이지에서 방방곡곡 한국사 퀴즈를 풀고 맞힌 문제 수와 가보고 싶은 역사 유적지·이유를 댓글로 작성 · 주제와 무관하거나 중복 댓글은 당첨 제외 · 당첨 발표 2027.01.05, 발표 후 1주일 내 적립.",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "samsung-galaxy-pingu",
+    "organizer": "삼성전자 (삼성닷컴)",
+    "title": "갤럭시 연말 페스타 수험생 응원 핑구 굿즈 패키지 이벤트",
+    "prize": "핑구 굿즈 패키지 (10만원 상당 — 스티키 피규어·키링·스티커·마우스패드·데스크매트·슬리퍼·갤럭시 테마 등) 3,000명",
+    "winners": "3,000명 추첨",
+    "winnerCount": 3000,
+    "deadline": "2027-01-08",
+    "deadlineText": "01/08",
+    "announceDate": "2027-01-13",
+    "tags": [
+      "로그인",
+      "앱 필요",
+      "구매 인증"
+    ],
+    "url": "https://www.samsung.com/sec/event/galaxy-suneung-2026/promotion/app/suneung",
+    "infoUrl": "https://www.samsung.com/sec/event/galaxy-suneung-2026/promotion/app/suneung",
+    "note": "대상: 2006.1.1~2008.12.31 출생 고객 중 2026.11.1~12.31 Galaxy Z Fold8 Ultra·Fold8·Flip8, Galaxy S26 시리즈·S26 FE·S25 Edge 신규 구매·개통(최초 통화일 기준) · 최초 통화일 3일 이후 ~ 2027.01.08 삼성닷컴 앱 ‘모바일 > Galaxy > 구매 혜택 신청하기 > 갤럭시 연말 페스타 구매 혜택 > 수험생 특별 혜택’에서 신청 · 당첨자에게 배송지 요청 · 발표 2027.01.13.",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "shinhan-lifebilling",
+    "organizer": "신한카드",
+    "title": "생활요금 정기결제 이벤트 — 최대 2만원 캐시백 + GS편의점 쿠폰 추첨",
+    "prize": "GS편의점 쿠폰 5,000원 500명 · 5만원 캐시백 20명 · 100만원 캐시백 1명 (별도: 항목당 5천원 캐시백 최대 2만원)",
+    "winners": "500명 추첨 (총 521명)",
+    "winnerCount": 500,
+    "deadline": "2026-12-31",
+    "deadlineText": "12/31",
+    "announceDate": "2027-02 말경 (납부 다음 달)",
+    "tags": [
+      "로그인",
+      "구매 인증"
+    ],
+    "url": "https://www.shinhancard.com/pconts/html/benefit/event/2014978_2239.html",
+    "infoUrl": "https://www.shinhancard.com/pconts/html/benefit/event/2014978_2239.html",
+    "note": "응모기간 2026.12.01~12.31, 납부기간 2026.12.01~2027.02.28 · 신한 개인 신용카드로 아파트 관리비·도시가스·전화요금·전기요금 자동납부를 신규 신청하고 항목별 5천원 이상 납부한 고객 중 추첨 · 최근 6개월 내 해당 항목 납부 이력(체크 포함)·같은 이벤트 수혜 이력 없는 고객만 · 신한BC/체크/법인/가족/선불카드 제외 · 추첨은 캐시백 지급 대상 고객 중 진행 · 응모 클릭 후 취소 불가.",
+    "updatedAt": "2026-12-29"
   }
 ]
