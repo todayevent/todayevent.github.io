@@ -25,6 +25,7 @@
     "announceDate": "12/28",
     "url": "https://form.naver.com/response/6HNYBNx9kx1",
     "note": "제주관광빅데이터플랫폼 데이터를 확인하고 5문항 퀴즈 제출",
+    "answer": "Q1 자연경관 감상 · Q2 가족·친지 · Q3 일반 렌터카 · Q4 3.75일 · Q5 산·오름·올레길 트레킹",
     "updatedAt": "2026-12-27"
   },
   {
@@ -53,6 +54,7 @@
     "announceDate": "1월호",
     "url": "https://webzine.smc.seoul.kr/2026/12/event.html",
     "note": "월간 서울의회 웹진 낱말퀴즈",
+    "answer": "가로 시민·상생협력·책임의정 / 세로 알파쉽·기초의원·도시경쟁력",
     "updatedAt": "2026-12-27"
   },
   {
@@ -67,6 +69,7 @@
     "announceDate": "1/8 11시",
     "url": "https://campaign.daum-kg.net/edu4all/",
     "note": "서울교육비전 빈칸 채우기 퀴즈",
+    "answer": "기본 / 협력 (모두를 위한 기본 교육 · 행복한 협력 교육)",
     "updatedAt": "2026-12-27"
   },
   {
@@ -81,6 +84,7 @@
     "announceDate": "1/8 11시",
     "url": "https://campaign.daum-kg.net/edu4all/",
     "note": "서울교육지표 짝꿍 맞추기 퀴즈",
+    "answer": "시작은–촘촘하게 / 기본은–탄탄하게 / 성장은–다양하게",
     "updatedAt": "2026-12-27"
   },
   {
@@ -109,6 +113,7 @@
     "announceDate": "1/7",
     "url": "https://www.aceetf.co.kr/cs/notice/7544",
     "note": "미국AI TOP6 Plus 초성 퀴즈",
+    "answer": "앤트로픽",
     "updatedAt": "2026-12-27"
   },
   {
@@ -123,6 +128,7 @@
     "announceDate": "1/7 문자",
     "url": "https://kepcoquiz.kr/",
     "note": "한국전력 전력퀴즈 2차",
+    "answer": "1번 ② 11년 / 2번 ① 약 9분 / 3번 ③ 혁신상 5관왕",
     "updatedAt": "2026-12-27"
   },
   {
@@ -137,6 +143,7 @@
     "announceDate": "문자",
     "url": "https://www.smdnewsroom.co.kr/spc-event-2026-1210/",
     "note": "SPC 상미당 가로세로 낱말 퍼즐",
+    "answer": "가로 ① 알파쉽 ② 푸드뱅크 / 세로 ③ 베리밤파티 ④ 레드루돌프",
     "updatedAt": "2026-12-27"
   },
   {
@@ -151,6 +158,7 @@
     "announceDate": "문자",
     "url": "https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020",
     "note": "국회예산정책처 12월 재정 퀴즈",
+    "answer": "③ 2030년",
     "updatedAt": "2026-12-27"
   },
   {
@@ -165,6 +173,7 @@
     "announceDate": "문자",
     "url": "https://tongsangnews.kr/common/post/event.html",
     "note": "월간 통상 12월 퀴즈",
+    "answer": "가로 탄소국경조정제도 / 세로 탄소누출 / ④ 캐나다의 미국산 철강·알루미늄 수입 확대 정책",
     "updatedAt": "2026-12-27"
   },
   {
@@ -235,6 +244,7 @@
     "announceDate": "1/8 문자",
     "url": "https://nanumnews.or.kr/event/event.html",
     "note": "사랑의열매 12월 웹진 이모지 퀴즈",
+    "answer": "트리",
     "updatedAt": "2026-12-27"
   },
   {
@@ -249,6 +259,7 @@
     "announceDate": "12/29 발송",
     "url": "https://forms.gle/N9G5fJgRE18RRhTb9",
     "note": "가로세로 낱말퀴즈 5문제 — 정답자 선착순 200명, 12/29 상품 발송",
+    "answer": "휠체어 / 수어 / 한국인 / 인권 / 권리",
     "updatedAt": "2026-12-27"
   },
   {
@@ -375,6 +386,7 @@
     "announceDate": "12/30",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSdtogpS8OlCVRXD0tSkSKhraArBs2tgusnXUhfwzDNZXR9e_Q/viewform",
     "note": "겨울철 건설현장 안전 낱말 퀴즈 가로·세로 8문제 (폼 표기상 12/30까지)",
+    "answer": "가로 방진망·난방기·제동장치·안전대 / 세로 보온복·손난로·제설제·작업대",
     "updatedAt": "2026-12-27"
   },
   {
@@ -403,6 +415,7 @@
     "announceDate": "개별 안내",
     "url": "https://happyedu.moe.go.kr/happy/happyEventPopup.do?nttId=44319",
     "note": "행복한교육 겨울호 빈칸 퀴즈 (정답 사회정서)",
+    "answer": "사회정서",
     "updatedAt": "2026-12-27"
   },
   {
@@ -487,6 +500,7 @@
     "announceDate": "개별 안내",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSexYEPikhLbbbAys4K_UfFzZ0Aefb_NIMwJ9pQpbVC2iDSvAQ/viewform",
     "note": "지역정보화 152호 초성퀴즈 + 소감 (구글폼)",
+    "answer": "에이전틱 워크플로",
     "updatedAt": "2026-12-27"
   },
   {
@@ -515,6 +529,7 @@
     "announceDate": "2027-01-25",
     "url": "https://form.naver.com/response/JF5JNqldAvq",
     "note": "이봉창 의거·2·8독립선언·신규식-쑨원 회담 연도순 맞히기",
+    "answer": "②-③-① (2·8독립선언 → 신규식·쑨원 회담 → 이봉창 의거)",
     "updatedAt": "2026-12-27"
   },
   {
@@ -529,6 +544,7 @@
     "announceDate": "2027-03-15",
     "url": "https://ehistory.cafe24.com/wp/bio202612/",
     "note": "생물지기 겨울호 이모지 퀴즈 (정답 전나무)",
+    "answer": "전나무",
     "updatedAt": "2026-12-27"
   },
   {
@@ -543,6 +559,7 @@
     "announceDate": "개별 안내",
     "url": "https://ehistory.cafe24.com/wp/propose_vol460/",
     "note": "프러포즈 겨울호 퀴즈 + 독자 후기",
+    "answer": "② 여성, 40~60대",
     "updatedAt": "2026-12-27"
   },
   {
@@ -585,6 +602,7 @@
     "announceDate": "12/28 발표",
     "url": "https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=384",
     "note": "매주 바뀌는 대구 시정 퀴즈 — 정답 '신천' (대구 야외스케이트장)",
+    "answer": "신천 (대구 야외스케이트장)",
     "updatedAt": "2026-12-27"
   },
   {
@@ -669,6 +687,7 @@
     "announceDate": "2027-01-05",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform",
     "note": "「오늘도 무사고」 6대 핵심 안전수칙 빈칸 퀴즈 (정답 과속·횡단·몸비·휴식·벨트·점검)",
+    "answer": "과속 / 횡단 / 몸비 / 휴식 / 벨트 / 점검",
     "updatedAt": "2026-12-27"
   },
   {
@@ -683,6 +702,7 @@
     "announceDate": "2027년 1분기 웹진",
     "url": "https://www.vegemil.co.kr/webzine/Q4_2026/event/2",
     "note": "낱말 퀴즈 — 주황색 빈칸 속 낱말 맞히기 (정답 담백한 채소육수)",
+    "answer": "담백한 채소육수",
     "updatedAt": "2026-12-27"
   },
   {
@@ -697,6 +717,7 @@
     "announceDate": "겨울호 웹진 게재",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSeioX9pDihYfD9PN4GeHuCXy7ebh49j_zWTiqWM2uWXVqm3zQ/viewform",
     "note": "겨울호 사진 속 공간 2문항 퀴즈 (정답 UAM·부산)",
+    "answer": "Q1 UAM / Q2 부산",
     "updatedAt": "2026-12-27"
   },
   {
@@ -711,6 +732,7 @@
     "announceDate": "미정",
     "url": "https://form.naver.com/response/APdqZKtiNhC",
     "note": "초성 퀴즈 — 신제품 이름 맞히기 (정답 멀티 스프레이)",
+    "answer": "멀티 스프레이",
     "updatedAt": "2026-12-27"
   },
   {
@@ -739,6 +761,7 @@
     "announceDate": "167호 발간 시",
     "url": "https://www.icouncil.go.kr/quiz/quizEntryRegForm.do?quiz_seq=80",
     "note": "사진 속 공간 이름 맞히기 (정답 의회방송국 — 본관 지하 1층)",
+    "answer": "의회방송국 (본관 지하 1층)",
     "updatedAt": "2026-12-27"
   },
   {
@@ -809,6 +832,7 @@
     "announceDate": "12/31 SNS 공지",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSfEg4RdhZgzM_33MEqchv_gh-kfqlKKx2iOf6nU-JudKYZkpA/viewform",
     "note": "웹진 12월호 퀴즈 — 정답 ④ 대한민국 국민통합 런 (구글폼, 이름·휴대전화번호 입력)",
+    "answer": "④ 대한민국 국민통합 런",
     "updatedAt": "2026-12-27"
   },
   {
@@ -823,6 +847,7 @@
     "announceDate": "미정",
     "url": "https://form.naver.com/response/1MRbjaNBase",
     "note": "네이버폼 퀴즈 3문항 — 정답 켄타우로스형 / 4번(내부자료 승인 없이 입력) / 참고자료",
+    "answer": "켄타우로스형 / ④ AI 학습 비활성화라도 승인 없이 내부자료 입력 / 참고자료",
     "updatedAt": "2026-12-27"
   },
   {
@@ -837,6 +862,7 @@
     "announceDate": "미정",
     "url": "https://form.naver.com/response/KDYgEkmi1HF",
     "note": "네이버폼 퀴즈 3문항 — 정답 연결에서 전환으로, 다시 미래로 / 12대 ESG 핵심이슈 / DIGITAL ESG로 열어가는 지속가능한 미래",
+    "answer": "② 연결에서 전환으로, 다시 미래로 / 12대 ESG 핵심이슈 / ③ DIGITAL ESG로 열어가는 지속가능한 미래",
     "updatedAt": "2026-12-27"
   },
   {
@@ -851,6 +877,7 @@
     "announceDate": "미정 (개별 안내)",
     "url": "https://www.techfocus.kr/quiz.php",
     "note": "빈칸 퀴즈 — 정답 제조 AI 전환 (이름·직업·전화·이메일 입력)",
+    "answer": "제조 AI 전환",
     "updatedAt": "2026-12-27"
   },
   {
@@ -921,6 +948,7 @@
     "announceDate": "2027년 1+2월호 웹진 공지",
     "url": "https://www.ekr.or.kr/Kkrpub/webzine/2026/11+12/event2.html",
     "note": "낱말 퀴즈 정답 ② 옥구서부수리조합 — 구글폼, 성함·휴대전화번호 입력",
+    "answer": "② 옥구서부수리조합",
     "updatedAt": "2026-12-28"
   },
   {
@@ -977,6 +1005,7 @@
     "announceDate": "당첨자 개별 연락",
     "url": "https://www.hangeul.go.kr/webzine/202612/sub3_1.html",
     "note": "이달의 한글문화인물 관련 3문항 (문항당 30초) — 구글폼 이름·휴대전화 입력",
+    "answer": "세벌식 / 공안과 / 컴퓨터",
     "updatedAt": "2026-12-28"
   },
   {

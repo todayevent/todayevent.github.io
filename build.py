@@ -590,6 +590,20 @@ def hw_share_meta(ev):
     return " · ".join(parts)
 
 
+def answer_html(ev):
+    """검증된 퀴즈 정답이 있는 이벤트에만 '💡 정답 보기' 접기/펼치기 버튼과 정답 박스를 붙인다."""
+    answer = str(ev.get("answer") or "").strip()
+    if not answer:
+        return ""
+    ans_id = esc("answer-" + str(ev.get("id") or ""))
+    return (
+        f'\n        <div class="quiz-answer">'
+        f'<button type="button" class="answer-toggle" aria-expanded="false" aria-controls="{ans_id}">💡 정답 보기</button>'
+        f'<div class="answer-box" id="{ans_id}" hidden><span class="answer-k">정답</span> {esc(answer)}</div>'
+        f'</div>'
+    )
+
+
 def row_html(ev, today):
     d = days_left(ev.get("deadline"), today)
     cls, label = badge_for(ev, d)
@@ -615,7 +629,7 @@ def row_html(ev, today):
         f'          <div class="ev-meta">{meta}</div>\n'
         f'          <button type="button" class="share-mini" data-share-url="{url}" data-share-title="{title}" data-share-meta="{esc(share_meta_for(ev))}" data-share-note="{esc(SITE_PROMO_NOTE)}" aria-label="{title} 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>\n'
         f'          <a class="ev-link" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{title} 공식 페이지 열기">{action_label(d)}</a>\n'
-        f'        </div>\n'
+        f'        </div>{answer_html(ev)}\n'
         f'      </article>'
     )
 

@@ -487,6 +487,45 @@
     letter-spacing: -.01em;
   }
   .event-row .share-mini .share-ico { font-size: 12px; }
+  /* 퀴즈 정답 보기 토글 — 접힌 상태가 기본, 버튼 바로 아래 연한 박스로 정답을 펼친다. */
+  .quiz-answer { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; margin-top: 1px; }
+  .answer-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    min-height: 26px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color .12s ease, color .12s ease, background .12s ease, transform .08s ease;
+  }
+  .answer-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .answer-toggle:active { transform: scale(.97); }
+  .answer-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .answer-toggle[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .answer-box {
+    width: 100%;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: -.01em;
+    overflow-wrap: anywhere;
+  }
+  .answer-box[hidden] { display: none; }
+  .answer-box .answer-k { margin-right: 4px; font-weight: 800; color: var(--accent); }
   .empty {
     padding: 30px 14px;
     text-align: center;
@@ -998,6 +1037,7 @@
           <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSdtogpS8OlCVRXD0tSkSKhraArBs2tgusnXUhfwzDNZXR9e_Q/viewform" data-share-title="건설근로자공제회와 함께하는 겨울철 낱말 퀴즈" data-share-meta="메가커피 상품권 · 12월 29일(화) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="건설근로자공제회와 함께하는 겨울철 낱말 퀴즈 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
           <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdtogpS8OlCVRXD0tSkSKhraArBs2tgusnXUhfwzDNZXR9e_Q/viewform" target="_blank" rel="noopener noreferrer" aria-label="건설근로자공제회와 함께하는 겨울철 낱말 퀴즈 공식 페이지 열기">참여</a>
         </div>
+        <div class="quiz-answer"><button type="button" class="answer-toggle" aria-expanded="false" aria-controls="answer-cwma-quiz">💡 정답 보기</button><div class="answer-box" id="answer-cwma-quiz" hidden><span class="answer-k">정답</span> 가로 방진망·난방기·제동장치·안전대 / 세로 보온복·손난로·제설제·작업대</div></div>
       </article>
       <article class="event-row" data-id="seawolf">
         <div class="row-top">
@@ -1057,6 +1097,7 @@
           <button type="button" class="share-mini" data-share-url="https://webzine.smc.seoul.kr/2026/12/event.html" data-share-title="월간 &lt;서울의회&gt; 낱말퀴즈" data-share-meta="투썸 아박+커피 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="월간 &lt;서울의회&gt; 낱말퀴즈 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
           <a class="ev-link" href="https://webzine.smc.seoul.kr/2026/12/event.html" target="_blank" rel="noopener noreferrer" aria-label="월간 &lt;서울의회&gt; 낱말퀴즈 공식 페이지 열기">참여</a>
         </div>
+        <div class="quiz-answer"><button type="button" class="answer-toggle" aria-expanded="false" aria-controls="answer-smc-webzine">💡 정답 보기</button><div class="answer-box" id="answer-smc-webzine" hidden><span class="answer-k">정답</span> 가로 시민·상생협력·책임의정 / 세로 알파쉽·기초의원·도시경쟁력</div></div>
       </article>
       <article class="event-row" data-id="nac-webzine-quiz">
         <div class="row-top">
@@ -1068,6 +1109,7 @@
           <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSfEg4RdhZgzM_33MEqchv_gh-kfqlKKx2iOf6nU-JudKYZkpA/viewform" data-share-title="웹진 《마음을 잇다》 12월호 퀴즈 이벤트" data-share-meta="네이버페이 포인트 1만원권·편의점 모바일 5천원권 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="웹진 《마음을 잇다》 12월호 퀴즈 이벤트 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
           <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfEg4RdhZgzM_33MEqchv_gh-kfqlKKx2iOf6nU-JudKYZkpA/viewform" target="_blank" rel="noopener noreferrer" aria-label="웹진 《마음을 잇다》 12월호 퀴즈 이벤트 공식 페이지 열기">참여</a>
         </div>
+        <div class="quiz-answer"><button type="button" class="answer-toggle" aria-expanded="false" aria-controls="answer-nac-webzine-quiz">💡 정답 보기</button><div class="answer-box" id="answer-nac-webzine-quiz" hidden><span class="answer-k">정답</span> ④ 대한민국 국민통합 런</div></div>
       </article>
       <article class="event-row" data-id="gov24-ideas">
         <div class="row-top">
@@ -1101,6 +1143,7 @@
           <button type="button" class="share-mini" data-share-url="https://nanumnews.or.kr/event/event.html" data-share-title="12월 웹진 이모지 퀴즈" data-share-meta="커피 기프티콘 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="12월 웹진 이모지 퀴즈 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
           <a class="ev-link" href="https://nanumnews.or.kr/event/event.html" target="_blank" rel="noopener noreferrer" aria-label="12월 웹진 이모지 퀴즈 공식 페이지 열기">참여</a>
         </div>
+        <div class="quiz-answer"><button type="button" class="answer-toggle" aria-expanded="false" aria-controls="answer-fruit-love">💡 정답 보기</button><div class="answer-box" id="answer-fruit-love" hidden><span class="answer-k">정답</span> 트리</div></div>
       </article>
       <article class="event-row" data-id="nabo-quiz">
         <div class="row-top">
@@ -1112,6 +1155,7 @@
           <button type="button" class="share-mini" data-share-url="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020" data-share-title="12월 재정 퀴즈" data-share-meta="커피쿠폰 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="12월 재정 퀴즈 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
           <a class="ev-link" href="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020" target="_blank" rel="noopener noreferrer" aria-label="12월 재정 퀴즈 공식 페이지 열기">참여</a>
         </div>
+        <div class="quiz-answer"><button type="button" class="answer-toggle" aria-expanded="false" aria-controls="answer-nabo-quiz">💡 정답 보기</button><div class="answer-box" id="answer-nabo-quiz" hidden><span class="answer-k">정답</span> ③ 2030년</div></div>
       </article>
       <article class="event-row" data-id="seoul-suicide-vote">
         <div class="row-top">
@@ -1134,6 +1178,7 @@
           <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform" data-share-title="2026년 &lt;TS 매거진&gt; 겨울호 &#x27;오늘도 무사고&#x27; 안전수칙 퀴즈 이벤트" data-share-meta="TS 여행용 파우치 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 &lt;TS 매거진&gt; 겨울호 &#x27;오늘도 무사고&#x27; 안전수칙 퀴즈 이벤트 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
           <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform" target="_blank" rel="noopener noreferrer" aria-label="2026년 &lt;TS 매거진&gt; 겨울호 &#x27;오늘도 무사고&#x27; 안전수칙 퀴즈 이벤트 공식 페이지 열기">참여</a>
         </div>
+        <div class="quiz-answer"><button type="button" class="answer-toggle" aria-expanded="false" aria-controls="answer-ts-magazine-quiz">💡 정답 보기</button><div class="answer-box" id="answer-ts-magazine-quiz" hidden><span class="answer-k">정답</span> 과속 / 횡단 / 몸비 / 휴식 / 벨트 / 점검</div></div>
       </article>
       <article class="event-row" data-id="ts-magazine-photo">
         <div class="row-top">
@@ -1145,6 +1190,7 @@
           <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSeioX9pDihYfD9PN4GeHuCXy7ebh49j_zWTiqWM2uWXVqm3zQ/viewform" data-share-title="2026년 &lt;TS 매거진&gt; 겨울호 사진 속 공간 맞추기 이벤트" data-share-meta="커피 교환권 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 &lt;TS 매거진&gt; 겨울호 사진 속 공간 맞추기 이벤트 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
           <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeioX9pDihYfD9PN4GeHuCXy7ebh49j_zWTiqWM2uWXVqm3zQ/viewform" target="_blank" rel="noopener noreferrer" aria-label="2026년 &lt;TS 매거진&gt; 겨울호 사진 속 공간 맞추기 이벤트 공식 페이지 열기">참여</a>
         </div>
+        <div class="quiz-answer"><button type="button" class="answer-toggle" aria-expanded="false" aria-controls="answer-ts-magazine-photo">💡 정답 보기</button><div class="answer-box" id="answer-ts-magazine-photo" hidden><span class="answer-k">정답</span> Q1 UAM / Q2 부산</div></div>
       </article>
       <article class="event-row" data-id="busan-port-survey">
         <div class="row-top">
@@ -1719,6 +1765,14 @@
     var title = escapeHtml(ev.title);
     var meta = metaHtml(ev);
     var shareMeta = escapeHtml(cutShareMeta(ev));
+    var answer = '';
+    if (ev.answer) {
+      var ansId = 'answer-' + escapeHtml(ev.id);
+      answer = '<div class="quiz-answer">' +
+        '<button type="button" class="answer-toggle" aria-expanded="false" aria-controls="' + ansId + '">💡 정답 보기</button>' +
+        '<div class="answer-box" id="' + ansId + '" hidden><span class="answer-k">정답</span> ' + escapeHtml(ev.answer) + '</div>' +
+      '</div>';
+    }
     return '<article class="event-row' + closedClass + '" data-id="' + escapeHtml(ev.id) + '">' +
       '<div class="row-top">' +
         '<a class="ev-title" href="' + url + '" target="_blank" rel="noopener noreferrer" title="' + title + '">' + title + '</a>' +
@@ -1729,6 +1783,7 @@
         '<button type="button" class="share-mini" data-share-url="' + url + '" data-share-title="' + title + '" data-share-meta="' + shareMeta + '" data-share-note="' + SITE_PROMO_NOTE + '" aria-label="' + title + ' 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>' +
         '<a class="ev-link" href="' + url + '" target="_blank" rel="noopener noreferrer" aria-label="' + title + ' 공식 페이지 열기">' + actionLabel(d) + '</a>' +
       '</div>' +
+      answer +
     '</article>';
   }
 
@@ -2033,6 +2088,21 @@
         hwRequested = false;
         if (window.console) console.warn('high-winner.json을 불러오지 못해 기본 목록을 표시합니다.', err);
       });
+  }
+
+  /* 퀴즈 정답 토글: 버튼은 그대로 두고 바로 아래 .answer-box만 보였다 숨긴다. */
+  if (listEl) {
+    listEl.addEventListener('click', function (e) {
+      var toggle = e.target.closest ? e.target.closest('.answer-toggle') : null;
+      if (!toggle) return;
+      var wrap = toggle.parentNode;
+      var box = wrap ? wrap.querySelector('.answer-box') : null;
+      if (!box) return;
+      var open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      toggle.textContent = open ? '💡 정답 보기' : '정답 숨기기';
+      box.hidden = open;
+    });
   }
 
   chipsEl.addEventListener('click', function (e) {
