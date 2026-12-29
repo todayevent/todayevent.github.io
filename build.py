@@ -501,8 +501,9 @@ HW_TAG_CLASS = {
 
 
 def hw_sort_key(ev, today):
-    # 진행 중 → 마감일 미정 → 종료(하단) 순, 같은 묶음에서는 당첨 인원 많은 순.
-    # 동률은 마감일 → id 순으로 고정해 브라우저 스크립트(hwSort)와 순서가 같아지게 한다.
+    # 기본 정렬(마감임박순): 진행 중 D-day 오름차순 → 마감일 미정 → 종료(최근 종료 먼저) 하단.
+    # 같은 마감일이면 당첨 인원 많은 순, 동률은 마감일 → id 순으로 고정해
+    # 브라우저 스크립트(hwSort 기본 deadline 모드)와 순서가 같아지게 한다.
     d = days_left(ev.get("deadline"), today)
     if d is None:
         bucket = 1
@@ -511,7 +512,8 @@ def hw_sort_key(ev, today):
     else:
         bucket = 0
     winner = -int(ev.get("winnerCount") or 0)
-    return (bucket, winner, ev.get("deadline") or "", ev.get("id") or "")
+    day_key = -d if bucket == 2 else (d or 0)
+    return (bucket, day_key, winner, ev.get("deadline") or "", ev.get("id") or "")
 
 
 def hw_row_html(ev, today):
