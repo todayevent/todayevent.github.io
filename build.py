@@ -452,7 +452,7 @@ def build_rss(events, high, coupons, today):
         ("sale", "브랜드 세일 총정리 — 올리브영·버거킹·스타벅스·이마트 등 진행 중·예정 세일",
          "올리브영·버거킹·KFC·배스킨라빈스·무신사·29CM·W컨셉·이마트·롯데마트·다이소 등 공식 페이지에서 확인한 최신 브랜드 세일을 기간·혜택과 함께 정리했습니다. 카테고리별로 골라 보고 공식 페이지로 바로 이동하세요.", 6),
         ("cvs", "2026년 12월 편의점 1+1·2+1 총정리 — CU·GS25·세븐일레븐·이마트24",
-         "CU·GS25·세븐일레븐·이마트24 12월 인기 1+1·2+1 행사 상품을 정가와 개당 가격으로 정리했습니다. 음료·간식·간편식·생필품을 4대 편의점 브랜드별로 비교해 보세요.", 6),
+         "CU·GS25·세븐일레븐·이마트24 12월 1+1·2+1 행사 상품 전체를 정가와 개당 가격으로 정리했습니다. 음료·간식·식품·생필품을 4대 편의점 브랜드별로 검색·필터해 비교해 보세요.", 6),
         ("compare", "10초 손익 비교표 — 쿠팡 와우 vs 네이버 멤버십 · 알뜰폰 vs 통신 3사 · 카페 커피 vs 홈카페",
          "쿠팡 와우·네이버 멤버십 손익분기점, 알뜰폰 vs 통신 3사 요금 차액 절약액, 카페 커피 vs 편의점·홈카페 절약액을 입력 즉시 계산하는 무료 비교표 3종. 공식 요금 기준·투자·가입 권유 아님 안내 포함.", 3),
         ("calendar", "2027 돈 되는 생활 캘린더 — 연말정산·자동차세 연납·종합소득세·재산세 일정",
@@ -696,6 +696,11 @@ CVS_PROMOS = ("1+1", "2+1")
 CVS_CATEGORIES = ("생필품", "식품", "음료", "간식")
 CVS_START = "<!-- CVS_ITEMS_START -->"
 CVS_END = "<!-- CVS_ITEMS_END -->"
+# /cvs/ 페이지네이션: 브라우저는 cvs.json 전체를 읽어 30개씩 그린다.
+# 정적 HTML(검색 크롤러·첫 페인트용)에는 기본 브랜드(CU)의 첫 20개만 미리 렌더한다.
+CVS_PAGE_SIZE = 30
+CVS_PRERENDER_BRAND = "cu"
+CVS_PRERENDER_COUNT = 20
 
 
 def load_cvs():
@@ -765,12 +770,17 @@ def cvs_item_html(it):
 
 
 def build_cvs_page(data):
-    """cvs/index.html 정적 스냅샷(검색 크롤러용)을 cvs.json에서 다시 쓴다. 브라우저 스크립트는 DOM 카드를 필터링만 한다."""
+    """cvs/index.html 정적 스냅샷(검색 크롤러·첫 페인트용)을 cvs.json에서 다시 쓴다.
+
+    전체 6,000여 개 상품을 HTML에 다 굽지 않고 기본 브랜드(CU) 첫 20개만 미리 렌더한다.
+    브라우저 스크립트가 ../cvs.json을 한 번 받아 30개씩 페이지네이션·검색·필터를 맡는다.
+    """
     if not CVS_INDEX_PATH.exists():
         raise SystemExit("cvs/index.html is missing")
     html = CVS_INDEX_PATH.read_text(encoding="utf-8")
     items = data["items"]
-    rows = "\n".join(cvs_item_html(it) for it in items)
+    static_items = [it for it in items if it["brand"] == CVS_PRERENDER_BRAND][:CVS_PRERENDER_COUNT]
+    rows = "\n".join(cvs_item_html(it) for it in static_items)
     html, n = re.subn(
         re.escape(CVS_START) + r".*?" + re.escape(CVS_END),
         lambda m: CVS_START + "\n" + rows + "\n      " + CVS_END,
@@ -781,23 +791,33 @@ def build_cvs_page(data):
     if n != 1:
         raise SystemExit("CVS_ITEMS_START / CVS_ITEMS_END markers not found in cvs/index.html")
     counts = {key: sum(1 for it in items if it["brand"] == key) for key in CVS_BRAND_KEYS}
+    total = len(items)
     ids = {"cu": "Cu", "gs25": "Gs25", "seven": "Seven", "emart24": "Emart24"}
     for key, suffix in ids.items():
         html, c = re.subn(
-            rf'(<span class="cvs-tab-cnt" id="cvsTabCount{suffix}">)\d+(</span>)',
-            lambda m, value=counts[key]: f"{m.group(1)}{value}{m.group(2)}",
+            rf'(<span class="cvs-tab-cnt" id="cvsTabCount{suffix}">)[\d,]+(</span>)',
+            lambda m, value=counts[key]: f"{m.group(1)}{value:,}{m.group(2)}",
             html,
             count=1,
         )
         if c != 1:
             raise SystemExit(f"cvs/index.html is missing cvsTabCount{suffix}")
     year, month = str(data["month"]).split("-")
+    month_label = f"{year}년 {int(month)}월"
     stamp = str(data["updatedAt"]).replace("-", ".")
+    # 제목·메타·JSON-LD·히어로·공유 문구의 'YYYY년 M월'을 cvs.json month로 맞춘다.
+    html, month_hits = re.subn(r"\d{4}년 \d{1,2}월", month_label, html)
+    if month_hits < 5:
+        raise SystemExit(f"cvs/index.html month labels not found enough: {month_hits}")
+    # '행사 상품 N개' 개수(메타 설명·공유 문구)도 전체 건수로 맞춘다.
+    html, cnt_hits = re.subn(r"(행사 상품 )[\d,]+(개)", lambda m: f"{m.group(1)}{total:,}{m.group(2)}", html)
+    if cnt_hits < 1:
+        raise SystemExit("cvs/index.html count labels not found")
     for pattern, value in (
-        (r'(<span id="cvsMonthLabel">)[^<]*(</span>)', f"{year}년 {int(month)}월"),
+        (r'(<span id="cvsMonthLabel">)[^<]*(</span>)', month_label),
         (r'(<span id="cvsUpdated">)[^<]*(</span>)', stamp),
-        (r'(<span id="cvsTotalCount">)\d+(</span>)', str(len(items))),
-        (r'(<span id="cvsCount" aria-live="polite">)\d+(개</span>)', str(counts["cu"])),
+        (r'(<span id="cvsTotalCount">)[\d,]+(</span>)', f"{total:,}"),
+        (r'(<span id="cvsCount" aria-live="polite">)[\d,]+(개</span>)', f"{counts[CVS_PRERENDER_BRAND]:,}"),
         (r'(<span id="cvsNoteText">)[^<]*(</span>)', esc(data["note"])),
         (r'(<span id="cvsGs25Text">)[^<]*(</span>)', esc(data["gs25Notice"])),
     ):
