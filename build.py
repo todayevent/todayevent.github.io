@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 EVENTS_PATH = ROOT / "events.json"
 HIGH_WINNER_PATH = ROOT / "high-winner.json"
+COUPONS_PATH = ROOT / "coupons.json"
 INDEX_PATH = ROOT / "index.html"
 RSS_PATH = ROOT / "rss.xml"
 KST = timezone(timedelta(hours=9))
@@ -133,13 +134,15 @@ def assert_eight_tab_nav(html):
             raise SystemExit(f"index.html is missing the 8-tab nav link: {link[:60]}")
 
 
-# 메인 이벤트 탭 안의 2개 서브탭(간편 응모 | 앱·로그인 500+).
+# 메인 이벤트 탭 안의 3개 서브탭(간편 응모 | 앱·로그인 500+ | 쿠폰·포인트).
 # build.py는 목록만 다시 쓰므로 서브탭과 패널 골격은 그대로 남아야 한다.
 SUBTAB_MARKERS = (
     'data-subtab="cut">간편 응모</button>',
     'data-subtab="hw" tabindex="-1">앱·로그인 500+</button>',
+    'data-subtab="coupon" tabindex="-1">쿠폰·포인트</button>',
     'id="panelCut"',
     'id="panelHw"',
+    'id="panelCoupon"',
 )
 
 
@@ -372,14 +375,14 @@ def read_guide_articles(today):
     return articles
 
 
-def build_rss(events, high, today):
+def build_rss(events, high, coupons, today):
     items = []
     main_html = INDEX_PATH.read_text(encoding="utf-8")
     main_title = read_title(main_html) or "오늘의 줍줍노트 — 무로그인 퀴즈·단순응모 마감순 정리"
-    main_dates = [ev.get("updatedAt") for ev in list(events) + list(high) if ev.get("updatedAt")]
+    main_dates = [ev.get("updatedAt") for ev in list(events) + list(high) + list(coupons) if ev.get("updatedAt")]
     main_date = max(main_dates) if main_dates else today.isoformat()
     main_desc = (
-        f"간편 응모 {len(events)}건과 앱·로그인 500+ {len(high)}건을 마감 빠른 순으로 정리했습니다. "
+        f"간편 응모 {len(events)}건, 앱·로그인 500+ {len(high)}건, 쿠폰·포인트 {len(coupons)}건을 마감 빠른 순으로 정리했습니다. "
         "로그인 없이 참여하는 무로그인 퀴즈·단순응모·투표·서명·설문 이벤트의 경품·당첨 인원·발표일을 한눈에 확인하세요."
     )
     items.append(
@@ -654,6 +657,20 @@ def main():
     hw_ordered = sorted(high, key=lambda ev: hw_sort_key(ev, today))
     hw_rows = "\n".join(hw_row_html(ev, today) for ev in hw_ordered[:PAGE_SIZE])
 
+    coupons = json.loads(COUPONS_PATH.read_text(encoding="utf-8"))
+    if not isinstance(coupons, list):
+        raise SystemExit("coupons.json must be a JSON array")
+    # 무로그인 이벤트(events.json)와 쿠폰·포인트(coupons.json)는 독립 관리한다.
+    if any(ev.get("category") == "쿠폰·포인트" for ev in events):
+        raise SystemExit("events.json still contains a 쿠폰·포인트 entry; move it to coupons.json")
+    overlap = sorted(
+        {str(ev.get("id")) for ev in events} & {str(ev.get("id")) for ev in coupons}
+    )
+    if overlap:
+        raise SystemExit(f"duplicate ids across events.json and coupons.json: {overlap[:5]}")
+    coupon_ordered = sorted(coupons, key=lambda ev: sort_key(ev, today))
+    coupon_rows = "\n".join(row_html(ev, today) for ev in coupon_ordered[:PAGE_SIZE])
+
     html = INDEX_PATH.read_text(encoding="utf-8")
     html = ensure_ga4(html)
     html = ensure_share_bar(html)
@@ -681,6 +698,20 @@ def main():
     if hw_count != 1:
         raise SystemExit("HW_EVENTS_START / HW_EVENTS_END markers not found in index.html")
 
+    if coupon_rows:
+        coupon_body = "\n" + coupon_rows + "\n    "
+    else:
+        coupon_body = "\n    "
+    new_html, coupon_count = re.subn(
+        r"(<!-- COUPON_EVENTS_START -->).*?(<!-- COUPON_EVENTS_END -->)",
+        lambda m: m.group(1) + coupon_body + m.group(2),
+        new_html,
+        count=1,
+        flags=re.S,
+    )
+    if coupon_count != 1:
+        raise SystemExit("COUPON_EVENTS_START / COUPON_EVENTS_END markers not found in index.html")
+
     ongoing = sum(1 for ev in ordered if (days_left(ev.get("deadline"), today) is None or days_left(ev.get("deadline"), today) >= 0))
     urgent = sum(1 for ev in ordered if (days_left(ev.get("deadline"), today) is not None and 0 <= days_left(ev.get("deadline"), today) <= 3))
     latest = max((ev.get("updatedAt") for ev in ordered if ev.get("updatedAt")), default=today.isoformat())
@@ -690,6 +721,7 @@ def main():
     new_html = re.sub(r'(<div class="stat-value date" id="statUpdated">)[^<]*(</div>)', rf"\g<1>{latest.replace('-', '.')}\g<2>", new_html, count=1)
     new_html = re.sub(r'(<span id="listCount">)[^<]*(</span>)', rf"\g<1>{len(events)}개\g<2>", new_html, count=1)
     new_html = re.sub(r'(<span id="hwListCount">)[^<]*(</span>)', rf"\g<1>{len(high)}개\g<2>", new_html, count=1)
+    new_html = re.sub(r'(<span id="couponListCount">)[^<]*(</span>)', rf"\g<1>{len(coupons)}개\g<2>", new_html, count=1)
 
     new_html = ensure_ga4(new_html)
     new_html = ensure_share_bar(new_html)
@@ -698,9 +730,9 @@ def main():
     assert_eight_tab_nav(new_html)
     assert_event_subtabs(new_html)
     INDEX_PATH.write_text(new_html, encoding="utf-8")
-    rss_items = build_rss(events, high, today)
+    rss_items = build_rss(events, high, coupons, today)
     print(
-        f"Built index.html: {len(events)} events, high-winner={len(high)}, "
+        f"Built index.html: {len(events)} events, high-winner={len(high)}, coupons={len(coupons)}, "
         f"ongoing={ongoing}, urgent={urgent}, updated={latest} (KST {today})"
     )
     print(f"Built rss.xml: {rss_items} items (RSS 2.0, KST +0900)")

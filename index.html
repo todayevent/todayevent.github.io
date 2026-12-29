@@ -410,10 +410,8 @@
     line-height: 1.35;
     color: var(--text);
     text-decoration: none;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
+    display: block;
+    white-space: normal;
     overflow-wrap: anywhere;
   }
   .ev-title:hover { text-decoration: underline; text-underline-offset: 2px; }
@@ -707,10 +705,10 @@
     }
     .top-nav a[aria-current="page"] { box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
   }
-  /* ===== 이벤트 서브탭: 간편 응모 | 앱·로그인 500+ ===== */
+  /* ===== 이벤트 서브탭: 간편 응모 | 앱·로그인 500+ | 쿠폰·포인트 ===== */
   .sub-tabs {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
     width: 100%;
     min-width: 0;
@@ -733,7 +731,7 @@
     background: transparent;
     color: var(--muted);
     font: inherit;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 700;
     letter-spacing: -.03em;
     line-height: 1.15;
@@ -751,13 +749,29 @@
   }
   .sub-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   @media (max-width: 420px) {
-    .sub-tab { font-size: 12px; letter-spacing: -.04em; padding: 0 4px; }
+    .sub-tab { font-size: 12.5px; letter-spacing: -.04em; padding: 0 4px; }
   }
   @media (max-width: 359px) {
+    .sub-tabs { gap: 3px; padding: 3px; }
     .sub-tab { font-size: 11px; letter-spacing: -.045em; padding: 0 2px; }
   }
   .event-panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .event-panel[hidden] { display: none; }
+
+  /* ===== 쿠폰·포인트 서브탭 (coupons.json) ===== */
+  /* 좁은 화면에서 두 줄 제목도 잘리지 않게 전체 표시하고, 경품·메타 글자는 칸 안에서 줄바꿈한다. */
+  .coupon-panel .ev-title {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .coupon-panel .ev-meta > span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 
   /* ===== 앱·로그인 500+ 이벤트 ===== */
   .hw-chips { margin: 0; padding: 4px 2px; }
@@ -953,6 +967,7 @@
   <nav class="sub-tabs" id="eventSubTabs" role="tablist" aria-label="이벤트 종류">
     <button type="button" class="sub-tab active" id="subtabCut" role="tab" aria-selected="true" aria-controls="panelCut" data-subtab="cut">간편 응모</button>
     <button type="button" class="sub-tab" id="subtabHw" role="tab" aria-selected="false" aria-controls="panelHw" data-subtab="hw" tabindex="-1">앱·로그인 500+</button>
+    <button type="button" class="sub-tab" id="subtabCoupon" role="tab" aria-selected="false" aria-controls="panelCoupon" data-subtab="coupon" tabindex="-1">쿠폰·포인트</button>
   </nav>
 
   <section aria-labelledby="statsTitle">
@@ -960,15 +975,15 @@
     <div class="stats">
       <div class="stat">
         <div class="stat-label">전체 진행 중</div>
-        <div class="stat-value" id="statOngoing">66</div>
+        <div class="stat-value" id="statOngoing">58</div>
       </div>
       <div class="stat">
         <div class="stat-label">오늘·3일 내 마감</div>
-        <div class="stat-value" id="statUrgent">48</div>
+        <div class="stat-value" id="statUrgent">42</div>
       </div>
       <div class="stat">
         <div class="stat-label">업데이트</div>
-        <div class="stat-value date" id="statUpdated">2026.12.29</div>
+        <div class="stat-value date" id="statUpdated">2026.12.28</div>
       </div>
     </div>
   </section>
@@ -1002,7 +1017,6 @@
       <span class="chip-sep" aria-hidden="true"></span>
       <button type="button" class="chip active" data-filter="전체" aria-pressed="true">전체</button>
       <button type="button" class="chip" data-filter="urgent3" aria-pressed="false">3일 내 마감</button>
-      <button type="button" class="chip" data-filter="쿠폰·포인트" aria-pressed="false">쿠폰·포인트</button>
       <button type="button" class="chip" data-filter="퀴즈" aria-pressed="false">퀴즈</button>
       <button type="button" class="chip" data-filter="단순응모·투표" aria-pressed="false">단순응모·투표</button>
       <button type="button" class="chip" data-filter="서명·설문" aria-pressed="false">서명·설문</button>
@@ -1012,7 +1026,7 @@
 
   <div class="list-head">
     <h2>이벤트 목록</h2>
-    <span class="list-meta"><span id="listCount">84개</span> · <span id="cutSortMeta">마감 빠른 순</span></span>
+    <span class="list-meta"><span id="listCount">76개</span> · <span id="cutSortMeta">마감 빠른 순</span></span>
   </div>
 
   <section class="sheet" aria-label="이벤트 목록">
@@ -1078,28 +1092,6 @@
         <a href="https://link.coupang.com/a/jOMHn3wBa0" target="_blank" rel="sponsored noopener" referrerpolicy="unsafe-url"><img src="https://ads-partners.coupang.com/banners/1072985?trackingCode=AF2507357&subId=&traceId=V0-301-969b06e95b87326d-I1072985&w=728&h=90" alt="쿠팡 골드박스 특가 보기"></a>
         <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </section>
-      <article class="event-row" data-id="kyochon-luckybox-dec">
-        <div class="row-top">
-          <a class="ev-title" href="https://kyochon.com/event/ing_view.asp?event_seq=647" target="_blank" rel="noopener noreferrer" title="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등)">교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등)</a>
-          <span class="dday soon">D-1</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">교촌치킨</span><span class="prize">쿠폰 10종 100% 당첨</span><span>100% 당첨</span><span>발표 즉시 지급</span></div>
-          <button type="button" class="share-mini" data-share-url="https://kyochon.com/event/ing_view.asp?event_seq=647" data-share-title="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등)" data-share-meta="쿠폰 10종 100% 당첨 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등) 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
-          <a class="ev-link" href="https://kyochon.com/event/ing_view.asp?event_seq=647" target="_blank" rel="noopener noreferrer" aria-label="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등) 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="baskin-npay-family">
-        <div class="row-top">
-          <a class="ev-title" href="https://www.baskinrobbins.co.kr/play/event/view.php?seq=682" target="_blank" rel="noopener noreferrer" title="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원)">배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원)</a>
-          <span class="dday soon">D-1</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">배스킨라빈스 × 네이버페이</span><span class="prize">패밀리 6,000원 할인</span><span>계정당 3회</span><span>발표 즉시 할인</span></div>
-          <button type="button" class="share-mini" data-share-url="https://www.baskinrobbins.co.kr/play/event/view.php?seq=682" data-share-title="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원)" data-share-meta="패밀리 6,000원 할인 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원) 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
-          <a class="ev-link" href="https://www.baskinrobbins.co.kr/play/event/view.php?seq=682" target="_blank" rel="noopener noreferrer" aria-label="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원) 공식 페이지 열기">참여</a>
-        </div>
-      </article>
       <article class="event-row" data-id="smc-webzine">
         <div class="row-top">
           <a class="ev-title" href="https://webzine.smc.seoul.kr/2026/12/event.html" target="_blank" rel="noopener noreferrer" title="월간 &lt;서울의회&gt; 낱말퀴즈">월간 &lt;서울의회&gt; 낱말퀴즈</a>
@@ -1133,17 +1125,6 @@
           <div class="ev-meta"><span class="org">행정안전부 정부24</span><span class="prize">네이버페이 1만원권</span><span>400명</span><span>발표 2027년 1월 3주차</span></div>
           <button type="button" class="share-mini" data-share-url="https://www.plus.gov.kr/" data-share-title="정부24 개선의견 이벤트 — 이렇게 바뀌면 좋겠어요!" data-share-meta="네이버페이 1만원권 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="정부24 개선의견 이벤트 — 이렇게 바뀌면 좋겠어요! 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://www.plus.gov.kr/" target="_blank" rel="noopener noreferrer" aria-label="정부24 개선의견 이벤트 — 이렇게 바뀌면 좋겠어요! 공식 페이지 열기">참여</a>
-        </div>
-      </article>
-      <article class="event-row" data-id="kakaopay-sbux-1plus1">
-        <div class="row-top">
-          <a class="ev-title" href="https://gauntlet.kakaopay.com/promotion/starbucks_2612offline" target="_blank" rel="noopener noreferrer" title="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰">카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰</a>
-          <span class="dday soon">D-1</span>
-        </div>
-        <div class="row-bottom">
-          <div class="ev-meta"><span class="org">카카오페이 × 스타벅스</span><span class="prize">라떼 1+1 쿠폰</span><span>선착순 1인 1회</span><span>발표 즉시 지급</span></div>
-          <button type="button" class="share-mini" data-share-url="https://gauntlet.kakaopay.com/promotion/starbucks_2612offline" data-share-title="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰" data-share-meta="라떼 1+1 쿠폰 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
-          <a class="ev-link" href="https://gauntlet.kakaopay.com/promotion/starbucks_2612offline" target="_blank" rel="noopener noreferrer" aria-label="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰 공식 페이지 열기">참여</a>
         </div>
       </article>
       <article class="event-row" data-id="fruit-love">
@@ -1247,6 +1228,39 @@
           <div class="ev-meta"><span class="org">국립순천대학교 글로컬대학사업단</span><span class="prize">커피 쿠폰</span><span>40명</span><span>발표 개별 안내</span></div>
           <button type="button" class="share-mini" data-share-url="https://form.naver.com/response/D25PZOD6WD3" data-share-title="2026년 청년 문화공간 이용 만족도 조사" data-share-meta="커피 쿠폰 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 청년 문화공간 이용 만족도 조사 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://form.naver.com/response/D25PZOD6WD3" target="_blank" rel="noopener noreferrer" aria-label="2026년 청년 문화공간 이용 만족도 조사 공식 페이지 열기">참여</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="incheon-g20">
+        <div class="row-top">
+          <a class="ev-title" href="https://campaign.daum-kg.net/2028g20incheon/m/index.html" target="_blank" rel="noopener noreferrer" title="2028 G20 인천 유치 응원 서명">2028 G20 인천 유치 응원 서명</a>
+          <span class="dday soon">D-2</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="org">인천시·다음</span><span class="prize">상품권 3만원·커피</span><span>220명</span><span>발표 1/8 11시</span></div>
+          <button type="button" class="share-mini" data-share-url="https://campaign.daum-kg.net/2028g20incheon/m/index.html" data-share-title="2028 G20 인천 유치 응원 서명" data-share-meta="상품권 3만원·커피 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2028 G20 인천 유치 응원 서명 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
+          <a class="ev-link" href="https://campaign.daum-kg.net/2028g20incheon/m/index.html" target="_blank" rel="noopener noreferrer" aria-label="2028 G20 인천 유치 응원 서명 공식 페이지 열기">참여</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="ts-magazine-survey">
+        <div class="row-top">
+          <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSesO5I65gNsFNRFlwjDeIJex6XRyUXTjP3SfHuaXVx3AmhFxA/viewform" target="_blank" rel="noopener noreferrer" title="&lt;TS매거진&gt; 2026년 하반기 만족도 조사">&lt;TS매거진&gt; 2026년 하반기 만족도 조사</a>
+          <span class="dday soon">D-2</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="org">한국교통안전공단(TS매거진)</span><span class="prize">커피 교환권</span><span>50명</span><span>발표 미정</span></div>
+          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSesO5I65gNsFNRFlwjDeIJex6XRyUXTjP3SfHuaXVx3AmhFxA/viewform" data-share-title="&lt;TS매거진&gt; 2026년 하반기 만족도 조사" data-share-meta="커피 교환권 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="&lt;TS매거진&gt; 2026년 하반기 만족도 조사 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
+          <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSesO5I65gNsFNRFlwjDeIJex6XRyUXTjP3SfHuaXVx3AmhFxA/viewform" target="_blank" rel="noopener noreferrer" aria-label="&lt;TS매거진&gt; 2026년 하반기 만족도 조사 공식 페이지 열기">참여</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="bworld">
+        <div class="row-top">
+          <a class="ev-title" href="https://www.bworld.co.kr/benefit/event/bworld-renewal-entry" target="_blank" rel="noopener noreferrer" title="B world 리뉴얼 기념 경품 이벤트">B world 리뉴얼 기념 경품 이벤트</a>
+          <span class="dday soon">D-2</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="org">SK브로드밴드</span><span class="prize">맥북 에어 M5·다이슨 에어랩·네이버페이 5만원·배달의민족 3만원</span><span>106명</span><span>발표 2027년 1월 초</span></div>
+          <button type="button" class="share-mini" data-share-url="https://www.bworld.co.kr/benefit/event/bworld-renewal-entry" data-share-title="B world 리뉴얼 기념 경품 이벤트" data-share-meta="맥북 에어 M5·다이슨 에어랩·네이버페이 5만원·배달의민족 3만원 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="B world 리뉴얼 기념 경품 이벤트 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
+          <a class="ev-link" href="https://www.bworld.co.kr/benefit/event/bworld-renewal-entry" target="_blank" rel="noopener noreferrer" aria-label="B world 리뉴얼 기념 경품 이벤트 공식 페이지 열기">참여</a>
         </div>
       </article>
     <!-- EVENTS_END -->
@@ -1525,6 +1539,123 @@
     <nav class="event-pagination hw-page" id="hwPagination" aria-label="앱·로그인 500+ 이벤트 목록 페이지" hidden></nav>
   </div>
 
+  <div class="event-panel coupon-panel" id="panelCoupon" role="tabpanel" aria-labelledby="subtabCoupon" hidden>
+  <section aria-label="검색 및 정렬">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input type="search" id="couponSearchInput" class="search-input" placeholder="쿠폰·포인트 검색 (브랜드·혜택)" aria-label="쿠폰·포인트 검색" autocomplete="off">
+    </div>
+    <div class="chips" id="couponChips" role="group" aria-label="쿠폰·포인트 정렬">
+      <span class="chip-label" aria-hidden="true">정렬</span>
+      <button type="button" class="chip sort-chip active" data-coupon-sort="deadline" aria-pressed="true">마감임박</button>
+      <button type="button" class="chip sort-chip" data-coupon-sort="new" aria-pressed="false">신규</button>
+    </div>
+  </section>
+
+  <div class="list-head">
+    <h2>쿠폰·포인트 목록</h2>
+    <span class="list-meta"><span id="couponListCount">8개</span> · <span id="couponSortMeta">마감 빠른 순</span></span>
+  </div>
+
+  <section class="sheet" aria-label="쿠폰·포인트 목록">
+    <div id="couponList">
+<!-- COUPON_EVENTS_START -->
+      <article class="event-row" data-id="kyochon-luckybox-dec">
+        <div class="row-top">
+          <a class="ev-title" href="https://kyochon.com/event/ing_view.asp?event_seq=647" target="_blank" rel="noopener noreferrer" title="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등)">교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등)</a>
+          <span class="dday soon">D-1</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="org">교촌치킨</span><span class="prize">쿠폰 10종 100% 당첨</span><span>100% 당첨</span><span>발표 즉시 지급</span></div>
+          <button type="button" class="share-mini" data-share-url="https://kyochon.com/event/ing_view.asp?event_seq=647" data-share-title="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등)" data-share-meta="쿠폰 10종 100% 당첨 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등) 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
+          <a class="ev-link" href="https://kyochon.com/event/ing_view.asp?event_seq=647" target="_blank" rel="noopener noreferrer" aria-label="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등) 공식 페이지 열기">참여</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="baskin-npay-family">
+        <div class="row-top">
+          <a class="ev-title" href="https://www.baskinrobbins.co.kr/play/event/view.php?seq=682" target="_blank" rel="noopener noreferrer" title="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원)">배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원)</a>
+          <span class="dday soon">D-1</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="org">배스킨라빈스 × 네이버페이</span><span class="prize">패밀리 6,000원 할인</span><span>계정당 3회</span><span>발표 즉시 할인</span></div>
+          <button type="button" class="share-mini" data-share-url="https://www.baskinrobbins.co.kr/play/event/view.php?seq=682" data-share-title="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원)" data-share-meta="패밀리 6,000원 할인 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원) 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
+          <a class="ev-link" href="https://www.baskinrobbins.co.kr/play/event/view.php?seq=682" target="_blank" rel="noopener noreferrer" aria-label="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원) 공식 페이지 열기">참여</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="kakaopay-sbux-1plus1">
+        <div class="row-top">
+          <a class="ev-title" href="https://gauntlet.kakaopay.com/promotion/starbucks_2612offline" target="_blank" rel="noopener noreferrer" title="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰">카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰</a>
+          <span class="dday soon">D-1</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="org">카카오페이 × 스타벅스</span><span class="prize">라떼 1+1 쿠폰</span><span>선착순 1인 1회</span><span>발표 즉시 지급</span></div>
+          <button type="button" class="share-mini" data-share-url="https://gauntlet.kakaopay.com/promotion/starbucks_2612offline" data-share-title="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰" data-share-meta="라떼 1+1 쿠폰 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
+          <a class="ev-link" href="https://gauntlet.kakaopay.com/promotion/starbucks_2612offline" target="_blank" rel="noopener noreferrer" aria-label="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰 공식 페이지 열기">참여</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="momstouch-relay3">
+        <div class="row-top">
+          <a class="ev-title" href="https://momstouch.co.kr/promotion/relay_store.html" target="_blank" rel="noopener noreferrer" title="맘스터치 후라이드 빅싸이순살(R) 9,900원 — 연말 릴레이 할인 3차">맘스터치 후라이드 빅싸이순살(R) 9,900원 — 연말 릴레이 할인 3차</a>
+          <span class="dday soon">D-2</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="org">맘스터치</span><span class="prize">빅싸이순살 9,900원</span><span>전국 844개 매장</span><span>발표 즉시 할인</span></div>
+          <button type="button" class="share-mini" data-share-url="https://momstouch.co.kr/promotion/relay_store.html" data-share-title="맘스터치 후라이드 빅싸이순살(R) 9,900원 — 연말 릴레이 할인 3차" data-share-meta="빅싸이순살 9,900원 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="맘스터치 후라이드 빅싸이순살(R) 9,900원 — 연말 릴레이 할인 3차 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
+          <a class="ev-link" href="https://momstouch.co.kr/promotion/relay_store.html" target="_blank" rel="noopener noreferrer" aria-label="맘스터치 후라이드 빅싸이순살(R) 9,900원 — 연말 릴레이 할인 3차 공식 페이지 열기">참여</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="baemin-npay-coupon">
+        <div class="row-top">
+          <a class="ev-title" href="https://pay.naver.com/benefit/payment/list?firstCategory=SEASONAL" target="_blank" rel="noopener noreferrer" title="배달의민족 × 네이버페이 더하기 할인 쿠폰 — 최대 7,000원">배달의민족 × 네이버페이 더하기 할인 쿠폰 — 최대 7,000원</a>
+          <span class="dday soon">D-2</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="org">네이버페이 × 배달의민족</span><span class="prize">배민 쿠폰 최대 7,000원</span><span>매주 1회 랜덤</span><span>발표 즉시 발급</span></div>
+          <button type="button" class="share-mini" data-share-url="https://pay.naver.com/benefit/payment/list?firstCategory=SEASONAL" data-share-title="배달의민족 × 네이버페이 더하기 할인 쿠폰 — 최대 7,000원" data-share-meta="배민 쿠폰 최대 7,000원 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="배달의민족 × 네이버페이 더하기 할인 쿠폰 — 최대 7,000원 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
+          <a class="ev-link" href="https://pay.naver.com/benefit/payment/list?firstCategory=SEASONAL" target="_blank" rel="noopener noreferrer" aria-label="배달의민족 × 네이버페이 더하기 할인 쿠폰 — 최대 7,000원 공식 페이지 열기">참여</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="sbux-npay-doublegreen">
+        <div class="row-top">
+          <a class="ev-title" href="https://mkt.naver.com/event/mo/starbucksevent" target="_blank" rel="noopener noreferrer" title="스타벅스 × 네이버페이 — 음료 20% 쿠폰 + 20% 포인트 적립">스타벅스 × 네이버페이 — 음료 20% 쿠폰 + 20% 포인트 적립</a>
+          <span class="dday soon">D-2</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="org">네이버페이 × 스타벅스</span><span class="prize">음료 20% 쿠폰 + 20% 적립</span><span>1인 1장·적립 1인 1회</span><span>발표 즉시 지급</span></div>
+          <button type="button" class="share-mini" data-share-url="https://mkt.naver.com/event/mo/starbucksevent" data-share-title="스타벅스 × 네이버페이 — 음료 20% 쿠폰 + 20% 포인트 적립" data-share-meta="음료 20% 쿠폰 + 20% 적립 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="스타벅스 × 네이버페이 — 음료 20% 쿠폰 + 20% 포인트 적립 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
+          <a class="ev-link" href="https://mkt.naver.com/event/mo/starbucksevent" target="_blank" rel="noopener noreferrer" aria-label="스타벅스 × 네이버페이 — 음료 20% 쿠폰 + 20% 포인트 적립 공식 페이지 열기">참여</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="kfc-hotwing-bucket">
+        <div class="row-top">
+          <a class="ev-title" href="https://www.kfckorea.com/promotion/promotionList/detail/1139" target="_blank" rel="noopener noreferrer" title="KFC 핫윙버켓(6조각) 5,900원 — 한 조각 990원">KFC 핫윙버켓(6조각) 5,900원 — 한 조각 990원</a>
+          <span class="dday normal">D-6</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="org">KFC</span><span class="prize">핫윙 6조각 5,900원</span><span>전 매장(일부 제외)</span><span>발표 즉시 할인</span></div>
+          <button type="button" class="share-mini" data-share-url="https://www.kfckorea.com/promotion/promotionList/detail/1139" data-share-title="KFC 핫윙버켓(6조각) 5,900원 — 한 조각 990원" data-share-meta="핫윙 6조각 5,900원 · 1월 4일(월) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="KFC 핫윙버켓(6조각) 5,900원 — 한 조각 990원 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
+          <a class="ev-link" href="https://www.kfckorea.com/promotion/promotionList/detail/1139" target="_blank" rel="noopener noreferrer" aria-label="KFC 핫윙버켓(6조각) 5,900원 — 한 조각 990원 공식 페이지 열기">참여</a>
+        </div>
+      </article>
+      <article class="event-row" data-id="bk-2for6000-7000">
+        <div class="row-top">
+          <a class="ev-title" href="https://www.burgerking.co.kr/event/detail/1854" target="_blank" rel="noopener noreferrer" title="버거킹 2FOR6000·2FOR7000 — 버거 2개 6,000원·7,000원">버거킹 2FOR6000·2FOR7000 — 버거 2개 6,000원·7,000원</a>
+          <span class="dday normal">D-7</span>
+        </div>
+        <div class="row-bottom">
+          <div class="ev-meta"><span class="org">버거킹</span><span class="prize">버거 2개 6,000~7,000원</span><span>1인 5개까지</span><span>발표 즉시 할인</span></div>
+          <button type="button" class="share-mini" data-share-url="https://www.burgerking.co.kr/event/detail/1854" data-share-title="버거킹 2FOR6000·2FOR7000 — 버거 2개 6,000원·7,000원" data-share-meta="버거 2개 6,000~7,000원 · 1월 5일(화) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="버거킹 2FOR6000·2FOR7000 — 버거 2개 6,000원·7,000원 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
+          <a class="ev-link" href="https://www.burgerking.co.kr/event/detail/1854" target="_blank" rel="noopener noreferrer" aria-label="버거킹 2FOR6000·2FOR7000 — 버거 2개 6,000원·7,000원 공식 페이지 열기">참여</a>
+        </div>
+      </article>
+    <!-- COUPON_EVENTS_END -->
+    </div>
+    <div class="empty" id="couponEmpty" hidden>조건에 맞는 쿠폰·포인트가 없어요. 검색어를 바꿔 보세요.</div>
+  </section>
+
+  <nav class="event-pagination coupon-page" id="couponPagination" aria-label="쿠폰·포인트 목록 페이지" hidden></nav>
+  </div>
+
   <nav class="quick-links" aria-label="오늘의 줍줍노트 바로가기">
     <span class="quick-title">더 둘러보기</span>
     <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span> 간편 응모</a>
@@ -1569,6 +1700,7 @@
   var subTabsEl = document.getElementById('eventSubTabs');
   var panelCut = document.getElementById('panelCut');
   var panelHw = document.getElementById('panelHw');
+  var panelCoupon = document.getElementById('panelCoupon');
   var hwListEl = document.getElementById('hwList');
   var hwEmptyEl = document.getElementById('hwEmpty');
   var hwChipsEl = document.getElementById('hwChips');
@@ -1576,21 +1708,41 @@
   var hwSortMetaEl = document.getElementById('hwSortMeta');
   var cutSortMetaEl = document.getElementById('cutSortMeta');
   var hwPagEl = document.getElementById('hwPagination');
+  var couponListEl = document.getElementById('couponList');
+  var couponEmptyEl = document.getElementById('couponEmpty');
+  var couponChipsEl = document.getElementById('couponChips');
+  var couponSearchEl = document.getElementById('couponSearchInput');
+  var couponListCountEl = document.getElementById('couponListCount');
+  var couponSortMetaEl = document.getElementById('couponSortMeta');
+  var couponPagEl = document.getElementById('couponPagination');
   var events = [];
   var hwEvents = [];
+  var coupons = [];
   var hwLoaded = false;
   var hwRequested = false;
+  var couponLoaded = false;
+  var couponRequested = false;
   var activeFilter = '전체';
   var query = '';
   var activeTab = 'cut';
   var hwFilter = '전체';
+  var couponQuery = '';
   var cutSortMode = 'deadline'; // 'deadline' = 마감임박순(기본) | 'new' = 신규순
   var hwSortMode = 'deadline';  // 'deadline' = 마감임박순(기본) | 'new' = 신규순 | 'winners' = 추첨인원순
+  var couponSortMode = 'deadline'; // 'deadline' = 마감임박순(기본) | 'new' = 신규순
   var CUT_SORT_META = { deadline: '마감 빠른 순', 'new': '최신 등록 순' };
   var HW_SORT_META = { deadline: '마감 빠른 순', 'new': '최신 등록 순', winners: '당첨 인원 많은 순' };
+  var COUPON_SORT_META = { deadline: '마감 빠른 순', 'new': '최신 등록 순' };
   var PAGE = 20;
   var cutPage = 1;
   var hwPage = 1;
+  var couponPage = 1;
+
+  function normalizeTab(tab) {
+    if (tab === 'hw') return 'hw';
+    if (tab === 'coupon') return 'coupon';
+    return 'cut';
+  }
 
   var HW_FILTER_TAG = { '로그인': '로그인', '앱': '앱 필요', 'SNS': 'SNS 미션', '배송지': '배송지' };
   var HW_TAG_CLASS = {
@@ -1606,7 +1758,12 @@
   function urlState() {
     try {
       var sp = new URLSearchParams(window.location.search);
-      var tab = sp.get('tab') === 'hw' ? 'hw' : 'cut';
+      var tabParam = sp.get('tab');
+      var hash = String(window.location.hash || '').toLowerCase();
+      var tab = 'cut';
+      if (hash === '#coupons' || hash === '#coupon') tab = 'coupon';
+      else if (tabParam === 'hw') tab = 'hw';
+      else if (tabParam === 'coupon') tab = 'coupon';
       var p = parseInt(sp.get('page'), 10);
       return { tab: tab, page: (isFinite(p) && p > 0) ? p : 1 };
     } catch (e) {
@@ -1617,12 +1774,17 @@
   function syncUrl() {
     try {
       var url = new URL(window.location.href);
+      url.searchParams.delete('tab');
       if (activeTab === 'hw') url.searchParams.set('tab', 'hw');
-      else url.searchParams.delete('tab');
-      var p = activeTab === 'hw' ? hwPage : cutPage;
+      var p = activeTab === 'hw' ? hwPage : (activeTab === 'coupon' ? couponPage : cutPage);
       if (p > 1) url.searchParams.set('page', String(p));
       else url.searchParams.delete('page');
-      var next = url.pathname + (url.search || '') + (url.hash || '');
+      if (activeTab === 'coupon') {
+        url.hash = 'coupons';
+      } else if (url.hash === '#coupons' || url.hash === '#coupon') {
+        url.hash = '';
+      }
+      var next = url.pathname + url.search + url.hash;
       if (next !== (window.location.pathname + window.location.search + window.location.hash)) {
         window.history.replaceState(null, '', next);
       }
@@ -1714,13 +1876,42 @@
     return false;
   }
 
+  /* ===== 쿠폰·포인트 서브탭 (coupons.json) ===== */
+  function sortCoupons(today) {
+    if (couponSortMode === 'new') {
+      // 신규순: 최근 업데이트(updatedAt) 최신순. 같은 날짜면 JSON 배열 뒤쪽(나중에 추가된 항목)이 먼저.
+      return coupons.map(function (ev, i) { return { ev: ev, i: i }; }).sort(function (a, b) {
+        var ua = String(a.ev.updatedAt || ''), ub = String(b.ev.updatedAt || '');
+        if (ua !== ub) return ua < ub ? 1 : -1;
+        return b.i - a.i;
+      }).map(function (x) { return x.ev; });
+    }
+    return coupons.slice().sort(function (a, b) {
+      var da = daysLeft(a.deadline, today);
+      var db = daysLeft(b.deadline, today);
+      var bucket = function (d) { return (d !== null && d < 0) ? 2 : (d === null ? 1 : 0); };
+      var ba = bucket(da), bb = bucket(db);
+      if (ba !== bb) return ba - bb;
+      if (ba === 0 && da !== db) return da - db;
+      if (ba === 2 && da !== db) return db - da;
+      return String(a.title || '').localeCompare(String(b.title || ''), 'ko');
+    });
+  }
+
+  function couponMatches(ev) {
+    if (couponQuery) {
+      var hay = [ev.title, ev.organizer, ev.prize, ev.winners, ev.category, ev.note, ev.announceDate]
+        .join(' ').toLowerCase();
+      if (hay.indexOf(couponQuery) === -1) return false;
+    }
+    return true;
+  }
+
   function matches(ev, today) {
     var d = daysLeft(ev.deadline, today);
     var closed = d !== null && d < 0;
     if (activeFilter === 'urgent3') {
       if (d === null || closed || d > 3) return false;
-    } else if (activeFilter === '쿠폰·포인트') {
-      if (closed || !isCouponPoint(ev)) return false;
     } else if (activeFilter === '종료') {
       if (!closed) return false;
     } else if (activeFilter === '퀴즈') {
@@ -1919,31 +2110,18 @@
 
   function updateStatsForTab() {
     var today = seoulToday();
-    if (activeTab === 'hw') {
-      if (!hwEvents.length) return;
-      var ongoingH = 0, urgentH = 0, latestH = '';
-      hwEvents.forEach(function (ev) {
-        var d = daysLeft(ev.deadline, today);
-        if (d === null || d >= 0) ongoingH++;
-        if (d !== null && d >= 0 && d <= 3) urgentH++;
-        if (ev.updatedAt && ev.updatedAt > latestH) latestH = ev.updatedAt;
-      });
-      statOngoing.textContent = String(ongoingH);
-      statUrgent.textContent = String(urgentH);
-      if (latestH) statUpdated.textContent = latestH.replace(/-/g, '.');
-    } else {
-      if (!events.length) return;
-      var ongoingC = 0, urgentC = 0, latestC = '';
-      events.forEach(function (ev) {
-        var d = daysLeft(ev.deadline, today);
-        if (d === null || d >= 0) ongoingC++;
-        if (d !== null && d >= 0 && d <= 3) urgentC++;
-        if (ev.updatedAt && ev.updatedAt > latestC) latestC = ev.updatedAt;
-      });
-      statOngoing.textContent = String(ongoingC);
-      statUrgent.textContent = String(urgentC);
-      if (latestC) statUpdated.textContent = latestC.replace(/-/g, '.');
-    }
+    var data = activeTab === 'hw' ? hwEvents : (activeTab === 'coupon' ? coupons : events);
+    if (!data.length) return;
+    var ongoing = 0, urgent = 0, latest = '';
+    data.forEach(function (ev) {
+      var d = daysLeft(ev.deadline, today);
+      if (d === null || d >= 0) ongoing++;
+      if (d !== null && d >= 0 && d <= 3) urgent++;
+      if (ev.updatedAt && ev.updatedAt > latest) latest = ev.updatedAt;
+    });
+    statOngoing.textContent = String(ongoing);
+    statUrgent.textContent = String(urgent);
+    if (latest) statUpdated.textContent = latest.replace(/-/g, '.');
   }
 
   function render(scroll) {
@@ -1964,9 +2142,7 @@
     if (cutSortMetaEl) cutSortMetaEl.textContent = CUT_SORT_META[cutSortMode] || '마감 빠른 순';
     renderPaginationInto(pagEl, cutPage, totalPages, shown.length);
     if (!shown.length) {
-      if (activeFilter === '쿠폰·포인트') {
-        emptyEl.textContent = '곧 공식 검증 쿠폰·포인트가 업데이트됩니다.';
-      } else if (activeFilter === '종료') {
+      if (activeFilter === '종료') {
         var hasClosed = sorted.some(function (ev) {
           var d = daysLeft(ev.deadline, today);
           return d !== null && d < 0;
@@ -2023,6 +2199,36 @@
     }
   }
 
+  function renderCoupons(scroll) {
+    if (!couponListEl) return;
+    var today = seoulToday();
+    var sorted = sortCoupons(today);
+    var shown = sorted.filter(function (ev) { return couponMatches(ev); });
+    var totalPages = Math.max(1, Math.ceil(shown.length / PAGE));
+    if (couponPage < 1) couponPage = 1;
+    if (couponPage > totalPages) couponPage = totalPages;
+    var start = (couponPage - 1) * PAGE;
+    var visible = shown.slice(start, start + PAGE);
+    couponListEl.innerHTML = visible.map(function (ev) { return rowHtml(ev, today); }).join('');
+    if (couponListCountEl) couponListCountEl.textContent = shown.length + '개';
+    if (couponSortMetaEl) couponSortMetaEl.textContent = COUPON_SORT_META[couponSortMode] || '마감 빠른 순';
+    renderPaginationInto(couponPagEl, couponPage, totalPages, shown.length);
+    if (couponEmptyEl) {
+      couponEmptyEl.textContent = couponQuery
+        ? '조건에 맞는 쿠폰·포인트가 없어요. 검색어를 바꿔 보세요.'
+        : '등록된 쿠폰·포인트가 없어요. 곧 업데이트됩니다.';
+      couponEmptyEl.hidden = shown.length > 0;
+    }
+    if (activeTab === 'coupon') {
+      syncUrl();
+      updateStatsForTab();
+    }
+    if (scroll) {
+      var topEl = document.querySelector('#panelCoupon .list-head') || couponListEl;
+      if (topEl && topEl.scrollIntoView) topEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   function applyTabUi() {
     var btns = subTabsEl ? subTabsEl.querySelectorAll('.sub-tab') : [];
     for (var i = 0; i < btns.length; i++) {
@@ -2033,16 +2239,21 @@
     }
     if (panelCut) panelCut.hidden = activeTab !== 'cut';
     if (panelHw) panelHw.hidden = activeTab !== 'hw';
+    if (panelCoupon) panelCoupon.hidden = activeTab !== 'coupon';
   }
 
   function setTab(tab) {
-    activeTab = tab === 'hw' ? 'hw' : 'cut';
+    activeTab = normalizeTab(tab);
     applyTabUi();
     syncUrl();
     if (activeTab === 'hw') {
       ensureHighWinners();
       updateStatsForTab();
       if (hwLoaded) renderHw(false);
+    } else if (activeTab === 'coupon') {
+      ensureCoupons();
+      updateStatsForTab();
+      if (couponLoaded) renderCoupons(false);
     } else {
       updateStatsForTab();
       if (events.length) render(false);
@@ -2059,6 +2270,12 @@
     hwPage = p;
     syncUrl();
     renderHw(true);
+  }
+
+  function goCouponPage(p) {
+    couponPage = p;
+    syncUrl();
+    renderCoupons(true);
   }
 
   function loadEvents() {
@@ -2100,6 +2317,29 @@
       .catch(function (err) {
         hwRequested = false;
         if (window.console) console.warn('high-winner.json을 불러오지 못해 기본 목록을 표시합니다.', err);
+      });
+  }
+
+  function ensureCoupons() {
+    if (couponLoaded || couponRequested) return;
+    couponRequested = true;
+    var stamp = seoulToday().replace(/-/g, '');
+    fetch('coupons.json?v=' + stamp, { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (Array.isArray(data)) {
+          coupons = data;
+          couponLoaded = true;
+          if (activeTab === 'coupon') renderCoupons(false);
+          else updateStatsForTab();
+        }
+      })
+      .catch(function (err) {
+        couponRequested = false;
+        if (window.console) console.warn('coupons.json을 불러오지 못해 기본 목록을 표시합니다.', err);
       });
   }
 
@@ -2206,16 +2446,59 @@
     });
   }
 
+  if (couponChipsEl) {
+    couponChipsEl.addEventListener('click', function (e) {
+      var chip = e.target.closest ? e.target.closest('.chip') : null;
+      if (!chip) return;
+      var mode = chip.getAttribute('data-coupon-sort');
+      if (!mode) return;
+      couponSortMode = mode === 'new' ? 'new' : 'deadline';
+      couponPage = 1;
+      var sortBtns = couponChipsEl.querySelectorAll('.sort-chip');
+      for (var s = 0; s < sortBtns.length; s++) {
+        var onS = sortBtns[s] === chip;
+        sortBtns[s].classList.toggle('active', onS);
+        sortBtns[s].setAttribute('aria-pressed', onS ? 'true' : 'false');
+      }
+      if (couponLoaded) renderCoupons(false);
+      syncUrl();
+    });
+  }
+
+  if (couponSearchEl) {
+    couponSearchEl.addEventListener('input', function () {
+      couponQuery = couponSearchEl.value.trim().toLowerCase();
+      couponPage = 1;
+      if (couponLoaded) renderCoupons(false);
+      syncUrl();
+    });
+  }
+
+  if (couponPagEl) {
+    couponPagEl.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.page-btn') : null;
+      if (!btn || btn.disabled) return;
+      var p = parseInt(btn.getAttribute('data-page'), 10);
+      if (!isFinite(p) || p === couponPage) return;
+      goCouponPage(p);
+    });
+  }
+
   function activateFromUrl() {
     var st = urlState();
     activeTab = st.tab;
     if (st.tab === 'hw') hwPage = st.page;
+    else if (st.tab === 'coupon') couponPage = st.page;
     else cutPage = st.page;
     applyTabUi();
     if (st.tab === 'hw') {
       ensureHighWinners();
       updateStatsForTab();
       if (hwLoaded) renderHw(false);
+    } else if (st.tab === 'coupon') {
+      ensureCoupons();
+      updateStatsForTab();
+      if (couponLoaded) renderCoupons(false);
     } else if (events.length) {
       render(false);
     }
@@ -2225,9 +2508,11 @@
     subTabsEl.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('.sub-tab') : null;
       if (!btn) return;
-      var tab = btn.getAttribute('data-subtab') === 'hw' ? 'hw' : 'cut';
+      var tab = normalizeTab(btn.getAttribute('data-subtab'));
       if (tab === activeTab) return;
-      if (tab === 'hw') hwPage = 1; else cutPage = 1;
+      if (tab === 'hw') hwPage = 1;
+      else if (tab === 'coupon') couponPage = 1;
+      else cutPage = 1;
       setTab(tab);
     });
     subTabsEl.addEventListener('keydown', function (e) {
@@ -2244,9 +2529,11 @@
       else if (e.key === 'Home') next = 0;
       else next = btns.length - 1;
       e.preventDefault();
-      var tab = btns[next].getAttribute('data-subtab') === 'hw' ? 'hw' : 'cut';
+      var tab = normalizeTab(btns[next].getAttribute('data-subtab'));
       if (tab === activeTab) return;
-      if (tab === 'hw') hwPage = 1; else cutPage = 1;
+      if (tab === 'hw') hwPage = 1;
+      else if (tab === 'coupon') couponPage = 1;
+      else cutPage = 1;
       setTab(tab);
       btns[next].focus();
     });
@@ -2255,14 +2542,19 @@
   window.addEventListener('popstate', function () {
     activateFromUrl();
   });
+  window.addEventListener('hashchange', function () {
+    activateFromUrl();
+  });
 
   var initState = urlState();
   activeTab = initState.tab;
   if (initState.tab === 'hw') hwPage = initState.page;
+  else if (initState.tab === 'coupon') couponPage = initState.page;
   else cutPage = initState.page;
   applyTabUi();
   loadEvents();
   ensureHighWinners();
+  ensureCoupons();
 })();
 </script>
 <script src="/assets/share-bar.js" defer></script>
