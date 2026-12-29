@@ -627,7 +627,7 @@ def row_html(ev, today):
         f'        </div>\n'
         f'        <div class="row-bottom">\n'
         f'          <div class="ev-meta">{meta}</div>\n'
-        f'          <button type="button" class="share-mini" data-share-url="{url}" data-share-title="{title}" data-share-meta="{esc(share_meta_for(ev))}" data-share-note="{esc(SITE_PROMO_NOTE)}" aria-label="{title} 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>\n'
+        f'          <button type="button" class="share-mini" data-share-url="{url}" data-share-title="{title}" data-share-meta="{esc(share_meta_for(ev))}" data-share-note="{esc(SITE_PROMO_NOTE)}" aria-label="{title} 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>\n'
         f'          <a class="ev-link" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{title} 공식 페이지 열기">{action_label(d)}</a>\n'
         f'        </div>{answer_html(ev)}\n'
         f'      </article>'

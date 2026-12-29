@@ -441,16 +441,24 @@
   .ev-meta {
     flex: 1 1 auto;
     min-width: 0;
+    max-width: 100%;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     column-gap: 4px;
     row-gap: 1px;
     font-size: 12px;
-    line-height: 1.5;
+    line-height: 1.42;
     color: var(--muted);
   }
-  .ev-meta > span { white-space: nowrap; }
+  /* 긴 주최명·경품명·발표 메타도 버튼 뒤로 잘리지 않고 칸 안에서 자연스럽게 줄바꿈한다. */
+  .ev-meta > span {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
   .ev-meta > span + span::before {
     content: "·";
     color: var(--faint);
@@ -463,8 +471,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 30px;
-    padding: 0 12px;
+    min-height: 34px;
+    padding: 0 13px;
     border-radius: 999px;
     background: var(--btn-bg);
     color: var(--btn-fg);
@@ -477,16 +485,21 @@
   }
   .ev-link:hover { opacity: .88; }
   .ev-link:active { transform: scale(.97); }
-  /* 1분컷 이벤트 [공유] 버튼은 옆 [참여] 버튼(실측 30px)과 높이·글자·패딩·모서리를 똑같이 맞춘다. */
+  /* 1분컷 이벤트 [공유] 버튼: 아이콘만 남긴 슬림 버튼(36×34, 터치 영역 확보).
+     글자 폭을 줄여 경품·정보 칸을 넓히고, 옆 [참여] 버튼과 높이를 맞춘다. */
   .event-row .share-mini {
-    min-height: 30px;
-    height: 30px;
-    padding: 0 12px;
+    flex: 0 0 auto;
+    width: 36px;
+    min-width: 36px;
+    min-height: 34px;
+    height: 34px;
+    padding: 0;
+    gap: 0;
     border-radius: 999px;
-    font-size: 12px;
-    letter-spacing: -.01em;
+    font-size: 0;
+    letter-spacing: 0;
   }
-  .event-row .share-mini .share-ico { font-size: 12px; }
+  .event-row .share-mini .share-ico { font-size: 14px; line-height: 1; }
   /* 퀴즈 정답 보기 토글 — 접힌 상태가 기본, 버튼 바로 아래 연한 박스로 정답을 펼친다. */
   .quiz-answer { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; margin-top: 1px; }
   .answer-toggle {
@@ -1012,7 +1025,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">법제처</span><span class="prize">커피 기프티콘</span><span>10명</span><span>발표 개별 안내</span></div>
-          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSccPDL1PzMDJzkNRHQfZ01r7cyCkC8oDC97LMxNY1AkNpKQVA/viewform" data-share-title="2026년 알기 쉬운 입법예고 설문 조사" data-share-meta="커피 기프티콘 · 12월 29일(화) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 알기 쉬운 입법예고 설문 조사 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSccPDL1PzMDJzkNRHQfZ01r7cyCkC8oDC97LMxNY1AkNpKQVA/viewform" data-share-title="2026년 알기 쉬운 입법예고 설문 조사" data-share-meta="커피 기프티콘 · 12월 29일(화) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 알기 쉬운 입법예고 설문 조사 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSccPDL1PzMDJzkNRHQfZ01r7cyCkC8oDC97LMxNY1AkNpKQVA/viewform" target="_blank" rel="noopener noreferrer" aria-label="2026년 알기 쉬운 입법예고 설문 조사 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -1023,7 +1036,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">한국환경공단 에어코리아</span><span class="prize">GS25 모바일 상품권 5천원</span><span>200명</span><span>발표 2027-01-08</span></div>
-          <button type="button" class="share-mini" data-share-url="https://www.airkorea.or.kr/web/eventPopup" data-share-title="2026년 에어코리아 고객만족도 조사" data-share-meta="GS25 모바일 상품권 5천원 · 12월 29일(화) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 에어코리아 고객만족도 조사 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://www.airkorea.or.kr/web/eventPopup" data-share-title="2026년 에어코리아 고객만족도 조사" data-share-meta="GS25 모바일 상품권 5천원 · 12월 29일(화) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 에어코리아 고객만족도 조사 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://www.airkorea.or.kr/web/eventPopup" target="_blank" rel="noopener noreferrer" aria-label="2026년 에어코리아 고객만족도 조사 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -1034,7 +1047,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">건설근로자공제회</span><span class="prize">메가커피 상품권</span><span>추첨</span><span>발표 12/30</span></div>
-          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSdtogpS8OlCVRXD0tSkSKhraArBs2tgusnXUhfwzDNZXR9e_Q/viewform" data-share-title="건설근로자공제회와 함께하는 겨울철 낱말 퀴즈" data-share-meta="메가커피 상품권 · 12월 29일(화) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="건설근로자공제회와 함께하는 겨울철 낱말 퀴즈 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSdtogpS8OlCVRXD0tSkSKhraArBs2tgusnXUhfwzDNZXR9e_Q/viewform" data-share-title="건설근로자공제회와 함께하는 겨울철 낱말 퀴즈" data-share-meta="메가커피 상품권 · 12월 29일(화) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="건설근로자공제회와 함께하는 겨울철 낱말 퀴즈 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdtogpS8OlCVRXD0tSkSKhraArBs2tgusnXUhfwzDNZXR9e_Q/viewform" target="_blank" rel="noopener noreferrer" aria-label="건설근로자공제회와 함께하는 겨울철 낱말 퀴즈 공식 페이지 열기">참여</a>
         </div>
         <div class="quiz-answer"><button type="button" class="answer-toggle" aria-expanded="false" aria-controls="answer-cwma-quiz">💡 정답 보기</button><div class="answer-box" id="answer-cwma-quiz" hidden><span class="answer-k">정답</span> 가로 방진망·난방기·제동장치·안전대 / 세로 보온복·손난로·제설제·작업대</div></div>
@@ -1046,7 +1059,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">씨울프(시울프마린)</span><span class="prize">편의점 상품권 3,000원권·팽창식 구명조끼</span><span>32명</span><span>발표 12/30</span></div>
-          <button type="button" class="share-mini" data-share-url="https://form.naver.com/response/4uyajkjGD3r" data-share-title="🎅 1분이면 끝!, 씨울프에게 바란다!" data-share-meta="편의점 상품권 3,000원권·팽창식 구명조끼 · 12월 29일(화) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="🎅 1분이면 끝!, 씨울프에게 바란다! 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://form.naver.com/response/4uyajkjGD3r" data-share-title="🎅 1분이면 끝!, 씨울프에게 바란다!" data-share-meta="편의점 상품권 3,000원권·팽창식 구명조끼 · 12월 29일(화) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="🎅 1분이면 끝!, 씨울프에게 바란다! 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://form.naver.com/response/4uyajkjGD3r" target="_blank" rel="noopener noreferrer" aria-label="🎅 1분이면 끝!, 씨울프에게 바란다! 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -1057,7 +1070,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">한국콘텐츠진흥원</span><span class="prize">네이버페이 포인트 1만원권</span><span>250명</span><span>발표 개별 안내</span></div>
-          <button type="button" class="share-mini" data-share-url="https://form.naver.com/response/9y1ZKj5HJeS" data-share-title="2026년 한국콘텐츠진흥원 SNS 이용 만족도 및 정책사업 체감도 조사" data-share-meta="네이버페이 포인트 1만원권 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 한국콘텐츠진흥원 SNS 이용 만족도 및 정책사업 체감도 조사 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://form.naver.com/response/9y1ZKj5HJeS" data-share-title="2026년 한국콘텐츠진흥원 SNS 이용 만족도 및 정책사업 체감도 조사" data-share-meta="네이버페이 포인트 1만원권 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 한국콘텐츠진흥원 SNS 이용 만족도 및 정책사업 체감도 조사 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://form.naver.com/response/9y1ZKj5HJeS" target="_blank" rel="noopener noreferrer" aria-label="2026년 한국콘텐츠진흥원 SNS 이용 만족도 및 정책사업 체감도 조사 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -1072,7 +1085,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">교촌치킨</span><span class="prize">쿠폰 10종 100% 당첨</span><span>100% 당첨</span><span>발표 즉시 지급</span></div>
-          <button type="button" class="share-mini" data-share-url="https://kyochon.com/event/ing_view.asp?event_seq=647" data-share-title="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등)" data-share-meta="쿠폰 10종 100% 당첨 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등) 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://kyochon.com/event/ing_view.asp?event_seq=647" data-share-title="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등)" data-share-meta="쿠폰 10종 100% 당첨 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등) 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://kyochon.com/event/ing_view.asp?event_seq=647" target="_blank" rel="noopener noreferrer" aria-label="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등) 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -1083,7 +1096,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">배스킨라빈스 × 네이버페이</span><span class="prize">패밀리 6,000원 할인</span><span>계정당 3회</span><span>발표 즉시 할인</span></div>
-          <button type="button" class="share-mini" data-share-url="https://www.baskinrobbins.co.kr/play/event/view.php?seq=682" data-share-title="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원)" data-share-meta="패밀리 6,000원 할인 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원) 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://www.baskinrobbins.co.kr/play/event/view.php?seq=682" data-share-title="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원)" data-share-meta="패밀리 6,000원 할인 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원) 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://www.baskinrobbins.co.kr/play/event/view.php?seq=682" target="_blank" rel="noopener noreferrer" aria-label="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원) 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -1094,7 +1107,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">서울시의회</span><span class="prize">투썸 아박+커피</span><span>10명</span><span>발표 1월호</span></div>
-          <button type="button" class="share-mini" data-share-url="https://webzine.smc.seoul.kr/2026/12/event.html" data-share-title="월간 &lt;서울의회&gt; 낱말퀴즈" data-share-meta="투썸 아박+커피 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="월간 &lt;서울의회&gt; 낱말퀴즈 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://webzine.smc.seoul.kr/2026/12/event.html" data-share-title="월간 &lt;서울의회&gt; 낱말퀴즈" data-share-meta="투썸 아박+커피 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="월간 &lt;서울의회&gt; 낱말퀴즈 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://webzine.smc.seoul.kr/2026/12/event.html" target="_blank" rel="noopener noreferrer" aria-label="월간 &lt;서울의회&gt; 낱말퀴즈 공식 페이지 열기">참여</a>
         </div>
         <div class="quiz-answer"><button type="button" class="answer-toggle" aria-expanded="false" aria-controls="answer-smc-webzine">💡 정답 보기</button><div class="answer-box" id="answer-smc-webzine" hidden><span class="answer-k">정답</span> 가로 시민·상생협력·책임의정 / 세로 알파쉽·기초의원·도시경쟁력</div></div>
@@ -1106,7 +1119,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">국민통합위원회</span><span class="prize">네이버페이 포인트 1만원권·편의점 모바일 5천원권</span><span>150명</span><span>발표 12/31 SNS 공지</span></div>
-          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSfEg4RdhZgzM_33MEqchv_gh-kfqlKKx2iOf6nU-JudKYZkpA/viewform" data-share-title="웹진 《마음을 잇다》 12월호 퀴즈 이벤트" data-share-meta="네이버페이 포인트 1만원권·편의점 모바일 5천원권 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="웹진 《마음을 잇다》 12월호 퀴즈 이벤트 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSfEg4RdhZgzM_33MEqchv_gh-kfqlKKx2iOf6nU-JudKYZkpA/viewform" data-share-title="웹진 《마음을 잇다》 12월호 퀴즈 이벤트" data-share-meta="네이버페이 포인트 1만원권·편의점 모바일 5천원권 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="웹진 《마음을 잇다》 12월호 퀴즈 이벤트 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfEg4RdhZgzM_33MEqchv_gh-kfqlKKx2iOf6nU-JudKYZkpA/viewform" target="_blank" rel="noopener noreferrer" aria-label="웹진 《마음을 잇다》 12월호 퀴즈 이벤트 공식 페이지 열기">참여</a>
         </div>
         <div class="quiz-answer"><button type="button" class="answer-toggle" aria-expanded="false" aria-controls="answer-nac-webzine-quiz">💡 정답 보기</button><div class="answer-box" id="answer-nac-webzine-quiz" hidden><span class="answer-k">정답</span> ④ 대한민국 국민통합 런</div></div>
@@ -1118,7 +1131,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">행정안전부 정부24</span><span class="prize">네이버페이 1만원권</span><span>400명</span><span>발표 2027년 1월 3주차</span></div>
-          <button type="button" class="share-mini" data-share-url="https://www.plus.gov.kr/" data-share-title="정부24 개선의견 이벤트 — 이렇게 바뀌면 좋겠어요!" data-share-meta="네이버페이 1만원권 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="정부24 개선의견 이벤트 — 이렇게 바뀌면 좋겠어요! 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://www.plus.gov.kr/" data-share-title="정부24 개선의견 이벤트 — 이렇게 바뀌면 좋겠어요!" data-share-meta="네이버페이 1만원권 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="정부24 개선의견 이벤트 — 이렇게 바뀌면 좋겠어요! 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://www.plus.gov.kr/" target="_blank" rel="noopener noreferrer" aria-label="정부24 개선의견 이벤트 — 이렇게 바뀌면 좋겠어요! 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -1129,7 +1142,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">카카오페이 × 스타벅스</span><span class="prize">라떼 1+1 쿠폰</span><span>선착순 1인 1회</span><span>발표 즉시 지급</span></div>
-          <button type="button" class="share-mini" data-share-url="https://gauntlet.kakaopay.com/promotion/starbucks_2612offline" data-share-title="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰" data-share-meta="라떼 1+1 쿠폰 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://gauntlet.kakaopay.com/promotion/starbucks_2612offline" data-share-title="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰" data-share-meta="라떼 1+1 쿠폰 · 12월 30일(수) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://gauntlet.kakaopay.com/promotion/starbucks_2612offline" target="_blank" rel="noopener noreferrer" aria-label="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -1140,7 +1153,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">사랑의열매</span><span class="prize">커피 기프티콘</span><span>5명</span><span>발표 1/8 · 문자</span></div>
-          <button type="button" class="share-mini" data-share-url="https://nanumnews.or.kr/event/event.html" data-share-title="12월 웹진 이모지 퀴즈" data-share-meta="커피 기프티콘 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="12월 웹진 이모지 퀴즈 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://nanumnews.or.kr/event/event.html" data-share-title="12월 웹진 이모지 퀴즈" data-share-meta="커피 기프티콘 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="12월 웹진 이모지 퀴즈 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://nanumnews.or.kr/event/event.html" target="_blank" rel="noopener noreferrer" aria-label="12월 웹진 이모지 퀴즈 공식 페이지 열기">참여</a>
         </div>
         <div class="quiz-answer"><button type="button" class="answer-toggle" aria-expanded="false" aria-controls="answer-fruit-love">💡 정답 보기</button><div class="answer-box" id="answer-fruit-love" hidden><span class="answer-k">정답</span> 트리</div></div>
@@ -1152,7 +1165,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">국회예산정책처</span><span class="prize">커피쿠폰</span><span>30명</span><span>발표 문자 안내</span></div>
-          <button type="button" class="share-mini" data-share-url="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020" data-share-title="12월 재정 퀴즈" data-share-meta="커피쿠폰 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="12월 재정 퀴즈 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020" data-share-title="12월 재정 퀴즈" data-share-meta="커피쿠폰 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="12월 재정 퀴즈 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020" target="_blank" rel="noopener noreferrer" aria-label="12월 재정 퀴즈 공식 페이지 열기">참여</a>
         </div>
         <div class="quiz-answer"><button type="button" class="answer-toggle" aria-expanded="false" aria-controls="answer-nabo-quiz">💡 정답 보기</button><div class="answer-box" id="answer-nabo-quiz" hidden><span class="answer-k">정답</span> ③ 2030년</div></div>
@@ -1164,7 +1177,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">서울시자살예방센터</span><span class="prize">5,000원 상당 기프티콘</span><span>100명</span><span>발표 2027년 1월 중 개별 · 문자</span></div>
-          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSfIR2Hm-96_bVvwb2W-jGJmISWN6AexELEpkPXLco07bxhaMw/viewform" data-share-title="2026 서울시자살예방센터 10대 뉴스 — 올해의 사업 투표" data-share-meta="5,000원 상당 기프티콘 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026 서울시자살예방센터 10대 뉴스 — 올해의 사업 투표 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSfIR2Hm-96_bVvwb2W-jGJmISWN6AexELEpkPXLco07bxhaMw/viewform" data-share-title="2026 서울시자살예방센터 10대 뉴스 — 올해의 사업 투표" data-share-meta="5,000원 상당 기프티콘 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026 서울시자살예방센터 10대 뉴스 — 올해의 사업 투표 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfIR2Hm-96_bVvwb2W-jGJmISWN6AexELEpkPXLco07bxhaMw/viewform" target="_blank" rel="noopener noreferrer" aria-label="2026 서울시자살예방센터 10대 뉴스 — 올해의 사업 투표 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -1175,7 +1188,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">한국교통안전공단(TS매거진)</span><span class="prize">TS 여행용 파우치</span><span>50명</span><span>발표 2027-01-05</span></div>
-          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform" data-share-title="2026년 &lt;TS 매거진&gt; 겨울호 &#x27;오늘도 무사고&#x27; 안전수칙 퀴즈 이벤트" data-share-meta="TS 여행용 파우치 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 &lt;TS 매거진&gt; 겨울호 &#x27;오늘도 무사고&#x27; 안전수칙 퀴즈 이벤트 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform" data-share-title="2026년 &lt;TS 매거진&gt; 겨울호 &#x27;오늘도 무사고&#x27; 안전수칙 퀴즈 이벤트" data-share-meta="TS 여행용 파우치 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 &lt;TS 매거진&gt; 겨울호 &#x27;오늘도 무사고&#x27; 안전수칙 퀴즈 이벤트 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform" target="_blank" rel="noopener noreferrer" aria-label="2026년 &lt;TS 매거진&gt; 겨울호 &#x27;오늘도 무사고&#x27; 안전수칙 퀴즈 이벤트 공식 페이지 열기">참여</a>
         </div>
         <div class="quiz-answer"><button type="button" class="answer-toggle" aria-expanded="false" aria-controls="answer-ts-magazine-quiz">💡 정답 보기</button><div class="answer-box" id="answer-ts-magazine-quiz" hidden><span class="answer-k">정답</span> 과속 / 횡단 / 몸비 / 휴식 / 벨트 / 점검</div></div>
@@ -1187,7 +1200,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">한국교통안전공단(TS매거진)</span><span class="prize">커피 교환권</span><span>추첨</span><span>발표 겨울호 웹진 게재</span></div>
-          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSeioX9pDihYfD9PN4GeHuCXy7ebh49j_zWTiqWM2uWXVqm3zQ/viewform" data-share-title="2026년 &lt;TS 매거진&gt; 겨울호 사진 속 공간 맞추기 이벤트" data-share-meta="커피 교환권 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 &lt;TS 매거진&gt; 겨울호 사진 속 공간 맞추기 이벤트 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSeioX9pDihYfD9PN4GeHuCXy7ebh49j_zWTiqWM2uWXVqm3zQ/viewform" data-share-title="2026년 &lt;TS 매거진&gt; 겨울호 사진 속 공간 맞추기 이벤트" data-share-meta="커피 교환권 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 &lt;TS 매거진&gt; 겨울호 사진 속 공간 맞추기 이벤트 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeioX9pDihYfD9PN4GeHuCXy7ebh49j_zWTiqWM2uWXVqm3zQ/viewform" target="_blank" rel="noopener noreferrer" aria-label="2026년 &lt;TS 매거진&gt; 겨울호 사진 속 공간 맞추기 이벤트 공식 페이지 열기">참여</a>
         </div>
         <div class="quiz-answer"><button type="button" class="answer-toggle" aria-expanded="false" aria-controls="answer-ts-magazine-photo">💡 정답 보기</button><div class="answer-box" id="answer-ts-magazine-photo" hidden><span class="answer-k">정답</span> Q1 UAM / Q2 부산</div></div>
@@ -1199,7 +1212,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">부산항만공사(BPA)</span><span class="prize">모바일 커피 쿠폰</span><span>20명</span><span>발표 미정</span></div>
-          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform" data-share-title="2026년 부산항만공사 홈페이지 만족도 조사" data-share-meta="모바일 커피 쿠폰 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 부산항만공사 홈페이지 만족도 조사 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform" data-share-title="2026년 부산항만공사 홈페이지 만족도 조사" data-share-meta="모바일 커피 쿠폰 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 부산항만공사 홈페이지 만족도 조사 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform" target="_blank" rel="noopener noreferrer" aria-label="2026년 부산항만공사 홈페이지 만족도 조사 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -1210,7 +1223,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">순천시</span><span class="prize">모바일 기프티콘 1만원 상당</span><span>50명</span><span>발표 2027-01-08까지 개별 연락</span></div>
-          <button type="button" class="share-mini" data-share-url="https://form.naver.com/response/KR6kMKBvSHQ" data-share-title="2026년 순천소식지 만족도 설문조사" data-share-meta="모바일 기프티콘 1만원 상당 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 순천소식지 만족도 설문조사 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://form.naver.com/response/KR6kMKBvSHQ" data-share-title="2026년 순천소식지 만족도 설문조사" data-share-meta="모바일 기프티콘 1만원 상당 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 순천소식지 만족도 설문조사 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://form.naver.com/response/KR6kMKBvSHQ" target="_blank" rel="noopener noreferrer" aria-label="2026년 순천소식지 만족도 설문조사 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -1221,7 +1234,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">(재)영화의전당</span><span class="prize">영화 관람권 1인 2매</span><span>10명</span><span>발표 2027년 1~2월 중 개별 연락</span></div>
-          <button type="button" class="share-mini" data-share-url="https://forms.gle/49oHRspkCgQL1p2n6" data-share-title="2026년 영화의전당 고객만족도조사(영화)" data-share-meta="영화 관람권 1인 2매 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 영화의전당 고객만족도조사(영화) 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://forms.gle/49oHRspkCgQL1p2n6" data-share-title="2026년 영화의전당 고객만족도조사(영화)" data-share-meta="영화 관람권 1인 2매 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 영화의전당 고객만족도조사(영화) 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://forms.gle/49oHRspkCgQL1p2n6" target="_blank" rel="noopener noreferrer" aria-label="2026년 영화의전당 고객만족도조사(영화) 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -1232,7 +1245,7 @@
         </div>
         <div class="row-bottom">
           <div class="ev-meta"><span class="org">국립순천대학교 글로컬대학사업단</span><span class="prize">커피 쿠폰</span><span>40명</span><span>발표 개별 안내</span></div>
-          <button type="button" class="share-mini" data-share-url="https://form.naver.com/response/D25PZOD6WD3" data-share-title="2026년 청년 문화공간 이용 만족도 조사" data-share-meta="커피 쿠폰 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 청년 문화공간 이용 만족도 조사 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>
+          <button type="button" class="share-mini" data-share-url="https://form.naver.com/response/D25PZOD6WD3" data-share-title="2026년 청년 문화공간 이용 만족도 조사" data-share-meta="커피 쿠폰 · 12월 31일(목) 마감" data-share-note="오늘의 줍줍노트: https://todayevent.github.io/" aria-label="2026년 청년 문화공간 이용 만족도 조사 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>
           <a class="ev-link" href="https://form.naver.com/response/D25PZOD6WD3" target="_blank" rel="noopener noreferrer" aria-label="2026년 청년 문화공간 이용 만족도 조사 공식 페이지 열기">참여</a>
         </div>
       </article>
@@ -1780,7 +1793,7 @@
       '</div>' +
       '<div class="row-bottom">' +
         '<div class="ev-meta">' + meta + '</div>' +
-        '<button type="button" class="share-mini" data-share-url="' + url + '" data-share-title="' + title + '" data-share-meta="' + shareMeta + '" data-share-note="' + SITE_PROMO_NOTE + '" aria-label="' + title + ' 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>' +
+        '<button type="button" class="share-mini" data-share-url="' + url + '" data-share-title="' + title + '" data-share-meta="' + shareMeta + '" data-share-note="' + SITE_PROMO_NOTE + '" aria-label="' + title + ' 공유" title="공유"><span class="share-ico" aria-hidden="true">🔗</span></button>' +
         '<a class="ev-link" href="' + url + '" target="_blank" rel="noopener noreferrer" aria-label="' + title + ' 공식 페이지 열기">' + actionLabel(d) + '</a>' +
       '</div>' +
       answer +
