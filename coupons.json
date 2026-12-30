@@ -194,5 +194,19 @@
     "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122301_2612_1030",
     "note": "네이버페이 로그인 후 이벤트 페이지에서 클릭만 하면 15원이 바로 적립 · 예산 소진 시 조기 종료 가능",
     "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "npay-click-lghealth-15",
+    "title": "네이버페이 클릭 적립 — LG생활건강 건강기능식품몰 15원",
+    "organizer": "네이버페이",
+    "category": "쿠폰·포인트",
+    "prize": "15원 즉시 적립",
+    "winners": "1인 1회",
+    "deadline": "2027-01-19",
+    "deadlineLabel": "1월 19일(화) 마감",
+    "announceDate": "즉시 지급",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026123001_2612_1035",
+    "note": "네이버페이 로그인 후 이벤트 페이지에서 클릭만 하면 15원이 바로 적립 · 예산 소진 시 조기 종료 가능",
+    "updatedAt": "2026-12-30"
   }
 ]

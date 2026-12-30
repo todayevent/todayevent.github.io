@@ -1,6 +1,66 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "deals": [
+    {
+      "id": "toss-yonsei-digestive-milk-high-calcium-180ml-32",
+      "title": "연세우유 소화가 잘되는 우유 고칼슘, 180ml, 32팩",
+      "category": "식품",
+      "source": "토스쇼핑",
+      "badge": "지금 30일 내 최저가예요",
+      "priceText": "참고가 19,900원",
+      "priceNote": "커뮤니티 확인(12/30) · 변동·타겟 가능",
+      "note": "180ml 32팩(총 5.76L·100ml당 약 345원) · 평점 4.7(리뷰 496) · 오늘의 특가(~12/31 00:00)·내일도착 · 12/30 핫딜연구소·다사자 참고가 19,900원(정가 39,800원 50%·최저 19,900~최고 23,900원) · 쿠팡 동일 상품 23,740원(100ml 412원)·헤이딜 평균 26,409원 대비 단가 저렴",
+      "url": "https://toss.shopping/_m/bddOQAp5",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "id": "toss-gyekeomyeong-salted-chicken-600g-4",
+      "title": "계혁명 염지통닭, 600g, 4마리",
+      "category": "식품",
+      "source": "토스쇼핑",
+      "badge": "지금 30일 내 최저가예요",
+      "priceText": "참고가 16,700원",
+      "priceNote": "커뮤니티 확인(12/30) · 변동·타겟 가능",
+      "note": "600g 4마리(총 2.4kg·100g당 약 696원) · 평점 4.6(리뷰 4,442) · 선착순특가·내일도착·양념·가공육 2위 · 12/30 랭킹박스·딜바고 참고가 16,700원(정가 30,900원 45%·평균 18,222원·최저 12,700원)",
+      "url": "https://toss.shopping/_m/FOwcSVTw",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "id": "toss-samyuk-gim-olive-green-tea-lunchbox-4g-32",
+      "title": "삼육김 광천 올리브 녹차김 도시락김, 4g, 16봉, 2개",
+      "category": "식품",
+      "source": "토스쇼핑",
+      "badge": "지금 30일 내 최저가예요",
+      "priceText": "참고가 8,900원",
+      "priceNote": "커뮤니티 확인(12/30) · 변동·타겟 가능",
+      "note": "4g 16봉×2개(총 32봉·128g·1봉당 약 278원·100g당 약 6,953원) · 평점 4.7(리뷰 881) · 하루특가·베스트 7위·내일도착 · 12/30 딜바고·랭킹박스 참고가 8,900원(정가 16,000원 44%·53일 평균 11,686원·최저 8,550원) · 쿠팡 동일 제품 16봉 6,150원(32봉 12,300원·100g 9,610원) 대비 단가 저렴",
+      "url": "https://toss.shopping/_m/lWl7yeVc",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "id": "toss-gogijungdok-yangnyeom-la-galbi-1kg",
+      "title": "고기중독 양념 LA갈비, 1kg, 1팩",
+      "category": "식품",
+      "source": "토스쇼핑",
+      "badge": "지금 30일 내 최저가예요",
+      "priceText": "참고가 15,900원",
+      "priceNote": "커뮤니티 확인(12/30) · 변동·타겟 가능",
+      "note": "1kg 1팩(100g당 약 1,590원) · 평점 4.5(리뷰 12,226) · 선착순특가(소진 시 16,990원)·베스트 15위·내일도착 · 12/30 다사자·랭킹박스 참고가 15,900원(정가 51,000원·114일 평균 18,650원·최저 12,900원)",
+      "url": "https://toss.shopping/_m/HS4T9Bsn",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "id": "toss-sutteullie-perfume-solid-deodorizer-bamcheol-310g-2",
+      "title": "수뜰리에 퍼퓸 고체 탈취제, 밤쉘향, 310g, 2개",
+      "category": "생활/주방",
+      "source": "토스쇼핑",
+      "badge": "베스트 10위",
+      "priceText": "참고가 9,900원",
+      "priceNote": "커뮤니티 확인(12/30) · 변동·타겟 가능",
+      "note": "310g 2개(개당 약 4,950원) · 평점 4.7(리뷰 27,459) · 베스트 10위·내일도착 · 12/29 어미새·12/30 핫판 참고가 9,900원",
+      "url": "https://toss.shopping/_m/rd6F1v2y",
+      "verifiedAt": "2026-12-30"
+    },
     {
       "id": "coupang-ambasa-zero-by-fanta-345ml-24",
       "title": "암바사 제로 by 환타, 345ml, 24개",
