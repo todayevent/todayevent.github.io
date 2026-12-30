@@ -1,24 +1,5 @@
 [
   {
-    "id": "kibo-kbigx",
-    "organizer": "기술보증기금",
-    "title": "K-BIGx 사전 오픈 기념 — 기업혁신성장 보고서 조회 이벤트",
-    "prize": "커피 모바일 쿠폰",
-    "winners": "500명 추첨",
-    "winnerCount": 500,
-    "deadline": "2026-12-28",
-    "deadlineText": "12/28",
-    "announceDate": "12/28 이후 개별 안내",
-    "tags": [
-      "로그인",
-      "기업(사업자)"
-    ],
-    "url": "https://form.naver.com/response/Dn6IPwfNWB2",
-    "infoUrl": "https://blog.naver.com/techkibo/224529022252",
-    "note": "K-BIGx(K-TechON) 원플랫폼 가입·로그인 → 사업자등록번호로 보고서 조회 → 설문 제출. 사업자등록번호 1개당 1회, 기업만 대상.",
-    "updatedAt": "2026-12-28"
-  },
-  {
     "id": "chunyang-hanji",
     "organizer": "천양피앤비",
     "title": "Let's Try Hanji — 한지 나눔 캠페인",
@@ -376,25 +357,6 @@
     "updatedAt": "2026-12-28"
   },
   {
-    "id": "hyundai-direct-app",
-    "organizer": "현대해상 다이렉트",
-    "title": "현대해상 다이렉트 앱 신규 설치 이벤트",
-    "prize": "신세계 이마트 상품권 5만원 30명 · 네이버페이 1만원 70명 · 스타벅스 아메리카노 1,000명 · CU 상품권 2,000원 500명",
-    "winners": "1,600명 추첨",
-    "winnerCount": 1600,
-    "deadline": "2026-12-28",
-    "deadlineText": "12/28 (오늘)",
-    "announceDate": "12월 말 문자 발송",
-    "tags": [
-      "로그인",
-      "앱 필요"
-    ],
-    "url": "https://direct.hi.co.kr/s/evt008",
-    "infoUrl": "https://blog.naver.com/direct_hi/224526153050",
-    "note": "이벤트 기간 내 앱 신규 설치 회원 · 앱 내 이벤트 팝업 → 응모하기 + 자동 로그인 + 마케팅 동의 + 경품 발송 동의까지 완료해야 응모 · 회원/기기당 1회.",
-    "updatedAt": "2026-12-28"
-  },
-  {
     "id": "shinhanlife-xmas-quiz",
     "organizer": "신한라이프",
     "title": "12월 크리스마스 퀴즈 이벤트 — 산타가 몰래 찾아왔어요!",
@@ -410,24 +372,6 @@
     "url": "https://today.shinhanlife.co.kr/om/WqJpNLHaY178Vep/omevtsm030m.mdv?eid=73pi3NRjz3ytsn4wHojkApULU971tjdgQ&vid=13098969",
     "infoUrl": "https://www.eventhouse.kr/sites/catalog.php?no=323951",
     "note": "겨울 거실 그림에서 선물 상자가 숨은 위치를 4개 보기 중 선택 · 마케팅 수신 동의 필수 · 신한라이프 소속 설계사가 개별 진행하는 이벤트(본사 이벤트 아님) · 발표 후 3일 내 1855-4161 번호로 모바일쿠폰 발송.",
-    "updatedAt": "2026-12-28"
-  },
-  {
-    "id": "coway-yearend-survey",
-    "organizer": "코웨이",
-    "title": "2026 연말 감사제 설문 이벤트 — 맞춤 제품 추천받고 커피 받자",
-    "prize": "메가커피 아메리카노 쿠폰",
-    "winners": "2,026명 추첨",
-    "winnerCount": 2026,
-    "deadline": "2026-12-29",
-    "deadlineText": "12/29",
-    "announceDate": "개별 안내",
-    "tags": [
-      "로그인"
-    ],
-    "url": "https://www.coway.com/event/detail?eventno=410",
-    "infoUrl": "https://company.coway.com/newsroom/press/1068",
-    "note": "설문에 참여해 우리 집에 맞는 제품을 추천받은 회원 중 추첨 · 2026 연말 감사제(11/27~12/29) 기간 내.",
     "updatedAt": "2026-12-28"
   },
   {
@@ -957,5 +901,64 @@
     "infoUrl": "https://zero-c-mileage.dobong.go.kr/m/page/information.asp",
     "note": "이벤트 기간 2026.11.30~2027.01.18 · 도봉구민 및 도봉구 생활권자(학교·직장·소상공인) · 탄소공감마일리지 신규 가입 후 인증받은 회원(기존 회원 인증 전환 포함) · 1차(11.30~12.20)·2차(12.21~1.18) 차수별 500명씩 총 1,000명 추첨, 1·2차 중복 당첨 불가 · 2차 발표 2027년 1월 다섯째 주 예정.",
     "updatedAt": "2026-12-29"
+  },
+  {
+    "id": "tday-adot-oliveyoung-2026",
+    "organizer": "SK텔레콤 (T 멤버십 · 에이닷올)",
+    "title": "T day 럭키찬스 — 에이닷올 론칭 기념 올리브영 기프트카드 10,000원 추첨",
+    "prize": "올리브영 기프트카드 10,000원권 5,000명",
+    "winners": "5,000명 추첨",
+    "winnerCount": 5000,
+    "deadline": "2026-12-30",
+    "deadlineText": "12/30 23:50",
+    "announceDate": "2027-01-06",
+    "tags": [
+      "로그인",
+      "앱 필요"
+    ],
+    "url": "https://sktmembership.tworld.co.kr/mps/pc-bff/program/tday.do",
+    "infoUrl": "https://all.adot.ai/web/relay/lounge/event/t-membership-intro",
+    "note": "당일 2026.12.30 09:00~23:50 · T 멤버십 앱에서만 참여 가능(PC·모바일 웹 불가) · 만 14세 이상 T 멤버십 할인형·적립형 고객(T 우주 LITE 제외) · T day > 에이닷올 혜택 카드 [응모하기] > '모두의 AI' 퀴즈 정답 입력(힌트: '1532-1000'에 무엇이든 물어보세요) > 참여하기 · 본인 명의 카드당 1회 · 발표 2027.01.06 오후 2시 이후 T 멤버십 앱 > MY > 쿠폰함 · 쿠폰 사용 2027.01.06~02.04(일부 매장 제외) · 같은 기간 선착순 100% 랜덤쿠폰(에이닷올 발도장) 이벤트는 별도.",
+    "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "soil-50th-draw-2026",
+    "organizer": "S-OIL",
+    "title": "S-OIL 창립 50주년 고객 감사 이벤트 — 추가 경품 추첨(갤럭시 폴드8·주유쿠폰 3만원·영화 관람권)",
+    "prize": "갤럭시 폴드8 5명 · 갤럭시 워치9 25명 · 텀블러 550명 · 모바일 주유쿠폰 3만원권 550명 · 영화 관람권 2매 및 F&B 할인권 1,550명",
+    "winners": "2,680명 추첨",
+    "winnerCount": 2680,
+    "deadline": "2026-12-31",
+    "deadlineText": "12/31",
+    "announceDate": "2027-01-07",
+    "tags": [
+      "로그인",
+      "앱 필요",
+      "구매 인증"
+    ],
+    "url": "https://www.s-oilbonus.com/event/mass2026",
+    "infoUrl": "https://www.s-oil.com/relation/NewsView.aspx?BoardDataIndex=15630",
+    "note": "주유 기간 2026.11.12~12.31 · S-OIL 개인 보너스카드 회원(법인 제외) · 기간 내 누적 10만원 이상 주유하고 보너스카드 적립 후 MY S-OIL 앱에서 누적 주유금액 구간별 응모(응모 마감 2027.01.04 22:00 안내) · 당첨자 2027.01.07 추첨·카카오 알림톡 개별 안내 · 5만원 초과 경품은 제세공과금 22% 부담 · 매일 12시 퀴즈 선착순 4,000명 5,000원 주유쿠폰(1인 1회)은 별도.",
+    "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "hanacard-travelog-newyear-2027",
+    "organizer": "하나카드",
+    "title": "트래블로그가 새해 세뱃돈 쏜다! — 5만원 이상 환전 2,027명 추첨",
+    "prize": "하나머니 2,027 (2,027명 추첨) · 누적 환전 구간별 복주머니 최대 7,500하나머니(별도)",
+    "winners": "2,027명 추첨",
+    "winnerCount": 2027,
+    "deadline": "2027-02-14",
+    "deadlineText": "02/14",
+    "announceDate": "",
+    "tags": [
+      "로그인",
+      "앱 필요",
+      "구매 인증"
+    ],
+    "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60706",
+    "infoUrl": "https://www.hanafn.com/mediaRoom/hanaNews/newsList/view.do?hnewsSn=10020315&pageNo=1",
+    "note": "이벤트 기간 2026.12.15 10:00~2027.02.14 · 하나 개인 신용·체크카드(하나BC 포함, 토스 제휴카드 제외) · 이벤트 기간 내 5만원 이상 환전한 응모 고객 중 2,027명 추첨해 2,027 하나머니 지급 · 누적 환전 30/50/70/100/200/300만원 달성 시 300~3,000 하나머니 복주머니(최대 7,500), 2026.07.01 이후 환전 이력 없는 고객 1만원 이상 환전 시 1,000 하나머니, 카카오톡 공유 회당 10하나머니(최대 10회)는 별도 · 자세한 내용은 하나머니 앱 안내.",
+    "updatedAt": "2026-12-30"
   }
 ]
