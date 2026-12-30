@@ -318,6 +318,18 @@
   .chip-sep { flex: 0 0 auto; align-self: center; width: 1px; height: 16px; margin: 0 2px; background: var(--border); }
   .chip.sort-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
   .chip.sort-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* 종료 탭 상단 '비슷한 진행 중 추천 3' 슬림 박스 */
+  .reco-box { border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 7px 10px 5px; box-shadow: var(--shadow); min-width: 0; }
+  .reco-box[hidden] { display: none; }
+  .reco-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; min-width: 0; }
+  .reco-head strong { font-size: 12px; font-weight: 800; letter-spacing: -.01em; color: var(--text); white-space: nowrap; }
+  .reco-reset { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface-2); color: var(--accent); border-radius: 999px; padding: 3px 8px; font: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .reco-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-width: 0; }
+  .reco-item { display: flex; align-items: center; gap: 6px; padding: 4px 0; min-width: 0; text-decoration: none; color: var(--text); border-top: 1px solid var(--divider); }
+  .reco-list li:first-child .reco-item { border-top: 0; }
+  .reco-title { flex: 1 1 auto; min-width: 0; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .reco-dday { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
+  .reco-dday.today { color: var(--today); background: var(--today-bg); }
   @media (max-width: 350px) {
     #couponChips { gap: 4px; }
     #couponChips .chip { padding: 0 8px; font-size: 12px; }
@@ -1101,6 +1113,7 @@
 }
 </script>
 <link rel="stylesheet" href="/assets/share-bar.css">
+<link rel="stylesheet" href="/assets/related-bar.css">
   <link rel="stylesheet" href="/assets/site-nav.css">
   <link rel="stylesheet" href="/assets/a2hs.css">
 </head>
@@ -1193,6 +1206,8 @@
       <button type="button" class="chip" data-filter="서명·설문" aria-pressed="false">서명·설문</button>
     </div>
   </section>
+
+  <aside class="reco-box" id="cutEndedReco" hidden aria-label="진행 중 추천"></aside>
 
   <div class="list-head">
     <h2>이벤트 목록</h2>
@@ -1811,6 +1826,7 @@
       <button type="button" class="chip" data-hw-filter="배송지" aria-pressed="false">배송지</button>
       <button type="button" class="chip" data-hw-filter="쿠폰·포인트" aria-pressed="false">쿠폰·포인트</button>
     </div>
+    <aside class="reco-box" id="hwEndedReco" hidden aria-label="진행 중 추천"></aside>
     <div class="list-head">
       <h2>앱·로그인 500+ 이벤트</h2>
       <span class="list-meta"><span id="hwListCount">51개</span> · <span id="hwSortMeta">마감 빠른 순</span></span>
@@ -2117,6 +2133,8 @@
       <button type="button" class="chip sort-chip" data-coupon-sort="ended" aria-pressed="false">종료</button>
     </div>
   </section>
+
+  <aside class="reco-box" id="couponEndedReco" hidden aria-label="진행 중 추천"></aside>
 
   <div class="list-head">
     <h2 id="couponListHeadTitle">쿠폰·포인트 목록</h2>
@@ -2474,6 +2492,7 @@
     <a href="/checklist/"><span class="nav-ico" aria-hidden="true">✅</span> 체크리스트</a>
   </nav>
 
+  <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span><a href="/#coupons">🎟 쿠폰·포인트</a><a href="guide/monthly-2026-12.html">📅 12월 결산</a><a href="guide/monthly-2027-01.html">🗓 2027년 1월 모음</a><a href="/guide/">💡 꿀팁</a><a href="/calendar/">🗓️ 캘린더</a></nav>
   <footer class="footer">
     <nav class="footer-links" aria-label="사이트 안내">
       <a href="/">이벤트</a>
@@ -2526,6 +2545,9 @@
   var couponClickNoteEl = document.getElementById('couponClickNote');
   var alwaysEmptyEl = document.getElementById('alwaysEmpty');
   var couponPagEl = document.getElementById('couponPagination');
+  var cutRecoEl = document.getElementById('cutEndedReco');
+  var hwRecoEl = document.getElementById('hwEndedReco');
+  var couponRecoEl = document.getElementById('couponEndedReco');
   var events = [];
   var hwEvents = [];
   var coupons = [];
@@ -2659,6 +2681,46 @@
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
     });
+  }
+
+  /* 종료 탭 상단 '비슷한 진행 중 추천 3' — 마감 임박한 진행 중 항목 3개를 골라 슬림 박스로 보여 준다. */
+  function recoOngoing(list, today) {
+    return list.filter(function (ev) {
+      return !isEnded(ev, daysLeft(ev.deadline, today));
+    }).slice().sort(function (a, b) {
+      var da = daysLeft(a.deadline, today), db = daysLeft(b.deadline, today);
+      if (da === null && db === null) return String(a.title || '').localeCompare(String(b.title || ''), 'ko');
+      if (da === null) return 1;
+      if (db === null) return -1;
+      if (da !== db) return da - db;
+      return String(a.title || '').localeCompare(String(b.title || ''), 'ko');
+    }).slice(0, 3);
+  }
+
+  function recoHtml(items, today, target) {
+    if (!items.length) return '';
+    var rows = items.map(function (ev) {
+      var d = daysLeft(ev.deadline, today);
+      var lbl = d === null ? '진행' : (d === 0 ? '오늘 마감' : 'D-' + d);
+      return '<li><a class="reco-item" href="' + escapeHtml(ev.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="reco-title">' + escapeHtml(ev.title) + '</span>' +
+        '<span class="reco-dday' + (d === 0 ? ' today' : '') + '">' + escapeHtml(lbl) + '</span></a></li>';
+    }).join('');
+    return '<div class="reco-head"><strong>⏳ 마감 임박 진행 중 ' + items.length + '</strong>' +
+      '<button type="button" class="reco-reset" data-reco-reset="' + target + '">진행 중 보기 →</button></div>' +
+      '<ol class="reco-list">' + rows + '</ol>';
+  }
+
+  function setReco(el, items, today, target, show) {
+    if (!el) return;
+    if (show) {
+      var html = recoHtml(items, today, target);
+      el.innerHTML = html;
+      el.hidden = !html;
+    } else {
+      el.hidden = true;
+      el.innerHTML = '';
+    }
   }
 
   function sortEvents(today) {
@@ -3007,6 +3069,7 @@
     var today = seoulToday();
     var sorted = sortEvents(today);
     var shown = sorted.filter(function (ev) { return matches(ev, today); });
+    setReco(cutRecoEl, recoOngoing(events, today), today, 'cut', activeFilter === '종료');
     var totalPages = Math.max(1, Math.ceil(shown.length / PAGE));
     if (cutPage < 1) cutPage = 1;
     if (cutPage > totalPages) cutPage = totalPages;
@@ -3048,6 +3111,7 @@
     var today = seoulToday();
     var sorted = hwSort(today);
     var shown = sorted.filter(function (ev) { return hwMatches(ev, today); });
+    setReco(hwRecoEl, recoOngoing(hwEvents, today), today, 'hw', hwFilter === '종료');
     var totalPages = Math.max(1, Math.ceil(shown.length / PAGE));
     if (hwPage < 1) hwPage = 1;
     if (hwPage > totalPages) hwPage = totalPages;
@@ -3085,6 +3149,7 @@
     applyCouponMode();
     if (couponSortMode === 'always') {
       var alwaysShown = setAlwaysRowsFilter(couponQuery);
+      setReco(couponRecoEl, [], today, 'coupon', false);
       if (couponListCountEl) couponListCountEl.textContent = alwaysShown + '개';
       if (couponSortMetaEl) couponSortMetaEl.textContent = COUPON_SORT_META.always;
       if (couponPagEl) { couponPagEl.innerHTML = ''; couponPagEl.hidden = true; }
@@ -3102,6 +3167,7 @@
     var isClick = couponSortMode === 'click';
     var showEnded = couponSortMode === 'ended';
     var sorted = sortCoupons(today);
+    setReco(couponRecoEl, recoOngoing(coupons, today), today, 'coupon', showEnded);
     var shown = sorted.filter(function (ev) {
       var d = daysLeft(ev.deadline, today);
       var closed = isEnded(ev, d);
@@ -3291,6 +3357,69 @@
     render();
     syncUrl();
   });
+
+  function resetCutFilter() {
+    activeFilter = '전체';
+    var chips = chipsEl.querySelectorAll('.chip[data-filter]');
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i].getAttribute('data-filter') === '전체';
+      chips[i].classList.toggle('active', on);
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    cutPage = 1;
+    render();
+    syncUrl();
+  }
+
+  function resetHwFilter() {
+    hwFilter = '전체';
+    if (hwChipsEl) {
+      var chips = hwChipsEl.querySelectorAll('.chip[data-hw-filter]');
+      for (var i = 0; i < chips.length; i++) {
+        var on = chips[i].getAttribute('data-hw-filter') === '전체';
+        chips[i].classList.toggle('active', on);
+        chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    hwPage = 1;
+    if (hwLoaded) renderHw(false);
+    syncUrl();
+  }
+
+  function resetCouponMode() {
+    couponSortMode = 'deadline';
+    if (couponChipsEl) {
+      var btns = couponChipsEl.querySelectorAll('.sort-chip');
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i].getAttribute('data-coupon-sort') === 'deadline';
+        btns[i].classList.toggle('active', on);
+        btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    couponPage = 1;
+    applyCouponMode();
+    if (couponLoaded) renderCoupons(false);
+    syncUrl();
+  }
+
+  if (cutRecoEl) {
+    cutRecoEl.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('[data-reco-reset]')) return;
+      resetCutFilter();
+    });
+  }
+  if (hwRecoEl) {
+    hwRecoEl.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('[data-reco-reset]')) return;
+      resetHwFilter();
+    });
+  }
+  if (couponRecoEl) {
+    couponRecoEl.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('[data-reco-reset]')) return;
+      resetCouponMode();
+    });
+  }
 
   searchEl.addEventListener('input', function () {
     query = searchEl.value.trim().toLowerCase();

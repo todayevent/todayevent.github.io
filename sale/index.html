@@ -41,6 +41,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="줍줍노트">
 <link rel="stylesheet" href="/assets/share-bar.css">
+<link rel="stylesheet" href="/assets/related-bar.css">
 <link rel="stylesheet" href="../assets/extra.css">
 <link rel="stylesheet" href="/assets/site-nav.css">
 <link rel="stylesheet" href="/assets/a2hs.css">
@@ -120,6 +121,17 @@
 .sale-go:hover { opacity: .88; }
 .sale-go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sale-empty { margin: 10px 0 0; padding: 14px 10px; border-radius: 12px; background: var(--surface-2); border: 1px dashed var(--border); text-align: center; font-size: 12px; color: var(--muted); }
+/* 종료 탭 상단 '비슷한 진행 중 추천 3' 슬림 박스 */
+.reco-box { margin-top: 8px; border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 7px 10px 5px; min-width: 0; }
+.reco-box[hidden] { display: none; }
+.reco-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; min-width: 0; }
+.reco-head strong { font-size: 12px; font-weight: 800; letter-spacing: -.01em; color: var(--text); white-space: nowrap; }
+.reco-reset { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface-2); color: var(--accent); border-radius: 999px; padding: 3px 8px; font: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.reco-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-width: 0; }
+.reco-item { display: flex; align-items: center; gap: 6px; padding: 4px 0; min-width: 0; text-decoration: none; color: var(--text); border-top: 1px solid var(--border); }
+.reco-list li:first-child .reco-item { border-top: 0; }
+.reco-title { flex: 1 1 auto; min-width: 0; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reco-dday { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
 .sale-asof { margin: 0; font-size: 10.5px; line-height: 1.5; color: var(--faint); }
 @media (min-width: 640px) { .sale-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 380px) {
@@ -187,10 +199,12 @@
       </div>
       <div class="sale-count-row">
         <h2 id="saleListTitle">전체 브랜드 세일</h2>
-        <span id="saleCount" aria-live="polite">47개</span>      </div>
+        <span id="saleCount" aria-live="polite">47개</span>
+      </div>
+      <aside class="reco-box" id="saleEndedReco" hidden aria-label="진행 중 추천"></aside>
       <div class="sale-list" id="saleList">
 <!-- SALE_ITEMS_START -->
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="배스킨라빈스" data-deadline="2026-12-30" data-updated="2026-12-29" data-hay="배스킨라빈스 31데이 사전예약 — 하프갤런 사이즈업·버라이어티 6팩 외식·카페 하프갤런·버라이어티 6팩 최대 8,000원 할인 2026.12.24~2026.12.30 (픽업 12.31)">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="배스킨라빈스" data-title="31데이 사전예약 — 하프갤런 사이즈업·버라이어티 6팩" data-url="https://www.baskinrobbins.co.kr/play/event/view.php?category=ALL&amp;seq=684" data-deadline="2026-12-30" data-updated="2026-12-29" data-hay="배스킨라빈스 31데이 사전예약 — 하프갤런 사이즈업·버라이어티 6팩 외식·카페 하프갤런·버라이어티 6팩 최대 8,000원 할인 2026.12.24~2026.12.30 (픽업 12.31)">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -200,7 +214,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.24~2026.12.30 (픽업 12.31)</p>
         <p class="sale-sum">하프갤런·버라이어티 6팩 최대 8,000원 할인</p>
       </article>
-      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="11번가" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="11번가 2026 연말 감사제 — 연말정산·11번가플러스 쿠폰 패션·쇼핑 11번가플러스 장바구니 5%·3,000원·5,000원 쿠폰 + 10% 컴백 쿠폰 2026.12.12~2026.12.31">
+      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="11번가" data-title="2026 연말 감사제 — 연말정산·11번가플러스 쿠폰" data-url="https://plan.11st.co.kr/plan/front/exhibitions/2244109/detail" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="11번가 2026 연말 감사제 — 연말정산·11번가플러스 쿠폰 패션·쇼핑 11번가플러스 장바구니 5%·3,000원·5,000원 쿠폰 + 10% 컴백 쿠폰 2026.12.12~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">패션·쇼핑</span>
@@ -210,7 +224,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.12~2026.12.31</p>
         <p class="sale-sum">11번가플러스 장바구니 5%·3,000원·5,000원 쿠폰 + 10% 컴백 쿠폰</p>
       </article>
-      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="8seconds" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="8seconds 슈퍼 세일 다이버 픽 8 Looks 패션·쇼핑 다이버가 고른 슈퍼 세일 추천 아이템 8가지 2026.12.18~2026.12.31">
+      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="8seconds" data-title="슈퍼 세일 다이버 픽 8 Looks" data-url="https://www.ssfshop.com/event/EV202611160159312/view" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="8seconds 슈퍼 세일 다이버 픽 8 Looks 패션·쇼핑 다이버가 고른 슈퍼 세일 추천 아이템 8가지 2026.12.18~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">패션·쇼핑</span>
@@ -220,7 +234,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.18~2026.12.31</p>
         <p class="sale-sum">다이버가 고른 슈퍼 세일 추천 아이템 8가지</p>
       </article>
-      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="G마켓" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="G마켓 12월 SUPER 마트&amp;라이프 — 최대 3만원 쿠폰 패션·쇼핑 마트 7%·마트&amp;라이프 5%·스타배송 15% 중복쿠폰 2026.12.24~2026.12.31">
+      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="G마켓" data-title="12월 SUPER 마트&amp;라이프 — 최대 3만원 쿠폰" data-url="https://m.gmarket.co.kr/n/showroom/206" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="G마켓 12월 SUPER 마트&amp;라이프 — 최대 3만원 쿠폰 패션·쇼핑 마트 7%·마트&amp;라이프 5%·스타배송 15% 중복쿠폰 2026.12.24~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">패션·쇼핑</span>
@@ -230,7 +244,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.24~2026.12.31</p>
         <p class="sale-sum">마트 7%·마트&amp;라이프 5%·스타배송 15% 중복쿠폰</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="공차" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="공차 해리포터 프로모션 외식·카페 해리포터 컬래버 프로모션, 행사 대상 지점에서만 진행 2026.11.18~2026.12.31">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="공차" data-title="해리포터 프로모션" data-url="https://www.gong-cha.co.kr/brand/content/eventdetail?seq=691&amp;keyword=&amp;status=&amp;scroll=y" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="공차 해리포터 프로모션 외식·카페 해리포터 컬래버 프로모션, 행사 대상 지점에서만 진행 2026.11.18~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -240,7 +254,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.11.18~2026.12.31</p>
         <p class="sale-sum">해리포터 컬래버 프로모션, 행사 대상 지점에서만 진행</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="교촌치킨" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="교촌치킨 한상세트 2,000원 할인 외식·카페 한상세트 2종 32,000→30,000원·33,000→31,000원 2026.12.14~2026.12.31">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="교촌치킨" data-title="한상세트 2,000원 할인" data-url="https://www.kyochon.com/event/ing_view.asp?event_seq=648" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="교촌치킨 한상세트 2,000원 할인 외식·카페 한상세트 2종 32,000→30,000원·33,000→31,000원 2026.12.14~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -250,7 +264,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.14~2026.12.31</p>
         <p class="sale-sum">한상세트 2종 32,000→30,000원·33,000→31,000원</p>
       </article>
-      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="네이처리퍼블릭" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="네이처리퍼블릭 2026 마지막 빅세일 ~80% 뷰티 최대 80% 할인, 선물세트 ~64%, 특가 3,900원~ 2026.12.18~2026.12.31">
+      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="네이처리퍼블릭" data-title="2026 마지막 빅세일 ~80%" data-url="https://www.naturerepublic.com/promo/event/view/31032" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="네이처리퍼블릭 2026 마지막 빅세일 ~80% 뷰티 최대 80% 할인, 선물세트 ~64%, 특가 3,900원~ 2026.12.18~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">뷰티</span>
@@ -260,7 +274,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.18~2026.12.31</p>
         <p class="sale-sum">최대 80% 할인, 선물세트 ~64%, 특가 3,900원~</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="던킨" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="던킨 아듀 2026! 픽업 최대 7,000원 할인 외식·카페 픽업 5,000원 쿠폰 + KB페이 2,000원 추가 할인 2026.12.30~2026.12.31">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="던킨" data-title="아듀 2026! 픽업 최대 7,000원 할인" data-url="https://www.dunkindonuts.co.kr/event/view?id=5501" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="던킨 아듀 2026! 픽업 최대 7,000원 할인 외식·카페 픽업 5,000원 쿠폰 + KB페이 2,000원 추가 할인 2026.12.30~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -270,7 +284,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.30~2026.12.31</p>
         <p class="sale-sum">픽업 5,000원 쿠폰 + KB페이 2,000원 추가 할인</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="롯데리아" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="롯데리아 12월 이달의 쿠폰 10종 최대 40% 외식·카페 핫크리스피치킨버거 5,500원 등 10종, 롯데잇츠 앱 쿠폰 2026.12.01~2026.12.31">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="롯데리아" data-title="12월 이달의 쿠폰 10종 최대 40%" data-url="https://www.lotteeatz.com/event/main/selectEvent/18566" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="롯데리아 12월 이달의 쿠폰 10종 최대 40% 외식·카페 핫크리스피치킨버거 5,500원 등 10종, 롯데잇츠 앱 쿠폰 2026.12.01~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -280,7 +294,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.01~2026.12.31</p>
         <p class="sale-sum">핫크리스피치킨버거 5,500원 등 10종, 롯데잇츠 앱 쿠폰</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="메가MGC커피" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="메가MGC커피 요기요 포장 아이스 아메리카노 1,900원 할인 외식·카페 토스 미니앱 요기요 포장 2,000원 이상 결제 시 1,900원 쿠폰(매일 오전 8시) 2026.12.21~2026.12.31">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="메가MGC커피" data-title="요기요 포장 아이스 아메리카노 1,900원 할인" data-url="https://www.mega-mgccoffee.com/bbs/detail?YmJzX2lkeD03MzcmYmJzX2NhdGVnb3J5PTMmYmJzX2RldGFpbF9jYXRlZ29yeT0mYmJzX3BhZ2U9MQ=%3D" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="메가MGC커피 요기요 포장 아이스 아메리카노 1,900원 할인 외식·카페 토스 미니앱 요기요 포장 2,000원 이상 결제 시 1,900원 쿠폰(매일 오전 8시) 2026.12.21~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -290,7 +304,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.21~2026.12.31</p>
         <p class="sale-sum">토스 미니앱 요기요 포장 2,000원 이상 결제 시 1,900원 쿠폰(매일 오전 8시)</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="배스킨라빈스" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="배스킨라빈스 D-02 케이크 18종 최대 40% 할인 외식·카페 해피앱 15% + 카카오페이 30%, 중복 시 최대 40% 2026.12.28~2026.12.31">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="배스킨라빈스" data-title="D-02 케이크 18종 최대 40% 할인" data-url="https://www.baskinrobbins.co.kr/play/event/view.php?seq=686&amp;category=ALL" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="배스킨라빈스 D-02 케이크 18종 최대 40% 할인 외식·카페 해피앱 15% + 카카오페이 30%, 중복 시 최대 40% 2026.12.28~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -300,7 +314,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.28~2026.12.31</p>
         <p class="sale-sum">해피앱 15% + 카카오페이 30%, 중복 시 최대 40%</p>
       </article>
-      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="스킨푸드" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="스킨푸드 12월 멤버십·첫 구매 혜택 뷰티 레몬그라스 크림 7,900원(71%)·금액대별 사은품·첫구매 쿠폰 2026.12.01~2026.12.31">
+      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="스킨푸드" data-title="12월 멤버십·첫 구매 혜택" data-url="https://www.theskinfood.com/shop/plan.html?plan_id=857" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="스킨푸드 12월 멤버십·첫 구매 혜택 뷰티 레몬그라스 크림 7,900원(71%)·금액대별 사은품·첫구매 쿠폰 2026.12.01~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">뷰티</span>
@@ -310,7 +324,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.01~2026.12.31</p>
         <p class="sale-sum">레몬그라스 크림 7,900원(71%)·금액대별 사은품·첫구매 쿠폰</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="스타벅스" data-deadline="2026-12-31" data-updated="2026-12-29" data-hay="스타벅스 스위트 딜라이츠 기획전 — 티라미수 롤케이크 10% 할인 외식·카페 앱 스토어 브런치·디저트·홀케이크 할인 2026.12.17~2026.12.31">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="스타벅스" data-title="스위트 딜라이츠 기획전 — 티라미수 롤케이크 10% 할인" data-url="https://www.shinsegaegroupnewsroom.com/sweet-delights-special-exhibition/" data-deadline="2026-12-31" data-updated="2026-12-29" data-hay="스타벅스 스위트 딜라이츠 기획전 — 티라미수 롤케이크 10% 할인 외식·카페 앱 스토어 브런치·디저트·홀케이크 할인 2026.12.17~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -320,7 +334,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.17~2026.12.31</p>
         <p class="sale-sum">앱 스토어 브런치·디저트·홀케이크 할인</p>
       </article>
-      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="알라딘" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="알라딘 유아 놀이책 10% 중복 할인 쿠폰 마트·생활 10% 중복쿠폰 + 1,500원·3,000원 할인 쿠폰 2026.12.28~2026.12.31">
+      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="알라딘" data-title="유아 놀이책 10% 중복 할인 쿠폰" data-url="https://www.aladin.co.kr/events/wevent.aspx?EventId=320338" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="알라딘 유아 놀이책 10% 중복 할인 쿠폰 마트·생활 10% 중복쿠폰 + 1,500원·3,000원 할인 쿠폰 2026.12.28~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">마트·생활</span>
@@ -330,7 +344,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.28~2026.12.31</p>
         <p class="sale-sum">10% 중복쿠폰 + 1,500원·3,000원 할인 쿠폰</p>
       </article>
-      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="이니스프리" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="이니스프리 26년 마지막 특가템 ~50%+증정 혜택 뷰티 마스크팩·겔마스크 등 최대 50% 할인 + 증정 2026.12.24~2026.12.31">
+      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="이니스프리" data-title="26년 마지막 특가템 ~50%+증정 혜택" data-url="https://www.innisfree.com/kr/ko/ca/event/106840" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="이니스프리 26년 마지막 특가템 ~50%+증정 혜택 뷰티 마스크팩·겔마스크 등 최대 50% 할인 + 증정 2026.12.24~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">뷰티</span>
@@ -340,7 +354,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.24~2026.12.31</p>
         <p class="sale-sum">마스크팩·겔마스크 등 최대 50% 할인 + 증정</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="이디야" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="이디야 데못죽 콜라보 외식·카페 데못죽 콜라보 프로모션 2026.11.27~2026.12.31">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="이디야" data-title="데못죽 콜라보" data-url="https://www.ediya.com/contents/event.html?tb_name=event&amp;bbs_section=view&amp;Ctg=&amp;page=1&amp;idx=461" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="이디야 데못죽 콜라보 외식·카페 데못죽 콜라보 프로모션 2026.11.27~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -350,7 +364,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.11.27~2026.12.31</p>
         <p class="sale-sum">데못죽 콜라보 프로모션</p>
       </article>
-      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="전자랜드" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="전자랜드 창립 38주년 전국동시 SALE 마트·생활 최대 99% 할인, 포토리뷰 e.POINT 이벤트 2026.11.01~2026.12.31">
+      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="전자랜드" data-title="창립 38주년 전국동시 SALE" data-url="https://m.etlandmall.co.kr/mobile/event/planProductList.do?PLN_MST_IDX=12189" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="전자랜드 창립 38주년 전국동시 SALE 마트·생활 최대 99% 할인, 포토리뷰 e.POINT 이벤트 2026.11.01~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">마트·생활</span>
@@ -360,7 +374,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.11.01~2026.12.31</p>
         <p class="sale-sum">최대 99% 할인, 포토리뷰 e.POINT 이벤트</p>
       </article>
-      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="토니모리" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="토니모리 연말결산 클리어런스 Big Sale 뷰티 연말결산 클리어런스, 사은품 소진 시 종료 2026.12.22~2026.12.31">
+      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="토니모리" data-title="연말결산 클리어런스 Big Sale" data-url="https://tonymoly.com/plan/shop_plan_exhb_view.do?planexhb=PEM26121715150906991" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="토니모리 연말결산 클리어런스 Big Sale 뷰티 연말결산 클리어런스, 사은품 소진 시 종료 2026.12.22~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">뷰티</span>
@@ -370,7 +384,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.22~2026.12.31</p>
         <p class="sale-sum">연말결산 클리어런스, 사은품 소진 시 종료</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="투썸플레이스" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="투썸플레이스 현대카드 M포인트 60% 사용 프로모션 외식·카페 투썸하트 앱 주문·케이크 예약 최대 60%, 매장 50% 2026.11.01~2026.12.31">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="투썸플레이스" data-title="현대카드 M포인트 60% 사용 프로모션" data-url="https://mo.twosome.co.kr/ev/eventDtl.do?annoSeqNo=261009&amp;eventDiv=close&amp;searchOpt=month" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="투썸플레이스 현대카드 M포인트 60% 사용 프로모션 외식·카페 투썸하트 앱 주문·케이크 예약 최대 60%, 매장 50% 2026.11.01~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -380,7 +394,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.11.01~2026.12.31</p>
         <p class="sale-sum">투썸하트 앱 주문·케이크 예약 최대 60%, 매장 50%</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="파리바게뜨" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="파리바게뜨 밥 먹자! 파바 고? 최대 30% 선착순 혜택 외식·카페 대상 추천 상품 최대 30% 선착순 혜택 2026.09.13~2026.12.31">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="파리바게뜨" data-title="밥 먹자! 파바 고? 최대 30% 선착순 혜택" data-url="https://www.paris.co.kr/promotion/lets-pb-go-product" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="파리바게뜨 밥 먹자! 파바 고? 최대 30% 선착순 혜택 외식·카페 대상 추천 상품 최대 30% 선착순 혜택 2026.09.13~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -390,7 +404,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.09.13~2026.12.31</p>
         <p class="sale-sum">대상 추천 상품 최대 30% 선착순 혜택</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="파파이스" data-deadline="2026-12-31" data-updated="2026-12-29" data-hay="파파이스 파파가 준비한 연말 선물 — 하루 종일 치킨 1+1 외식·카페 하루 종일 치킨 1+1, 앱 콜라 500원 쿠폰 2026.12.23~2026.12.31">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="파파이스" data-title="파파가 준비한 연말 선물 — 하루 종일 치킨 1+1" data-url="https://popeyes.co.kr/event/80" data-deadline="2026-12-31" data-updated="2026-12-29" data-hay="파파이스 파파가 준비한 연말 선물 — 하루 종일 치킨 1+1 외식·카페 하루 종일 치킨 1+1, 앱 콜라 500원 쿠폰 2026.12.23~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -400,7 +414,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.23~2026.12.31</p>
         <p class="sale-sum">하루 종일 치킨 1+1, 앱 콜라 500원 쿠폰</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="피자헛" data-deadline="2026-12-31" data-updated="2026-12-29" data-hay="피자헛 반값다 피자헛! 평일 반값 &amp; 주말 1+1 외식·카페 평일 포장 50%·배달 40%, 주말 1+1 2026.12.01~2026.12.31">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="피자헛" data-title="반값다 피자헛! 평일 반값 &amp; 주말 1+1" data-url="https://www.pizzahut.co.kr/cs/event/extra/hellopizzahut" data-deadline="2026-12-31" data-updated="2026-12-29" data-hay="피자헛 반값다 피자헛! 평일 반값 &amp; 주말 1+1 외식·카페 평일 포장 50%·배달 40%, 주말 1+1 2026.12.01~2026.12.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -410,7 +424,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.01~2026.12.31</p>
         <p class="sale-sum">평일 포장 50%·배달 40%, 주말 1+1</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="KFC" data-deadline="2027-01-03" data-updated="2026-12-29" data-hay="KFC 12월 멤버스 올데이 치킨위크 1+1 외식·카페 회원 통다리 3종 1+1, 사이드 세트 할인 2026.12.28~2027.01.03">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="KFC" data-title="12월 멤버스 올데이 치킨위크 1+1" data-url="https://www.kfckorea.com/promotion/promotionList/detail/1145" data-deadline="2027-01-03" data-updated="2026-12-29" data-hay="KFC 12월 멤버스 올데이 치킨위크 1+1 외식·카페 회원 통다리 3종 1+1, 사이드 세트 할인 2026.12.28~2027.01.03">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -420,7 +434,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.28~2027.01.03</p>
         <p class="sale-sum">회원 통다리 3종 1+1, 사이드 세트 할인</p>
       </article>
-      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="라네즈" data-deadline="2027-01-03" data-updated="2026-12-30" data-hay="라네즈 놓치기 아쉬운 마지막 연말 특가 뷰티 립 세럼 기획세트 등 최대 50% 할인 2026.12.23~2027.01.03">
+      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="라네즈" data-title="놓치기 아쉬운 마지막 연말 특가" data-url="https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15359" data-deadline="2027-01-03" data-updated="2026-12-30" data-hay="라네즈 놓치기 아쉬운 마지막 연말 특가 뷰티 립 세럼 기획세트 등 최대 50% 할인 2026.12.23~2027.01.03">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">뷰티</span>
@@ -430,7 +444,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.23~2027.01.03</p>
         <p class="sale-sum">립 세럼 기획세트 등 최대 50% 할인</p>
       </article>
-      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="무신사" data-deadline="2027-01-03" data-updated="2026-12-29" data-hay="무신사 한정수량 선착순 특가 최대 63% 패션·쇼핑 매일 오전 11시 새 특가 — 최대 63% 할인 2026.12.29~2027.01.03">
+      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="무신사" data-title="한정수량 선착순 특가 최대 63%" data-url="https://www.musinsa.com/main/musinsa/sale" data-deadline="2027-01-03" data-updated="2026-12-29" data-hay="무신사 한정수량 선착순 특가 최대 63% 패션·쇼핑 매일 오전 11시 새 특가 — 최대 63% 할인 2026.12.29~2027.01.03">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">패션·쇼핑</span>
@@ -440,7 +454,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.29~2027.01.03</p>
         <p class="sale-sum">매일 오전 11시 새 특가 — 최대 63% 할인</p>
       </article>
-      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="아모레몰" data-deadline="2027-01-03" data-updated="2026-12-30" data-hay="아모레몰 설화수 브랜드위크 뷰티 할인·전 구매 사은품·구매금액대 사은품·페이백 2026.12.23~2027.01.03">
+      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="아모레몰" data-title="설화수 브랜드위크" data-url="https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15439" data-deadline="2027-01-03" data-updated="2026-12-30" data-hay="아모레몰 설화수 브랜드위크 뷰티 할인·전 구매 사은품·구매금액대 사은품·페이백 2026.12.23~2027.01.03">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">뷰티</span>
@@ -450,7 +464,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.23~2027.01.03</p>
         <p class="sale-sum">할인·전 구매 사은품·구매금액대 사은품·페이백</p>
       </article>
-      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="에뛰드" data-deadline="2027-01-03" data-updated="2026-12-30" data-hay="에뛰드 연말 한정 상품 대전 뷰티 에뛰드 10% 할인 쿠폰·한정 상품·구매금액대 사은품 2026.12.23~2027.01.03">
+      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="에뛰드" data-title="연말 한정 상품 대전" data-url="https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15395" data-deadline="2027-01-03" data-updated="2026-12-30" data-hay="에뛰드 연말 한정 상품 대전 뷰티 에뛰드 10% 할인 쿠폰·한정 상품·구매금액대 사은품 2026.12.23~2027.01.03">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">뷰티</span>
@@ -460,7 +474,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.23~2027.01.03</p>
         <p class="sale-sum">에뛰드 10% 할인 쿠폰·한정 상품·구매금액대 사은품</p>
       </article>
-      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="에스쁘아" data-deadline="2027-01-03" data-updated="2026-12-30" data-hay="에스쁘아 신상위크 — 플럼프 스킨 커버 쿠션 뷰티 10% 할인 쿠폰·아모레몰 단독 기획 세트 2026.12.23~2027.01.03">
+      <article class="sale-item" data-category="뷰티" data-status="진행중" data-brand="에스쁘아" data-title="신상위크 — 플럼프 스킨 커버 쿠션" data-url="https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15392" data-deadline="2027-01-03" data-updated="2026-12-30" data-hay="에스쁘아 신상위크 — 플럼프 스킨 커버 쿠션 뷰티 10% 할인 쿠폰·아모레몰 단독 기획 세트 2026.12.23~2027.01.03">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">뷰티</span>
@@ -470,7 +484,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.23~2027.01.03</p>
         <p class="sale-sum">10% 할인 쿠폰·아모레몰 단독 기획 세트</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="KFC" data-deadline="2027-01-04" data-updated="2026-12-30" data-hay="KFC 핫윙 1조각에 990원 외식·카페 핫윙버켓 6조각 5,900원(매장·앱), 타 할인 중복 불가 2026.12.08~2027.01.04">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="KFC" data-title="핫윙 1조각에 990원" data-url="https://www.kfckorea.com/promotion/promotionList/detail/1139" data-deadline="2027-01-04" data-updated="2026-12-30" data-hay="KFC 핫윙 1조각에 990원 외식·카페 핫윙버켓 6조각 5,900원(매장·앱), 타 할인 중복 불가 2026.12.08~2027.01.04">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -480,7 +494,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.08~2027.01.04</p>
         <p class="sale-sum">핫윙버켓 6조각 5,900원(매장·앱), 타 할인 중복 불가</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="버거킹" data-deadline="2027-01-05" data-updated="2026-12-29" data-hay="버거킹 2FOR6000 + 2FOR7000 프로모션 외식·카페 버거 2개 6,000원·7,000원 프로모션 2026.12.21~2027.01.05">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="버거킹" data-title="2FOR6000 + 2FOR7000 프로모션" data-url="https://www.burgerking.co.kr/event/detail/1854" data-deadline="2027-01-05" data-updated="2026-12-29" data-hay="버거킹 2FOR6000 + 2FOR7000 프로모션 외식·카페 버거 2개 6,000원·7,000원 프로모션 2026.12.21~2027.01.05">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -490,7 +504,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.21~2027.01.05</p>
         <p class="sale-sum">버거 2개 6,000원·7,000원 프로모션</p>
       </article>
-      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="코오롱몰" data-deadline="2027-01-05" data-updated="2026-12-30" data-hay="코오롱몰 연말연시 감사제 — 셀렉트샵 아울렛 40% OFF 패션·쇼핑 셀렉트샵 아울렛 전 상품 40% 할인 2026.12.30~2027.01.05">
+      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="코오롱몰" data-title="연말연시 감사제 — 셀렉트샵 아울렛 40% OFF" data-url="https://www.kolonmall.com/Special/261537" data-deadline="2027-01-05" data-updated="2026-12-30" data-hay="코오롱몰 연말연시 감사제 — 셀렉트샵 아울렛 40% OFF 패션·쇼핑 셀렉트샵 아울렛 전 상품 40% 할인 2026.12.30~2027.01.05">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">패션·쇼핑</span>
@@ -500,7 +514,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.30~2027.01.05</p>
         <p class="sale-sum">셀렉트샵 아울렛 전 상품 40% 할인</p>
       </article>
-      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="다이소" data-deadline="2027-01-06" data-updated="2026-12-29" data-hay="다이소 다이소몰 회원 1,000만 돌파 고객 감사 이벤트 마트·생활 구매·응모 시 100명 추첨, 최대 5만 포인트 2026.12.28~2027.01.06">
+      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="다이소" data-title="다이소몰 회원 1,000만 돌파 고객 감사 이벤트" data-url="https://www.daisomall.co.kr/ev/evc/SCR_EVC_0003?evtCd=EVT00414" data-deadline="2027-01-06" data-updated="2026-12-29" data-hay="다이소 다이소몰 회원 1,000만 돌파 고객 감사 이벤트 마트·생활 구매·응모 시 100명 추첨, 최대 5만 포인트 2026.12.28~2027.01.06">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">마트·생활</span>
@@ -510,7 +524,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.28~2027.01.06</p>
         <p class="sale-sum">구매·응모 시 100명 추첨, 최대 5만 포인트</p>
       </article>
-      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="현대Hmall" data-deadline="2027-01-10" data-updated="2026-12-30" data-hay="현대Hmall 백화점 잡화페스타 패션·쇼핑 최대 25% 할인·쌤소나이트 레드 50%·투미 37% 시즌오프 ~2027.01.10">
+      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="현대Hmall" data-title="백화점 잡화페스타" data-url="https://www.hmall.com/md/dpa/searchSpexSectItem?sectId=3150295" data-deadline="2027-01-10" data-updated="2026-12-30" data-hay="현대Hmall 백화점 잡화페스타 패션·쇼핑 최대 25% 할인·쌤소나이트 레드 50%·투미 37% 시즌오프 ~2027.01.10">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">패션·쇼핑</span>
@@ -520,7 +534,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> ~2027.01.10</p>
         <p class="sale-sum">최대 25% 할인·쌤소나이트 레드 50%·투미 37% 시즌오프</p>
       </article>
-      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="오아시스마켓" data-deadline="2027-01-12" data-updated="2026-12-30" data-hay="오아시스마켓 수산대전 12월 특별전 마트·생활 수산물 20% 쿠폰, 1인 최대 1만원 할인 2026.12.23~2027.01.12">
+      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="오아시스마켓" data-title="수산대전 12월 특별전" data-url="https://m.oasis.co.kr/event/2026/soosanKorea_1223" data-deadline="2027-01-12" data-updated="2026-12-30" data-hay="오아시스마켓 수산대전 12월 특별전 마트·생활 수산물 20% 쿠폰, 1인 최대 1만원 할인 2026.12.23~2027.01.12">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">마트·생활</span>
@@ -530,7 +544,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.23~2027.01.12</p>
         <p class="sale-sum">수산물 20% 쿠폰, 1인 최대 1만원 할인</p>
       </article>
-      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="롯데마트" data-deadline="2027-01-27" data-updated="2026-12-29" data-hay="롯데마트 2027 설 선물세트 사전예약 마트·생활 행사카드 최대 50% 할인 + 금액대별 상품권 2026.12.17~2027.01.27">
+      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="롯데마트" data-title="2027 설 선물세트 사전예약" data-url="https://lottemartzetta.com/offers/8faa210f-4cd4-4f3b-8e28-2f80922f57a2" data-deadline="2027-01-27" data-updated="2026-12-29" data-hay="롯데마트 2027 설 선물세트 사전예약 마트·생활 행사카드 최대 50% 할인 + 금액대별 상품권 2026.12.17~2027.01.27">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">마트·생활</span>
@@ -540,7 +554,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.17~2027.01.27</p>
         <p class="sale-sum">행사카드 최대 50% 할인 + 금액대별 상품권</p>
       </article>
-      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="롯데마트" data-deadline="2027-01-27" data-updated="2026-12-30" data-hay="롯데마트 롯데마트·슈퍼·맥스 윈터 스탬프 이벤트 마트·생활 스탬프 9개 달성 시 엘포인트 8천P+1.2만원 쿠폰(최대 2만원) 2026.12.03~2027.01.27">
+      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="롯데마트" data-title="롯데마트·슈퍼·맥스 윈터 스탬프 이벤트" data-url="https://company.lottemart.com/mobiledowa/event/event_view.asp?linkType=STAMP&amp;event_banner_id=2001437" data-deadline="2027-01-27" data-updated="2026-12-30" data-hay="롯데마트 롯데마트·슈퍼·맥스 윈터 스탬프 이벤트 마트·생활 스탬프 9개 달성 시 엘포인트 8천P+1.2만원 쿠폰(최대 2만원) 2026.12.03~2027.01.27">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">마트·생활</span>
@@ -550,7 +564,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.03~2027.01.27</p>
         <p class="sale-sum">스탬프 9개 달성 시 엘포인트 8천P+1.2만원 쿠폰(최대 2만원)</p>
       </article>
-      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="W컨셉" data-deadline="2027-01-30" data-updated="2026-12-29" data-hay="W컨셉 윈터 시즌오프 패션·쇼핑 athe·바네사브루노 등 겨울 시즌오프 2026.12.28~2027.01.30">
+      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="W컨셉" data-title="윈터 시즌오프" data-url="https://event.wconcept.co.kr/event/136023" data-deadline="2027-01-30" data-updated="2026-12-29" data-hay="W컨셉 윈터 시즌오프 패션·쇼핑 athe·바네사브루노 등 겨울 시즌오프 2026.12.28~2027.01.30">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">패션·쇼핑</span>
@@ -560,7 +574,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.28~2027.01.30</p>
         <p class="sale-sum">athe·바네사브루노 등 겨울 시즌오프</p>
       </article>
-      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="29CM" data-deadline="2027-01-31" data-updated="2026-12-29" data-hay="29CM 연말에 만나는 넉넉한 혜택 패션·쇼핑 나인식스뉴욕 등 겨울 인기 상품 최대 할인 2026.12.22~2027.01.31">
+      <article class="sale-item" data-category="패션·쇼핑" data-status="진행중" data-brand="29CM" data-title="연말에 만나는 넉넉한 혜택" data-url="https://www.29cm.co.kr/brand-news/82222" data-deadline="2027-01-31" data-updated="2026-12-29" data-hay="29CM 연말에 만나는 넉넉한 혜택 패션·쇼핑 나인식스뉴욕 등 겨울 인기 상품 최대 할인 2026.12.22~2027.01.31">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">패션·쇼핑</span>
@@ -570,7 +584,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.22~2027.01.31</p>
         <p class="sale-sum">나인식스뉴욕 등 겨울 인기 상품 최대 할인</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="맘스터치" data-deadline="2027-02-22" data-updated="2026-12-30" data-hay="맘스터치 무한도전 X 맘스터치 2027 무도키즈 운수대통 프로젝트 외식·카페 제휴세트 3종 구매 시 파우치·메모보드·미니 카메라 굿즈 증정 2026.12.29~2027.02.22">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="맘스터치" data-title="무한도전 X 맘스터치 2027 무도키즈 운수대통 프로젝트" data-url="https://momstouch.co.kr/promotion/view.php?idx=369" data-deadline="2027-02-22" data-updated="2026-12-30" data-hay="맘스터치 무한도전 X 맘스터치 2027 무도키즈 운수대통 프로젝트 외식·카페 제휴세트 3종 구매 시 파우치·메모보드·미니 카메라 굿즈 증정 2026.12.29~2027.02.22">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -580,7 +594,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.29~2027.02.22</p>
         <p class="sale-sum">제휴세트 3종 구매 시 파우치·메모보드·미니 카메라 굿즈 증정</p>
       </article>
-      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="예스24" data-deadline="2027-02-28" data-updated="2026-12-30" data-hay="예스24 2027 새해 첫 책 큐레이션 — 작가 46인 추천 도서 마트·생활 작가 46인 추천 도서 &amp; 눈사람 굿즈·상품권 추첨 2026.12.23~2027.02.28">
+      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="예스24" data-title="2027 새해 첫 책 큐레이션 — 작가 46인 추천 도서" data-url="https://event.yes24.com/newyearcuration/2027" data-deadline="2027-02-28" data-updated="2026-12-30" data-hay="예스24 2027 새해 첫 책 큐레이션 — 작가 46인 추천 도서 마트·생활 작가 46인 추천 도서 &amp; 눈사람 굿즈·상품권 추첨 2026.12.23~2027.02.28">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">마트·생활</span>
@@ -590,7 +604,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.23~2027.02.28</p>
         <p class="sale-sum">작가 46인 추천 도서 &amp; 눈사람 굿즈·상품권 추첨</p>
       </article>
-      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="이케아" data-deadline="2027-04-30" data-updated="2026-12-30" data-hay="이케아 온라인 6만원 이상 구매 시 택배 무료 마트·생활 6만원 이상 구매 시 택배비 최대 8,500원 무료 2026.10.02~2027.04.30">
+      <article class="sale-item" data-category="마트·생활" data-status="진행중" data-brand="이케아" data-title="온라인 6만원 이상 구매 시 택배 무료" data-url="https://www.ikea.com/kr/ko/campaigns/fy27-free-parcel-delivery-pub3e970310" data-deadline="2027-04-30" data-updated="2026-12-30" data-hay="이케아 온라인 6만원 이상 구매 시 택배 무료 마트·생활 6만원 이상 구매 시 택배비 최대 8,500원 무료 2026.10.02~2027.04.30">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">마트·생활</span>
@@ -600,7 +614,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.10.02~2027.04.30</p>
         <p class="sale-sum">6만원 이상 구매 시 택배비 최대 8,500원 무료</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="맥도날드" data-deadline="" data-updated="2026-12-30" data-hay="맥도날드 행운버거® 골드 스페셜 팩·기부 프로모션 외식·카페 행운버거 2종·컬리 후라이, 구매 시 개당 100원 기부 2026.12.28~소진 시">
+      <article class="sale-item" data-category="외식·카페" data-status="진행중" data-brand="맥도날드" data-title="행운버거® 골드 스페셜 팩·기부 프로모션" data-url="https://www.mcdonalds.co.kr/kor/promotion/detail/5BC9C7" data-deadline="" data-updated="2026-12-30" data-hay="맥도날드 행운버거® 골드 스페셜 팩·기부 프로모션 외식·카페 행운버거 2종·컬리 후라이, 구매 시 개당 100원 기부 2026.12.28~소진 시">
         <div class="sale-item-top">
           <span class="sale-badge is-ongoing">진행중</span>
           <span class="sale-cat">외식·카페</span>
@@ -610,7 +624,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.28~소진 시</p>
         <p class="sale-sum">행운버거 2종·컬리 후라이, 구매 시 개당 100원 기부</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="예정" data-brand="뚜레쥬르" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="뚜레쥬르 토스페이 15,000원 즉시 할인 외식·카페 토스페이 QR로 3만원 이상 결제 시 1.5만원 즉시 할인 2026.12.31 하루">
+      <article class="sale-item" data-category="외식·카페" data-status="예정" data-brand="뚜레쥬르" data-title="토스페이 15,000원 즉시 할인" data-url="https://www.tlj.co.kr:7008/community/event_tpl/view.asp?eventkey=922" data-deadline="2026-12-31" data-updated="2026-12-30" data-hay="뚜레쥬르 토스페이 15,000원 즉시 할인 외식·카페 토스페이 QR로 3만원 이상 결제 시 1.5만원 즉시 할인 2026.12.31 하루">
         <div class="sale-item-top">
           <span class="sale-badge is-upcoming">예정</span>
           <span class="sale-cat">외식·카페</span>
@@ -620,7 +634,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.31 하루</p>
         <p class="sale-sum">토스페이 QR로 3만원 이상 결제 시 1.5만원 즉시 할인</p>
       </article>
-      <article class="sale-item" data-category="마트·생활" data-status="예정" data-brand="이마트" data-deadline="2027-01-03" data-updated="2026-12-29" data-hay="이마트 고래잇 페스타 — 2027 새해 첫 할인 마트·생활 한우·대게 반값, 다이슨 V8까지 4일간 2026.12.31~2027.01.03">
+      <article class="sale-item" data-category="마트·생활" data-status="예정" data-brand="이마트" data-title="고래잇 페스타 — 2027 새해 첫 할인" data-url="https://eapp.emart.com/leaflet/FlyerMainViewer.do" data-deadline="2027-01-03" data-updated="2026-12-29" data-hay="이마트 고래잇 페스타 — 2027 새해 첫 할인 마트·생활 한우·대게 반값, 다이슨 V8까지 4일간 2026.12.31~2027.01.03">
         <div class="sale-item-top">
           <span class="sale-badge is-upcoming">예정</span>
           <span class="sale-cat">마트·생활</span>
@@ -630,7 +644,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.31~2027.01.03</p>
         <p class="sale-sum">한우·대게 반값, 다이슨 V8까지 4일간</p>
       </article>
-      <article class="sale-item" data-category="뷰티" data-status="예정" data-brand="올리브영" data-deadline="2027-01-31" data-updated="2026-12-29" data-hay="올리브영 해리포터 컬래버레이션 &#x27;새로운 해, 마법 같은 초대&#x27; 뷰티 해리포터 컬래버 약 230종·팝업 운영 2026.12.31~2027.01.31">
+      <article class="sale-item" data-category="뷰티" data-status="예정" data-brand="올리브영" data-title="해리포터 컬래버레이션 &#x27;새로운 해, 마법 같은 초대&#x27;" data-url="https://corp.oliveyoung.com/ko/newsroom/press/429" data-deadline="2027-01-31" data-updated="2026-12-29" data-hay="올리브영 해리포터 컬래버레이션 &#x27;새로운 해, 마법 같은 초대&#x27; 뷰티 해리포터 컬래버 약 230종·팝업 운영 2026.12.31~2027.01.31">
         <div class="sale-item-top">
           <span class="sale-badge is-upcoming">예정</span>
           <span class="sale-cat">뷰티</span>
@@ -640,7 +654,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 2026.12.31~2027.01.31</p>
         <p class="sale-sum">해리포터 컬래버 약 230종·팝업 운영</p>
       </article>
-      <article class="sale-item" data-category="뷰티" data-status="상시" data-brand="올리브영" data-deadline="" data-updated="2026-12-29" data-hay="올리브영 올리브 데이(올영데이) — 매월 25~27일 뷰티 올리브 멤버스 등급별 할인 쿠폰·혜택, 3일간 매월 25일~27일">
+      <article class="sale-item" data-category="뷰티" data-status="상시" data-brand="올리브영" data-title="올리브 데이(올영데이) — 매월 25~27일" data-url="https://corp.oliveyoung.com/ko/newsroom/editorial/206" data-deadline="" data-updated="2026-12-29" data-hay="올리브영 올리브 데이(올영데이) — 매월 25~27일 뷰티 올리브 멤버스 등급별 할인 쿠폰·혜택, 3일간 매월 25일~27일">
         <div class="sale-item-top">
           <span class="sale-badge is-always">상시</span>
           <span class="sale-cat">뷰티</span>
@@ -650,7 +664,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 매월 25일~27일</p>
         <p class="sale-sum">올리브 멤버스 등급별 할인 쿠폰·혜택, 3일간</p>
       </article>
-      <article class="sale-item" data-category="외식·카페" data-status="상시" data-brand="할리스" data-deadline="" data-updated="2026-12-30" data-hay="할리스 HOLLYS PASS 구독권 월 9,900원 외식·카페 월 9,900원 구독 패스, 구입일로부터 30일 사용 상시 판매(구입일부터 30일)">
+      <article class="sale-item" data-category="외식·카페" data-status="상시" data-brand="할리스" data-title="HOLLYS PASS 구독권 월 9,900원" data-url="https://www.hollys.co.kr/news/event/view.do?idx=546&amp;pageNo=1&amp;division=" data-deadline="" data-updated="2026-12-30" data-hay="할리스 HOLLYS PASS 구독권 월 9,900원 외식·카페 월 9,900원 구독 패스, 구입일로부터 30일 사용 상시 판매(구입일부터 30일)">
         <div class="sale-item-top">
           <span class="sale-badge is-always">상시</span>
           <span class="sale-cat">외식·카페</span>
@@ -660,7 +674,7 @@
         <p class="sale-period"><span class="sale-period-k">기간</span> 상시 판매(구입일부터 30일)</p>
         <p class="sale-sum">월 9,900원 구독 패스, 구입일로부터 30일 사용</p>
       </article>
-      <article class="sale-item is-ended" data-category="외식·카페" data-status="ended" data-brand="도미노피자" data-deadline="2026-12-29" data-updated="2026-12-29" data-hay="도미노피자 화요일 도미노스데이 포장 40% 외식·카페 화요일 포장 주문 시 피자 M·L 40% 할인 2026.12.01~2026.12.29">
+      <article class="sale-item is-ended" data-category="외식·카페" data-status="ended" data-brand="도미노피자" data-title="화요일 도미노스데이 포장 40%" data-url="https://web.dominos.co.kr/event/viewHtml?gubun=E0200&amp;seq=2184" data-deadline="2026-12-29" data-updated="2026-12-29" data-hay="도미노피자 화요일 도미노스데이 포장 40% 외식·카페 화요일 포장 주문 시 피자 M·L 40% 할인 2026.12.01~2026.12.29">
         <div class="sale-item-top">
           <span class="sale-badge is-ended">종료</span>
           <span class="sale-cat">외식·카페</span>
@@ -681,6 +695,7 @@
       <strong>꼭 확인하세요:</strong> 각 브랜드 공식 페이지(2026년 12월 30일 확인) 기준이에요. 행사 기간·품목·혜택은 브랜드·매장 사정에 따라 달라지거나 조기 종료될 수 있고, 일부 혜택은 회원·앱·카드 조건이 있어요. 결제 전 공식 페이지에서 최신 조건을 확인하세요. <span class="sale-asof">기준일 <span id="saleUpdated">2026.12.30</span> · 총 <span id="saleTotalCount">48</span>개 행사(진행 <span id="saleOngoingCount">47</span> · 종료 <span id="saleEndedCount">1</span>) · 공식 페이지에서 확인한 정보만 실어요.</span>
     </section>
 
+    <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span><a href="/cvs/">🏪 편의점</a><a href="/hotdeal/">🔥 핫딜</a><a href="/calendar/">🗓️ 캘린더</a><a href="/guide/monthly-2026-12.html">📅 12월 세일 결산</a></nav>
     <nav class="quick-links" aria-label="오늘의 줍줍노트 바로가기">
       <span class="quick-title">더 둘러보기</span>
       <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span> 간편 응모</a>
@@ -727,9 +742,51 @@
   var countEl = document.getElementById('saleCount');
   var titleEl = document.getElementById('saleListTitle');
   var emptyEl = document.getElementById('saleEmpty');
+  var recoEl = document.getElementById('saleEndedReco');
   var state = { filter: 'all', sort: 'deadline', query: '' };
   var indexOf = new Map();
   items.forEach(function (it, i) { indexOf.set(it, i); });
+
+  function seoulTodayStr() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var pick = function (type) { for (var i = 0; i < parts.length; i++) { if (parts[i].type === type) return parts[i].value; } return ''; };
+      return pick('year') + '-' + pick('month') + '-' + pick('day');
+    } catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+
+  function daysLeftOf(dl) {
+    if (!dl) return null;
+    var d = dl.split('-').map(Number), t = seoulTodayStr().split('-').map(Number);
+    return Math.round((Date.UTC(d[0], d[1] - 1, d[2]) - Date.UTC(t[0], t[1] - 1, t[2])) / 86400000);
+  }
+
+  function renderReco() {
+    if (!recoEl) return;
+    if (state.filter !== 'ended') { recoEl.hidden = true; recoEl.innerHTML = ''; return; }
+    var ongoing = items.filter(function (it) { return !isEndedItem(it); });
+    ongoing.sort(function (a, b) {
+      var da = daysLeftOf(a.getAttribute('data-deadline')), db = daysLeftOf(b.getAttribute('data-deadline'));
+      if (da === null && db === null) return indexOf.get(a) - indexOf.get(b);
+      if (da === null) return 1;
+      if (db === null) return -1;
+      if (da !== db) return da - db;
+      return indexOf.get(a) - indexOf.get(b);
+    });
+    var top3 = ongoing.slice(0, 3);
+    if (!top3.length) { recoEl.hidden = true; recoEl.innerHTML = ''; return; }
+    var rows = top3.map(function (it) {
+      var d = daysLeftOf(it.getAttribute('data-deadline'));
+      var lbl = d === null ? '진행' : (d === 0 ? '오늘 마감' : 'D-' + d);
+      var title = (it.getAttribute('data-brand') || '') + ' · ' + (it.getAttribute('data-title') || '');
+      return '<li><a class="reco-item" href="' + (it.getAttribute('data-url') || '#') + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="reco-title">' + title.replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }) + '</span>' +
+        '<span class="reco-dday">' + lbl + '</span></a></li>';
+    }).join('');
+    recoEl.innerHTML = '<div class="reco-head"><strong>⏳ 마감 임박 진행 중 ' + top3.length + '</strong>' +
+      '<button type="button" class="reco-reset" data-reco-reset="1">진행 중 보기 →</button></div><ol class="reco-list">' + rows + '</ol>';
+    recoEl.hidden = false;
+  }
 
   function isEndedItem(it) {
     return it.getAttribute('data-status') === 'ended';
@@ -784,6 +841,7 @@
     });
     var list = ordered(shown);
     list.forEach(function (it, i) { it.style.order = String(i); });
+    renderReco();
     if (countEl) countEl.textContent = shown.length + '개' + (state.sort === 'new' ? ' · 최신순' : '');
     if (titleEl) {
       titleEl.textContent = state.filter === 'ended' ? '종료된 브랜드 세일' : (state.filter === 'all' ? '전체 브랜드 세일' : state.filter + ' 세일');
@@ -819,6 +877,22 @@
       render();
     });
   });
+
+  if (recoEl) {
+    recoEl.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('[data-reco-reset]')) return;
+      state.filter = 'all';
+      state.query = '';
+      if (searchEl) searchEl.value = '';
+      chips.forEach(function (c) {
+        if (!c.hasAttribute('data-filter')) return;
+        var on = c.getAttribute('data-filter') === 'all';
+        c.classList.toggle('active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      render();
+    });
+  }
 
   if (searchEl) {
     searchEl.addEventListener('input', function () {

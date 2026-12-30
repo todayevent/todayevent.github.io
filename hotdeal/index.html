@@ -78,6 +78,7 @@
 }
 </script>
 <link rel="stylesheet" href="/assets/share-bar.css">
+<link rel="stylesheet" href="/assets/related-bar.css">
   <link rel="stylesheet" href="/assets/site-nav.css">
   <link rel="stylesheet" href="/assets/a2hs.css">
 </head>
@@ -157,6 +158,8 @@
         <span id="dealCount" aria-live="polite">0개 · 매일 갱신</span>
       </div>
 
+      <aside class="reco-box" id="dealEndedReco" hidden aria-label="진행 중 추천"></aside>
+
       <section class="feed-sheet" aria-label="오늘의 핫딜 목록">
         <div id="dealList"></div>
         <div class="feed-empty" id="dealEmptyReady">
@@ -189,6 +192,7 @@
     </section>
   </main>
 
+  <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span><a href="/calc/">🧮 계산기</a><a href="/sale/">🏷️ 세일</a><a href="/cvs/">🏪 편의점</a><a href="/calendar/">🗓️ 캘린더</a></nav>
   <footer class="footer">
     <nav class="footer-links" aria-label="사이트 안내">
       <a href="/">이벤트</a>
@@ -222,6 +226,7 @@
   var emptyEndedEl = document.getElementById('dealEmptyEnded');
   var emptyCatEl = document.getElementById('dealEmptyCategory');
   var pagEl = document.getElementById('dealPagination');
+  var recoEl = document.getElementById('dealEndedReco');
   var feedSheet = listEl.closest ? listEl.closest('.feed-sheet') : listEl.parentNode;
   var PAGE = 20;
   var deals = [];
@@ -450,6 +455,22 @@
     pagEl.innerHTML = html;
   }
 
+  function renderReco() {
+    if (!recoEl) return;
+    if (!state.ended) { recoEl.hidden = true; recoEl.innerHTML = ''; return; }
+    var ongoing = deals.filter(function (d) { return !isEndedDeal(d); }).slice(0, 3);
+    if (!ongoing.length) { recoEl.hidden = true; recoEl.innerHTML = ''; return; }
+    var rows = ongoing.map(function (d) {
+      var lbl = d.verifiedAt ? '확인 ' + formatDate(d.verifiedAt).slice(5) : '진행';
+      return '<li><a class="reco-item" href="' + escapeHtml(d.url) + '" target="_blank" rel="sponsored noopener noreferrer">' +
+        '<span class="reco-title">' + escapeHtml(d.title) + '</span>' +
+        '<span class="reco-dday">' + escapeHtml(lbl) + '</span></a></li>';
+    }).join('');
+    recoEl.innerHTML = '<div class="reco-head"><strong>🔥 지금 올라온 핫딜 ' + ongoing.length + '</strong>' +
+      '<button type="button" class="reco-reset" data-reco-reset="1">진행 중 보기 →</button></div><ol class="reco-list">' + rows + '</ol>';
+    recoEl.hidden = false;
+  }
+
   function render(scroll) {
     if (!deals.length) {
       listEl.innerHTML = '';
@@ -457,6 +478,7 @@
       emptyEl.hidden = true;
       if (emptyEndedEl) emptyEndedEl.hidden = true;
       if (emptyCatEl) emptyCatEl.hidden = true;
+      if (recoEl) { recoEl.hidden = true; recoEl.innerHTML = ''; }
       if (pagEl) pagEl.hidden = true;
       countEl.textContent = '0개 · 매일 갱신';
       return;
@@ -475,6 +497,7 @@
     emptyEl.hidden = filtered.length !== 0 || noCategoryDeals || endedEmpty;
     if (emptyEndedEl) emptyEndedEl.hidden = !endedEmpty;
     if (emptyCatEl) emptyCatEl.hidden = !noCategoryDeals;
+    renderReco();
     renderPagination(totalPages, filtered.length);
     var isFiltered = state.category !== '전체' || state.query.trim() !== '' || state.maxPrice > 0 || state.ended;
     if (isFiltered) {
@@ -540,6 +563,23 @@
       render();
     });
   }
+  if (recoEl) {
+    recoEl.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('[data-reco-reset]')) return;
+      state.ended = false;
+      state.category = '전체';
+      state.page = 1;
+      syncUrl(1);
+      chips.forEach(function (c) {
+        if (c.hasAttribute('data-sort')) return;
+        var on = c.hasAttribute('data-category') && c.getAttribute('data-category') === '전체';
+        c.classList.toggle('active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      render();
+    });
+  }
+
   if (priceWrap) {
     priceWrap.addEventListener('click', function (e) {
       var chip = e.target.closest ? e.target.closest('.pchip') : null;

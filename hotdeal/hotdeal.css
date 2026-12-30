@@ -455,6 +455,17 @@ img { max-width: 100%; }
   min-width: 0;
 }
 .deal-item:last-child { border-bottom: 0; }
+/* 종료 탭 상단 '비슷한 진행 중 추천 3' 슬림 박스 */
+.reco-box { border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 7px 10px 5px; box-shadow: var(--shadow); min-width: 0; }
+.reco-box[hidden] { display: none; }
+.reco-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; min-width: 0; }
+.reco-head strong { font-size: 12px; font-weight: 800; letter-spacing: -.01em; color: var(--text); white-space: nowrap; }
+.reco-reset { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface-2); color: var(--accent); border-radius: 999px; padding: 3px 8px; font: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.reco-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-width: 0; }
+.reco-item { display: flex; align-items: center; gap: 6px; padding: 4px 0; min-width: 0; text-decoration: none; color: var(--text); border-top: 1px solid var(--divider); }
+.reco-list li:first-child .reco-item { border-top: 0; }
+.reco-title { flex: 1 1 auto; min-width: 0; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reco-dday { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 1px 6px; white-space: nowrap; }
 /* 종료된 특가(status=ended 또는 마감일 경과): 삭제하지 않고 '종료' 필터에서만 보여 준다. */
 .deal-item.is-ended { opacity: .68; }
 .deal-ended-badge { display: inline-flex; align-items: center; padding: 2px 8px 2.5px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-size: 10.5px; font-weight: 800; line-height: 1.4; letter-spacing: -.01em; white-space: nowrap; }

@@ -911,7 +911,7 @@ def sale_item_html(it):
     ended_cls = " is-ended" if it["status"] == "ended" else ""
     return (
         f'      <article class="sale-item{ended_cls}" data-category="{category}" data-status="{status}" data-brand="{brand}" '
-        f'data-deadline="{deadline_attr}" data-updated="{updated_attr}" data-hay="{hay}">\n'
+        f'data-title="{title}" data-url="{url}" data-deadline="{deadline_attr}" data-updated="{updated_attr}" data-hay="{hay}">\n'
         f'        <div class="sale-item-top">\n'
         f'          <span class="sale-badge {badge_cls}">{status_label}</span>\n'
         f'          <span class="sale-cat">{category}</span>\n'
@@ -991,6 +991,493 @@ def ensure_sitemap():
     if changed:
         SITEMAP_PATH.write_text(text, encoding="utf-8")
     return True
+
+
+# ===== 월별 고정 모음 페이지 (guide/monthly-YYYY-MM.html) =====
+# events.json · high-winner.json · coupons.json · sales.json · cvs.json 의 실제 검증 데이터만 요약한다.
+# 없는 미래 행사(예: 발표 전인 다음 달 편의점 1+1)는 지어내지 않는다.
+MONTHLY_NAV = (
+    '        <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>\n'
+    '        <a href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>\n'
+    '        <a href="/cvs/"><span class="nav-ico" aria-hidden="true">🏪</span>편의점</a>\n'
+    '        <a href="/sale/"><span class="nav-ico" aria-hidden="true">🏷️</span>세일</a>\n'
+    '        <a href="/calc/"><span class="nav-ico" aria-hidden="true">🧮</span>계산기</a>\n'
+    '        <a href="/calendar/"><span class="nav-ico" aria-hidden="true">🗓️</span>캘린더</a>\n'
+    '        <a href="/quiz/"><span class="nav-ico" aria-hidden="true">🧪</span>테스트</a>\n'
+    '        <a href="/guide/" aria-current="page"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>'
+)
+MONTHLY_FOOTER_LINKS = (
+    '      <a href="/">이벤트</a>\n      <a href="/hotdeal/">핫딜</a>\n      <a href="/cvs/">편의점</a>\n'
+    '      <a href="/sale/">세일</a>\n      <a href="/guide/">꿀팁</a>\n      <a href="/calc/">계산기</a>\n'
+    '      <a href="/quiz/">테스트</a>\n      <a href="/compare/">비교표</a>\n      <a href="/calendar/">2027 캘린더</a>\n'
+    '      <a href="/checklist/">체크리스트</a>\n      <a href="../about.html">사이트 소개</a>\n      <a href="../privacy.html">개인정보 처리 안내</a>'
+)
+
+
+def _md(deadline):
+    """YYYY-MM-DD → M/D (표 표기용)."""
+    dl = str(deadline or "")
+    if len(dl) == 10 and dl[4] == "-":
+        return f"{int(dl[5:7])}/{int(dl[8:10])}"
+    return dl or "미정"
+
+
+def _monthly_table(caption, headers, rows):
+    th = "".join(f'<th scope="col">{esc(h)}</th>' for h in headers)
+    if rows:
+        body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    else:
+        body = f'<tr><td colspan="{len(headers)}">해당 항목이 없습니다.</td></tr>'
+    return (
+        f'<div class="table-wrap"><table class="table-wide"><caption class="sr-only">{esc(caption)}</caption>'
+        f"<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>"
+    )
+
+
+def _ordered_month(items, today):
+    """진행 중(마감 빠른 순) → 종료(최근 종료 순) 순서."""
+    ongoing = [x for x in items if not is_ended(x, today)]
+    ended = [x for x in items if is_ended(x, today)]
+    ongoing.sort(key=lambda x: (x.get("deadline") or "9999-12-31", x.get("title") or ""))
+    ended.sort(key=lambda x: (str(x.get("deadline") or ""),), reverse=True)
+    return ongoing, ended
+
+
+def _ev_rows(items):
+    rows = []
+    for ev in items:
+        url = esc(ev.get("url"))
+        title = esc(ev.get("title"))
+        link = f'<a href="{url}" target="_blank" rel="noopener noreferrer">{title}</a>'
+        rows.append([link, esc(ev.get("organizer") or ""), esc(ev.get("prize") or ""), esc(_md(ev.get("deadline")))])
+    return rows
+
+
+def _hw_rows(items, today):
+    rows = []
+    for ev in items:
+        url = esc(ev.get("url"))
+        title = esc(ev.get("title"))
+        link = f'<a href="{url}" target="_blank" rel="noopener noreferrer">{title}</a>'
+        dl = ev.get("deadlineText") or _md(ev.get("deadline"))
+        mark = "종료" if is_ended(ev, today) else "진행"
+        rows.append([link, esc(ev.get("organizer") or ""), esc(ev.get("winners") or ""), esc(str(dl)), esc(mark)])
+    return rows
+
+
+def _sale_rows(items):
+    rows = []
+    for it in items:
+        url = esc(it["url"])
+        brand = esc(it["brand"])
+        title = esc(it["title"])
+        link = f'<a href="{url}" target="_blank" rel="noopener noreferrer">{brand} · {title}</a>'
+        rows.append([link, esc(it["summary"]), esc(it["periodLabel"]), esc(SALE_STATUS_LABEL.get(it["status"], it["status"]))])
+    return rows
+
+
+def _monthly_shell(slug, title, desc, h1, lede, meta_line, body_html, jsonld, today, back_link, related_html):
+    url = f"{SITE_URL}guide/{slug}.html"
+    ld = json.dumps(jsonld, ensure_ascii=False, indent=2)
+    day = today.strftime("%Y.%m.%d")
+    return f'''<!doctype html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P83LCD21WN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', 'G-P83LCD21WN');
+  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="google-site-verification" content="AqbaOCsPT1JjDfMwFLn4PfGN-3UmJYy6llRPB5SL3qw" />
+<meta name="naver-site-verification" content="bd0d36e91e203d7e8b96494fb52dc17eee239d47" />
+<title>{esc(title)} | 오늘의 줍줍노트</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오늘의 줍줍노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="https://todayevent.github.io/assets/banner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="351">
+<meta property="og:image:alt" content="오늘의 줍줍노트 일러스트 — 노트, 선물상자, 커피, 물음표 말풍선">
+<meta property="article:published_time" content="{today.isoformat()}">
+<meta property="article:modified_time" content="{today.isoformat()}">
+<meta property="article:section" content="월별 모음">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="https://todayevent.github.io/assets/banner.png">
+<meta name="twitter:image:alt" content="오늘의 줍줍노트 일러스트 — 노트, 선물상자, 커피, 물음표 말풍선">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/icon.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{ld}
+</script>
+<link rel="stylesheet" href="/assets/share-bar.css">
+<link rel="stylesheet" href="/assets/related-bar.css">
+  <link rel="stylesheet" href="/assets/site-nav.css">
+</head>
+<body>
+<div class="wrap article-wrap">
+  <header class="site-head">
+    <div class="head-top">
+      <a class="brand" href="/" aria-label="오늘의 줍줍노트 홈으로">
+        <img class="brand-icon" src="../assets/icon.png" alt="" width="56" height="56" decoding="async">
+        <span class="brand-text">
+          <span class="brand-name">오늘의 줍줍노트</span>
+          <span class="brand-sub">꿀팁 가이드</span>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="주요 메뉴">
+{MONTHLY_NAV}
+      </nav>
+    </div>
+  </header>
+
+  <nav class="back-row" aria-label="돌아가기">
+    <a class="back-pill" href="/guide/">← 꿀팁 가이드</a>
+    <a class="back-pill" href="{back_link}">이벤트 목록</a>
+  </nav>
+
+  <article>
+    <header class="article-head">
+      <span class="badge monthly">월별 모음</span>
+      <h1>{esc(h1)}</h1>
+      <p class="lede">{esc(lede)}</p>
+      <div class="article-meta">
+        <span>오늘의 줍줍노트 편집팀</span>
+        <span>{day}</span>
+        <span>{esc(meta_line)}</span>
+      </div>
+    </header>
+
+    <div class="article-body" style="margin-top:12px;">
+{body_html}
+    </div>
+  </article>
+
+{related_html}
+  <footer class="footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+{MONTHLY_FOOTER_LINKS}
+    </nav>
+    <p class="disclaimer">각 이벤트·세일의 마감·당첨 조건·혜택 내용은 공식 페이지 기준이며 변경될 수 있습니다.</p>
+  </footer>
+</div>
+<script src="/assets/share-bar.js" defer></script>
+</body>
+</html>
+'''
+
+
+def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
+    """guide/monthly-2026-12.html(12월 결산)과 guide/monthly-2027-01.html(2027년 1월 마감 모음)을 실제 데이터로 다시 쓴다."""
+    guide_dir = ROOT / "guide"
+    if not guide_dir.is_dir():
+        return []
+    dec = "2026-12"
+    jan = "2027-01"
+    day_md = f"{today.month:02d}/{today.day:02d}"
+
+    def dl_of(x):
+        return str(x.get("deadline") or "")
+
+    dec_ev = [e for e in events if dl_of(e).startswith(dec)]
+    dec_hw = [e for e in high if dl_of(e).startswith(dec)]
+    dec_cp = [e for e in coupons if dl_of(e).startswith(dec)]
+    dec_sa = [s for s in sales if dl_of(s).startswith(dec)]
+    dec_ev_on, dec_ev_end = _ordered_month(dec_ev, today)
+    dec_hw_on, dec_hw_end = _ordered_month(dec_hw, today)
+    dec_cp_on, dec_cp_end = _ordered_month(dec_cp, today)
+    dec_sa_on = [s for s in dec_sa if not is_ended(s, today)]
+    dec_sa_end = [s for s in dec_sa if is_ended(s, today)]
+
+    cvs_items = cvs_data.get("items") or []
+    brand_cnt = {k: 0 for k, _ in CVS_BRANDS}
+    promo_cnt = {p: 0 for p in CVS_PROMOS}
+    for it in cvs_items:
+        b = it.get("brand")
+        if b in brand_cnt:
+            brand_cnt[b] += 1
+        p = it.get("promo")
+        if p in promo_cnt:
+            promo_cnt[p] += 1
+
+    slug12 = "monthly-2026-12"
+    title12 = f"2026년 12월 무로그인 이벤트·브랜드 세일 총결산 — 12월 마감 이벤트 {len(dec_ev)}건·편의점 1+1 {len(cvs_items):,}개"
+    desc12 = (
+        f"2026년 12월 한 달 동안 오늘의 줍줍노트에 공식 페이지로 확인해 등록한 무로그인 이벤트 {len(dec_ev)}건"
+        f"(종료 {len(dec_ev_end)}·진행 {len(dec_ev_on)})과 앱·로그인 500+ 이벤트 {len(dec_hw)}건, 쿠폰·포인트 {len(dec_cp)}건, "
+        f"브랜드 세일 {len(dec_sa)}건, 12월 편의점 1+1·2+1 {len(cvs_items):,}개를 한 번에 정리한 12월 결산입니다. "
+        f"{today.strftime('%Y.%m.%d')} 기준."
+    )
+    lede12 = (
+        f"{today.strftime('%Y년 %m월 %d일')} 기준, 2026년 12월 안에 마감하는 무로그인 이벤트 {len(dec_ev)}건을 비롯해 "
+        f"앱·로그인 500+ 이벤트 {len(dec_hw)}건, 쿠폰·포인트 {len(dec_cp)}건, 브랜드 세일 {len(dec_sa)}건, "
+        f"편의점 1+1·2+1 {len(cvs_items):,}개를 실제 등록 데이터 그대로 모았습니다. 종료된 항목도 지우지 않고 '종료'로 표시합니다."
+    )
+    body12 = []
+    body12.append(
+        '<section class="card key-card" aria-labelledby="key12"><h2 id="key12">핵심만 먼저</h2><ul>'
+        f'<li><strong>12월 마감 무로그인 이벤트 {len(dec_ev)}건</strong> — {day_md} 기준 진행 {len(dec_ev_on)}건 · 종료 {len(dec_ev_end)}건</li>'
+        f'<li><strong>12월 마감 앱·로그인 500+ 이벤트 {len(dec_hw)}건</strong> — 진행 {len(dec_hw_on)}건 · 종료 {len(dec_hw_end)}건</li>'
+        f'<li><strong>12월 쿠폰·포인트 {len(dec_cp)}건</strong> — 진행 {len(dec_cp_on)}건 · 종료 {len(dec_cp_end)}건</li>'
+        f'<li><strong>12월 브랜드 세일 {len(dec_sa)}건</strong> — 진행 {len(dec_sa_on)}건 · 종료 {len(dec_sa_end)}건</li>'
+        f'<li><strong>12월 편의점 1+1·2+1 {len(cvs_items):,}개</strong> — CU {brand_cnt.get("cu", 0):,} · GS25 {brand_cnt.get("gs25", 0):,} · 세븐일레븐 {brand_cnt.get("seven", 0):,} · 이마트24 {brand_cnt.get("emart24", 0):,}</li>'
+        '</ul></section>'
+    )
+    body12.append(
+        '<section class="card" aria-labelledby="ev12"><h2 id="ev12">1. 12월 마감 무로그인 이벤트 '
+        f'{len(dec_ev)}건 (진행 {len(dec_ev_on)} · 종료 {len(dec_ev_end)})</h2>'
+        + _monthly_table("2026년 12월 마감 무로그인 이벤트", ["이벤트", "주최", "경품", "마감"], _ev_rows(dec_ev_on + dec_ev_end))
+        + '<p>마감 빠른 순으로 진행 중 항목을 먼저, 종료된 항목은 아래에 두었습니다. 전체 목록과 분류 필터는 <a href="/">이벤트 목록</a>에서 볼 수 있습니다.</p></section>'
+    )
+    body12.append(
+        '<section class="card" aria-labelledby="hw12"><h2 id="hw12">2. 12월 마감 앱·로그인 500+ 이벤트 '
+        f'{len(dec_hw)}건 (진행 {len(dec_hw_on)} · 종료 {len(dec_hw_end)})</h2>'
+        + _monthly_table("2026년 12월 마감 앱·로그인 500+ 이벤트", ["이벤트", "주최", "당첨 인원", "마감", "상태"], _hw_rows(dec_hw_on + dec_hw_end, today))
+        + '</section>'
+    )
+    body12.append(
+        '<section class="card" aria-labelledby="cp12"><h2 id="cp12">3. 12월 쿠폰·포인트 '
+        f'{len(dec_cp)}건 (진행 {len(dec_cp_on)} · 종료 {len(dec_cp_end)})</h2>'
+        + _monthly_table("2026년 12월 마감 쿠폰·포인트", ["쿠폰·포인트", "주최", "혜택", "마감"], _ev_rows(dec_cp_on + dec_cp_end))
+        + '</section>'
+    )
+    body12.append(
+        '<section class="card" aria-labelledby="sa12"><h2 id="sa12">4. 12월 마감 브랜드 세일 '
+        f'{len(dec_sa)}건 (진행 {len(dec_sa_on)} · 종료 {len(dec_sa_end)})</h2>'
+        + _monthly_table("2026년 12월 마감 브랜드 세일", ["브랜드 · 세일", "혜택", "기간", "상태"], _sale_rows(dec_sa_on + dec_sa_end))
+        + '<p>각 세일의 공식 페이지 링크와 카테고리 필터는 <a href="/sale/">브랜드 세일 코너</a>에서 확인하세요.</p></section>'
+    )
+    body12.append(
+        '<section class="card" aria-labelledby="cvs12"><h2 id="cvs12">5. 12월 편의점 1+1·2+1 행사 요약 — '
+        f'{len(cvs_items):,}개</h2>'
+        + _monthly_table(
+            "2026년 12월 편의점 1+1·2+1 브랜드별 개수",
+            ["브랜드", "상품 수"],
+            [[esc(name), f"{brand_cnt.get(key, 0):,}개"] for key, name in CVS_BRANDS],
+        )
+        + _monthly_table(
+            "2026년 12월 편의점 1+1·2+1 행사 유형별 개수",
+            ["행사 유형", "상품 수"],
+            [[esc(p), f"{promo_cnt.get(p, 0):,}개"] for p in CVS_PROMOS],
+        )
+        + '<p>상품명·가격·개당 가격까지 전체 목록은 <a href="/cvs/">편의점 1+1·2+1 코너</a>에서 브랜드별로 검색할 수 있습니다. 2027년 1월 편의점 행사는 발표 후 갱신합니다.</p></section>'
+    )
+    body12.append(
+        '<section class="card" aria-labelledby="src12"><h2 id="src12">기준 및 출처</h2><ul>'
+        f'<li>오늘의 줍줍노트 등록 데이터 — events.json(무로그인 이벤트 {len(events)}건 중 12월 마감 {len(dec_ev)}건), high-winner.json({len(high)}건 중 12월 마감 {len(dec_hw)}건), coupons.json({len(coupons)}건 중 12월 마감 {len(dec_cp)}건), sales.json({len(sales)}건 중 12월 마감 {len(dec_sa)}건), cvs.json({len(cvs_items):,}개)</li>'
+        f'<li>기준일 {today.strftime("%Y.%m.%d")} · 각 항목은 공식 페이지에서 확인한 내용만 실었고, 기간·재고·혜택은 변경될 수 있습니다.</li>'
+        '<li>바로가기: <a href="/">이벤트</a> · <a href="/sale/">브랜드 세일</a> · <a href="/cvs/">편의점</a> · <a href="/guide/monthly-2027-01.html">2027년 1월 마감 모음</a></li>'
+        '</ul></section>'
+    )
+    rel12 = (
+        '  <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span>'
+        '<a href="/guide/monthly-2027-01.html">🗓 2027년 1월 모음</a><a href="/">🎁 이벤트</a>'
+        '<a href="/sale/">🏷️ 세일</a><a href="/cvs/">🏪 편의점</a></nav>'
+    )
+    ld12 = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": f"{SITE_URL}guide/{slug12}.html#article",
+                "headline": title12,
+                "description": desc12,
+                "inLanguage": "ko-KR",
+                "datePublished": today.isoformat(),
+                "dateModified": today.isoformat(),
+                "articleSection": "월별 모음",
+                "author": {"@type": "Organization", "name": "오늘의 줍줍노트", "url": SITE_URL},
+                "publisher": {"@type": "Organization", "name": "오늘의 줍줍노트", "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/icon.png"}},
+                "image": SITE_URL + "assets/banner.png",
+                "mainEntityOfPage": {"@type": "WebPage", "@id": f"{SITE_URL}guide/{slug12}.html"},
+                "isPartOf": {"@type": "CollectionPage", "@id": SITE_URL + "guide/", "name": "꿀팁 가이드"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍노트", "item": SITE_URL},
+                    {"@type": "ListItem", "position": 2, "name": "꿀팁 가이드", "item": SITE_URL + "guide/"},
+                    {"@type": "ListItem", "position": 3, "name": "2026년 12월 무로그인 이벤트·브랜드 세일 총결산", "item": f"{SITE_URL}guide/{slug12}.html"},
+                ],
+            },
+        ],
+    }
+    html12 = _monthly_shell(slug12, title12, desc12, title12, lede12, "약 6분", "\n".join(body12), ld12, today, "/", rel12)
+    html12 = ensure_ga4(html12)
+    (guide_dir / f"{slug12}.html").write_text(html12, encoding="utf-8")
+
+    # ---- 2027년 1월 마감 모음 (2027-01-01 이후 마감만, 100% 현재 등록 데이터) ----
+    slug1 = "monthly-2027-01"
+    jan_ev = [e for e in events if dl_of(e) >= f"{jan}-01"]
+    jan_hw = [e for e in high if dl_of(e) >= f"{jan}-01"]
+    jan_cp = [e for e in coupons if dl_of(e) >= f"{jan}-01"]
+    jan_sa = [s for s in sales if dl_of(s) >= f"{jan}-01"]
+    jan_ev_m = [e for e in jan_ev if dl_of(e).startswith(jan)]
+    jan_ev_l = [e for e in jan_ev if dl_of(e) > f"{jan}-31"]
+    jan_hw_m = [e for e in jan_hw if dl_of(e).startswith(jan)]
+    jan_hw_l = [e for e in jan_hw if dl_of(e) > f"{jan}-31"]
+    jan_sa_m = [s for s in jan_sa if dl_of(s).startswith(jan)]
+    jan_sa_l = [s for s in jan_sa if dl_of(s) > f"{jan}-31"]
+    jan_ev_m.sort(key=lambda x: (dl_of(x), x.get("title") or ""))
+    jan_hw_m.sort(key=lambda x: (dl_of(x), x.get("title") or ""))
+    jan_cp.sort(key=lambda x: (dl_of(x), x.get("title") or ""))
+    jan_sa_m.sort(key=lambda x: (dl_of(x), x.get("brand") or ""))
+
+    title1 = f"2027년 1월 마감 무로그인 이벤트·브랜드 세일 모음 — 1월 마감 이벤트 {len(jan_ev_m)}건·세일 {len(jan_sa_m)}건"
+    desc1 = (
+        f"{today.strftime('%Y.%m.%d')} 기준 오늘의 줍줍노트에 등록된 이벤트 중 2027년 1월에 마감하는 무로그인 이벤트 {len(jan_ev_m)}건"
+        f"(2월 이후 마감 {len(jan_ev_l)}건 별도), 앱·로그인 500+ 이벤트 {len(jan_hw_m)}건, 쿠폰·포인트 {len(jan_cp)}건, "
+        f"브랜드 세일 {len(jan_sa_m)}건(2월 이후 마감 {len(jan_sa_l)}건 별도)을 마감 빠른 순으로 정리했습니다. "
+        "2027년 1월 편의점 1+1 행사는 발표 전이라 싣지 않았습니다."
+    )
+    lede1 = (
+        f"2027년 1월에 마감하는 이벤트만 골라 마감 빠른 순으로 모았습니다. {today.strftime('%Y.%m.%d')} 기준 등록 데이터가 "
+        "유일한 기준이며, 2027년 1월 편의점 1+1·2+1 행사는 1월 1일 발표 전이라 아직 싣지 않았습니다."
+    )
+    body1 = []
+    body1.append(
+        '<section class="card key-card" aria-labelledby="key1"><h2 id="key1">핵심만 먼저</h2><ul>'
+        f'<li><strong>2027년 1월 마감 무로그인 이벤트 {len(jan_ev_m)}건</strong> — 2월 이후 마감 {len(jan_ev_l)}건은 아래에 따로 정리</li>'
+        f'<li><strong>2027년 1월 마감 앱·로그인 500+ 이벤트 {len(jan_hw_m)}건</strong> — 2월 이후 마감 {len(jan_hw_l)}건</li>'
+        f'<li><strong>2027년 1월 마감 쿠폰·포인트 {len(jan_cp)}건</strong></li>'
+        f'<li><strong>2027년 1월 마감 브랜드 세일 {len(jan_sa_m)}건</strong> — 2월 이후까지 {len(jan_sa_l)}건</li>'
+        '<li>2027년 1월 편의점 1+1·2+1 행사는 1월 1일 공개 전이라 아직 목록에 없습니다. 12월 행사는 <a href="/guide/monthly-2026-12.html">12월 결산</a> 참고.</li>'
+        '</ul></section>'
+    )
+    body1.append(
+        '<section class="card" aria-labelledby="ev1"><h2 id="ev1">1. 2027년 1월 마감 무로그인 이벤트 '
+        f'{len(jan_ev_m)}건</h2>'
+        + _monthly_table("2027년 1월 마감 무로그인 이벤트", ["이벤트", "주최", "경품", "마감"], _ev_rows(jan_ev_m))
+        + '</section>'
+    )
+    body1.append(
+        '<section class="card" aria-labelledby="hwev1"><h2 id="hwev1">2. 2027년 1월 마감 앱·로그인 500+ 이벤트 '
+        f'{len(jan_hw_m)}건</h2>'
+        + _monthly_table("2027년 1월 마감 앱·로그인 500+ 이벤트", ["이벤트", "주최", "당첨 인원", "마감", "상태"], _hw_rows(jan_hw_m, today))
+        + '</section>'
+    )
+    body1.append(
+        '<section class="card" aria-labelledby="cp1"><h2 id="cp1">3. 2027년 1월 마감 쿠폰·포인트 '
+        f'{len(jan_cp)}건</h2>'
+        + _monthly_table("2027년 1월 마감 쿠폰·포인트", ["쿠폰·포인트", "주최", "혜택", "마감"], _ev_rows(jan_cp))
+        + '</section>'
+    )
+    body1.append(
+        '<section class="card" aria-labelledby="sa1"><h2 id="sa1">4. 2027년 1월 마감 브랜드 세일 '
+        f'{len(jan_sa_m)}건</h2>'
+        + _monthly_table("2027년 1월 마감 브랜드 세일", ["브랜드 · 세일", "혜택", "기간", "상태"], _sale_rows(jan_sa_m))
+        + '</section>'
+    )
+    extra_bits = []
+    if jan_ev_l:
+        extra_bits.append(
+            f'<h3>2월 이후 마감 무로그인 이벤트 {len(jan_ev_l)}건</h3>'
+            + _monthly_table("2027년 2월 이후 마감 무로그인 이벤트", ["이벤트", "주최", "경품", "마감"], _ev_rows(jan_ev_l))
+        )
+    if jan_hw_l:
+        extra_bits.append(
+            f'<h3>2월 이후 마감 앱·로그인 500+ 이벤트 {len(jan_hw_l)}건</h3>'
+            + _monthly_table("2027년 2월 이후 마감 앱·로그인 500+ 이벤트", ["이벤트", "주최", "당첨 인원", "마감", "상태"], _hw_rows(jan_hw_l, today))
+        )
+    if jan_sa_l:
+        extra_bits.append(
+            f'<h3>2월 이후까지 진행하는 브랜드 세일 {len(jan_sa_l)}건</h3>'
+            + _monthly_table("2027년 2월 이후 마감 브랜드 세일", ["브랜드 · 세일", "혜택", "기간", "상태"], _sale_rows(jan_sa_l))
+        )
+    if extra_bits:
+        body1.append(
+            '<section class="card" aria-labelledby="later1"><h2 id="later1">5. 2월 이후에도 이어지는 항목</h2>'
+            + "".join(extra_bits)
+            + '</section>'
+        )
+    body1.append(
+        '<section class="card" aria-labelledby="src1"><h2 id="src1">기준 및 출처</h2><ul>'
+        f'<li>오늘의 줍줍노트 등록 데이터 — events.json(2027년 1월 이후 마감 {len(jan_ev)}건), high-winner.json({len(jan_hw)}건), coupons.json({len(jan_cp)}건), sales.json({len(jan_sa)}건)</li>'
+        f'<li>기준일 {today.strftime("%Y.%m.%d")} · 새 이벤트가 등록되면 목록이 바뀔 수 있으니 참여 전 공식 페이지에서 마감일·조건을 확인하세요.</li>'
+        '<li>바로가기: <a href="/">이벤트</a> · <a href="/sale/">브랜드 세일</a> · <a href="/guide/monthly-2026-12.html">2026년 12월 결산</a></li>'
+        '</ul></section>'
+    )
+    rel1 = (
+        '  <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span>'
+        '<a href="/guide/monthly-2026-12.html">📅 12월 결산</a><a href="/">🎁 이벤트</a>'
+        '<a href="/sale/">🏷️ 세일</a><a href="/calendar/">🗓️ 캘린더</a></nav>'
+    )
+    ld1 = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": f"{SITE_URL}guide/{slug1}.html#article",
+                "headline": title1,
+                "description": desc1,
+                "inLanguage": "ko-KR",
+                "datePublished": today.isoformat(),
+                "dateModified": today.isoformat(),
+                "articleSection": "월별 모음",
+                "author": {"@type": "Organization", "name": "오늘의 줍줍노트", "url": SITE_URL},
+                "publisher": {"@type": "Organization", "name": "오늘의 줍줍노트", "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/icon.png"}},
+                "image": SITE_URL + "assets/banner.png",
+                "mainEntityOfPage": {"@type": "WebPage", "@id": f"{SITE_URL}guide/{slug1}.html"},
+                "isPartOf": {"@type": "CollectionPage", "@id": SITE_URL + "guide/", "name": "꿀팁 가이드"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍노트", "item": SITE_URL},
+                    {"@type": "ListItem", "position": 2, "name": "꿀팁 가이드", "item": SITE_URL + "guide/"},
+                    {"@type": "ListItem", "position": 3, "name": "2027년 1월 마감 무로그인 이벤트·브랜드 세일 모음", "item": f"{SITE_URL}guide/{slug1}.html"},
+                ],
+            },
+        ],
+    }
+    html1 = _monthly_shell(slug1, title1, desc1, title1, lede1, "약 5분", "\n".join(body1), ld1, today, "/", rel1)
+    html1 = ensure_ga4(html1)
+    (guide_dir / f"{slug1}.html").write_text(html1, encoding="utf-8")
+    return [slug12, slug1]
+
+
+def ensure_monthly_sitemap(monthly_pages):
+    """월별 고정 모음 페이지를 sitemap.xml에 추가(멱등)."""
+    if not monthly_pages:
+        return
+    if not SITEMAP_PATH.exists():
+        raise SystemExit("sitemap.xml is missing")
+    text = SITEMAP_PATH.read_text(encoding="utf-8")
+    today_stamp = (datetime.now(KST)).date().isoformat()
+    changed = False
+    for slug in monthly_pages:
+        u = f"{SITE_URL}guide/{slug}.html"
+        loc = f"<loc>{u}</loc>"
+        if loc not in text:
+            entry = (
+                "  <url>\n"
+                f"    {loc}\n"
+                f"    <lastmod>{today_stamp}</lastmod>\n"
+                "    <changefreq>weekly</changefreq>\n"
+                "    <priority>0.8</priority>\n"
+                "  </url>\n"
+            )
+            if "</urlset>" not in text:
+                raise SystemExit("sitemap.xml has no closing urlset tag")
+            text = text.replace("</urlset>", entry + "</urlset>", 1)
+            changed = True
+    if changed:
+        SITEMAP_PATH.write_text(text, encoding="utf-8")
 
 
 def main():
@@ -1108,6 +1595,8 @@ def main():
     cvs_counts = build_cvs_page(cvs_data)
     sales_data = load_sales()
     sale_count = build_sale_page(sales_data)
+    monthly_pages = build_monthly_pages(events, high, coupons, sales_data, cvs_data, today)
+    ensure_monthly_sitemap(monthly_pages)
     ensure_sitemap()
 
     new_html = ensure_ga4(new_html)
@@ -1128,6 +1617,7 @@ def main():
         f"· 세븐 {cvs_counts['seven']} · 이마트24 {cvs_counts['emart24']}), month={cvs_data['month']}, updatedAt={cvs_data['updatedAt']}"
     )
     print(f"Built sale/index.html: {sale_count} brand sales")
+    print(f"Built monthly pages: {', '.join(monthly_pages)}")
 
 
 if __name__ == "__main__":

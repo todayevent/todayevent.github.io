@@ -193,6 +193,7 @@ img { max-width: 100%; }
 .badge.safety { background: var(--safety-bg); color: var(--safety-text); }
 .badge.money { background: var(--money-bg); color: var(--money-text); }
 .badge.life { background: var(--life-bg); color: var(--life-text); }
+.badge.monthly { background: var(--safety-bg); color: var(--safety-text); }
 
 /* Guide hub — /compare/·/calendar/와 동일한 초슬림 1줄 히어로 */
 .hero {
