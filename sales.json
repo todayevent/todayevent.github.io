@@ -562,5 +562,17 @@
     "summary": "월 9,900원 구독 패스, 구입일로부터 30일 사용",
     "url": "https://www.hollys.co.kr/news/event/view.do?idx=546&pageNo=1&division=",
     "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "dominos-tuesday",
+    "brand": "도미노피자",
+    "category": "외식·카페",
+    "title": "화요일 도미노스데이 포장 40%",
+    "periodLabel": "2026.12.01~2026.12.29",
+    "deadline": "2026-12-29",
+    "status": "ended",
+    "summary": "화요일 포장 주문 시 피자 M·L 40% 할인",
+    "url": "https://web.dominos.co.kr/event/viewHtml?gubun=E0200&seq=2184",
+    "updatedAt": "2026-12-29"
   }
 ]

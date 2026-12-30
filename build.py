@@ -52,7 +52,18 @@ def days_left(deadline, today):
     return (datetime(y, m, d, tzinfo=timezone.utc).date() - today).days
 
 
+def is_ended(ev, today):
+    """종료 여부: 마감일이 지났거나(status=ended는 마감일 없는 항목용 보완).
+    종료 항목은 삭제하지 않고 '종료' 칩/섹션에서만 보여 준다."""
+    d = days_left(ev.get("deadline"), today)
+    if d is not None:
+        return d < 0
+    return str(ev.get("status") or "").lower() == "ended"
+
+
 def badge_for(ev, d):
+    if str(ev.get("status") or "").lower() == "ended" and (d is None or d < 0):
+        return "closed", "종료"
     if not ev.get("deadline"):
         if "deadline" in ev and ev.get("deadline") is None:
             return "undated", "상시·진행"
@@ -66,8 +77,11 @@ def badge_for(ev, d):
     return "normal", f"D-{d}"
 
 
-def action_label(d):
-    return "바로가기" if d is not None and d < 0 else "참여"
+def action_label(d, ev=None):
+    ended = d is not None and d < 0
+    if not ended and d is None and ev is not None:
+        ended = str(ev.get("status") or "").lower() == "ended"
+    return "바로가기" if ended else "참여"
 
 
 def announce_label(value):
@@ -86,14 +100,14 @@ def esc(value):
 
 
 def sort_key(ev, today):
-    # Buckets: 0 = ongoing (d >= 0), 1 = undated, 2 = ended (d < 0).
+    # Buckets: 0 = ongoing (d >= 0), 1 = undated, 2 = ended (d < 0 or status=ended).
     # Ended events always sit at the very bottom, most recently ended first.
     d = days_left(ev.get("deadline"), today)
+    if is_ended(ev, today):
+        return (2, -(d if d is not None else -99999), ev.get("title", ""))
     if d is None:
         return (1, 0, ev.get("title", ""))
-    if d >= 0:
-        return (0, d, ev.get("title", ""))
-    return (2, -d, ev.get("title", ""))
+    return (0, d, ev.get("title", ""))
 
 
 # 쿠팡 파트너스 골드박스 728×90 배너. 공정위 필수 문구를 배너 박스 안에 함께 붙여 둔다.
@@ -388,8 +402,11 @@ def build_rss(events, high, coupons, today):
     main_title = read_title(main_html) or "오늘의 줍줍노트 — 무로그인 퀴즈·단순응모 마감순 정리"
     main_dates = [ev.get("updatedAt") for ev in list(events) + list(high) + list(coupons) if ev.get("updatedAt")]
     main_date = max(main_dates) if main_dates else today.isoformat()
+    ongoing_events = sum(1 for ev in events if not is_ended(ev, today))
+    ongoing_high = sum(1 for ev in high if not is_ended(ev, today))
+    ongoing_coupons = sum(1 for ev in coupons if not is_ended(ev, today))
     main_desc = (
-        f"간편 응모 {len(events)}건, 앱·로그인 500+ {len(high)}건, 쿠폰·포인트 {len(coupons)}건을 마감 빠른 순으로 정리했습니다. "
+        f"간편 응모 {ongoing_events}건, 앱·로그인 500+ {ongoing_high}건, 쿠폰·포인트 {ongoing_coupons}건을 마감 빠른 순으로 정리했습니다. "
         "로그인 없이 참여하는 무로그인 퀴즈·단순응모·투표·서명·설문 이벤트의 경품·당첨 인원·발표일을 한눈에 확인하세요."
     )
     items.append(
@@ -414,7 +431,8 @@ def build_rss(events, high, coupons, today):
             hot_date = deals_data.get("updatedAt") or hot_date
     hot_desc = read_meta_description(hot_path.read_text(encoding="utf-8")) if hot_path.exists() else ""
     if len(hot_deals):
-        hot_desc = (hot_desc + f" 현재 {len(hot_deals)}종의 핫딜을 실었습니다.").strip()
+        live_deals = sum(1 for d in hot_deals if not is_ended(d, today))
+        hot_desc = (hot_desc + f" 현재 {live_deals}종의 핫딜을 실었습니다.").strip()
     if not hot_desc:
         hot_desc = "매일 엄선한 핫딜과 실시간 최저가 링크를 한곳에 정리했습니다."
     items.append(
@@ -533,7 +551,7 @@ def hw_sort_key(ev, today):
 def hw_row_html(ev, today):
     d = days_left(ev.get("deadline"), today)
     cls, label = badge_for(ev, d)
-    closed_class = " is-closed" if d is not None and d < 0 else ""
+    closed_class = " is-closed" if is_ended(ev, today) else ""
     url = esc(ev.get("url"))
     title = esc(ev.get("title"))
     tags = "".join(
@@ -549,7 +567,7 @@ def hw_row_html(ev, today):
     )
     actions = (
         f'<a class="hw-btn hw-btn-primary" href="{url}" target="_blank" rel="noopener noreferrer" '
-        f'aria-label="{title} 공식 페이지에서 참여하기">참여하기</a>'
+        f'aria-label="{title} 공식 페이지에서 참여하기">{action_label(d, ev)}</a>'
     )
     if ev.get("infoUrl"):
         actions += (
@@ -563,8 +581,9 @@ def hw_row_html(ev, today):
     )
     note = f'<p class="hw-note">{esc(ev.get("note"))}</p>' if ev.get("note") else ""
     tag_attr = esc("|".join(ev.get("tags") or []))
+    ended_attr = " data-ended=\"1\"" if is_ended(ev, today) else ""
     return (
-        f'      <article class="hw-card{closed_class}" data-id="{esc(ev.get("id"))}" data-tags="{tag_attr}">\n'
+        f'      <article class="hw-card{closed_class}" data-id="{esc(ev.get("id"))}" data-tags="{tag_attr}"{ended_attr}>\n'
         f'        <div class="hw-top">\n'
         f'          <span class="hw-winners">{esc(ev.get("winners"))}</span>\n'
         f'          <span class="dday hw-dday {cls}">{esc(label)}</span>\n'
@@ -621,7 +640,8 @@ def answer_html(ev):
 def row_html(ev, today):
     d = days_left(ev.get("deadline"), today)
     cls, label = badge_for(ev, d)
-    closed_class = " is-closed" if d is not None and d < 0 else ""
+    closed_class = " is-closed" if is_ended(ev, today) else ""
+    ended_attr = " data-ended=\"1\"" if is_ended(ev, today) else ""
     url = esc(ev.get("url"))
     title = esc(ev.get("title"))
     parts = []
@@ -634,7 +654,7 @@ def row_html(ev, today):
     parts.append(f'<span>발표 {esc(announce_label(ev.get("announceDate")))}</span>')
     meta = "".join(parts)
     return (
-        f'      <article class="event-row{closed_class}" data-id="{esc(ev.get("id"))}">\n'
+        f'      <article class="event-row{closed_class}" data-id="{esc(ev.get("id"))}"{ended_attr}>\n'
         f'        <div class="row-top">\n'
         f'          <a class="ev-title" href="{url}" target="_blank" rel="noopener noreferrer" title="{title}">{title}</a>\n'
         f'          <span class="dday {cls}">{esc(label)}</span>\n'
@@ -642,7 +662,7 @@ def row_html(ev, today):
         f'        <div class="row-bottom">\n'
         f'          <div class="ev-meta">{meta}</div>\n'
         f'          <div class="ev-actions">\n'
-        f'            <a class="ev-link" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{title} 공식 페이지 열기">{action_label(d)}</a>\n'
+        f'            <a class="ev-link" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{title} 공식 페이지 열기">{action_label(d, ev)}</a>\n'
         f'            <button type="button" class="share-mini" data-share-url="{url}" data-share-title="{title}" data-share-meta="{esc(share_meta_for(ev))}" data-share-note="{esc(SITE_PROMO_NOTE)}" aria-label="{title} 공유" title="공유">공유</button>\n'
         f'          </div>\n'
         f'        </div>{answer_html(ev)}\n'
@@ -832,8 +852,9 @@ def build_cvs_page(data):
 
 
 SALE_CATEGORIES = ("뷰티", "외식·카페", "패션·쇼핑", "마트·생활")
-SALE_STATUSES = ("진행중", "예정", "상시")
-SALE_STATUS_CLASS = {"진행중": "is-ongoing", "예정": "is-upcoming", "상시": "is-always"}
+SALE_STATUSES = ("진행중", "예정", "상시", "ended")
+SALE_STATUS_CLASS = {"진행중": "is-ongoing", "예정": "is-upcoming", "상시": "is-always", "ended": "is-ended"}
+SALE_STATUS_LABEL = {"진행중": "진행중", "예정": "예정", "상시": "상시", "ended": "종료"}
 SALE_START = "<!-- SALE_ITEMS_START -->"
 SALE_END = "<!-- SALE_ITEMS_END -->"
 
@@ -883,11 +904,16 @@ def sale_item_html(it):
     url = esc(it["url"])
     category = esc(it["category"])
     status = esc(it["status"])
+    status_label = esc(SALE_STATUS_LABEL.get(it["status"], it["status"]))
+    deadline_attr = esc(it.get("deadline") or "")
+    updated_attr = esc(it.get("updatedAt") or "")
     hay = esc(" ".join(str(it[k]) for k in ("brand", "title", "category", "summary", "periodLabel")))
+    ended_cls = " is-ended" if it["status"] == "ended" else ""
     return (
-        f'      <article class="sale-item" data-category="{category}" data-status="{status}" data-brand="{brand}" data-hay="{hay}">\n'
+        f'      <article class="sale-item{ended_cls}" data-category="{category}" data-status="{status}" data-brand="{brand}" '
+        f'data-deadline="{deadline_attr}" data-updated="{updated_attr}" data-hay="{hay}">\n'
         f'        <div class="sale-item-top">\n'
-        f'          <span class="sale-badge {badge_cls}">{status}</span>\n'
+        f'          <span class="sale-badge {badge_cls}">{status_label}</span>\n'
         f'          <span class="sale-cat">{category}</span>\n'
         f'          <a class="sale-go" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{brand} {title} 공식 페이지 바로가기">바로가기</a>\n'
         f'        </div>\n'
@@ -899,11 +925,15 @@ def sale_item_html(it):
 
 
 def build_sale_page(sales):
-    """sale/index.html 정적 스냅샷(검색 크롤러용)을 sales.json에서 다시 쓴다. 브라우저 스크립트는 DOM 카드를 필터링만 한다."""
+    """sale/index.html 정적 스냅샷(검색 크롤러용)을 sales.json에서 다시 쓴다. 브라우저 스크립트는 DOM 카드를 필터링만 한다.
+    종료(status=ended) 행사는 삭제하지 않고 진행 중 행사 뒤에 그대로 싣는다(기본 화면은 '종료' 칩을 눌러야 보임)."""
     if not SALE_INDEX_PATH.exists():
         raise SystemExit("sale/index.html is missing")
     html = SALE_INDEX_PATH.read_text(encoding="utf-8")
-    rows = "\n".join(sale_item_html(it) for it in sales)
+    ongoing_sales = [it for it in sales if it["status"] != "ended"]
+    ended_sales = [it for it in sales if it["status"] == "ended"]
+    ordered_sales = ongoing_sales + ended_sales
+    rows = "\n".join(sale_item_html(it) for it in ordered_sales)
     html, n = re.subn(
         re.escape(SALE_START) + r".*?" + re.escape(SALE_END),
         lambda m: SALE_START + "\n" + rows + "\n      " + SALE_END,
@@ -917,7 +947,9 @@ def build_sale_page(sales):
     for pattern, value in (
         (r'(<span id="saleUpdated">)[^<]*(</span>)', stamp),
         (r'(<span id="saleTotalCount">)\d+(</span>)', str(len(sales))),
-        (r'(<span id="saleCount" aria-live="polite">)\d+(개</span>)', str(len(sales))),
+        (r'(<span id="saleOngoingCount">)\d+(</span>)', str(len(ongoing_sales))),
+        (r'(<span id="saleEndedCount">)\d+(</span>)', str(len(ended_sales))),
+        (r'(<span id="saleCount" aria-live="polite">)\d+(개</span>)', str(len(ongoing_sales))),
     ):
         html, c = re.subn(pattern, lambda m, v=value: f"{m.group(1)}{v}{m.group(2)}", html, count=1)
         if c != 1:
@@ -967,19 +999,26 @@ def main():
         raise SystemExit("events.json must be a JSON array")
     today = datetime.now(KST).date()
     ordered = sorted(events, key=lambda ev: sort_key(ev, today))
-    # 정적 HTML 스냅샷은 첫 페이지(20개)만 싣는다. 브라우저 스크립트가 events.json을
-    # 읽어 현재 페이지에 맞춰 다시 그리므로 페이지 번호·개수 규칙은 index.html과 같다.
-    first_page = ordered[:PAGE_SIZE]
+    # 종료된 이벤트는 삭제하지 않고 기본 문제(진행 중) 뒤에 그대로 싣는다.
+    # 브라우저는 기본 화면에서 진행 중만 보여 주고, '종료' 칩을 누르면 종료 목록을 다시 그린다.
+    cut_ongoing = [ev for ev in ordered if not is_ended(ev, today)]
+    cut_ended = [ev for ev in ordered if is_ended(ev, today)]
+    first_page = cut_ongoing[:PAGE_SIZE]
     row_blocks = [row_html(ev, today) for ev in first_page]
     if row_blocks:
         row_blocks.insert(min(BANNER_AFTER_ROW, len(row_blocks)), COUPANG_BANNER_HTML)
+    row_blocks.extend(row_html(ev, today) for ev in cut_ended)
     rows = "\n".join(row_blocks)
 
     high = json.loads(HIGH_WINNER_PATH.read_text(encoding="utf-8"))
     if not isinstance(high, list):
         raise SystemExit("high-winner.json must be a JSON array")
     hw_ordered = sorted(high, key=lambda ev: hw_sort_key(ev, today))
-    hw_rows = "\n".join(hw_row_html(ev, today) for ev in hw_ordered[:PAGE_SIZE])
+    hw_ongoing = [ev for ev in hw_ordered if not is_ended(ev, today)]
+    hw_ended = [ev for ev in hw_ordered if is_ended(ev, today)]
+    hw_rows = "\n".join(
+        hw_row_html(ev, today) for ev in (hw_ongoing[:PAGE_SIZE] + hw_ended)
+    )
 
     coupons = json.loads(COUPONS_PATH.read_text(encoding="utf-8"))
     if not isinstance(coupons, list):
@@ -993,7 +1032,11 @@ def main():
     if overlap:
         raise SystemExit(f"duplicate ids across events.json and coupons.json: {overlap[:5]}")
     coupon_ordered = sorted(coupons, key=lambda ev: sort_key(ev, today))
-    coupon_rows = "\n".join(row_html(ev, today) for ev in coupon_ordered[:PAGE_SIZE])
+    coupon_ongoing = [ev for ev in coupon_ordered if not is_ended(ev, today)]
+    coupon_ended = [ev for ev in coupon_ordered if is_ended(ev, today)]
+    coupon_rows = "\n".join(
+        row_html(ev, today) for ev in (coupon_ongoing[:PAGE_SIZE] + coupon_ended)
+    )
 
     html = INDEX_PATH.read_text(encoding="utf-8")
     html = ensure_ga4(html)
@@ -1050,16 +1093,16 @@ def main():
     if always_count != 1:
         raise SystemExit("ALWAYS_POINTS_START / ALWAYS_POINTS_END markers not found in index.html")
 
-    ongoing = sum(1 for ev in ordered if (days_left(ev.get("deadline"), today) is None or days_left(ev.get("deadline"), today) >= 0))
-    urgent = sum(1 for ev in ordered if (days_left(ev.get("deadline"), today) is not None and 0 <= days_left(ev.get("deadline"), today) <= 3))
+    ongoing = sum(1 for ev in ordered if not is_ended(ev, today))
+    urgent = sum(1 for ev in ordered if (days_left(ev.get("deadline"), today) is not None and 0 <= days_left(ev.get("deadline"), today) <= 3) and not is_ended(ev, today))
     latest = max((ev.get("updatedAt") for ev in ordered if ev.get("updatedAt")), default=today.isoformat())
 
     new_html = re.sub(r'(<div class="stat-value" id="statOngoing">)\d+(</div>)', rf"\g<1>{ongoing}\g<2>", new_html, count=1)
     new_html = re.sub(r'(<div class="stat-value" id="statUrgent">)\d+(</div>)', rf"\g<1>{urgent}\g<2>", new_html, count=1)
     new_html = re.sub(r'(<div class="stat-value date" id="statUpdated">)[^<]*(</div>)', rf"\g<1>{latest.replace('-', '.')}\g<2>", new_html, count=1)
-    new_html = re.sub(r'(<span id="listCount">)[^<]*(</span>)', rf"\g<1>{len(events)}개\g<2>", new_html, count=1)
-    new_html = re.sub(r'(<span id="hwListCount">)[^<]*(</span>)', rf"\g<1>{len(high)}개\g<2>", new_html, count=1)
-    new_html = re.sub(r'(<span id="couponListCount">)[^<]*(</span>)', rf"\g<1>{len(coupons)}개\g<2>", new_html, count=1)
+    new_html = re.sub(r'(<span id="listCount">)[^<]*(</span>)', rf"\g<1>{len(cut_ongoing)}개\g<2>", new_html, count=1)
+    new_html = re.sub(r'(<span id="hwListCount">)[^<]*(</span>)', rf"\g<1>{len(hw_ongoing)}개\g<2>", new_html, count=1)
+    new_html = re.sub(r'(<span id="couponListCount">)[^<]*(</span>)', rf"\g<1>{len(coupon_ongoing)}개\g<2>", new_html, count=1)
 
     cvs_data = load_cvs()
     cvs_counts = build_cvs_page(cvs_data)

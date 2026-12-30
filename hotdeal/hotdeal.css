@@ -375,6 +375,10 @@ img { max-width: 100%; }
 }
 .chip:active { transform: scale(.97); }
 .chip.active { background: var(--text); color: var(--surface); border-color: var(--text); }
+.chip-label { flex: 0 0 auto; align-self: center; padding-right: 1px; color: var(--faint); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.chip-sep { flex: 0 0 auto; align-self: center; width: 1px; height: 14px; margin: 0 2px; background: var(--border); }
+.chip.sort-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.chip[data-ended].active { background: var(--muted); color: var(--surface); border-color: var(--muted); }
 .chip:focus-visible, .search-input:focus-visible, .page-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -451,6 +455,12 @@ img { max-width: 100%; }
   min-width: 0;
 }
 .deal-item:last-child { border-bottom: 0; }
+/* 종료된 특가(status=ended 또는 마감일 경과): 삭제하지 않고 '종료' 필터에서만 보여 준다. */
+.deal-item.is-ended { opacity: .68; }
+.deal-ended-badge { display: inline-flex; align-items: center; padding: 2px 8px 2.5px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-size: 10.5px; font-weight: 800; line-height: 1.4; letter-spacing: -.01em; white-space: nowrap; }
+.deal-ended-note { margin: 0; padding: 5px 8px; border-radius: 8px; border: 1px dashed var(--border); background: var(--surface-2); color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+.deal-item.is-ended .deal-price, .deal-item.is-ended .deal-discount { text-decoration: line-through; }
+.deal-item.is-ended .deal-cta { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
 .deal-item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
 .deal-cat {
   display: inline-flex;

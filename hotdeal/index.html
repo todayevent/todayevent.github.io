@@ -125,8 +125,12 @@
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
           <input type="search" id="dealSearch" class="search-input" placeholder="상품명·분류·판매처 검색" aria-label="핫딜 검색" autocomplete="off">
         </div>
-        <div class="chips" id="dealChips" role="group" aria-label="핫딜 분류">
+        <div class="chips" id="dealChips" role="group" aria-label="핫딜 정렬 및 분류">
+          <span class="chip-label" aria-hidden="true">정렬</span>
+          <button type="button" class="chip sort-chip active" data-sort="new" aria-pressed="true">최신순</button>
+          <span class="chip-sep" aria-hidden="true"></span>
           <button type="button" class="chip active" data-category="전체" aria-pressed="true">전체</button>
+          <button type="button" class="chip" data-ended="1" aria-pressed="false">종료</button>
           <button type="button" class="chip" data-category="식품" aria-pressed="false">식품</button>
           <button type="button" class="chip" data-category="생활/주방" aria-pressed="false">생활/주방</button>
           <button type="button" class="chip" data-category="뷰티" aria-pressed="false">뷰티</button>
@@ -164,6 +168,11 @@
         <div class="feed-empty" id="dealEmptyFilter" hidden>
           <strong>조건에 맞는 핫딜이 없어요</strong>
           <p>검색어·분류·가격대를 바꿔 보세요.</p>
+        </div>
+        <div class="feed-empty" id="dealEmptyEnded" hidden>
+          <div class="feed-empty-icon" aria-hidden="true">🗂️</div>
+          <strong>종료된 특가가 아직 없어요</strong>
+          <p>종료된 핫딜은 삭제하지 않고 여기에 모아 둡니다.</p>
         </div>
         <div class="feed-empty" id="dealEmptyCategory" hidden>
           <div class="feed-empty-icon" aria-hidden="true">🧺</div>
@@ -210,13 +219,34 @@
   var countEl = document.getElementById('dealCount');
   var readyEl = document.getElementById('dealEmptyReady');
   var emptyEl = document.getElementById('dealEmptyFilter');
+  var emptyEndedEl = document.getElementById('dealEmptyEnded');
   var emptyCatEl = document.getElementById('dealEmptyCategory');
   var pagEl = document.getElementById('dealPagination');
   var feedSheet = listEl.closest ? listEl.closest('.feed-sheet') : listEl.parentNode;
   var PAGE = 20;
   var deals = [];
   var updatedAt = '';
-  var state = { category: '전체', query: '', maxPrice: 0, page: 1 };
+  var state = { category: '전체', query: '', maxPrice: 0, page: 1, ended: false };
+
+  function seoulTodayStr() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var pick = function (type) {
+        for (var i = 0; i < parts.length; i++) { if (parts[i].type === type) return parts[i].value; }
+        return '';
+      };
+      return pick('year') + '-' + pick('month') + '-' + pick('day');
+    } catch (e) {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  /* 종료 판정: status=ended(종료 표시) 또는 마감일이 지난 경우. 종료 특가는 삭제하지 않고 '종료' 필터에서만 보여 준다. */
+  function isEndedDeal(d) {
+    if (String((d && d.status) || '').toLowerCase() === 'ended') return true;
+    if (d && d.deadline) return String(d.deadline) < seoulTodayStr();
+    return false;
+  }
 
   var COUPANG_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
   var TOSS_NOTE = '이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
@@ -298,11 +328,14 @@
 
   function dealHtml(d) {
     var isToss = isTossDeal(d);
+    var ended = isEndedDeal(d);
     var url = escapeHtml(d.url);
     var title = escapeHtml(d.title);
     var cat = escapeHtml(d.category || '기타');
     var sourceName = d.source || d.merchant || '';
-    var top = '<span class="deal-cat ' + catClass(d.category) + '">' + cat + '</span>';
+    var top = '';
+    if (ended) top += '<span class="deal-ended-badge">종료</span>';
+    top += '<span class="deal-cat ' + catClass(d.category) + '">' + cat + '</span>';
     if (sourceName) top += '<span class="deal-source">' + escapeHtml(sourceName) + '</span>';
     if (d.badge) top += '<span class="deal-hot">' + escapeHtml(d.badge) + '</span>';
 
@@ -314,6 +347,7 @@
     if (d.originalPrice) pricing += '<span class="deal-orig">' + escapeHtml(d.originalPrice) + '</span>';
 
     var metaBits = [];
+    if (ended) metaBits.push('종료된 특가');
     if (d.verifiedAt) metaBits.push('확인 ' + escapeHtml(formatDate(d.verifiedAt)));
     if (d.deadline) metaBits.push('~' + escapeHtml(formatDate(d.deadline)) + '까지');
 
@@ -328,13 +362,14 @@
     }
     var shareNote = isToss ? TOSS_NOTE : COUPANG_NOTE;
     var shareBtn = '<button type="button" class="share-mini" data-share-url="' + url + '" data-share-title="' + title + '" data-share-meta="' + escapeHtml(shareMeta.join(' · ')) + '" data-share-note="' + escapeHtml(shareNote) + '" aria-label="' + title + ' 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>';
-    var ctaLabel = '최저가 보기 →';
-    var ctaAria = '최저가 확인하기';
+    var ctaLabel = ended ? '종료된 특가 보기 →' : '최저가 보기 →';
+    var ctaAria = ended ? '종료된 특가 확인하기' : '최저가 확인하기';
 
-    return '<article class="deal-item" data-id="' + escapeHtml(d.id || '') + '">' +
+    return '<article class="deal-item' + (ended ? ' is-ended' : '') + '" data-id="' + escapeHtml(d.id || '') + '">' +
       '<div class="deal-item-top">' + top + '</div>' +
       '<a class="deal-title" href="' + url + '" target="_blank" rel="sponsored noopener noreferrer">' + title + '</a>' +
       (pricing ? '<div class="deal-pricing">' + pricing + '</div>' : '') +
+      (ended ? '<p class="deal-ended-note">⏱ 종료된 특가예요 · 표시된 가격·할인율은 종료 당시 기준이라 지금은 혜택이 달라질 수 있어요.</p>' : '') +
       (d.note ? '<p class="deal-note">' + escapeHtml(d.note) + '</p>' : '') +
       '<div class="deal-item-bottom">' +
         '<span class="deal-meta">' + metaBits.join(' · ') + '</span>' +
@@ -353,6 +388,7 @@
   }
 
   function matches(d) {
+    if (!!state.ended !== isEndedDeal(d)) return false;
     var cat = String(d.category || '기타').trim();
     if (state.category !== '전체' && cat !== state.category) return false;
     if (state.maxPrice > 0) {
@@ -419,6 +455,7 @@
       listEl.innerHTML = '';
       readyEl.hidden = false;
       emptyEl.hidden = true;
+      if (emptyEndedEl) emptyEndedEl.hidden = true;
       if (emptyCatEl) emptyCatEl.hidden = true;
       if (pagEl) pagEl.hidden = true;
       countEl.textContent = '0개 · 매일 갱신';
@@ -432,16 +469,18 @@
     if (state.page !== pageFromUrl()) syncUrl(state.page);
     var start = (state.page - 1) * PAGE;
     var visible = filtered.slice(start, start + PAGE);
-    var noCategoryDeals = filtered.length === 0 && state.category !== '전체' && !hasDealsInCategory(state.category);
+    var noCategoryDeals = filtered.length === 0 && state.category !== '전체' && !state.ended && !hasDealsInCategory(state.category);
+    var endedEmpty = filtered.length === 0 && state.ended;
     listEl.innerHTML = visible.map(dealHtml).join('');
-    emptyEl.hidden = filtered.length !== 0 || noCategoryDeals;
+    emptyEl.hidden = filtered.length !== 0 || noCategoryDeals || endedEmpty;
+    if (emptyEndedEl) emptyEndedEl.hidden = !endedEmpty;
     if (emptyCatEl) emptyCatEl.hidden = !noCategoryDeals;
     renderPagination(totalPages, filtered.length);
-    var isFiltered = state.category !== '전체' || state.query.trim() !== '' || state.maxPrice > 0;
+    var isFiltered = state.category !== '전체' || state.query.trim() !== '' || state.maxPrice > 0 || state.ended;
     if (isFiltered) {
       countEl.textContent = filtered.length + '개 표시 · 전체 ' + deals.length + '개';
     } else {
-      countEl.textContent = deals.length + '개' + (updatedAt ? ' · ' + formatDate(updatedAt) + ' 기준' : '');
+      countEl.textContent = filtered.length + '개' + (updatedAt ? ' · ' + formatDate(updatedAt) + ' 기준' : '');
     }
     if (scroll) {
       var topEl = document.querySelector('.section-head') || feedSheet;
@@ -470,10 +509,30 @@
     chipWrap.addEventListener('click', function (e) {
       var chip = e.target.closest ? e.target.closest('.chip') : null;
       if (!chip) return;
-      state.category = chip.getAttribute('data-category') || '전체';
+      if (chip.hasAttribute('data-sort')) {
+        // 핫딜은 최신 확인순(verifiedAt 최신 → 배열 뒤쪽)이 기본 정렬이다.
+        chips.forEach(function (c) {
+          if (!c.hasAttribute('data-sort')) return;
+          var on = c === chip;
+          c.classList.toggle('active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        state.page = 1;
+        syncUrl(1);
+        render();
+        return;
+      }
+      if (chip.hasAttribute('data-ended')) {
+        state.ended = true;
+        state.category = '전체';
+      } else {
+        state.ended = false;
+        state.category = chip.getAttribute('data-category') || '전체';
+      }
       state.page = 1;
       syncUrl(1);
       chips.forEach(function (c) {
+        if (c.hasAttribute('data-sort')) return;
         var on = c === chip;
         c.classList.toggle('active', on);
         c.setAttribute('aria-pressed', on ? 'true' : 'false');
