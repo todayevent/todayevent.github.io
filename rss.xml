@@ -6,7 +6,21 @@
     <description>로그인 없이 참여하는 무로그인 퀴즈·단순응모 이벤트를 마감 빠른 순으로 정리하고, 오늘의 핫딜·특가와 꿀팁 가이드, 생활 계산기, 편의점 1+1·2+1 행사, 손익 비교표, 2027 생활 캘린더, 무료 체크리스트를 함께 제공합니다.</description>
     <language>ko</language>
     <atom:link href="https://todayevent.github.io/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 30 Dec 2026 09:26:01 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 12:08:45 +0900</lastBuildDate>
+    <item>
+      <title>2026년 12월 무로그인 이벤트·브랜드 세일 총결산 — 12월 마감 이벤트 69건·편의점 1+1 5,978개</title>
+      <link>https://todayevent.github.io/guide/monthly-2026-12.html</link>
+      <guid isPermaLink="true">https://todayevent.github.io/guide/monthly-2026-12.html</guid>
+      <description>2026년 12월 한 달 동안 오늘의 줍줍노트에 공식 페이지로 확인해 등록한 무로그인 이벤트 69건(종료 24·진행 45)과 앱·로그인 500+ 이벤트 32건, 쿠폰·포인트 8건, 브랜드 세일 24건, 12월 편의점 1+1·2+1 5,978개를 한 번에 정리한 12월 결산입니다. 2026.12.30 기준.</description>
+      <pubDate>Wed, 30 Dec 2026 12:08:45 +0900</pubDate>
+    </item>
+    <item>
+      <title>2027년 1월 마감 무로그인 이벤트·브랜드 세일 모음 — 1월 마감 이벤트 17건·세일 18건</title>
+      <link>https://todayevent.github.io/guide/monthly-2027-01.html</link>
+      <guid isPermaLink="true">https://todayevent.github.io/guide/monthly-2027-01.html</guid>
+      <description>2026.12.30 기준 오늘의 줍줍노트에 등록된 이벤트 중 2027년 1월에 마감하는 무로그인 이벤트 17건(2월 이후 마감 2건 별도), 앱·로그인 500+ 이벤트 19건, 쿠폰·포인트 7건, 브랜드 세일 18건(2월 이후 마감 3건 별도)을 마감 빠른 순으로 정리했습니다. 2027년 1월 편의점 1+1 행사는 발표 전이라 싣지 않았습니다.</description>
+      <pubDate>Wed, 30 Dec 2026 12:08:45 +0900</pubDate>
+    </item>
     <item>
       <title>2027년 1학기 국가장학금 1차 신청 1월 7일 마감 — 신청 방법·지원금액·학자금 지원구간 가~마 개편</title>
       <link>https://todayevent.github.io/guide/national-scholarship-2027-first.html</link>
@@ -26,6 +40,13 @@
       <link>https://todayevent.github.io/hotdeal/</link>
       <guid isPermaLink="true">https://todayevent.github.io/hotdeal/</guid>
       <description>5천원·1만원·2만원 이하 가격대 필터로 골라 보는 오늘의 핫딜·특가. 매일 엄선한 핫딜과 실시간 최저가 링크를 한곳에 모아 토스쇼핑 선착순 특가·최저가 보상, 쿠팡 골드박스 일일특가를 바로 확인하세요. 현재 87종의 핫딜을 실었습니다.</description>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>생활 계산기 모음 9종 — 퇴직금·실업급여·주휴수당·연차수당·전월세 전환 등</title>
+      <link>https://todayevent.github.io/calc/</link>
+      <guid isPermaLink="true">https://todayevent.github.io/calc/</guid>
+      <description>퇴직금·실업급여(구직급여)·주휴수당·연차수당·전월세 전환율까지 2026·2027년 최신 기준으로 입력 즉시 계산되는 무료 생활 계산기 9종을 한 페이지에 모았습니다. 주식 물타기·단가 비교·할인 실구매가·예·적금 세후 이자 계산기도 함께. 오늘의 줍줍노트 계산기 모음.</description>
       <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
@@ -64,20 +85,6 @@
       <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>2026년 12월 무로그인 이벤트·브랜드 세일 총결산 — 12월 마감 이벤트 69건·편의점 1+1 5,978개</title>
-      <link>https://todayevent.github.io/guide/monthly-2026-12.html</link>
-      <guid isPermaLink="true">https://todayevent.github.io/guide/monthly-2026-12.html</guid>
-      <description>2026년 12월 한 달 동안 오늘의 줍줍노트에 공식 페이지로 확인해 등록한 무로그인 이벤트 69건(종료 24·진행 45)과 앱·로그인 500+ 이벤트 32건, 쿠폰·포인트 8건, 브랜드 세일 24건, 12월 편의점 1+1·2+1 5,978개를 한 번에 정리한 12월 결산입니다. 2026.12.30 기준.</description>
-      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>2027년 1월 마감 무로그인 이벤트·브랜드 세일 모음 — 1월 마감 이벤트 17건·세일 18건</title>
-      <link>https://todayevent.github.io/guide/monthly-2027-01.html</link>
-      <guid isPermaLink="true">https://todayevent.github.io/guide/monthly-2027-01.html</guid>
-      <description>2026.12.30 기준 오늘의 줍줍노트에 등록된 이벤트 중 2027년 1월에 마감하는 무로그인 이벤트 17건(2월 이후 마감 2건 별도), 앱·로그인 500+ 이벤트 19건, 쿠폰·포인트 7건, 브랜드 세일 18건(2월 이후 마감 3건 별도)을 마감 빠른 순으로 정리했습니다. 2027년 1월 편의점 1+1 행사는 발표 전이라 싣지 않았습니다.</description>
-      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
-    </item>
-    <item>
       <title>2027년 최저임금 월급 2,236,300원 — 시급 10,700원·주휴수당·알바 급여 계산 방법</title>
       <link>https://todayevent.github.io/guide/minimum-wage-2027.html</link>
       <guid isPermaLink="true">https://todayevent.github.io/guide/minimum-wage-2027.html</guid>
@@ -97,13 +104,6 @@
       <guid isPermaLink="true">https://todayevent.github.io/guide/2027-car-tax-annual-payment.html</guid>
       <description>2027년 자동차세 연납 신청 방법과 할인율을 지자체 공식 안내로 정리했습니다. 1월 연납 기간은 1월 16일~2월 1일, 연세액의 약 4.58% 공제(이자율 5% × 334/365). 위택스·서울 이택스·STAX 신청 순서와 3·6·9월 공제율, 자동이체 불가 같은 주의사항까지 확인하세요.</description>
       <pubDate>Tue, 29 Dec 2026 09:37:28 +0900</pubDate>
-    </item>
-    <item>
-      <title>생활 계산기 모음 9종 — 퇴직금·실업급여·주휴수당·연차수당·전월세 전환 등</title>
-      <link>https://todayevent.github.io/calc/</link>
-      <guid isPermaLink="true">https://todayevent.github.io/calc/</guid>
-      <description>퇴직금·실업급여(구직급여)·주휴수당·연차수당·전월세 전환율까지 2026·2027년 최신 기준으로 입력 즉시 계산되는 무료 생활 계산기 9종을 한 페이지에 모았습니다. 주식 물타기·단가 비교·할인 실구매가·예·적금 세후 이자 계산기도 함께. 오늘의 줍줍노트 계산기 모음.</description>
-      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
     </item>
     <item>
       <title>2027년 연말정산 간소화 서비스 조회 방법 — 1월 15일 개통·일괄제공 동의·누락 의료비</title>

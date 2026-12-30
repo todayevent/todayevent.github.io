@@ -1337,6 +1337,9 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
     jan_hw_m.sort(key=lambda x: (dl_of(x), x.get("title") or ""))
     jan_cp.sort(key=lambda x: (dl_of(x), x.get("title") or ""))
     jan_sa_m.sort(key=lambda x: (dl_of(x), x.get("brand") or ""))
+    jan_ev_l.sort(key=lambda x: (dl_of(x), x.get("title") or ""))
+    jan_hw_l.sort(key=lambda x: (dl_of(x), x.get("title") or ""))
+    jan_sa_l.sort(key=lambda x: (dl_of(x), x.get("brand") or ""))
 
     title1 = f"2027년 1월 마감 무로그인 이벤트·브랜드 세일 모음 — 1월 마감 이벤트 {len(jan_ev_m)}건·세일 {len(jan_sa_m)}건"
     desc1 = (
