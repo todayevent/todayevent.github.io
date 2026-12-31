@@ -222,5 +222,19 @@
     "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026123101_2701_1213",
     "note": "네이버페이 로그인 후 이벤트 페이지에서 클릭만 하면 15원이 바로 적립 · 예산 소진 시 조기 종료 가능",
     "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "npay-click-woori-checkcard-5",
+    "title": "네이버페이 클릭 적립 — Npay 우리체크카드 5원",
+    "organizer": "네이버페이",
+    "category": "쿠폰·포인트",
+    "prize": "5원 즉시 적립",
+    "winners": "1인 1회",
+    "deadline": "2026-12-31",
+    "deadlineLabel": "12월 31일(목) 마감",
+    "announceDate": "즉시 지급",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026120706_2612_1231",
+    "note": "네이버페이 로그인 후 이벤트 페이지에서 클릭만 하면 5원이 바로 적립 · 12월 31일 하루 한정 링크(뽐뿌·다모앙·어미새 12/31 공유) · 예산 소진 시 조기 종료 가능",
+    "updatedAt": "2026-12-31"
   }
 ]

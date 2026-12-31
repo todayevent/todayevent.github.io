@@ -1,15 +1,75 @@
 [
   {
+    "id": "starbucks-newyear-2027",
+    "brand": "스타벅스",
+    "category": "외식·카페",
+    "title": "NEW YEAR 프로모션 2027 — 뉴이어 라이스 크림 라떼·숀더쉽 콜라보",
+    "periodLabel": "2027.01.01~2027.01.27",
+    "deadline": "2027-01-27",
+    "status": "진행중",
+    "summary": "신년 음료 4종·푸드 5종과 숀더쉽 협업 음료·디저트·MD 14종 출시(온라인 1/1 오전 7시)",
+    "url": "https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3689",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "starbucks-tristar-dash-2027",
+    "brand": "스타벅스",
+    "category": "외식·카페",
+    "title": "TRI-STAR DASH — 신년 음료 별 최대 3개 추가 적립",
+    "periodLabel": "2027.01.01~2027.01.07",
+    "deadline": "2027-01-07",
+    "status": "진행중",
+    "summary": "그린·골드 회원이 지정 결제수단으로 3,000원 이상 결제하면 신년 음료 5종 별 추가 적립",
+    "url": "https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3687",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "oliveyoung-jan-pick-2027",
+    "brand": "올리브영",
+    "category": "뷰티",
+    "title": "1월 올영픽 기획전",
+    "periodLabel": "2026.12.22~2027.01.31",
+    "deadline": "2027-01-31",
+    "status": "진행중",
+    "summary": "메디힐·아비브·닥터지·한율·에스네이처 등 1월 올영픽 한정 기획전",
+    "url": "https://www.oliveyoung.co.kr/store/planshop/getPlanShopDetail.do?dispCatNo=500000100019CAS",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "oliveyoung-premium-newyear-2027",
+    "brand": "올리브영",
+    "category": "뷰티",
+    "title": "프리미엄 새해 기획전",
+    "periodLabel": "2026.12.30~2027.01.31",
+    "deadline": "2027-01-31",
+    "status": "진행중",
+    "summary": "설화수·에스티로더·헤라·키엘 등 프리미엄 뷰티 새해 기획전",
+    "url": "https://www.oliveyoung.co.kr/store/planshop/getPlanShopDetail.do?dispCatNo=500000100019CA0",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "oliveyoung-jan-hairbody-2027",
+    "brand": "올리브영",
+    "category": "뷰티",
+    "title": "1월의 마법, 향기촉촉 헤어바디 기획전",
+    "periodLabel": "2026.12.31~2027.01.31",
+    "deadline": "2027-01-31",
+    "status": "진행중",
+    "summary": "미쟝센·청미정·일리윤 등 해리포터 에디션 헤어·바디 한정 기획",
+    "url": "https://www.oliveyoung.co.kr/store/planshop/getPlanShopDetail.do?dispCatNo=500000100019C84",
+    "updatedAt": "2026-12-31"
+  },
+  {
     "id": "baskin-31day-preorder",
     "brand": "배스킨라빈스",
     "category": "외식·카페",
     "title": "31데이 사전예약 — 하프갤런 사이즈업·버라이어티 6팩",
     "periodLabel": "2026.12.24~2026.12.30 (픽업 12.31)",
     "deadline": "2026-12-30",
-    "status": "진행중",
+    "status": "ended",
     "summary": "하프갤런·버라이어티 6팩 최대 8,000원 할인",
     "url": "https://www.baskinrobbins.co.kr/play/event/view.php?category=ALL&seq=684",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-31"
   },
   {
     "id": "11st-yearend-festa",
@@ -510,10 +570,10 @@
     "title": "토스페이 15,000원 즉시 할인",
     "periodLabel": "2026.12.31 하루",
     "deadline": "2026-12-31",
-    "status": "예정",
+    "status": "진행중",
     "summary": "토스페이 QR로 3만원 이상 결제 시 1.5만원 즉시 할인",
     "url": "https://www.tlj.co.kr:7008/community/event_tpl/view.asp?eventkey=922",
-    "updatedAt": "2026-12-30"
+    "updatedAt": "2026-12-31"
   },
   {
     "id": "emart-goraeit-festa",
@@ -522,10 +582,10 @@
     "title": "고래잇 페스타 — 2027 새해 첫 할인",
     "periodLabel": "2026.12.31~2027.01.03",
     "deadline": "2027-01-03",
-    "status": "예정",
+    "status": "진행중",
     "summary": "한우·대게 반값, 다이슨 V8까지 4일간",
     "url": "https://eapp.emart.com/leaflet/FlyerMainViewer.do",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-31"
   },
   {
     "id": "oliveyoung-harry-potter",
@@ -534,10 +594,10 @@
     "title": "해리포터 컬래버레이션 '새로운 해, 마법 같은 초대'",
     "periodLabel": "2026.12.31~2027.01.31",
     "deadline": "2027-01-31",
-    "status": "예정",
+    "status": "진행중",
     "summary": "해리포터 컬래버 약 230종·팝업 운영",
     "url": "https://corp.oliveyoung.com/ko/newsroom/press/429",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-31"
   },
   {
     "id": "oliveyoung-olive-day",

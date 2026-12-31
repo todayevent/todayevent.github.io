@@ -123,7 +123,7 @@ COUPANG_BANNER_HTML = (
 BANNER_AFTER_ROW = 5
 PAGE_SIZE = 20
 
-# 상단 8탭 내비게이션 최종 순서(2026-12-31 냠냠님 확정).
+# 상단 8탭 내비게이션 최종 순서(2026-12-31 확정).
 # 1줄: 이벤트 · 핫딜 · 세일 · 특판(/bank/) / 2줄: 편의점 · 꿀팁 · 계산기 · 테스트.
 # 🗓️ 캘린더는 8탭에서 내려 / 상단 보조 링크와 전 코너 하단 '이어서 보기' 바에 둔다(삭제 금지).
 # build.py는 이벤트 목록·요약 숫자만 다시 쓰므로 내비게이션은 그대로 남아야 한다.
@@ -1174,7 +1174,7 @@ MONTHLY_FOOTER_LINKS = (
     '      <a href="/bank/">특판</a>\n      <a href="/cvs/">편의점</a>\n      <a href="/guide/">꿀팁</a>\n'
     '      <a href="/calc/">계산기</a>\n      <a href="/quiz/">테스트</a>\n      <a href="/compare/">비교표</a>\n'
     '      <a href="/calendar/">2027 캘린더</a>\n      <a href="/checklist/">체크리스트</a>\n'
-    '      <a href="../about.html">사이트 소개</a>\n      <a href="../privacy.html">개인정보 처리 안내</a>'
+    '      <a href="../about.html">사이트 소개</a>\n      <a href="../privacy.html">개인정보 처리 안내</a>\n      <a href="../contact.html">문의 안내</a>'
 )
 
 
