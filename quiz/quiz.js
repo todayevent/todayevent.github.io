@@ -6,11 +6,11 @@
 
   var QUIZ_URL = 'https://todayevent.github.io/quiz/';
   var PROMO_LINE = '무로그인 이벤트·최저가 핫딜·생활 계산기 👉 https://todayevent.github.io/';
-  var TOAST_COPY = '복사됐어요! 카톡방에 붙여넣고 친구 등급도 확인해 보세요';
+  var TOAST_COPY = '복사됐어요! 카톡방에 붙여넣어 공유해 보세요';
   var TOAST_FAIL = '복사가 안 됐어요. 주소창의 링크를 길게 눌러 복사해 주세요';
-  var TOAST_SHARED = '공유 완료! 친구 등급도 확인해 보세요';
+  var TOAST_SHARED = '공유 완료! 친구도 함께 즐겨 보세요';
   var TOAST_TYPE_COPY = '복사됐어요! 카톡방에 붙여넣고 친구 유형도 확인해 보세요';
-  var LETTERS = ['A', 'B', 'C', 'D'];
+  var LETTERS = ['A', 'B', 'C', 'D', 'E'];
   var TOAST_TIMER = null;
 
 
@@ -564,7 +564,7 @@
   function shareOrCopy(text) {
     if (navigator.share) {
       try {
-        navigator.share({ title: '오늘의 줍줍노트 짠테크 테스트·상식 퀴즈', text: text }).then(function () {
+        navigator.share({ title: '오늘의 줍줍노트 게임·테스트', text: text }).then(function () {
           showToast(TOAST_SHARED);
         }).catch(function (err) {
           if (err && err.name === 'AbortError') return;
@@ -582,14 +582,17 @@
     });
   }
 
+  var RESULT_PANELS = {
+    type: 'typeResult', grade: 'gradeResult', common: 'commonResult', color: 'colorResult',
+    psych: 'psychResult', abscolor: 'mcResult', reaction: 'rxResult', timer10: 'tmResult',
+    num25: 'numResult', nummem: 'memResult'
+  };
+
   function syncAffiliates() {
     var box = $('affiliates');
     if (!box) return;
-    var show = false;
-    if (activeTab === 'type') show = !$('typeResult').hidden;
-    else if (activeTab === 'grade') show = !$('gradeResult').hidden;
-    else show = !$('commonResult').hidden;
-    box.hidden = !show;
+    var resId = RESULT_PANELS[activeTab];
+    box.hidden = !(resId && $(resId) && !$(resId).hidden);
   }
 
   function scrollToPanel(id) {
@@ -687,6 +690,8 @@
     $('typePlay').hidden = true;
     $('typeResult').hidden = false;
     renderTypeResult(code, true);
+    saveRecent('type', TYPES[code].name);
+    renderRecordBoard();
     syncAffiliates();
     scrollToPanel('panel-type');
   }
@@ -916,6 +921,8 @@
     link.setAttribute('href', res.rec.href);
     setText(link, res.rec.cta + ' →');
 
+    saveRecent('grade', res.name + ' · ' + grade.score + '/' + MAX_GRADE + '점');
+    renderRecordBoard();
     syncAffiliates();
     scrollToPanel('panel-grade');
   }
@@ -1055,6 +1062,8 @@
       review.hidden = true;
     }
 
+    saveRecent('common', common.score + '/' + total + '점');
+    renderRecordBoard();
     syncAffiliates();
     scrollToPanel('panel-common');
   }
@@ -1071,11 +1080,1461 @@
     ].join('\n');
   }
 
+  /* ---------------- 공통: 내 최고 기록 · 최근 결과 (localStorage 전용, 서버 전송 0건) ---------------- */
+  var STORE_PREFIX = 'quiz:';
+  var BEST_KEYS = {
+    color: 'quiz:color:best',
+    abscolor: 'quiz:abscolor:best',
+    reaction: 'quiz:reaction:best',
+    timer10: 'quiz:timer10:best',
+    num25: 'quiz:num25:best',
+    nummem: 'quiz:nummem:best'
+  };
+  var RECENT_KEYS = {
+    type: 'quiz:type:recent',
+    grade: 'quiz:grade:recent',
+    common: 'quiz:common:recent',
+    psych: 'quiz:psych:recent'
+  };
+  var GAME_LABELS = [
+    { key: 'color', icon: '🎨', label: '다른 색 찾기' },
+    { key: 'abscolor', icon: '🌈', label: '절대색감' },
+    { key: 'reaction', icon: '⚡', label: '반응속도' },
+    { key: 'timer10', icon: '⏱️', label: '10초 맞추기' },
+    { key: 'num25', icon: '🎲', label: '1 to 25' },
+    { key: 'nummem', icon: '🔢', label: '숫자 기억' }
+  ];
+  var RECENT_LABELS = [
+    { key: 'type', icon: '🛍️', label: '소비 16유형' },
+    { key: 'grade', icon: '🪙', label: '짠테크 등급' },
+    { key: 'common', icon: '🧠', label: '생활 상식' },
+    { key: 'psych', icon: '💭', label: '심리 테스트' }
+  ];
+
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+  function readStore(key) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function writeStore(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function clearQuestionStore() {
+    try {
+      var del = [];
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var k = window.localStorage.key(i);
+        if (k && k.indexOf(STORE_PREFIX) === 0) del.push(k);
+      }
+      for (var j = 0; j < del.length; j++) window.localStorage.removeItem(del[j]);
+    } catch (e) { /* 저장소를 못 쓰는 환경이면 그냥 넘어감 */ }
+  }
+
+  function saveRecent(name, text) {
+    writeStore(RECENT_KEYS[name], { text: text });
+  }
+
+  function gameBestText(key) {
+    var v = readStore(BEST_KEYS[key]);
+    if (!v) return null;
+    if (key === 'color') return (v.hits || 0) + '단계';
+    if (key === 'abscolor') return (v.avg || 0) + '%';
+    if (key === 'reaction') return (v.ms || 0) + 'ms';
+    if (key === 'timer10') return '±' + ((v.errMs || 0) / 1000).toFixed(2) + '초';
+    if (key === 'num25') return Number(v.sec || 0).toFixed(2) + '초';
+    if (key === 'nummem') return (v.digits || 0) + '자리';
+    return null;
+  }
+
+  function updateIntroBest() {
+    var c = readStore(BEST_KEYS.color);
+    setText($('colorBestIntro'), c && c.hits
+      ? '최고 기록: ' + c.score + '점 · ' + c.hits + '단계 · 재미로 보는 색감 게임이에요'
+      : '최고 기록: 아직 없음 · 재미로 보는 색감 게임이에요');
+    var a = readStore(BEST_KEYS.abscolor);
+    setText($('mcBestIntro'), a && a.avg
+      ? '최고 기록: 평균 일치율 ' + a.avg + '% · 재미로 보는 색감 테스트예요'
+      : '최고 기록: 아직 없음 · 재미로 보는 색감 테스트예요');
+    var r = readStore(BEST_KEYS.reaction);
+    setText($('rxBestIntro'), r && r.ms
+      ? '최고 기록: 평균 ' + r.ms + 'ms · 재미로 보는 반응속도 게임이에요'
+      : '최고 기록: 아직 없음 · 재미로 보는 반응속도 게임이에요');
+    var tm = readStore(BEST_KEYS.timer10);
+    setText($('tmBestIntro'), tm && typeof tm.errMs === 'number'
+      ? '최고 기록: 오차 ±' + (tm.errMs / 1000).toFixed(2) + '초 · 재미로 보는 시간 감각 게임이에요'
+      : '최고 기록: 아직 없음 · 재미로 보는 시간 감각 게임이에요');
+    var num = readStore(BEST_KEYS.num25);
+    setText($('numBestIntro'), num && typeof num.sec === 'number'
+      ? '최고 기록: ' + Number(num.sec).toFixed(2) + '초 · 재미로 보는 순발력 게임이에요'
+      : '최고 기록: 아직 없음 · 재미로 보는 순발력 게임이에요');
+    var mem = readStore(BEST_KEYS.nummem);
+    setText($('memBestIntro'), mem && mem.digits
+      ? '최고 기록: ' + mem.digits + '자리 · 재미로 보는 기억력 게임이에요'
+      : '최고 기록: 아직 없음 · 재미로 보는 기억력 게임이에요');
+  }
+
+  function renderRecordBoard() {
+    var games = $('recordGames');
+    if (!games) return;
+    resetChildren(games);
+    GAME_LABELS.forEach(function (g) {
+      var cell = document.createElement('div');
+      var text = gameBestText(g.key);
+      cell.className = 'record-cell' + (text ? '' : ' is-empty');
+      var lab = document.createElement('span');
+      lab.textContent = g.icon + ' ' + g.label;
+      var val = document.createElement('b');
+      val.textContent = text || '—';
+      cell.appendChild(lab);
+      cell.appendChild(val);
+      games.appendChild(cell);
+    });
+    var tests = $('recordTests');
+    if (tests) {
+      resetChildren(tests);
+      var any = false;
+      RECENT_LABELS.forEach(function (t) {
+        var r = readStore(RECENT_KEYS[t.key]);
+        if (!r || !r.text) return;
+        any = true;
+        var li = document.createElement('li');
+        li.appendChild(document.createTextNode(t.icon + ' ' + t.label + ' · '));
+        var b = document.createElement('b');
+        b.textContent = r.text;
+        li.appendChild(b);
+        tests.appendChild(li);
+      });
+      if (!any) {
+        var li0 = document.createElement('li');
+        li0.className = 'is-empty';
+        li0.textContent = '아직 테스트 기록이 없어요 — 아래에서 하나 골라 시작해 보세요!';
+        tests.appendChild(li0);
+      }
+    }
+    updateIntroBest();
+  }
+
+  /* ---------------- 탭 4 로직: 다른 색 찾기 (60초 색감 게임) ---------------- */
+  var COLOR_TOTAL_MS = 60000;
+  var COLOR_PENALTY_MS = 3000;
+  var COLOR_SIZES = [2, 3, 4, 5, 6];
+  var color = {
+    playing: false, paused: false, level: 0, score: 0, hits: 0, misses: 0, best: 0,
+    odd: -1, lock: false, deadline: 0, remaining: COLOR_TOTAL_MS, timer: null, lastSec: -1
+  };
+
+  function colorTier(hits) {
+    if (hits >= 14) {
+      return {
+        emoji: '🏆', name: '절대색감',
+        line: '60초 만에 ' + hits + '단계 돌파! 미묘한 색 차이를 척척 찾아냈어요.',
+        desc: '작은 차이도 놓치지 않는 눈이에요. 6×6에서도 흔들림 없는 색감, 주변에서 색 고를 때 불러 주세요.'
+      };
+    }
+    if (hits >= 9) {
+      return {
+        emoji: '🎨', name: '디자이너급',
+        line: hits + '단계 돌파! 색의 미묘한 차이를 잘 구분하는 편이에요.',
+        desc: '조금만 더 집중하면 절대색감 자리도 노려볼 만해요. 밝기뿐 아니라 채도·색조 차이도 눈여겨보세요.'
+      };
+    }
+    if (hits >= 4) {
+      return {
+        emoji: '🦅', name: '매의 눈',
+        line: hits + '단계 돌파! 비슷한 색 사이에서 다른 1칸을 잘 찾아냈어요.',
+        desc: '기본 색감은 충분해요. 단계가 올라갈수록 차이가 작아지니 큰 칸부터 훑어보는 요령을 써 보세요.'
+      };
+    }
+    return {
+      emoji: '👀', name: '일반 눈',
+      line: hits + '단계를 찾았어요. 아직 색 차이가 작게 느껴질 수 있어요.',
+      desc: '처음엔 누구나 비슷해요. 타일을 네 칸씩 묶어 보며 비교하면 다른 색이 훨씬 잘 보여요.'
+    };
+  }
+
+  function colorLevelSpec(level) {
+    var size = COLOR_SIZES[Math.min(level, COLOR_SIZES.length - 1)];
+    var t = Math.min(level, 30);
+    var delta = Math.max(4, 20 - t * 0.75);
+    return { size: size, delta: delta };
+  }
+
+  function setColorMsg(text, kind) {
+    var el = $('colorMsg');
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'color-msg' + (kind ? ' is-' + kind : '');
+  }
+
+  function renderColorLevel() {
+    var spec = colorLevelSpec(color.level);
+    var n = spec.size * spec.size;
+    var grid = $('colorGrid');
+    grid.style.gridTemplateColumns = 'repeat(' + spec.size + ', minmax(0, 1fr))';
+    grid.setAttribute('data-size', String(spec.size));
+    resetChildren(grid);
+    color.odd = randInt(0, n - 1);
+    var h = randInt(0, 359);
+    var s = randInt(58, 86);
+    var l = randInt(42, 64);
+    var mode = randInt(0, 2);
+    var sign = Math.random() < 0.5 ? -1 : 1;
+    var oddH = h, oddS = s, oddL = l;
+    if (mode === 0) {
+      var ldir = l > 53 ? -1 : 1;
+      oddL = l + ldir * spec.delta;
+    } else if (mode === 1) {
+      oddH = (h + sign * spec.delta * 1.7 + 360) % 360;
+    } else {
+      var sdir = s > 72 ? -1 : 1;
+      oddS = Math.max(25, Math.min(96, s + sdir * spec.delta * 1.35));
+    }
+    var baseCss = 'hsl(' + h + ', ' + s + '%, ' + l + '%)';
+    var oddCss = 'hsl(' + oddH.toFixed(1) + ', ' + oddS.toFixed(1) + '%, ' + oddL.toFixed(1) + '%)';
+    for (var i = 0; i < n; i++) {
+      (function (idx) {
+        var tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'color-tile';
+        tile.setAttribute('aria-label', '색 타일 ' + (idx + 1));
+        tile.style.background = idx === color.odd ? oddCss : baseCss;
+        tile.addEventListener('click', function () { pickColorTile(idx, tile); });
+        grid.appendChild(tile);
+      })(i);
+    }
+    setText($('colorStep'), '레벨 ' + (color.level + 1) + ' · ' + spec.size + '×' + spec.size);
+    setText($('colorScore'), String(color.score));
+    setText($('colorBestPlay'), String(color.best));
+  }
+
+  function pickColorTile(idx, tile) {
+    if (!color.playing || color.paused || color.lock) return;
+    if (idx === color.odd) {
+      color.lock = true;
+      tile.classList.add('is-hit');
+      var gain = 10 + color.level * 2;
+      color.score += gain;
+      color.hits += 1;
+      setText($('colorScore'), String(color.score));
+      setColorMsg('⭕ 정답! +' + gain + '점', 'hit');
+      setTimeout(function () {
+        color.lock = false;
+        if (!color.playing) return;
+        color.level += 1;
+        renderColorLevel();
+      }, 160);
+    } else {
+      color.misses += 1;
+      tile.classList.add('is-miss');
+      color.deadline -= COLOR_PENALTY_MS;
+      setTimeout(function () { tile.classList.remove('is-miss'); }, 380);
+      setColorMsg('❌ 다른 색이에요! −3초', 'miss');
+    }
+  }
+
+  function renderColorClock(rem) {
+    var sec = Math.max(0, Math.ceil(rem / 1000));
+    if (sec !== color.lastSec) {
+      color.lastSec = sec;
+      setText($('colorTime'), '⏱ ' + sec + '초');
+      $('colorProgress').setAttribute('aria-valuenow', String(sec));
+    }
+    $('colorTimeBar').style.width = Math.max(0, Math.min(100, (rem / COLOR_TOTAL_MS) * 100)).toFixed(1) + '%';
+    var urgent = sec <= 10;
+    $('colorTime').classList.toggle('is-urgent', urgent);
+    $('colorProgress').classList.toggle('is-urgent', urgent);
+  }
+
+  function colorTick() {
+    if (!color.playing || color.paused) return;
+    var rem = color.deadline - Date.now();
+    if (rem <= 0) { finishColor(); return; }
+    renderColorClock(rem);
+  }
+
+  function pauseColor() {
+    if (!color.playing || color.paused) return;
+    color.paused = true;
+    color.remaining = Math.max(0, color.deadline - Date.now());
+    if (color.timer) { clearInterval(color.timer); color.timer = null; }
+  }
+
+  function resumeColorTimer() {
+    if (!color.playing) return;
+    if (color.timer) { clearInterval(color.timer); color.timer = null; }
+    if (color.paused) {
+      color.deadline = Date.now() + color.remaining;
+      color.paused = false;
+    }
+    renderColorClock(Math.max(0, color.deadline - Date.now()));
+    color.timer = setInterval(colorTick, 100);
+  }
+
+  function startColor() {
+    color.playing = true;
+    color.paused = false;
+    color.level = 0;
+    color.score = 0;
+    color.hits = 0;
+    color.misses = 0;
+    color.lock = false;
+    color.lastSec = -1;
+    color.remaining = COLOR_TOTAL_MS;
+    var best = readStore(BEST_KEYS.color);
+    color.best = best && best.score ? best.score : 0;
+    $('colorIntro').hidden = true;
+    $('colorResult').hidden = true;
+    $('colorPlay').hidden = false;
+    setColorMsg('', '');
+    renderColorLevel();
+    color.deadline = Date.now() + COLOR_TOTAL_MS;
+    resumeColorTimer();
+    syncAffiliates();
+    scrollToPanel('panel-color');
+  }
+
+  function finishColor() {
+    if (!color.playing) return;
+    color.playing = false;
+    color.paused = false;
+    if (color.timer) { clearInterval(color.timer); color.timer = null; }
+    color.lock = true;
+    $('colorPlay').hidden = true;
+    $('colorResult').hidden = false;
+    var tier = colorTier(color.hits);
+    var prev = readStore(BEST_KEYS.color);
+    var prevScore = prev && prev.score ? prev.score : 0;
+    var isNew = color.score > prevScore;
+    if (isNew) writeStore(BEST_KEYS.color, { score: color.score, hits: color.hits });
+    var bestScore = Math.max(prevScore, color.score);
+    setText($('colorEmoji'), tier.emoji);
+    setText($('colorTier'), tier.name);
+    setText($('colorResultScore'), color.score + '점 · ' + color.hits + '단계 돌파');
+    setText($('colorTierLine'), tier.line);
+    setText($('colorResultDesc'), tier.desc);
+    setText($('colorStatLevel'), String(color.hits));
+    setText($('colorStatScore'), String(color.score));
+    setText($('colorStatBest'), String(bestScore));
+    $('colorNewBest').hidden = !isNew;
+    renderRecordBoard();
+    syncAffiliates();
+    scrollToPanel('panel-color');
+  }
+
+  function buildColorShareText() {
+    var tier = colorTier(color.hits);
+    return [
+      '🎨 다른 색 찾기 60초 도전 — ' + color.score + '점 · ' + color.hits + '단계 · ' + tier.emoji + ' ' + tier.name,
+      '비슷한 색 타일 속 다른 색 1칸을 찾아낸 기록이에요!',
+      '👉 나도 도전하기: ' + QUIZ_URL + '#color',
+      PROMO_LINE
+    ].join('\n');
+  }
+
+  /* ---------------- 탭 5 로직: 마음 속 작은 습관 심리 테스트 (자체 창작 7문항 · 5유형) ---------------- */
+  var PSYCH_ORDER = ['obs', 'spark', 'plan', 'warm', 'quest'];
+  var PSYCH_TYPES = {
+    obs: {
+      emoji: '🌱', name: '잔잔한 관찰자',
+      summary: '조용히 잘 듣고, 필요한 순간에 정확히 한마디를 건네는 타입',
+      traits: [
+        '여럿이 떠드는 자리에서도 누가 기분이 안 좋은지 금방 알아채요',
+        '새로운 것을 시작하기 전에 충분히 지켜보고, 확신이 들면 움직여요',
+        '혼자만의 시간에 에너지를 채우고 그 시간에 생각이 정리돼요'
+      ],
+      advice: '오늘은 머릿속에만 담아 둔 생각 하나를 가까운 사람에게 말로 꺼내 보세요.'
+    },
+    spark: {
+      emoji: '🔥', name: '즉흥 불꽃 메이커',
+      summary: '생각보다 몸이 먼저 움직이는, 분위기를 데우는 타입',
+      traits: [
+        '마음에 드는 게 생기면 계획표보다 지금 이 순간을 택해요',
+        '새로운 곳·새로운 사람에게서 에너지를 얻어요',
+        '어색한 순간이 오면 분위기를 바꾸는 쪽은 먼저 나예요'
+      ],
+      advice: '설레는 선택 뒤에 5분만 시간·비용을 점검해 보면 결과가 훨씬 좋아져요.'
+    },
+    plan: {
+      emoji: '🧩', name: '차근차근 설계자',
+      summary: '미리 그려 두면 마음이 놓이는, 계획과 정리의 달인',
+      traits: [
+        '여행·모임을 앞두고 나도 모르게 목록을 적고 있어요',
+        '물건이 제자리에 없으면 일단 정리부터 하고 봐요',
+        '큰 결정을 내릴 때 장단점을 머릿속 표로 정리해요'
+      ],
+      advice: '계획에 없던 일이 생기면 "이건 보너스 이벤트"라고 한 번만 되뇌어 보세요.'
+    },
+    warm: {
+      emoji: '🍀', name: '분위기 수호자',
+      summary: '어색한 공기를 부드럽게 녹이는, 다정한 분위기 수호자',
+      traits: [
+        '싸늘해진 공기를 먼저 알아채고 말을 꺼내는 건 나예요',
+        '누군가 어색해하면 자연스럽게 화제를 바꿔 줘요',
+        '결정할 때 "다 같이 괜찮은가"를 자꾸 확인해요'
+      ],
+      advice: '"다 괜찮아"라고 말하기 전에, 내가 원하는 것도 한 번 물어봐 주세요.'
+    },
+    quest: {
+      emoji: '🎈', name: '호기심 수집가',
+      summary: '궁금한 건 끝까지 파고들어 새로 배우는 걸 좋아하는 타입',
+      traits: [
+        '궁금한 게 생기면 검색하고 영상으로 이어서 파고들어요',
+        '새로 알게 된 사실을 누군가에게 설명해 주고 싶어져요',
+        '여행을 가면 유명한 곳보다 숨은 이야기·명소가 더 끌려요'
+      ],
+      advice: '오늘 궁금했던 것 하나를 10분만 더 찾아보고, 배운 걸 한 줄로 메모해 보세요.'
+    }
+  };
+  var PSYCH_QUESTIONS = [
+    {
+      q: '주말 아침, 갑자기 하루가 통째로 비었다!',
+      o: [
+        { t: '일단 나가서 가 본 적 없는 골목을 걸어 본다', p: 'quest', s: 'spark' },
+        { t: '밀린 서랍 정리와 할 일 목록부터 끝낸다', p: 'plan', s: 'obs' },
+        { t: '친구에게 연락해 약속을 잡는다', p: 'warm', s: 'spark' },
+        { t: '집에서 아무것도 안 하고 푹 쉬며 에너지를 채운다', p: 'obs', s: 'plan' },
+        { t: '어디든 일단 나가고, 갈 곳은 가서 정한다', p: 'spark', s: 'quest' }
+      ]
+    },
+    {
+      q: '단체 모임에서 나는?',
+      o: [
+        { t: '재밌는 이야깃거리를 먼저 던져 분위기를 띄운다', p: 'spark', s: 'warm' },
+        { t: '사람들 표정을 살피며 어색한 곳을 챙긴다', p: 'warm', s: 'obs' },
+        { t: '조용히 듣다가 핵심을 한마디 덧붙인다', p: 'obs', s: 'plan' },
+        { t: '궁금한 게 생기면 끝까지 질문하며 파고든다', p: 'quest', s: 'obs' },
+        { t: '누가 뭘 좋아하는지 머릿속으로 정리해 둔다', p: 'plan', s: 'warm' }
+      ]
+    },
+    {
+      q: '쇼핑할 때 나를 멈추게 하는 한마디는?',
+      o: [
+        { t: '"이거 살아? 목록에 있던 거야?"', p: 'plan', s: 'obs' },
+        { t: '"눈에 번쩍 띄었으니 일단 담아 두자"', p: 'spark', s: 'quest' },
+        { t: '"리뷰랑 스펙을 끝까지 읽어 보자"', p: 'quest', s: 'plan' },
+        { t: '"같이 볼 사람들은 뭐가 좋을까?"', p: 'warm', s: 'quest' },
+        { t: '"정말 쓸 데가 있나 잠깐 멈춰서 생각해 보자"', p: 'obs', s: 'plan' }
+      ]
+    },
+    {
+      q: '새 모임·새 프로젝트를 시작할 때 나는?',
+      o: [
+        { t: '일단 부딪혀 보고 하다 보면 되지!', p: 'spark', s: 'warm' },
+        { t: '역할과 순서를 표로 정리해 둬야 마음이 편하다', p: 'plan', s: 'obs' },
+        { t: '먼저 어색한 사람이 없게 분위기를 살핀다', p: 'warm', s: 'spark' },
+        { t: '누구 어떤 모임인지 한참 지켜본 다음에 움직인다', p: 'obs', s: 'plan' },
+        { t: '이 일에 대해 아는 게 없어서 먼저 찾아본다', p: 'quest', s: 'plan' }
+      ]
+    },
+    {
+      q: '기분이 가라앉는 날, 나를 회복시키는 건?',
+      o: [
+        { t: '좋아하는 음악을 들으며 혼자 조용히 생각을 정리한다', p: 'obs', s: 'plan' },
+        { t: '밖으로 나가 바람을 쐬며 새로운 곳을 걸어 본다', p: 'spark', s: 'quest' },
+        { t: '궁금했던 것을 검색하고 영상으로 파고든다', p: 'quest', s: 'obs' },
+        { t: '웃고 떠드는 사람들을 만나 수다를 떤다', p: 'warm', s: 'spark' },
+        { t: '방 한쪽을 정리하고 할 일을 하나씩 지운다', p: 'plan', s: 'obs' }
+      ]
+    },
+    {
+      q: '여행 계획을 세울 때 나는?',
+      o: [
+        { t: '꽂히는 곳이 생기면 거기부터 찍고 나머지는 가서 정한다', p: 'spark', s: 'quest' },
+        { t: '동선·예산·맛집을 표로 차곡차곡 정리한다', p: 'plan', s: 'obs' },
+        { t: '함께 가는 사람이 좋아할 곳을 먼저 찾는다', p: 'warm', s: 'plan' },
+        { t: '그 동네 역사·문화·숨은 명소를 찾아보는 게 제일 재밌다', p: 'quest', s: 'obs' },
+        { t: '일단 가만히 있고, 가서 천천히 둘러보며 고른다', p: 'obs', s: 'warm' }
+      ]
+    },
+    {
+      q: '지금의 나를 한마디로 하면?',
+      o: [
+        { t: '궁금한 건 못 참는 탐험가', p: 'quest', s: 'spark' },
+        { t: '분위기는 내가 살려야 직성이 풀린다', p: 'warm', s: 'spark' },
+        { t: '계획이 있으면 마음이 놓인다', p: 'plan', s: 'obs' },
+        { t: '생각보다 발이 먼저 나가는 불꽃', p: 'spark', s: 'quest' },
+        { t: '말보다 눈이 먼저 움직이는 관찰자', p: 'obs', s: 'warm' }
+      ]
+    }
+  ];
+  var psych = { idx: 0, scores: {}, lock: false, result: null };
+
+  function psychResetScores() {
+    psych.scores = {};
+    PSYCH_ORDER.forEach(function (k) { psych.scores[k] = 0; });
+  }
+
+  function startPsych() {
+    psych.idx = 0;
+    psych.lock = false;
+    psych.result = null;
+    psychResetScores();
+    $('psychIntro').hidden = true;
+    $('psychResult').hidden = true;
+    $('psychPlay').hidden = false;
+    renderPsychQuestion();
+    syncAffiliates();
+    scrollToPanel('panel-psych');
+  }
+
+  function renderPsychQuestion() {
+    var q = PSYCH_QUESTIONS[psych.idx];
+    var total = PSYCH_QUESTIONS.length;
+    setText($('psychStep'), (psych.idx + 1) + ' / ' + total);
+    $('psychBar').style.width = Math.round(((psych.idx + 1) / total) * 100) + '%';
+    var prog = $('psychProgress');
+    prog.setAttribute('aria-valuenow', String(psych.idx + 1));
+    prog.setAttribute('aria-valuemax', String(total));
+    setText($('psychQ'), (psych.idx + 1) + '. ' + q.q);
+
+    var box = $('psychOptions');
+    resetChildren(box);
+    q.o.forEach(function (opt, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      var key = document.createElement('span');
+      key.className = 'opt-key';
+      key.setAttribute('aria-hidden', 'true');
+      key.textContent = LETTERS[i];
+      var label = document.createElement('span');
+      label.className = 'opt-text';
+      label.textContent = opt.t;
+      btn.appendChild(key);
+      btn.appendChild(label);
+      btn.addEventListener('click', function () { pickPsych(i, btn); });
+      box.appendChild(btn);
+    });
+  }
+
+  function pickPsych(i, btn) {
+    if (psych.lock) return;
+    psych.lock = true;
+    var q = PSYCH_QUESTIONS[psych.idx];
+    var opt = q.o[i];
+    psych.scores[opt.p] += 2;
+    psych.scores[opt.s] += 1;
+    btn.classList.add('is-picked');
+    var buttons = $('psychOptions').querySelectorAll('.opt-btn');
+    for (var k = 0; k < buttons.length; k++) buttons[k].disabled = true;
+    setTimeout(function () {
+      psych.lock = false;
+      psych.idx += 1;
+      if (psych.idx >= PSYCH_QUESTIONS.length) finishPsych();
+      else renderPsychQuestion();
+    }, 180);
+  }
+
+  function psychTopType(scores) {
+    var best = PSYCH_ORDER[0];
+    for (var i = 1; i < PSYCH_ORDER.length; i++) {
+      var k = PSYCH_ORDER[i];
+      if (scores[k] > scores[best]) best = k;
+    }
+    return best;
+  }
+
+  function psychBarsHtml(scores, topKey) {
+    var total = 0;
+    PSYCH_ORDER.forEach(function (k) { total += scores[k]; });
+    var arr = PSYCH_ORDER.map(function (k) { return { k: k, s: scores[k] }; }).sort(function (a, b) {
+      return b.s - a.s || PSYCH_ORDER.indexOf(a.k) - PSYCH_ORDER.indexOf(b.k);
+    });
+    var html = '';
+    arr.forEach(function (it) {
+      var t = PSYCH_TYPES[it.k];
+      var pct = total ? Math.round((it.s / total) * 100) : 0;
+      html += '<div class="axis-row">'
+        + '<div class="axis-head">'
+        + '<span class="axis-side' + (it.k === topKey ? ' is-on' : '') + '">' + t.emoji + ' ' + t.name + '</span>'
+        + '<span class="axis-side"><b>' + pct + '%</b></span>'
+        + '</div>'
+        + '<div class="axis-bar" role="img" aria-label="' + t.name + ' ' + pct + '퍼센트"><span style="width:' + pct + '%"></span></div>'
+        + '</div>';
+    });
+    return html;
+  }
+
+  function finishPsych() {
+    var topKey = psychTopType(psych.scores);
+    psych.result = topKey;
+    var t = PSYCH_TYPES[topKey];
+    $('psychPlay').hidden = true;
+    $('psychResult').hidden = false;
+    setText($('psychEmoji'), t.emoji);
+    setText($('psychName'), t.name);
+    setText($('psychSummary'), t.summary);
+    setText($('psychTraits'), t.traits.map(function (x) { return '• ' + x; }).join('\n'));
+    setText($('psychAdvice'), t.advice);
+    $('psychBars').innerHTML = psychBarsHtml(psych.scores, topKey);
+    saveRecent('psych', t.name);
+    renderRecordBoard();
+    syncAffiliates();
+    scrollToPanel('panel-psych');
+  }
+
+  function buildPsychShareText() {
+    var t = PSYCH_TYPES[psych.result];
+    if (!t) return '';
+    return [
+      '💭 마음 속 작은 습관 심리 테스트 결과: [' + t.name + '] ' + t.emoji,
+      t.summary,
+      '👉 나도 테스트하기: ' + QUIZ_URL + '#psych',
+      PROMO_LINE
+    ].join('\n');
+  }
+
+  /* ---------------- 탭 6 로직: 절대색감 테스트 (색 기억 맞추기 · 5라운드) ---------------- */
+  var MC_ROUNDS = 5;
+  var MC_SHOW_MS = 3000;
+  var mc = { playing: false, round: 0, target: { r: 0, g: 0, b: 0 }, scores: [], phase: 'idle', timer: null };
+
+  function hslToRgb(h, s, l) {
+    var hn = ((h % 360) + 360) % 360 / 360;
+    var sn = s / 100;
+    var ln = l / 100;
+    var r, g, b;
+    if (sn === 0) {
+      r = g = b = ln;
+    } else {
+      var hue2rgb = function (p, q, t) {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      };
+      var q = ln < 0.5 ? ln * (1 + sn) : ln + sn - ln * sn;
+      var p = 2 * ln - q;
+      r = hue2rgb(p, q, hn + 1 / 3);
+      g = hue2rgb(p, q, hn);
+      b = hue2rgb(p, q, hn - 1 / 3);
+    }
+    return { r: Math.round(r * 255), g: Math.round(g * 255), b: Math.round(b * 255) };
+  }
+
+  function rgbCss(c) { return 'rgb(' + c.r + ', ' + c.g + ', ' + c.b + ')'; }
+
+  function colorMatch(t, g) {
+    var dr = t.r - g.r, dg = t.g - g.g, db = t.b - g.b;
+    var d = Math.sqrt(0.30 * dr * dr + 0.59 * dg * dg + 0.11 * db * db);
+    return Math.max(0, Math.min(100, Math.round(100 * (1 - d / 255))));
+  }
+
+  function mcPctLine(pct) {
+    if (pct >= 92) return '거의 똑같아요! 🎯';
+    if (pct >= 82) return '꽤 비슷하게 맞췄어요!';
+    if (pct >= 70) return '느낌이 상당히 가까워요';
+    if (pct >= 55) return '조금 더 조절해 볼까요?';
+    return '다음 라운드에 다시 도전!';
+  }
+
+  function mcTier(avg) {
+    if (avg >= 90) {
+      return {
+        emoji: '🏆', name: '절대색감',
+        summary: '평균 일치율 ' + avg + '%! 본 색을 거의 그대로 기억했어요.',
+        desc: '색의 밝기와 농도를 놀랍도록 정확하게 기억하는 타입이에요. 주변에서 색 고를 때 불러 주세요.'
+      };
+    }
+    if (avg >= 82) {
+      return {
+        emoji: '🎨', name: '디자이너급',
+        summary: '평균 일치율 ' + avg + '%! 색의 느낌을 꽤 정확하게 붙잡았어요.',
+        desc: '한 끗만 더 다듬으면 절대색감 자리도 노려볼 만해요. 보여 주는 3초 동안 RGB 중 어느 쪽이 강한지 기억해 보세요.'
+      };
+    }
+    if (avg >= 72) {
+      return {
+        emoji: '🌈', name: '감각파',
+        summary: '평균 일치율 ' + avg + '%! 색의 분위기는 잘 기억했어요.',
+        desc: '밝기(전체 밝고 어두움)와 채도(선명함)를 나눠서 기억하면 일치율이 쑥 올라가요.'
+      };
+    }
+    return {
+      emoji: '👀', name: '일반 색감',
+      summary: '평균 일치율 ' + avg + '%! 색 기억은 연습하면 금방 늘어요.',
+      desc: '처음엔 누구나 어려워요. 색을 볼 때 "빨강이 강한지 파랑이 강한지" 한 가지만 먼저 정해 두면 훨씬 쉬워져요.'
+    };
+  }
+
+  function currentMcGuess() {
+    return {
+      r: parseInt($('mcR').value, 10) || 0,
+      g: parseInt($('mcG').value, 10) || 0,
+      b: parseInt($('mcB').value, 10) || 0
+    };
+  }
+
+  function updateMcPreview() {
+    var g = currentMcGuess();
+    setText($('mcRVal'), String(g.r));
+    setText($('mcGVal'), String(g.g));
+    setText($('mcBVal'), String(g.b));
+    $('mcPreview').style.background = rgbCss(g);
+  }
+
+  function startMc() {
+    mc.playing = true;
+    mc.round = 0;
+    mc.scores = [];
+    mc.phase = 'show';
+    if (mc.timer) { clearTimeout(mc.timer); mc.timer = null; }
+    $('mcIntro').hidden = true;
+    $('mcResult').hidden = true;
+    $('mcPlay').hidden = false;
+    syncAffiliates();
+    scrollToPanel('panel-abscolor');
+    showMcRound();
+  }
+
+  function showMcRound() {
+    mc.phase = 'show';
+    setText($('mcStep'), '라운드 ' + (mc.round + 1) + ' / ' + MC_ROUNDS);
+    $('mcBar').style.width = Math.round(((mc.round + 1) / MC_ROUNDS) * 100) + '%';
+    $('mcProgress').setAttribute('aria-valuenow', String(mc.round + 1));
+    $('mcProgress').setAttribute('aria-valuemax', String(MC_ROUNDS));
+    mc.target = hslToRgb(randInt(0, 359), randInt(55, 90), randInt(40, 66));
+    $('mcSwatch').style.background = rgbCss(mc.target);
+    $('mcStage').hidden = false;
+    $('mcAdjust').hidden = true;
+    $('mcFeedback').hidden = true;
+    setText($('mcCount'), '이 색을 기억하세요… 3초 뒤 사라져요');
+    if (mc.timer) clearTimeout(mc.timer);
+    mc.timer = setTimeout(function () {
+      mc.timer = null;
+      if (!mc.playing) return;
+      mc.phase = 'adjust';
+      $('mcStage').hidden = true;
+      $('mcAdjust').hidden = false;
+      $('mcR').value = '128';
+      $('mcG').value = '128';
+      $('mcB').value = '128';
+      updateMcPreview();
+    }, MC_SHOW_MS);
+  }
+
+  function submitMc() {
+    if (!mc.playing || mc.phase !== 'adjust') return;
+    mc.phase = 'feedback';
+    var g = currentMcGuess();
+    var pct = colorMatch(mc.target, g);
+    mc.scores.push(pct);
+    $('mcAdjust').hidden = true;
+    $('mcFeedback').hidden = false;
+    $('mcTargetChip').style.background = rgbCss(mc.target);
+    $('mcGuessChip').style.background = rgbCss(g);
+    setText($('mcRoundPct'), (mc.round + 1) + '라운드 일치율 ' + pct + '% — ' + mcPctLine(pct));
+    setText($('mcNext'), mc.round === MC_ROUNDS - 1 ? '결과 보기 →' : '다음 라운드 →');
+  }
+
+  function nextMc() {
+    if (!mc.playing || mc.phase !== 'feedback') return;
+    if (mc.round >= MC_ROUNDS - 1) { finishMc(); return; }
+    mc.round += 1;
+    showMcRound();
+  }
+
+  function finishMc() {
+    mc.playing = false;
+    mc.phase = 'idle';
+    if (mc.timer) { clearTimeout(mc.timer); mc.timer = null; }
+    $('mcPlay').hidden = true;
+    $('mcResult').hidden = false;
+    var sum = 0, bestRound = 0;
+    mc.scores.forEach(function (v) { sum += v; if (v > bestRound) bestRound = v; });
+    var avg = Math.round(sum / Math.max(1, mc.scores.length));
+    var tier = mcTier(avg);
+    var prev = readStore(BEST_KEYS.abscolor);
+    var prevAvg = prev && prev.avg ? prev.avg : 0;
+    var isNew = avg > prevAvg;
+    if (isNew) writeStore(BEST_KEYS.abscolor, { avg: avg });
+    setText($('mcEmoji'), tier.emoji);
+    setText($('mcName'), tier.name);
+    setText($('mcScore'), '평균 일치율 ' + avg + '%');
+    setText($('mcSummary'), tier.summary);
+    setText($('mcDesc'), tier.desc);
+    setText($('mcStatAvg'), avg + '%');
+    setText($('mcStatBest'), bestRound + '%');
+    setText($('mcStatBestAvg'), Math.max(prevAvg, avg) + '%');
+    $('mcNewBest').hidden = !isNew;
+    renderRecordBoard();
+    syncAffiliates();
+    scrollToPanel('panel-abscolor');
+  }
+
+  function buildMcShareText() {
+    var sum = 0, bestRound = 0;
+    mc.scores.forEach(function (v) { sum += v; if (v > bestRound) bestRound = v; });
+    var avg = Math.round(sum / Math.max(1, mc.scores.length));
+    var tier = mcTier(avg);
+    return [
+      '🌈 절대색감 테스트 — 5라운드 평균 일치율 ' + avg + '% · ' + tier.emoji + ' ' + tier.name,
+      '3초 동안 본 색을 기억해서 RGB 슬라이더로 재현한 기록이에요!',
+      '👉 나도 도전하기: ' + QUIZ_URL + '#abscolor',
+      PROMO_LINE
+    ].join('\n');
+  }
+
+  /* ---------------- 탭 7 로직: 반응속도 테스트 (3회 측정) ---------------- */
+  var RX_ROUNDS = 3;
+  var rx = { playing: false, round: 0, times: [], state: 'idle', timer: null, goAt: 0, early: 0 };
+
+  function rxSetZone(state, big, small) {
+    var zone = $('rxZone');
+    if (!zone) return;
+    zone.className = 'rx-zone is-' + state;
+    setText($('rxBig'), big);
+    setText($('rxSmall'), small);
+  }
+
+  function renderRxTimes() {
+    var box = $('rxTimes');
+    if (!box) return;
+    resetChildren(box);
+    if (!rx.times.length) return;
+    var label = document.createElement('span');
+    label.className = 'rx-times-k';
+    label.textContent = '기록';
+    box.appendChild(label);
+    rx.times.forEach(function (ms, i) {
+      var chip = document.createElement('span');
+      chip.className = 'rx-time';
+      chip.textContent = (i + 1) + '회 ' + ms + 'ms';
+      box.appendChild(chip);
+    });
+  }
+
+  function rxStateWait() {
+    rx.state = 'wait';
+    rxSetZone('wait', '기다리세요…', '초록불이 켜지면 바로 탭!');
+    if (rx.timer) clearTimeout(rx.timer);
+    var delay = randInt(1500, 4000);
+    rx.timer = setTimeout(function () {
+      rx.timer = null;
+      if (!rx.playing || rx.state !== 'wait') return;
+      rx.state = 'go';
+      rx.goAt = performance.now();
+      rxSetZone('go', '지금 탭!', '초록불이에요 — 바로 누르세요!');
+    }, delay);
+  }
+
+  function renderRxRound() {
+    setText($('rxStep'), (rx.round + 1) + ' / ' + RX_ROUNDS);
+    renderRxTimes();
+    rxStateWait();
+  }
+
+  function startRx() {
+    rx.playing = true;
+    rx.round = 0;
+    rx.times = [];
+    rx.early = 0;
+    rx.state = 'idle';
+    if (rx.timer) { clearTimeout(rx.timer); rx.timer = null; }
+    $('rxIntro').hidden = true;
+    $('rxResult').hidden = true;
+    $('rxPlay').hidden = false;
+    syncAffiliates();
+    scrollToPanel('panel-reaction');
+    renderRxRound();
+  }
+
+  function rxTick() {
+    if (!rx.playing) return;
+    if (rx.state === 'wait') {
+      if (rx.timer) { clearTimeout(rx.timer); rx.timer = null; }
+      rx.state = 'early';
+      rx.early += 1;
+      rxSetZone('early', '너무 빨라요!', '초록불이 켜질 때까지 기다렸다가 다시 도전');
+      rx.timer = setTimeout(function () {
+        rx.timer = null;
+        if (!rx.playing || rx.state !== 'early') return;
+        renderRxRound();
+      }, 1100);
+      return;
+    }
+    if (rx.state === 'go') {
+      var ms = Math.max(1, Math.round(performance.now() - rx.goAt));
+      rx.times.push(ms);
+      rx.state = 'done';
+      renderRxTimes();
+      var line = ms <= 230 ? '⚡ 번개 같은 반응!' : ms <= 285 ? '빠릅니다!' : ms <= 360 ? '평균 정도예요' : '느긋하네요';
+      rxSetZone('done', ms + 'ms', line);
+      rx.timer = setTimeout(function () {
+        rx.timer = null;
+        if (!rx.playing) return;
+        rx.round += 1;
+        if (rx.round >= RX_ROUNDS) finishRx();
+        else renderRxRound();
+      }, 1000);
+    }
+  }
+
+  function rxAbortWait() {
+    if (!rx.playing) return;
+    if (rx.state === 'done' || rx.state === 'idle') return;
+    if (rx.timer) { clearTimeout(rx.timer); rx.timer = null; }
+    rx.state = 'idle';
+    rxSetZone('wait', '기다리세요…', '초록불이 켜지면 바로 탭!');
+  }
+
+  function rxCancel() {
+    rx.playing = false;
+    rx.state = 'idle';
+    if (rx.timer) { clearTimeout(rx.timer); rx.timer = null; }
+    $('rxPlay').hidden = true;
+    $('rxIntro').hidden = false;
+    syncAffiliates();
+  }
+
+  function rxTier(avg) {
+    if (avg <= 230) {
+      return {
+        emoji: '⚡', name: '번개손',
+        summary: '평균 ' + avg + 'ms! 초록불이 켜지자마자 반응했어요.',
+        desc: '눈에서 손까지 전달되는 속도가 정말 빠릅니다. 게임할 때 이 손이면 남부럽지 않아요.'
+      };
+    }
+    if (avg <= 285) {
+      return {
+        emoji: '🏎️', name: '프로급',
+        summary: '평균 ' + avg + 'ms! 또렷하고 빠른 반응이에요.',
+        desc: '평균보다 빠른 반응이에요. 손가락을 버튼 가까이에 두고 호흡을 고르면 번개손도 노려볼 만해요.'
+      };
+    }
+    if (avg <= 360) {
+      return {
+        emoji: '🙂', name: '평균',
+        summary: '평균 ' + avg + 'ms! 사람들의 보통 반응 속도예요.',
+        desc: '충분히 정상적인 반응이에요. 화면 밝기와 손가락 위치만 바꿔도 기록이 좋아질 수 있어요.'
+      };
+    }
+    return {
+      emoji: '🐢', name: '느긋파',
+      summary: '평균 ' + avg + 'ms! 여유 있는 반응이에요.',
+      desc: '서두르지 않는 느긋함이 장점이에요. 초록불이 보이자마자 손가락을 떼 보는 연습을 하면 금방 빨라져요.'
+    };
+  }
+
+  function finishRx() {
+    rx.playing = false;
+    rx.state = 'idle';
+    if (rx.timer) { clearTimeout(rx.timer); rx.timer = null; }
+    $('rxPlay').hidden = true;
+    $('rxResult').hidden = false;
+    var sum = 0;
+    rx.times.forEach(function (v) { sum += v; });
+    var avg = Math.round(sum / Math.max(1, rx.times.length));
+    var tier = rxTier(avg);
+    var prev = readStore(BEST_KEYS.reaction);
+    var prevMs = prev && prev.ms ? prev.ms : 0;
+    var isNew = !prevMs || avg < prevMs;
+    if (isNew) writeStore(BEST_KEYS.reaction, { ms: avg });
+    setText($('rxEmoji'), tier.emoji);
+    setText($('rxName'), tier.name);
+    setText($('rxScore'), '평균 ' + avg + 'ms');
+    setText($('rxSummary'), tier.summary);
+    setText($('rxDesc'), tier.desc);
+    setText($('rxStat1'), rx.times[0] !== undefined ? rx.times[0] + 'ms' : '-');
+    setText($('rxStat2'), rx.times[1] !== undefined ? rx.times[1] + 'ms' : '-');
+    setText($('rxStat3'), rx.times[2] !== undefined ? rx.times[2] + 'ms' : '-');
+    $('rxBestLine').textContent = isNew ? '🎉 최고 기록 갱신! 최고 ' + avg + 'ms' : '최고 기록: ' + prevMs + 'ms';
+    renderRecordBoard();
+    syncAffiliates();
+    scrollToPanel('panel-reaction');
+  }
+
+  function buildRxShareText() {
+    var sum = 0;
+    rx.times.forEach(function (v) { sum += v; });
+    var avg = Math.round(sum / Math.max(1, rx.times.length));
+    var tier = rxTier(avg);
+    return [
+      '⚡ 반응속도 테스트 — 3회 평균 ' + avg + 'ms (' + rx.times.join('ms · ') + 'ms) · ' + tier.emoji + ' ' + tier.name,
+      '초록불이 켜지자마자 탭한 내 반응속도예요!',
+      '👉 나도 해보기: ' + QUIZ_URL + '#reaction',
+      PROMO_LINE
+    ].join('\n');
+  }
+
+  /* ---------------- 탭 8 로직: 딱 10초 맞추기 ---------------- */
+  var TM_TARGET = 10000;
+  var TM_HIDE_AT = 2000;
+  var tm = { playing: false, running: false, startedAt: 0, hideTimer: null, raf: null, masked: false };
+
+  function tmTick() {
+    if (!tm.running) return;
+    if (!tm.masked) setText($('tmClock'), ((performance.now() - tm.startedAt) / 1000).toFixed(2));
+    tm.raf = requestAnimationFrame(tmTick);
+  }
+
+  function startTm() {
+    tm.playing = true;
+    tm.running = true;
+    tm.masked = false;
+    $('tmIntro').hidden = true;
+    $('tmResult').hidden = true;
+    $('tmPlay').hidden = false;
+    var clock = $('tmClock');
+    clock.textContent = '00.00';
+    clock.classList.remove('is-masked');
+    setText($('tmHint'), '먼저 2초 동안 숫자가 보이다 사라져요. 그다음은 체감으로 10.00초를 맞혀 보세요!');
+    $('tmStop').disabled = false;
+    tm.startedAt = performance.now();
+    if (tm.hideTimer) clearTimeout(tm.hideTimer);
+    tm.hideTimer = setTimeout(function () {
+      tm.hideTimer = null;
+      if (!tm.running) return;
+      tm.masked = true;
+      clock.textContent = '??.??';
+      clock.classList.add('is-masked');
+      setText($('tmHint'), '숫자가 사라졌어요! 느낌으로 딱 10.00초에 멈추세요.');
+    }, TM_HIDE_AT);
+    if (tm.raf) cancelAnimationFrame(tm.raf);
+    tmTick();
+    syncAffiliates();
+    scrollToPanel('panel-timer10');
+  }
+
+  function tmCancel() {
+    tm.playing = false;
+    tm.running = false;
+    if (tm.hideTimer) { clearTimeout(tm.hideTimer); tm.hideTimer = null; }
+    if (tm.raf) { cancelAnimationFrame(tm.raf); tm.raf = null; }
+    $('tmPlay').hidden = true;
+    $('tmIntro').hidden = false;
+    syncAffiliates();
+  }
+
+  function tmTier(absErr) {
+    var e = (absErr / 1000).toFixed(2);
+    if (absErr <= 200) {
+      return {
+        emoji: '🏆', name: '인간 시계',
+        summary: '오차 ±' + e + '초! 놀랍도록 정확하게 10초를 맞혔어요.',
+        desc: '숫자가 사라진 뒤에도 머릿속 시계가 정확하게 돌아갔어요. 이 정도면 시간 약속도 딱 맞출 수 있겠어요.'
+      };
+    }
+    if (absErr <= 600) {
+      return {
+        emoji: '⏱️', name: '칼타이밍',
+        summary: '오차 ±' + e + '초! 감각이 아주 좋아요.',
+        desc: '한 끗 차이로 인간 시계 자리예요. 마음속으로 "하나, 둘…" 하고 세면 오차가 더 줄어들어요.'
+      };
+    }
+    if (absErr <= 1500) {
+      return {
+        emoji: '🎯', name: '근접',
+        summary: '오차 ±' + e + '초! 꽤 가깝게 10초를 맞혔어요.',
+        desc: '1초 안팎이면 충분히 좋아요. 숨을 천천히 내쉬며 세면 체감이 훨씬 안정돼요.'
+      };
+    }
+    return {
+      emoji: '😅', name: '아쉽!',
+      summary: '오차 ±' + e + '초! 이번엔 10초와 조금 멀리 갔어요.',
+      desc: '숫자가 사라진 뒤에 천천히 세어 보거나, 다른 리듬으로 다시 도전해 보세요.'
+    };
+  }
+
+  function stopTm() {
+    if (!tm.playing || !tm.running) return;
+    var elapsed = performance.now() - tm.startedAt;
+    tm.running = false;
+    tm.playing = false;
+    if (tm.hideTimer) { clearTimeout(tm.hideTimer); tm.hideTimer = null; }
+    if (tm.raf) { cancelAnimationFrame(tm.raf); tm.raf = null; }
+    $('tmStop').disabled = true;
+    $('tmPlay').hidden = true;
+    $('tmResult').hidden = false;
+    var err = elapsed - TM_TARGET;
+    var absErr = Math.abs(err);
+    tm.errorMs = err;
+    tm.elapsedSec = (elapsed / 1000).toFixed(2);
+    var sign = err >= 0 ? '+' : '−';
+    var secText = (elapsed / 1000).toFixed(2) + '초';
+    var errText = sign + (absErr / 1000).toFixed(2) + '초';
+    var tier = tmTier(absErr);
+    var prev = readStore(BEST_KEYS.timer10);
+    var prevErr = prev && typeof prev.errMs === 'number' ? prev.errMs : null;
+    var isNew = prevErr === null || absErr < prevErr;
+    if (isNew) writeStore(BEST_KEYS.timer10, { errMs: absErr });
+    var bestErr = isNew ? absErr : prevErr;
+    setText($('tmEmoji'), tier.emoji);
+    setText($('tmName'), tier.name);
+    setText($('tmScore'), secText + ' · 오차 ' + errText);
+    setText($('tmSummary'), tier.summary);
+    setText($('tmDesc'), tier.desc);
+    setText($('tmStatTime'), secText);
+    setText($('tmStatErr'), '±' + (absErr / 1000).toFixed(2) + '초');
+    setText($('tmStatBest'), '±' + (bestErr / 1000).toFixed(2) + '초');
+    $('tmNewBest').hidden = !isNew;
+    renderRecordBoard();
+    syncAffiliates();
+    scrollToPanel('panel-timer10');
+  }
+
+  function buildTmShareText() {
+    var err = tm.errorMs || 0;
+    var absErr = Math.abs(err);
+    var tier = tmTier(absErr);
+    var sign = err >= 0 ? '+' : '−';
+    return [
+      '⏱️ 딱 10초 맞추기 — 내 기록 ' + (tm.elapsedSec || '0.00') + '초 (오차 ' + sign + (absErr / 1000).toFixed(2) + '초) · ' + tier.emoji + ' ' + tier.name,
+      '숫자가 사라진 뒤 체감으로 10.00초에 멈춘 기록이에요!',
+      '👉 나도 도전하기: ' + QUIZ_URL + '#timer10',
+      PROMO_LINE
+    ].join('\n');
+  }
+
+  /* ---------------- 탭 9 로직: 1 to 25 숫자 터치 ---------------- */
+  var num = { playing: false, next: 1, misses: 0, startAt: 0, raf: null };
+
+  function numTick() {
+    if (!num.playing) return;
+    setText($('numClock'), ((performance.now() - num.startAt) / 1000).toFixed(2) + '초');
+    num.raf = requestAnimationFrame(numTick);
+  }
+
+  function renderNumBoard() {
+    var cells = [];
+    for (var i = 1; i <= 25; i++) cells.push(i);
+    for (var j = cells.length - 1; j > 0; j--) {
+      var k = randInt(0, j);
+      var tmp = cells[j];
+      cells[j] = cells[k];
+      cells[k] = tmp;
+    }
+    var board = $('numBoard');
+    resetChildren(board);
+    cells.forEach(function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'num-cell';
+      b.textContent = String(n);
+      b.setAttribute('aria-label', n + '번');
+      b.addEventListener('click', function () { pickNum(n, b); });
+      board.appendChild(b);
+    });
+  }
+
+  function startNum() {
+    num.playing = true;
+    num.next = 1;
+    num.misses = 0;
+    $('numIntro').hidden = true;
+    $('numResult').hidden = true;
+    $('numPlay').hidden = false;
+    setText($('numStep'), '다음 숫자 1');
+    setText($('numMiss'), '실수 0');
+    setText($('numMsg'), '');
+    $('numMsg').className = 'color-msg';
+    renderNumBoard();
+    num.startAt = performance.now();
+    if (num.raf) cancelAnimationFrame(num.raf);
+    numTick();
+    syncAffiliates();
+    scrollToPanel('panel-num25');
+  }
+
+  function numCancel() {
+    num.playing = false;
+    if (num.raf) { cancelAnimationFrame(num.raf); num.raf = null; }
+    $('numPlay').hidden = true;
+    $('numIntro').hidden = false;
+    syncAffiliates();
+  }
+
+  function pickNum(n, btn) {
+    if (!num.playing) return;
+    if (n === num.next) {
+      btn.classList.add('is-done');
+      btn.disabled = true;
+      num.next += 1;
+      if (num.next > 25) { finishNum(); return; }
+      setText($('numStep'), '다음 숫자 ' + num.next);
+      setText($('numMsg'), '');
+      $('numMsg').className = 'color-msg';
+    } else {
+      num.misses += 1;
+      setText($('numMiss'), '실수 ' + num.misses + ' (+1초)');
+      btn.classList.add('is-miss');
+      setTimeout(function () { btn.classList.remove('is-miss'); }, 300);
+      setText($('numMsg'), '❌ ' + num.next + '부터 차례대로 눌러 주세요! (+1초)');
+      $('numMsg').className = 'color-msg is-miss';
+    }
+  }
+
+  function numTier(sec) {
+    var t = sec.toFixed(2);
+    if (sec <= 18) {
+      return {
+        emoji: '🏆', name: '신의 손',
+        summary: t + '초! 1부터 25까지 눈 깜짝할 사이에 끝냈어요.',
+        desc: '눈으로 찾고 손으로 누르는 속도가 환상적이에요. 순발력 테스트 상위권 실력이에요.'
+      };
+    }
+    if (sec <= 26) {
+      return {
+        emoji: '⚡', name: '스피드',
+        summary: t + '초! 빠르고 정확하게 1부터 25까지 눌렀어요.',
+        desc: '충분히 빠른 기록이에요. 숫자를 찾을 때 보드 전체를 훑는 습관을 들이면 신의 손도 노려볼 만해요.'
+      };
+    }
+    if (sec <= 38) {
+      return {
+        emoji: '🎯', name: '안정권',
+        summary: t + '초! 차분하게 순서대로 잘 눌렀어요.',
+        desc: '정확하게 끝까지 해내는 게 중요해요. 다음 숫자 주변부터 먼저 보면 시간이 줄어요.'
+      };
+    }
+    return {
+      emoji: '🐢', name: '차근차근',
+      summary: t + '초! 천천히 하나씩 정확하게 끝냈어요.',
+      desc: '한 줄씩 숫자를 훑어 미리 위치를 기억해 두면 속도가 금방 붙어요.'
+    };
+  }
+
+  function finishNum() {
+    num.playing = false;
+    if (num.raf) { cancelAnimationFrame(num.raf); num.raf = null; }
+    var raw = performance.now() - num.startAt;
+    var totalSec = (raw + num.misses * 1000) / 1000;
+    var sec = Math.round(totalSec * 100) / 100;
+    num.finalSec = sec;
+    var tier = numTier(sec);
+    var prev = readStore(BEST_KEYS.num25);
+    var prevSec = prev && typeof prev.sec === 'number' ? prev.sec : null;
+    var isNew = prevSec === null || sec < prevSec;
+    if (isNew) writeStore(BEST_KEYS.num25, { sec: sec });
+    var bestSec = isNew ? sec : prevSec;
+    $('numPlay').hidden = true;
+    $('numResult').hidden = false;
+    setText($('numEmoji'), tier.emoji);
+    setText($('numName'), tier.name);
+    setText($('numScore'), sec.toFixed(2) + '초');
+    setText($('numSummary'), tier.summary);
+    setText($('numDesc'), tier.desc);
+    setText($('numStatTime'), sec.toFixed(2) + '초');
+    setText($('numStatMiss'), String(num.misses));
+    setText($('numStatBest'), bestSec.toFixed(2) + '초');
+    $('numNewBest').hidden = !isNew;
+    renderRecordBoard();
+    syncAffiliates();
+    scrollToPanel('panel-num25');
+  }
+
+  function buildNumShareText() {
+    var sec = num.finalSec || 0;
+    var tier = numTier(sec);
+    return [
+      '🎲 1 to 25 숫자 터치 — ' + sec.toFixed(2) + '초 · ' + tier.emoji + ' ' + tier.name,
+      '1부터 25까지 순서대로 누른 내 기록이에요!',
+      '👉 나도 도전하기: ' + QUIZ_URL + '#num25',
+      PROMO_LINE
+    ].join('\n');
+  }
+
+  /* ---------------- 탭 10 로직: 숫자 기억력 테스트 ---------------- */
+  var MEM_SHOW_MS = 2000;
+  var mem = { playing: false, len: 3, digits: '', cleared: 0, rounds: 0, typed: '', phase: 'idle', timer: null };
+
+  function randDigits(n) {
+    var out = '';
+    for (var i = 0; i < n; i++) out += String(randInt(0, 9));
+    return out;
+  }
+
+  function renderMemTyped() {
+    var pad = mem.typed;
+    var blanks = '';
+    for (var i = pad.length; i < mem.len; i++) blanks += '·';
+    setText($('memTyped'), (pad + blanks).split('').join(' '));
+    $('memOk').disabled = mem.typed.length !== mem.len;
+  }
+
+  function startMem() {
+    mem.playing = true;
+    mem.len = 3;
+    mem.cleared = 0;
+    mem.rounds = 0;
+    mem.typed = '';
+    mem.phase = 'idle';
+    if (mem.timer) { clearTimeout(mem.timer); mem.timer = null; }
+    $('memIntro').hidden = true;
+    $('memResult').hidden = true;
+    $('memPlay').hidden = false;
+    syncAffiliates();
+    scrollToPanel('panel-nummem');
+    showMemDigits();
+  }
+
+  function showMemDigits() {
+    mem.phase = 'show';
+    mem.typed = '';
+    setText($('memStep'), mem.len + '자리 도전');
+    $('memStage').hidden = false;
+    $('memInputWrap').hidden = true;
+    mem.digits = randDigits(mem.len);
+    $('memDigits').textContent = mem.digits;
+    setText($('memHint'), '잠깐! 2초 동안 숫자를 기억하세요…');
+    if (mem.timer) clearTimeout(mem.timer);
+    mem.timer = setTimeout(function () {
+      mem.timer = null;
+      if (!mem.playing) return;
+      mem.phase = 'input';
+      var mask = '';
+      for (var i = 0; i < mem.len; i++) mask += '•';
+      $('memDigits').textContent = mask;
+      setText($('memHint'), '방금 본 숫자를 순서대로 입력하세요');
+      $('memInputWrap').hidden = false;
+      renderMemTyped();
+    }, MEM_SHOW_MS);
+  }
+
+  function memKey(k) {
+    if (!mem.playing || mem.phase !== 'input') return;
+    if (k === 'del') {
+      mem.typed = mem.typed.slice(0, -1);
+      renderMemTyped();
+      return;
+    }
+    if (k === 'ok') { submitMem(); return; }
+    if (mem.typed.length >= mem.len) return;
+    mem.typed += k;
+    renderMemTyped();
+  }
+
+  function submitMem() {
+    if (!mem.playing || mem.phase !== 'input' || mem.typed.length !== mem.len) return;
+    if (mem.typed === mem.digits) {
+      mem.cleared = mem.len;
+      mem.rounds += 1;
+      mem.phase = 'ok';
+      $('memDigits').textContent = '정답! ⭕';
+      setText($('memHint'), '정답! 다음은 ' + (mem.len + 1) + '자리예요');
+      $('memInputWrap').hidden = true;
+      if (mem.timer) clearTimeout(mem.timer);
+      mem.timer = setTimeout(function () {
+        mem.timer = null;
+        if (!mem.playing) return;
+        mem.len += 1;
+        showMemDigits();
+      }, 900);
+    } else {
+      mem.phase = 'fail';
+      finishMem(true);
+    }
+  }
+
+  function memCancel() {
+    mem.playing = false;
+    mem.phase = 'idle';
+    if (mem.timer) { clearTimeout(mem.timer); mem.timer = null; }
+    $('memPlay').hidden = true;
+    $('memIntro').hidden = false;
+    syncAffiliates();
+  }
+
+  function memTier(digits, reached) {
+    if (digits >= 10) {
+      return {
+        emoji: '🏆', name: '절대 기억력',
+        summary: digits + '자리까지 성공! 숫자를 통째로 사진처럼 담는 기억력이에요.',
+        desc: '긴 숫자도 순서대로 착착 기억해 냈어요. 전화번호·비밀번호도 이 기억력이면 문제없겠어요.'
+      };
+    }
+    if (digits >= 8) {
+      return {
+        emoji: '🧠', name: '기억 천재',
+        summary: digits + '자리까지 성공! 기억력이 정말 좋아요.',
+        desc: '숫자를 몇 자리씩 묶어서 기억하면 두 자리 더 늘릴 수 있어요. 예: 482 · 917처럼 끊어서 외우기.'
+      };
+    }
+    if (digits >= 6) {
+      return {
+        emoji: '⚡', name: '좋은 기억력',
+        summary: digits + '자리까지 성공! 평균보다 좋은 기억력이에요.',
+        desc: '2~3자리씩 리듬을 붙여 외우면 더 긴 숫자도 기억할 수 있어요.'
+      };
+    }
+    if (digits >= 3) {
+      return {
+        emoji: '🙂', name: '평범한 기억력',
+        summary: digits + '자리까지 성공! 기본기는 충분해요.',
+        desc: '숫자를 소리 내어 한 번 읽어 보면 기억이 오래가요. 다시 도전해 보세요.'
+      };
+    }
+    return {
+      emoji: '🐣', name: '이제 시작',
+      summary: reached ? (reached + '자리에서 아쉽게 멈췄어요.') : '첫 3자리에서 아쉽게 멈췄어요.',
+      desc: '숫자를 한 덩어리로 소리 내어 읽으면 기억하기 훨씬 쉬워져요. 다시 한 번 도전해 보세요.'
+    };
+  }
+
+  function finishMem(failed) {
+    if (!mem.playing) return;
+    mem.playing = false;
+    mem.phase = 'idle';
+    if (mem.timer) { clearTimeout(mem.timer); mem.timer = null; }
+    var digits = mem.cleared;
+    var tier = memTier(digits, mem.len);
+    var prev = readStore(BEST_KEYS.nummem);
+    var prevDigits = prev && prev.digits ? prev.digits : 0;
+    var isNew = digits > prevDigits;
+    if (isNew) writeStore(BEST_KEYS.nummem, { digits: digits });
+    var bestDigits = Math.max(prevDigits, digits);
+    $('memPlay').hidden = true;
+    $('memResult').hidden = false;
+    setText($('memEmoji'), tier.emoji);
+    setText($('memName'), tier.name);
+    setText($('memScore'), digits > 0
+      ? digits + '자리까지 성공!' + (failed ? ' (' + mem.len + '자리에서 멈춤)' : '')
+      : mem.len + '자리에서 아쉽게 멈췄어요');
+    setText($('memSummary'), tier.summary);
+    setText($('memDesc'), tier.desc);
+    setText($('memStatDigits'), digits + '자리');
+    setText($('memStatRounds'), String(mem.rounds));
+    setText($('memStatBest'), bestDigits + '자리');
+    $('memNewBest').hidden = !isNew || digits === 0;
+    renderRecordBoard();
+    syncAffiliates();
+    scrollToPanel('panel-nummem');
+  }
+
+  function buildMemShareText() {
+    var digits = mem.cleared;
+    var tier = memTier(digits, mem.len);
+    var head = digits > 0
+      ? '🔢 숫자 기억력 테스트 — ' + digits + '자리까지 성공! ' + tier.emoji + ' ' + tier.name
+      : '🔢 숫자 기억력 테스트 — 3자리부터 도전! ' + tier.emoji + ' ' + tier.name;
+    return [
+      head,
+      '2초 동안 숫자를 기억해서 맞히는 만큼 1자리씩 늘어나는 게임이에요!',
+      '👉 나도 도전하기: ' + QUIZ_URL + '#nummem',
+      PROMO_LINE
+    ].join('\n');
+  }
+
   /* ---------------- 탭 전환 ---------------- */
-  var TAB_NAMES = ['type', 'grade', 'common'];
+  var TAB_NAMES = ['type', 'grade', 'common', 'color', 'psych', 'abscolor', 'reaction', 'timer10', 'num25', 'nummem'];
 
   function selectTab(name, updateHash) {
     if (TAB_NAMES.indexOf(name) < 0) name = 'type';
+    if (activeTab === 'color' && name !== 'color') pauseColor();
+    if (activeTab === 'reaction' && name !== 'reaction') rxAbortWait();
+    if (activeTab === 'timer10' && name !== 'timer10' && tm.playing) tmCancel();
+    if (activeTab === 'num25' && name !== 'num25' && num.playing) numCancel();
+    if (activeTab === 'nummem' && name !== 'nummem' && mem.playing) memCancel();
     activeTab = name;
     TAB_NAMES.forEach(function (t) {
       var tab = $('tab-' + t);
@@ -1085,6 +2544,8 @@
       tab.setAttribute('tabindex', on ? '0' : '-1');
       panel.hidden = !on;
     });
+    if (name === 'color' && color.playing && color.paused) resumeColorTimer();
+    if (name === 'reaction' && rx.playing && rx.state === 'idle') rxStateWait();
     syncAffiliates();
     if (updateHash) {
       try {
@@ -1095,15 +2556,14 @@
 
   function init() {
     buildTypeGrid();
+    renderRecordBoard();
+
     $('typeStart').addEventListener('click', startType);
     $('typeRetry').addEventListener('click', startType);
     $('typeTakeAgain').addEventListener('click', startType);
     $('typeShare').addEventListener('click', function () {
       var text = buildTypeShareText();
-      if (!text) return;
-      copyText(text).then(function (ok) {
-        showToast(ok ? TOAST_TYPE_COPY : TOAST_FAIL);
-      });
+      if (text) shareOrCopy(text);
     });
 
     $('gradeStart').addEventListener('click', startGrade);
@@ -1120,6 +2580,73 @@
       shareOrCopy(buildCommonShareText());
     });
 
+    $('colorStart').addEventListener('click', startColor);
+    $('colorRetry').addEventListener('click', startColor);
+    $('colorShare').addEventListener('click', function () { shareOrCopy(buildColorShareText()); });
+
+    $('psychStart').addEventListener('click', startPsych);
+    $('psychRetry').addEventListener('click', startPsych);
+    $('psychShare').addEventListener('click', function () { shareOrCopy(buildPsychShareText()); });
+
+    $('mcStart').addEventListener('click', startMc);
+    $('mcRetry').addEventListener('click', startMc);
+    $('mcSubmit').addEventListener('click', submitMc);
+    $('mcNext').addEventListener('click', nextMc);
+    $('mcShare').addEventListener('click', function () { shareOrCopy(buildMcShareText()); });
+    ['mcR', 'mcG', 'mcB'].forEach(function (id) {
+      $(id).addEventListener('input', updateMcPreview);
+    });
+
+    $('rxStart').addEventListener('click', startRx);
+    $('rxRetry').addEventListener('click', startRx);
+    $('rxZone').addEventListener('click', rxTick);
+    $('rxZone').addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); rxTick(); }
+    });
+    $('rxShare').addEventListener('click', function () { shareOrCopy(buildRxShareText()); });
+
+    $('tmStart').addEventListener('click', startTm);
+    $('tmRetry').addEventListener('click', startTm);
+    $('tmStop').addEventListener('click', stopTm);
+    $('tmShare').addEventListener('click', function () { shareOrCopy(buildTmShareText()); });
+
+    $('numStart').addEventListener('click', startNum);
+    $('numRetry').addEventListener('click', startNum);
+    $('numShare').addEventListener('click', function () { shareOrCopy(buildNumShareText()); });
+
+    $('memStart').addEventListener('click', startMem);
+    $('memRetry').addEventListener('click', startMem);
+    $('memQuit').addEventListener('click', function () { if (mem.playing) finishMem(false); });
+    $('memShare').addEventListener('click', function () { shareOrCopy(buildMemShareText()); });
+    $('memPad').addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute('data-key'))) t = t.parentNode;
+      if (t && t.getAttribute && t.getAttribute('data-key')) memKey(t.getAttribute('data-key'));
+    });
+
+    /* 기록 초기화 — alert/confirm 없이 두 번 눌러 확인 */
+    var resetTimer = null;
+    $('recordReset').addEventListener('click', function () {
+      var btn = $('recordReset');
+      if (btn.classList.contains('is-armed')) {
+        btn.classList.remove('is-armed');
+        btn.textContent = '기록 초기화';
+        if (resetTimer) { clearTimeout(resetTimer); resetTimer = null; }
+        clearQuestionStore();
+        renderRecordBoard();
+        showToast('기록을 모두 지웠어요');
+        return;
+      }
+      btn.classList.add('is-armed');
+      btn.textContent = '한 번 더 누르면 초기화';
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () {
+        btn.classList.remove('is-armed');
+        btn.textContent = '기록 초기화';
+        resetTimer = null;
+      }, 3000);
+    });
+
     var tabButtons = document.querySelectorAll('.quiz-tab');
     for (var i = 0; i < tabButtons.length; i++) {
       (function (btn) {
@@ -1127,10 +2654,14 @@
           selectTab(btn.getAttribute('data-quiz-tab'), true);
         });
         btn.addEventListener('keydown', function (e) {
-          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-          e.preventDefault();
           var idx = TAB_NAMES.indexOf(btn.getAttribute('data-quiz-tab'));
-          var nextIdx = e.key === 'ArrowRight' ? (idx + 1) % TAB_NAMES.length : (idx + TAB_NAMES.length - 1) % TAB_NAMES.length;
+          var nextIdx = -1;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (idx + 1) % TAB_NAMES.length;
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nextIdx = (idx + TAB_NAMES.length - 1) % TAB_NAMES.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = TAB_NAMES.length - 1;
+          if (nextIdx < 0) return;
+          e.preventDefault();
           var nextName = TAB_NAMES[nextIdx];
           selectTab(nextName, true);
           $('tab-' + nextName).focus();
@@ -1148,11 +2679,20 @@
         typeParam = RegExp.$1.toUpperCase();
       }
       if (TYPES[typeParam]) sharedType = typeParam;
-      if (location.hash === '#grade') initial = 'grade';
-      else if (location.hash === '#common' || location.hash === '#quiz') initial = 'common';
+      var hashName = (location.hash || '').replace(/^#/, '');
+      if (hashName === 'quiz') hashName = 'common';
+      if (TAB_NAMES.indexOf(hashName) >= 0) initial = hashName;
     } catch (e) { /* ignore */ }
     selectTab(initial, false);
     if (sharedType) showSharedType(sharedType);
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        if (activeTab === 'color') pauseColor();
+      } else if (activeTab === 'color' && color.playing && color.paused) {
+        resumeColorTimer();
+      }
+    });
   }
 
   if (document.readyState === 'loading') {

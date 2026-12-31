@@ -150,7 +150,7 @@ NAV_LINKS = (
     'href="/bank/"><span class="nav-ico" aria-hidden="true">💰</span>재테크</a>',
     'href="/guide/"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>',
     f'href="/calc/"><span class="nav-ico" aria-hidden="true">{CALC_ICON_SVG}</span>계산기</a>',
-    'href="/quiz/"><span class="nav-ico" aria-hidden="true">🧪</span>테스트</a>',
+    'href="/quiz/"><span class="nav-ico" aria-hidden="true">🎮</span>게임</a>',
 )
 
 
@@ -1374,12 +1374,12 @@ MONTHLY_NAV = (
     '        <a href="/bank/"><span class="nav-ico" aria-hidden="true">💰</span>재테크</a>\n'
     '        <a href="/guide/" aria-current="page"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>\n'
     '        <a href="/calc/"><span class="nav-ico" aria-hidden="true">🧮</span>계산기</a>\n'
-    '        <a href="/quiz/"><span class="nav-ico" aria-hidden="true">🧪</span>테스트</a>'
+    '        <a href="/quiz/"><span class="nav-ico" aria-hidden="true">🎮</span>게임</a>'
 )
 MONTHLY_FOOTER_LINKS = (
     '      <a href="/">이벤트</a>\n      <a href="/hotdeal/">핫딜</a>\n      <a href="/sale/">세일</a>\n'
     '      <a href="/cvs/">편의점</a>\n      <a href="/bank/">재테크</a>\n      <a href="/guide/">꿀팁</a>\n'
-    '      <a href="/calc/">계산기</a>\n      <a href="/quiz/">테스트</a>\n      <a href="/compare/">비교표</a>\n'
+    '      <a href="/calc/">계산기</a>\n      <a href="/quiz/">게임</a>\n      <a href="/compare/">비교표</a>\n'
     '      <a href="/calendar/">2027 캘린더</a>\n      <a href="/checklist/">체크리스트</a>\n'
     '      <a href="../about.html">사이트 소개</a>\n      <a href="../privacy.html">개인정보 처리 안내</a>\n      <a href="../contact.html">문의 안내</a>'
 )
