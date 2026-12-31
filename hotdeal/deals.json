@@ -1,6 +1,80 @@
 {
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "deals": [
+    {
+      "id": "toss-ottugi-gappun-hyeonmi-150g-30",
+      "title": "오뚜기밥 가뿐한끼현미밥, 150g, 30개",
+      "category": "식품",
+      "source": "토스쇼핑",
+      "badge": "지금 30일 내 최저가예요",
+      "priceText": "19,900원",
+      "priceNote": "토스쇼핑 확인(12/31) · 변동 가능",
+      "note": "150g 30개(개당 663원·100g 442원) · 평점 4.8(리뷰 429) · 즉석잡곡밥 6위·내일도착 · 12/31 다사자·캐시클릭 19,900원 · 토스 30일 내 최저가 표기",
+      "url": "https://toss.shopping/_m/laU1q4Gc",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "toss-chefchoice-donggurangttaeng-2kg",
+      "title": "셰프초이스 동그랑땡, 2kg, 1개",
+      "category": "식품",
+      "source": "토스쇼핑",
+      "badge": "선착순특가",
+      "priceText": "13,900원",
+      "priceNote": "토스쇼핑 확인(12/31) · 선착순 소진 시 14,400원·변동 가능",
+      "note": "2kg(100g 695원) · 평점 4.7(리뷰 1,690) · 동그랑땡 1위·내일도착 · 12/31 딜바고 역대 최저 13,900원(24회 기록·평소 15,900~20,900원) · 더쿠 12/31 13,900원 확인",
+      "url": "https://toss.shopping/_m/L0N42l8k",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "toss-sandeure-damdda-gamgyul-5kg",
+      "title": "산들에담다 GAP 제주 노지 감귤, 특품, 대과, 5kg, 1박스",
+      "category": "식품",
+      "source": "토스쇼핑",
+      "badge": "오늘의 하루특가",
+      "priceText": "7,500원",
+      "priceNote": "토스쇼핑 확인(12/31) · 하루특가·선착순 조기 마감 가능",
+      "note": "5kg(100g 150원) · 평점 4.6(리뷰 1,578) · 하루특가·베스트 6위 · 12/31 딜바고 7,500원(역대 최저 6,910원 11/26·평균 7,205원·정가 57,900원 87% 할인)",
+      "url": "https://toss.shopping/_m/dr67mEcp",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "toss-rire-glutathione-liposome-14-ampoule-50ml",
+      "title": "리르 글루타치온 리포좀 14 앰플, 50ml, 1개",
+      "category": "뷰티",
+      "source": "토스쇼핑",
+      "badge": "지금 30일 내 최저가예요",
+      "priceText": "5,940원",
+      "priceNote": "토스쇼핑 확인(12/31) · 선착순 소진 시 7,120원·변동 가능",
+      "note": "50ml(1개) · 평점 4.6(리뷰 883) · 앰플 9위·내일도착 · 12/31 다사자 5,940원(정가 48,000원 87%) · 가격 기록 최저 7,120원(47일 평균 10,326원)보다 낮은 선착순가",
+      "url": "https://toss.shopping/_m/tS3tPFWC",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "coupang-erom-hwangseongju-soy-milk-blackbean-190ml-24",
+      "title": "이롬 황성주 박사의 국산콩 두유 검은콩, 190ml, 24개",
+      "category": "식품",
+      "source": "쿠팡",
+      "badge": "골드박스 63%",
+      "price": "9,860원",
+      "originalPrice": "26,900원",
+      "discount": "63%",
+      "note": "190ml 24개(개당 411원·100ml 216원) · 쿠팡 골드박스 12/31 특가(정가 26,900원 → 9,860원) · 로켓배송",
+      "url": "https://link.coupang.com/a/jUYqo9EPzU",
+      "verifiedAt": "2026-12-31"
+    },
+    {
+      "id": "coupang-toreta-zero-900ml-12",
+      "title": "토레타 제로 이온음료, 900ml, 12개",
+      "category": "식품",
+      "source": "쿠팡",
+      "badge": "골드박스 35%",
+      "price": "11,600원",
+      "originalPrice": "18,100원",
+      "discount": "35%",
+      "note": "900ml 12개(개당 967원·100ml 107원) · 쿠팡 골드박스 12/31 특가(정가 18,100원 → 11,600원) · 로켓배송",
+      "url": "https://link.coupang.com/a/jUYszfiILs",
+      "verifiedAt": "2026-12-31"
+    },
     {
       "id": "toss-hollys-signature-americano-mini-mild-0-9g-100-3",
       "title": "할리스 시그니처 아메리카노 미니, 마일드, 0.9g, 100개입, 3개",
