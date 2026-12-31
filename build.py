@@ -471,11 +471,21 @@ def build_rss(events, high, coupons, today):
         }
     )
 
+    # cvs.json의 month(YYYY-MM)에 맞춰 편의점 RSS 제목·설명을 맞춘다(월간 갱신 때 자동 반영).
+    cvs_rss_title = "2026년 12월 편의점 1+1·2+1 총정리 — CU·GS25·세븐일레븐·이마트24"
+    cvs_rss_desc = "CU·GS25·세븐일레븐·이마트24 12월 1+1·2+1 행사 상품 전체를 정가와 개당 가격으로 정리했습니다. 음료·간식·식품·생필품을 4대 편의점 브랜드별로 검색·필터해 비교해 보세요."
+    try:
+        _cvs_meta = json.loads(CVS_PATH.read_text(encoding="utf-8"))
+        _cy, _cm = str(_cvs_meta.get("month") or "").split("-")
+        cvs_rss_title = f"{_cy}년 {int(_cm)}월 편의점 1+1·2+1 총정리 — CU·GS25·세븐일레븐·이마트24"
+        cvs_rss_desc = f"CU·GS25·세븐일레븐·이마트24 {int(_cm)}월 1+1·2+1 행사 상품 전체를 정가와 개당 가격으로 정리했습니다. 음료·간식·식품·생필품을 4대 편의점 브랜드별로 검색·필터해 비교해 보세요."
+    except Exception:
+        pass
+
     extra_sections = (
         ("sale", "브랜드 세일 총정리 — 올리브영·버거킹·스타벅스·이마트 등 진행 중·예정 세일",
          "올리브영·버거킹·KFC·배스킨라빈스·무신사·29CM·W컨셉·이마트·롯데마트·다이소 등 공식 페이지에서 확인한 최신 브랜드 세일을 기간·혜택과 함께 정리했습니다. 카테고리별로 골라 보고 공식 페이지로 바로 이동하세요.", 6),
-        ("cvs", "2026년 12월 편의점 1+1·2+1 총정리 — CU·GS25·세븐일레븐·이마트24",
-         "CU·GS25·세븐일레븐·이마트24 12월 1+1·2+1 행사 상품 전체를 정가와 개당 가격으로 정리했습니다. 음료·간식·식품·생필품을 4대 편의점 브랜드별로 검색·필터해 비교해 보세요.", 6),
+        ("cvs", cvs_rss_title, cvs_rss_desc, 6),
         ("compare", "10초 손익 비교표 — 쿠팡 와우 vs 네이버 멤버십 · 알뜰폰 vs 통신 3사 · 카페 커피 vs 홈카페",
          "쿠팡 와우·네이버 멤버십 손익분기점, 알뜰폰 vs 통신 3사 요금 차액 절약액, 카페 커피 vs 편의점·홈카페 절약액을 입력 즉시 계산하는 무료 비교표 3종. 공식 요금 기준·투자·가입 권유 아님 안내 포함.", 3),
         ("calendar", "2027 돈 되는 생활 캘린더 — 연말정산·자동차세 연납·종합소득세·재산세 일정",
@@ -1553,8 +1563,12 @@ def _monthly_shell(slug, title, desc, h1, lede, meta_line, body_html, jsonld, to
 '''
 
 
-def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
-    """guide/monthly-2026-12.html(12월 결산)과 guide/monthly-2027-01.html(2027년 1월 마감 모음)을 실제 데이터로 다시 쓴다."""
+def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=None):
+    """guide/monthly-2026-12.html(12월 결산)과 guide/monthly-2027-01.html(2027년 1월 마감 모음)을 실제 데이터로 다시 쓴다.
+
+    12월 결산의 편의점 요약은 전월 아카이브(cvs_dec, cvs-2026-12.json)가 있으면 그 데이터로 고정하고,
+    현재 cvs.json(cvs_data)은 2027년 1월 편의점 요약에만 쓴다.
+    """
     guide_dir = ROOT / "guide"
     if not guide_dir.is_dir():
         return []
@@ -1575,7 +1589,8 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
     dec_sa_on = [s for s in dec_sa if not is_ended(s, today)]
     dec_sa_end = [s for s in dec_sa if is_ended(s, today)]
 
-    cvs_items = cvs_data.get("items") or []
+    cvs_dec = cvs_dec if isinstance(cvs_dec, dict) and cvs_dec.get("items") else cvs_data
+    cvs_items = cvs_dec.get("items") or []
     brand_cnt = {k: 0 for k, _ in CVS_BRANDS}
     promo_cnt = {p: 0 for p in CVS_PROMOS}
     for it in cvs_items:
@@ -1585,6 +1600,15 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
         p = it.get("promo")
         if p in promo_cnt:
             promo_cnt[p] += 1
+    # 2027년 1월 페이지용 — cvs.json이 2027-01일 때만 싣는다.
+    jan_cvs_items = (cvs_data.get("items") or []) if str(cvs_data.get("month") or "") == jan else []
+    jan_cvs_brand = {k: 0 for k, _ in CVS_BRANDS}
+    jan_cvs_promo = {p: 0 for p in CVS_PROMOS}
+    for it in jan_cvs_items:
+        if it.get("brand") in jan_cvs_brand:
+            jan_cvs_brand[it.get("brand")] += 1
+        if it.get("promo") in jan_cvs_promo:
+            jan_cvs_promo[it.get("promo")] += 1
 
     slug12 = "monthly-2026-12"
     title12 = f"2026년 12월 무로그인 이벤트·브랜드 세일 총결산 — 12월 마감 이벤트 {len(dec_ev)}건·편의점 1+1 {len(cvs_items):,}개"
@@ -1646,7 +1670,8 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
             ["행사 유형", "상품 수"],
             [[esc(p), f"{promo_cnt.get(p, 0):,}개"] for p in CVS_PROMOS],
         )
-        + '<p>상품명·가격·개당 가격까지 전체 목록은 <a href="/cvs/">편의점 1+1·2+1 코너</a>에서 브랜드별로 검색할 수 있습니다. 2027년 1월 편의점 행사는 발표 후 갱신합니다.</p></section>'
+        + '<p>상품명·가격·개당 가격까지 전체 목록은 <a href="/cvs/">편의점 1+1·2+1 코너</a>에서 브랜드별로 검색할 수 있습니다. '
+        + ('2027년 1월 편의점 행사는 <a href="/cvs/">편의점 코너</a>에 올라와 있습니다.</p></section>' if jan_cvs_items else '2027년 1월 편의점 행사는 발표 후 갱신합니다.</p></section>')
     )
     body12.append(
         '<section class="card" aria-labelledby="src12"><h2 id="src12">기준 및 출처</h2><ul>'
@@ -1713,16 +1738,23 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
     jan_hw_l.sort(key=lambda x: (dl_of(x), x.get("title") or ""))
     jan_sa_l.sort(key=lambda x: (dl_of(x), x.get("brand") or ""))
 
-    title1 = f"2027년 1월 마감 무로그인 이벤트·브랜드 세일 모음 — 1월 마감 이벤트 {len(jan_ev_m)}건·세일 {len(jan_sa_m)}건"
+    jan_cvs_title_bit = f"·편의점 1+1 {len(jan_cvs_items):,}개" if jan_cvs_items else ""
+    title1 = f"2027년 1월 마감 무로그인 이벤트·브랜드 세일 모음 — 1월 마감 이벤트 {len(jan_ev_m)}건·세일 {len(jan_sa_m)}건{jan_cvs_title_bit}"
     desc1 = (
         f"{today.strftime('%Y.%m.%d')} 기준 오늘의 줍줍노트에 등록된 이벤트 중 2027년 1월에 마감하는 무로그인 이벤트 {len(jan_ev_m)}건"
         f"(2월 이후 마감 {len(jan_ev_l)}건 별도), 앱·로그인 500+ 이벤트 {len(jan_hw_m)}건, 쿠폰·포인트 {len(jan_cp)}건, "
         f"브랜드 세일 {len(jan_sa_m)}건(2월 이후 마감 {len(jan_sa_l)}건 별도)을 마감 빠른 순으로 정리했습니다. "
-        "2027년 1월 편의점 1+1 행사는 발표 전이라 싣지 않았습니다."
+        + (f"2027년 1월 편의점 1+1·2+1 행사 {len(jan_cvs_items):,}개를 브랜드별로 함께 정리했습니다." if jan_cvs_items else "2027년 1월 편의점 1+1 행사는 발표 전이라 싣지 않았습니다.")
     )
     lede1 = (
         f"2027년 1월에 마감하는 이벤트만 골라 마감 빠른 순으로 모았습니다. {today.strftime('%Y.%m.%d')} 기준 등록 데이터가 "
-        "유일한 기준이며, 2027년 1월 편의점 1+1·2+1 행사는 1월 1일 발표 전이라 아직 싣지 않았습니다."
+        "유일한 기준이며, "
+        + (f"2027년 1월 편의점 1+1·2+1 행사 {len(jan_cvs_items):,}개도 브랜드별로 정리했습니다." if jan_cvs_items else "2027년 1월 편의점 1+1·2+1 행사는 1월 1일 발표 전이라 아직 싣지 않았습니다.")
+    )
+    jan_cvs_key_li = (
+        f'<li><strong>2027년 1월 편의점 1+1·2+1 {len(jan_cvs_items):,}개</strong> — CU {jan_cvs_brand.get("cu", 0):,} · GS25 {jan_cvs_brand.get("gs25", 0):,} · 세븐일레븐 {jan_cvs_brand.get("seven", 0):,} · 이마트24 {jan_cvs_brand.get("emart24", 0):,} · <a href="/cvs/">편의점 코너</a>에서 검색</li>'
+        if jan_cvs_items else
+        '<li>2027년 1월 편의점 1+1·2+1 행사는 1월 1일 공개 전이라 아직 목록에 없습니다. 12월 행사는 <a href="/guide/monthly-2026-12.html">12월 결산</a> 참고.</li>'
     )
     body1 = []
     body1.append(
@@ -1731,8 +1763,8 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
         f'<li><strong>2027년 1월 마감 앱·로그인 500+ 이벤트 {len(jan_hw_m)}건</strong> — 2월 이후 마감 {len(jan_hw_l)}건</li>'
         f'<li><strong>2027년 1월 마감 쿠폰·포인트 {len(jan_cp)}건</strong></li>'
         f'<li><strong>2027년 1월 마감 브랜드 세일 {len(jan_sa_m)}건</strong> — 2월 이후까지 {len(jan_sa_l)}건</li>'
-        '<li>2027년 1월 편의점 1+1·2+1 행사는 1월 1일 공개 전이라 아직 목록에 없습니다. 12월 행사는 <a href="/guide/monthly-2026-12.html">12월 결산</a> 참고.</li>'
-        '</ul></section>'
+        + jan_cvs_key_li
+        + '</ul></section>'
     )
     body1.append(
         '<section class="card" aria-labelledby="ev1"><h2 id="ev1">1. 2027년 1월 마감 무로그인 이벤트 '
@@ -1758,6 +1790,22 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
         + _monthly_table("2027년 1월 마감 브랜드 세일", ["브랜드 · 세일", "혜택", "기간", "상태"], _sale_rows(jan_sa_m))
         + '</section>'
     )
+    if jan_cvs_items:
+        body1.append(
+            '<section class="card" aria-labelledby="cvs1"><h2 id="cvs1">5. 2027년 1월 편의점 1+1·2+1 행사 — '
+            f'{len(jan_cvs_items):,}개</h2>'
+            + _monthly_table(
+                "2027년 1월 편의점 1+1·2+1 브랜드별 개수",
+                ["브랜드", "상품 수"],
+                [[esc(name), f"{jan_cvs_brand.get(key, 0):,}개"] for key, name in CVS_BRANDS],
+            )
+            + _monthly_table(
+                "2027년 1월 편의점 1+1·2+1 행사 유형별 개수",
+                ["행사 유형", "상품 수"],
+                [[esc(p), f"{jan_cvs_promo.get(p, 0):,}개"] for p in CVS_PROMOS],
+            )
+            + '<p>행사 기간은 1월 1일~31일이며 주류·담배·의약품·건강기능식품·성인용품·반려동물용품은 뺀 목록입니다. 상품명·가격·개당 가격까지 전체 목록은 <a href="/cvs/">편의점 1+1·2+1 코너</a>에서 브랜드별로 검색할 수 있습니다.</p></section>'
+        )
     extra_bits = []
     if jan_ev_l:
         extra_bits.append(
@@ -1775,8 +1823,9 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
             + _monthly_table("2027년 2월 이후 마감 브랜드 세일", ["브랜드 · 세일", "혜택", "기간", "상태"], _sale_rows(jan_sa_l))
         )
     if extra_bits:
+        later_no = "6" if jan_cvs_items else "5"
         body1.append(
-            '<section class="card" aria-labelledby="later1"><h2 id="later1">5. 2월 이후에도 이어지는 항목</h2>'
+            f'<section class="card" aria-labelledby="later1"><h2 id="later1">{later_no}. 2월 이후에도 이어지는 항목</h2>'
             + "".join(extra_bits)
             + '</section>'
         )
@@ -1975,7 +2024,17 @@ def main():
     bank_cards = load_bank_cards()
     bank_mvno = load_bank_mvno()
     bank_count = build_bank_page(bank_rates, bank_cards, bank_mvno)
-    monthly_pages = build_monthly_pages(events, high, coupons, sales_data, cvs_data, today)
+    # 12월 결산 페이지는 전월 아카이브(cvs-2026-12.json)가 있으면 그 데이터로 고정한다.
+    cvs_dec_data = cvs_data
+    cvs_arch_path = ROOT / "cvs-2026-12.json"
+    if str(cvs_data.get("month") or "") != "2026-12" and cvs_arch_path.exists():
+        try:
+            _arch = json.loads(cvs_arch_path.read_text(encoding="utf-8"))
+            if isinstance(_arch, dict) and _arch.get("items"):
+                cvs_dec_data = _arch
+        except Exception:
+            pass
+    monthly_pages = build_monthly_pages(events, high, coupons, sales_data, cvs_data, today, cvs_dec=cvs_dec_data)
     ensure_monthly_sitemap(monthly_pages)
     ensure_sitemap()
 
