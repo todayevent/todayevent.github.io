@@ -29,6 +29,7 @@ SALES_PATH = ROOT / "sales.json"
 SALE_INDEX_PATH = ROOT / "sale" / "index.html"
 BANK_RATES_PATH = ROOT / "bank" / "rates.json"
 BANK_INDEX_PATH = ROOT / "bank" / "index.html"
+BANK_CARDS_PATH = ROOT / "bank" / "cards.json"
 SITEMAP_PATH = ROOT / "sitemap.xml"
 INDEX_PATH = ROOT / "index.html"
 RSS_PATH = ROOT / "rss.xml"
@@ -144,7 +145,7 @@ NAV_LINKS = (
     'href="/" aria-current="page"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>',
     'href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>',
     'href="/sale/"><span class="nav-ico" aria-hidden="true">🏷️</span>세일</a>',
-    'href="/bank/"><span class="nav-ico" aria-hidden="true">🏦</span>특판</a>',
+    'href="/bank/"><span class="nav-ico" aria-hidden="true">🏦</span>금융</a>',
     'href="/cvs/"><span class="nav-ico" aria-hidden="true">🏪</span>편의점</a>',
     'href="/guide/"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>',
     f'href="/calc/"><span class="nav-ico" aria-hidden="true">{CALC_ICON_SVG}</span>계산기</a>',
@@ -1031,6 +1032,95 @@ def load_bank_rates():
     return data
 
 
+BANK_CARD_TYPES = ("신용카드", "체크카드")
+BANK_CARD_REQUIRED = ("bank", "name", "type", "sector", "status", "annualFeeDomestic", "annualFeeOverseas", "prevSpend", "benefits", "summary", "url", "checkedAt")
+
+
+def load_bank_cards():
+    """bank/cards.json(카드사 공식 상품 페이지로 확인한 신용·체크카드)을 검증하고 돌려준다.
+    제휴·모집인 발급 링크와 발급 권유 문구를 막기 위해 공식 https 링크·확인일·연회비·전월실적·혜택이 없는 항목은 빌드를 멈춘다."""
+    if not BANK_CARDS_PATH.exists():
+        raise SystemExit("bank/cards.json is missing")
+    data = json.loads(BANK_CARDS_PATH.read_text(encoding="utf-8"))
+    if not isinstance(data, list) or not data:
+        raise SystemExit("bank/cards.json must be a non-empty JSON array")
+    seen = set()
+    for it in data:
+        if not isinstance(it, dict):
+            raise SystemExit("bank/cards.json item must be an object")
+        iid = str(it.get("id") or "").strip()
+        if not iid or iid in seen:
+            raise SystemExit(f"bank/cards.json item id is missing or duplicated: {iid!r}")
+        seen.add(iid)
+        for key in BANK_CARD_REQUIRED:
+            if not str(it.get(key) or "").strip():
+                raise SystemExit(f"bank/cards.json item is missing {key}: {iid}")
+        if it.get("type") not in BANK_CARD_TYPES:
+            raise SystemExit(f"bank/cards.json item has unknown type: {iid} -> {it.get('type')!r}")
+        if it.get("status") not in BANK_STATUSES:
+            raise SystemExit(f"bank/cards.json item has unknown status: {iid} -> {it.get('status')!r}")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(it.get("checkedAt") or "")):
+            raise SystemExit(f"bank/cards.json item checkedAt must be YYYY-MM-DD: {iid}")
+        url = str(it.get("url") or "")
+        if not url.startswith("https://"):
+            raise SystemExit(f"bank/cards.json item must use an official https URL: {iid}")
+        if any(bad in url for bad in ("link.coupang.com", "toss.shopping", "utm_source=", "utm_medium=", "affiliate", "ref=", "recommend")):
+            raise SystemExit(f"bank/cards.json item must link to a card company official page, not an affiliate/referral link: {iid}")
+        blob = json.dumps(it, ensure_ascii=False)
+        if any(word in blob for word in ("무조건 가입", "무조건 발급", "수익 보장", "혜택 보장", "추천 1위", "대박")):
+            raise SystemExit(f"bank/cards.json item contains a promotional/guarantee phrase: {iid}")
+    return data
+
+
+def bank_card_html(card):
+    iid = esc(card["id"])
+    bank = esc(card["bank"])
+    name = esc(card["name"])
+    ctype = esc(card["type"])
+    sector = esc(card["sector"])
+    status = esc(card["status"])
+    ended = card["status"] == "ended"
+    fee_d = esc(card["annualFeeDomestic"])
+    fee_o = esc(card["annualFeeOverseas"])
+    spend = esc(card["prevSpend"])
+    benefits = esc(card["benefits"])
+    summary = esc(card["summary"])
+    url = esc(card["url"])
+    checked = esc(card["checkedAt"])
+    checked_label = checked.replace("-", ".")
+    hay = esc(" ".join(str(card.get(k, "")) for k in ("bank", "name", "type", "sector", "prevSpend", "benefits", "summary")))
+    type_cls = "is-credit" if card["type"] == "신용카드" else "is-check"
+    badges = [
+        f'<span class="bank-badge {type_cls}">{ctype}</span>',
+        f'<span class="bank-badge is-sector">{sector}</span>',
+    ]
+    if ended:
+        badges.append('<span class="bank-badge is-ended">종료</span>')
+    badges_html = "".join(badges)
+    share_title = esc(f"{card['bank']} · {card['name']}")
+    share_meta = esc(f"{card['type']} · 연회비 국내 {card['annualFeeDomestic']} · {checked_label} 확인")
+    share_url = esc(f"https://todayevent.github.io/bank/#bank-{card['id']}")
+    return (
+        f'      <article class="bank-item bank-card{" is-ended" if ended else ""}" id="bank-{iid}" data-id="{iid}" data-card="1" data-type="{ctype}" data-sector="{sector}" '
+        f'data-status="{status}" data-max="0.00" data-bank="{bank}" data-name="{name}" data-url="{url}" '
+        f'data-deadline="" data-updated="{checked}" data-hay="{hay}">\n'
+        f'        <div class="bank-item-top">{badges_html}<span class="bank-checked">{checked_label} 확인</span></div>\n'
+        f'        <h3 class="bank-name"><span class="bank-bank">{bank}</span><span class="bank-sep" aria-hidden="true"> · </span>{name}</h3>\n'
+        f'        <p class="bank-rate-note">{benefits}</p>\n'
+        f'        <dl class="bank-meta">\n'
+        f'          <div class="bank-meta-row"><dt>연회비</dt><dd>국내 {fee_d} / 해외 {fee_o}</dd></div>\n'
+        f'          <div class="bank-meta-row"><dt>전월실적</dt><dd>{spend}</dd></div>\n'
+        f'          <div class="bank-meta-row"><dt>혜택</dt><dd>{benefits}</dd></div>\n'
+        f'        </dl>\n'
+        f'        <p class="bank-sum">{summary}</p>\n'
+        f'        <div class="bank-actions">\n'
+        f'          <button type="button" class="bank-share" data-share-url="{share_url}" data-share-title="{share_title}" data-share-meta="{share_meta}" data-share-note="{esc(BANK_PROMO_NOTE)}" aria-label="{share_title} 공유"><span aria-hidden="true">🔗</span> 공유</button>\n'
+        f'          <a class="bank-go" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{bank} {name} 공식 안내 보기">공식 안내 보기 →</a>\n'
+        f'        </div>\n'
+        f'      </article>'
+    )
+
+
 def bank_item_html(it):
     iid = esc(it["id"])
     bank = esc(it["bank"])
@@ -1087,16 +1177,25 @@ def bank_item_html(it):
     )
 
 
-def build_bank_page(rates):
-    """bank/index.html 정적 스냅샷(검색 크롤러용)을 bank/rates.json에서 다시 쓴다.
+def build_bank_page(rates, cards=None):
+    """bank/index.html 정적 스냅샷(검색 크롤러용)을 bank/rates.json·bank/cards.json에서 다시 쓴다.
     종료(status=ended) 상품은 삭제하지 않고 진행 중 상품 뒤에 그대로 싣는다(기본 화면은 '종료' 칩을 눌러야 보임)."""
     if not BANK_INDEX_PATH.exists():
         raise SystemExit("bank/index.html is missing")
     html = BANK_INDEX_PATH.read_text(encoding="utf-8")
+    cards = cards or []
     active_rates = [it for it in rates if it["status"] != "ended"]
     ended_rates = [it for it in rates if it["status"] == "ended"]
-    ordered_rates = active_rates + ended_rates
-    rows = "\n".join(bank_item_html(it) for it in ordered_rates)
+    active_cards = [c for c in cards if c["status"] != "ended"]
+    ended_cards = [c for c in cards if c["status"] == "ended"]
+    ordered_rates = active_rates + active_cards + ended_rates + ended_cards
+    all_items = list(rates) + list(cards)
+    active_count = len(active_rates) + len(active_cards)
+    ended_count = len(ended_rates) + len(ended_cards)
+    rows = "\n".join(
+        [bank_item_html(it) for it in active_rates + ended_rates]
+        + [bank_card_html(c) for c in active_cards + ended_cards]
+    )
     html, n = re.subn(
         re.escape(BANK_START) + r".*?" + re.escape(BANK_END),
         lambda m: BANK_START + "\n" + rows + "\n      " + BANK_END,
@@ -1106,22 +1205,22 @@ def build_bank_page(rates):
     )
     if n != 1:
         raise SystemExit("BANK_ITEMS_START / BANK_ITEMS_END markers not found in bank/index.html")
-    stamp = max(str(it["checkedAt"]) for it in rates).replace("-", ".")
+    stamp = max(str(it["checkedAt"]) for it in all_items).replace("-", ".")
     for pattern, value in (
         (r'(<span id="bankUpdated">)[^<]*(</span>)', stamp),
-        (r'(<span id="bankTotalCount">)\d+(</span>)', str(len(rates))),
-        (r'(<span id="bankActiveCount">)\d+(</span>)', str(len(active_rates))),
-        (r'(<span id="bankEndedCount">)\d+(</span>)', str(len(ended_rates))),
-        (r'(<span id="bankCount" aria-live="polite">)\d+(개</span>)', str(len(active_rates))),
+        (r'(<span id="bankTotalCount">)\d+(</span>)', str(len(all_items))),
+        (r'(<span id="bankActiveCount">)\d+(</span>)', str(active_count)),
+        (r'(<span id="bankEndedCount">)\d+(</span>)', str(ended_count)),
+        (r'(<span id="bankCount" aria-live="polite">)\d+(개</span>)', str(active_count)),
     ):
         html, c = re.subn(pattern, lambda m, v=value: f"{m.group(1)}{v}{m.group(2)}", html, count=1)
         if c != 1:
             raise SystemExit(f"bank/index.html snapshot marker not found: {pattern}")
     html = ensure_ga4(html)
-    if '/bank/" aria-current="page"' not in html or '>🏦</span>특판</a>' not in html:
+    if '/bank/" aria-current="page"' not in html or '>🏦</span>금융</a>' not in html:
         raise SystemExit("bank/index.html is missing the 8-tab nav current link")
     BANK_INDEX_PATH.write_text(html, encoding="utf-8")
-    return len(rates)
+    return len(all_items)
 
 
 def ensure_sitemap():
@@ -1163,7 +1262,7 @@ MONTHLY_NAV = (
     '        <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>\n'
     '        <a href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>\n'
     '        <a href="/sale/"><span class="nav-ico" aria-hidden="true">🏷️</span>세일</a>\n'
-    '        <a href="/bank/"><span class="nav-ico" aria-hidden="true">🏦</span>특판</a>\n'
+    '        <a href="/bank/"><span class="nav-ico" aria-hidden="true">🏦</span>금융</a>\n'
     '        <a href="/cvs/"><span class="nav-ico" aria-hidden="true">🏪</span>편의점</a>\n'
     '        <a href="/guide/" aria-current="page"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>\n'
     '        <a href="/calc/"><span class="nav-ico" aria-hidden="true">🧮</span>계산기</a>\n'
@@ -1171,7 +1270,7 @@ MONTHLY_NAV = (
 )
 MONTHLY_FOOTER_LINKS = (
     '      <a href="/">이벤트</a>\n      <a href="/hotdeal/">핫딜</a>\n      <a href="/sale/">세일</a>\n'
-    '      <a href="/bank/">특판</a>\n      <a href="/cvs/">편의점</a>\n      <a href="/guide/">꿀팁</a>\n'
+    '      <a href="/bank/">금융</a>\n      <a href="/cvs/">편의점</a>\n      <a href="/guide/">꿀팁</a>\n'
     '      <a href="/calc/">계산기</a>\n      <a href="/quiz/">테스트</a>\n      <a href="/compare/">비교표</a>\n'
     '      <a href="/calendar/">2027 캘린더</a>\n      <a href="/checklist/">체크리스트</a>\n'
     '      <a href="../about.html">사이트 소개</a>\n      <a href="../privacy.html">개인정보 처리 안내</a>\n      <a href="../contact.html">문의 안내</a>'
@@ -1451,7 +1550,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
     rel12 = (
         '  <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span>'
         '<a href="/guide/monthly-2027-01.html">🗓 2027년 1월 모음</a><a href="/">🎁 이벤트</a>'
-        '<a href="/sale/">🏷️ 세일</a><a href="/bank/">🏦 특판</a>'
+        '<a href="/sale/">🏷️ 세일</a><a href="/bank/">🏦 금융</a>'
         '<a href="/cvs/">🏪 편의점</a><a href="/calendar/">🗓️ 캘린더</a></nav>'
     )
     ld12 = {
@@ -1583,7 +1682,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
     rel1 = (
         '  <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span>'
         '<a href="/guide/monthly-2026-12.html">📅 12월 결산</a><a href="/">🎁 이벤트</a>'
-        '<a href="/sale/">🏷️ 세일</a><a href="/bank/">🏦 특판</a>'
+        '<a href="/sale/">🏷️ 세일</a><a href="/bank/">🏦 금융</a>'
         '<a href="/calendar/">🗓️ 캘린더</a></nav>'
     )
     ld1 = {
@@ -1765,7 +1864,8 @@ def main():
     sales_data = load_sales()
     sale_count = build_sale_page(sales_data)
     bank_rates = load_bank_rates()
-    bank_count = build_bank_page(bank_rates)
+    bank_cards = load_bank_cards()
+    bank_count = build_bank_page(bank_rates, bank_cards)
     monthly_pages = build_monthly_pages(events, high, coupons, sales_data, cvs_data, today)
     ensure_monthly_sitemap(monthly_pages)
     ensure_sitemap()
@@ -1789,9 +1889,9 @@ def main():
     )
     print(f"Built sale/index.html: {sale_count} brand sales")
     print(
-        f"Built bank/index.html: {bank_count} rates ("
-        f"active={sum(1 for it in bank_rates if it['status'] != 'ended')}, "
-        f"ended={sum(1 for it in bank_rates if it['status'] == 'ended')})"
+        f"Built bank/index.html: {bank_count} items (rates={len(bank_rates)}, cards={len(bank_cards)}, "
+        f"active={sum(1 for it in bank_rates + bank_cards if it['status'] != 'ended')}, "
+        f"ended={sum(1 for it in bank_rates + bank_cards if it['status'] == 'ended')})"
     )
     print(f"Built monthly pages: {', '.join(monthly_pages)}")
 

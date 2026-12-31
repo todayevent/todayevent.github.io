@@ -110,6 +110,7 @@
 .bank-badge.is-parking { background: var(--accent-soft); color: var(--accent); }
 .bank-badge.is-saving { background: var(--good-bg); color: var(--good); }
 .bank-badge.is-deposit { background: var(--warn-bg); color: var(--warn-text); }
+.bank-badge.is-credit, .bank-badge.is-check { background: var(--surface-2); border: 1px solid var(--accent); color: var(--accent); }
 .bank-badge.is-sector { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
 .bank-badge.is-ended { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
 .bank-checked { margin-left: auto; font-size: 10px; font-weight: 700; color: var(--faint); white-space: nowrap; }
@@ -178,7 +179,7 @@
         <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>
         <a href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>
         <a href="/sale/"><span class="nav-ico" aria-hidden="true">🏷️</span>세일</a>
-        <a href="/bank/" aria-current="page"><span class="nav-ico" aria-hidden="true">🏦</span>특판</a>
+        <a href="/bank/" aria-current="page"><span class="nav-ico" aria-hidden="true">🏦</span>금융</a>
         <a href="/cvs/"><span class="nav-ico" aria-hidden="true">🏪</span>편의점</a>
         <a href="/guide/"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>
         <a href="/calc/"><span class="nav-ico" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><rect x="7.5" y="5.5" width="9" height="4" rx="1"/><circle cx="9" cy="13.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="13.5" r=".9" fill="currentColor" stroke="none"/><circle cx="9" cy="17.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="17.5" r=".9" fill="currentColor" stroke="none"/></svg></span>계산기</a>
@@ -189,11 +190,11 @@
 
   <main>
     <section class="hero" aria-labelledby="bankHeading">
-      <h1 id="bankHeading">오늘의 줍줍노트 · 은행 특판</h1>
-      <p>공식 공지로 확인한 파킹통장·특판 예금·적금 금리를 한눈에.</p>
+      <h1 id="bankHeading">오늘의 줍줍노트 · 금융</h1>
+      <p>공식 공지로 확인한 특판·파킹통장·신용·체크카드 정보를 한눈에.</p>
     </section>
 
-    <p class="bank-notice">공식 은행 공지·금융감독원 금융상품한눈에 기준 단순 정보 정리이며, 우대조건·한도 소진에 따라 실제 적용 금리는 달라질 수 있습니다.</p>
+    <p class="bank-notice">공식 은행 공지·금융감독원 금융상품한눈에·카드사 공식 상품 페이지 기준 단순 정보 정리이며, 우대조건·한도 소진·카드 혜택 조건에 따라 실제 적용 금리·혜택은 달라질 수 있습니다.</p>
 
     <section class="toss-deals" aria-label="토스쇼핑 제휴 바로가기">
       <div class="toss-banners">
@@ -215,25 +216,26 @@
       <div class="bank-tools">
         <div class="bank-search">
           <svg class="bank-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-          <input type="search" id="bankSearch" placeholder="은행·상품명 검색" aria-label="은행·상품명 검색" autocomplete="off">
+          <input type="search" id="bankSearch" placeholder="은행·카드·상품명 검색" aria-label="은행·카드·상품명 검색" autocomplete="off">
         </div>
-        <div class="mchips bank-chips" id="bankChips" role="group" aria-label="특판 정렬 및 분류 필터">
+        <div class="mchips bank-chips" id="bankChips" role="group" aria-label="금융 정렬 및 분류 필터">
           <span class="chip-label" aria-hidden="true">정렬</span>
           <button type="button" class="mchip sort-chip active" data-sort="rate" aria-pressed="true">금리순</button>
           <button type="button" class="mchip sort-chip" data-sort="new" aria-pressed="false">최신순</button>
           <span class="chip-sep" aria-hidden="true"></span>
           <button type="button" class="mchip active" data-filter="all" aria-pressed="true">전체</button>
+          <button type="button" class="mchip" data-filter="특판" aria-pressed="false">특판</button>
           <button type="button" class="mchip" data-filter="파킹통장" aria-pressed="false">파킹통장</button>
-          <button type="button" class="mchip" data-filter="적금" aria-pressed="false">적금</button>
           <button type="button" class="mchip" data-filter="예금" aria-pressed="false">예금</button>
-          <button type="button" class="mchip" data-filter="1금융권" aria-pressed="false">1금융권</button>
-          <button type="button" class="mchip" data-filter="저축은행·상호금융" aria-pressed="false">저축은행·상호금융</button>
+          <button type="button" class="mchip" data-filter="적금" aria-pressed="false">적금</button>
+          <button type="button" class="mchip" data-filter="신용카드" aria-pressed="false">신용카드</button>
+          <button type="button" class="mchip" data-filter="체크카드" aria-pressed="false">체크카드</button>
           <button type="button" class="mchip" data-filter="ended" aria-pressed="false">종료</button>
         </div>
       </div>
       <div class="bank-count-row">
-        <h2 id="bankListTitle">전체 특판·파킹통장</h2>
-        <span id="bankCount" aria-live="polite">15개</span>
+        <h2 id="bankListTitle">전체 금융 상품</h2>
+        <span id="bankCount" aria-live="polite">23개</span>
       </div>
       <aside class="reco-box" id="bankEndedReco" hidden aria-label="금리 높은 진행 중"></aside>
       <div class="bank-list" id="bankList">
@@ -510,6 +512,126 @@
           <a class="bank-go" href="https://ibk.co.kr/event/ingDetailEvent.ibk?evnt_dscd=H&amp;evnt_srno=103660&amp;pageId=" target="_blank" rel="noopener noreferrer" aria-label="IBK기업은행 IBK D-day 적금(미리 메리크리스마스) 공식 안내 보기">공식 안내 보기 →</a>
         </div>
       </article>
+      <article class="bank-item bank-card" id="bank-shinhan-mrlife" data-id="shinhan-mrlife" data-card="1" data-type="신용카드" data-sector="카드사 (신용)" data-status="active" data-max="0.00" data-bank="신한카드" data-name="신한카드 Mr.Life" data-url="https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html" data-deadline="" data-updated="2026-12-31" data-hay="신한카드 신한카드 Mr.Life 신용카드 카드사 (신용) 전월 30만원 이상(구간별 한도) 전기·도시가스·통신요금 10% 할인 · 편의점·병원/약국·세탁소 상시 10% · 야간(21시~9시) 온라인쇼핑·택시·식음료 10% · 주말 할인마트 10%·주유 리터당 60원 공과금·생활비 위주로 쓰는 사람이 쓰기 좋은 생활비 카드. 전월 이용금액 구간(30만/50만/100만원)에 따라 서비스별 월 할인한도가 달라지고, 가족카드는 발급할 수 없습니다.">
+        <div class="bank-item-top"><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <h3 class="bank-name"><span class="bank-bank">신한카드</span><span class="bank-sep" aria-hidden="true"> · </span>신한카드 Mr.Life</h3>
+        <p class="bank-rate-note">전기·도시가스·통신요금 10% 할인 · 편의점·병원/약국·세탁소 상시 10% · 야간(21시~9시) 온라인쇼핑·택시·식음료 10% · 주말 할인마트 10%·주유 리터당 60원</p>
+        <dl class="bank-meta">
+          <div class="bank-meta-row"><dt>연회비</dt><dd>국내 15,000원 / 해외 18,000원(VISA)</dd></div>
+          <div class="bank-meta-row"><dt>전월실적</dt><dd>전월 30만원 이상(구간별 한도)</dd></div>
+          <div class="bank-meta-row"><dt>혜택</dt><dd>전기·도시가스·통신요금 10% 할인 · 편의점·병원/약국·세탁소 상시 10% · 야간(21시~9시) 온라인쇼핑·택시·식음료 10% · 주말 할인마트 10%·주유 리터당 60원</dd></div>
+        </dl>
+        <p class="bank-sum">공과금·생활비 위주로 쓰는 사람이 쓰기 좋은 생활비 카드. 전월 이용금액 구간(30만/50만/100만원)에 따라 서비스별 월 할인한도가 달라지고, 가족카드는 발급할 수 없습니다.</p>
+        <div class="bank-actions">
+          <button type="button" class="bank-share" data-share-url="https://todayevent.github.io/bank/#bank-shinhan-mrlife" data-share-title="신한카드 · 신한카드 Mr.Life" data-share-meta="신용카드 · 연회비 국내 15,000원 · 2026.12.31 확인" data-share-note="무로그인 이벤트·최저가 핫딜·생활 계산기 👉 https://todayevent.github.io/" aria-label="신한카드 · 신한카드 Mr.Life 공유"><span aria-hidden="true">🔗</span> 공유</button>
+          <a class="bank-go" href="https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html" target="_blank" rel="noopener noreferrer" aria-label="신한카드 신한카드 Mr.Life 공식 안내 보기">공식 안내 보기 →</a>
+        </div>
+      </article>
+      <article class="bank-item bank-card" id="bank-samsung-taptap-o" data-id="samsung-taptap-o" data-card="1" data-type="신용카드" data-sector="카드사 (신용)" data-status="active" data-max="0.00" data-bank="삼성카드" data-name="삼성카드 taptap O" data-url="https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1483" data-deadline="" data-updated="2026-12-31" data-hay="삼성카드 삼성카드 taptap O 신용카드 카드사 (신용) 전월 30만원 이상 대중교통·택시 10% 할인(월 5천원) · 이동통신요금 10% 할인(월 5천원) · 라이프스타일 패키지(쇼핑 7% 할인·커피 30~50% 할인 등 선택) · 해외 1.3% 적립 교통·통신·커피·쇼핑을 골고루 쓰는 사람에게 맞춘 카드. 라이프스타일 패키지는 매달 앱에서 바꿀 수 있고 발급월에는 제공되지 않습니다. 전월 이용금액에서는 대중교통·택시·상품권 등이 빠집니다.">
+        <div class="bank-item-top"><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <h3 class="bank-name"><span class="bank-bank">삼성카드</span><span class="bank-sep" aria-hidden="true"> · </span>삼성카드 taptap O</h3>
+        <p class="bank-rate-note">대중교통·택시 10% 할인(월 5천원) · 이동통신요금 10% 할인(월 5천원) · 라이프스타일 패키지(쇼핑 7% 할인·커피 30~50% 할인 등 선택) · 해외 1.3% 적립</p>
+        <dl class="bank-meta">
+          <div class="bank-meta-row"><dt>연회비</dt><dd>국내 10,000원 / 해외 10,000원(Mastercard)</dd></div>
+          <div class="bank-meta-row"><dt>전월실적</dt><dd>전월 30만원 이상</dd></div>
+          <div class="bank-meta-row"><dt>혜택</dt><dd>대중교통·택시 10% 할인(월 5천원) · 이동통신요금 10% 할인(월 5천원) · 라이프스타일 패키지(쇼핑 7% 할인·커피 30~50% 할인 등 선택) · 해외 1.3% 적립</dd></div>
+        </dl>
+        <p class="bank-sum">교통·통신·커피·쇼핑을 골고루 쓰는 사람에게 맞춘 카드. 라이프스타일 패키지는 매달 앱에서 바꿀 수 있고 발급월에는 제공되지 않습니다. 전월 이용금액에서는 대중교통·택시·상품권 등이 빠집니다.</p>
+        <div class="bank-actions">
+          <button type="button" class="bank-share" data-share-url="https://todayevent.github.io/bank/#bank-samsung-taptap-o" data-share-title="삼성카드 · 삼성카드 taptap O" data-share-meta="신용카드 · 연회비 국내 10,000원 · 2026.12.31 확인" data-share-note="무로그인 이벤트·최저가 핫딜·생활 계산기 👉 https://todayevent.github.io/" aria-label="삼성카드 · 삼성카드 taptap O 공유"><span aria-hidden="true">🔗</span> 공유</button>
+          <a class="bank-go" href="https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1483" target="_blank" rel="noopener noreferrer" aria-label="삼성카드 삼성카드 taptap O 공식 안내 보기">공식 안내 보기 →</a>
+        </div>
+      </article>
+      <article class="bank-item bank-card" id="bank-hyundai-zero-edition3" data-id="hyundai-zero-edition3" data-card="1" data-type="신용카드" data-sector="카드사 (신용)" data-status="active" data-max="0.00" data-bank="현대카드" data-name="현대카드ZERO Edition3(할인형)" data-url="https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZROE3&amp;cardflag=RC" data-deadline="" data-updated="2026-12-31" data-hay="현대카드 현대카드ZERO Edition3(할인형) 신용카드 카드사 (신용) 실적 조건 없음 실적·한도 제한 없이 국내외 가맹점 0.8% 청구 할인 · 할인 횟수·이용 한도 제한 없음 · X 긴급할인(선지급 포인트) 전월 실적을 채우지 않아도 쓰는 만큼 0.8%가 할인되는 단순한 카드. 공과금·등록금·상품권·후불하이패스 등은 할인에서 빠지고, 해외 이용 시 국제브랜드 수수료와 해외서비스 수수료는 할인 대상이 아닙니다.">
+        <div class="bank-item-top"><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <h3 class="bank-name"><span class="bank-bank">현대카드</span><span class="bank-sep" aria-hidden="true"> · </span>현대카드ZERO Edition3(할인형)</h3>
+        <p class="bank-rate-note">실적·한도 제한 없이 국내외 가맹점 0.8% 청구 할인 · 할인 횟수·이용 한도 제한 없음 · X 긴급할인(선지급 포인트)</p>
+        <dl class="bank-meta">
+          <div class="bank-meta-row"><dt>연회비</dt><dd>국내 15,000원 / 해외 15,000원(VISA/AMEX)</dd></div>
+          <div class="bank-meta-row"><dt>전월실적</dt><dd>실적 조건 없음</dd></div>
+          <div class="bank-meta-row"><dt>혜택</dt><dd>실적·한도 제한 없이 국내외 가맹점 0.8% 청구 할인 · 할인 횟수·이용 한도 제한 없음 · X 긴급할인(선지급 포인트)</dd></div>
+        </dl>
+        <p class="bank-sum">전월 실적을 채우지 않아도 쓰는 만큼 0.8%가 할인되는 단순한 카드. 공과금·등록금·상품권·후불하이패스 등은 할인에서 빠지고, 해외 이용 시 국제브랜드 수수료와 해외서비스 수수료는 할인 대상이 아닙니다.</p>
+        <div class="bank-actions">
+          <button type="button" class="bank-share" data-share-url="https://todayevent.github.io/bank/#bank-hyundai-zero-edition3" data-share-title="현대카드 · 현대카드ZERO Edition3(할인형)" data-share-meta="신용카드 · 연회비 국내 15,000원 · 2026.12.31 확인" data-share-note="무로그인 이벤트·최저가 핫딜·생활 계산기 👉 https://todayevent.github.io/" aria-label="현대카드 · 현대카드ZERO Edition3(할인형) 공유"><span aria-hidden="true">🔗</span> 공유</button>
+          <a class="bank-go" href="https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZROE3&amp;cardflag=RC" target="_blank" rel="noopener noreferrer" aria-label="현대카드 현대카드ZERO Edition3(할인형) 공식 안내 보기">공식 안내 보기 →</a>
+        </div>
+      </article>
+      <article class="bank-item bank-card" id="bank-kb-easyall-titanium" data-id="kb-easyall-titanium" data-card="1" data-type="신용카드" data-sector="카드사 (신용)" data-status="active" data-max="0.00" data-bank="KB국민카드" data-name="KB국민 Easy all 티타늄카드" data-url="https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09256&amp;mainCC=a" data-deadline="" data-updated="2026-12-31" data-hay="KB국민카드 KB국민 Easy all 티타늄카드 신용카드 카드사 (신용) 전월 50만원 이상(선택서비스) 20개 영역을 고르는 DIY모드 또는 많이 쓴 영역 자동 캐시백(Auto모드) · A그룹 3%(음식·교육·병원약국·해외/면세점·관리비/공과금) · B그룹 5%(마트·주유·통신·온라인쇼핑·소셜커머스) · C그룹 7%(스포츠·대중교통·패션·뷰티·편의점) · D그룹 10%(택시·커피·제과/패스트푸드·배달앱·구독/영화) · 티타늄 서비스(공항라운지·발레파킹, 전월 30만원 이상) 자주 쓰는 영역을 직접 조합해 할인받는 카드. 전월 50만원 이상이면 월 1만 6천원, 100만원 이상 3만 2천원, 150만원 이상 4만 8천원 한도가 주어지고, 연회비가 3만원인 만큼 혜택 사용량을 따져보고 결정하는 게 좋습니다.">
+        <div class="bank-item-top"><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <h3 class="bank-name"><span class="bank-bank">KB국민카드</span><span class="bank-sep" aria-hidden="true"> · </span>KB국민 Easy all 티타늄카드</h3>
+        <p class="bank-rate-note">20개 영역을 고르는 DIY모드 또는 많이 쓴 영역 자동 캐시백(Auto모드) · A그룹 3%(음식·교육·병원약국·해외/면세점·관리비/공과금) · B그룹 5%(마트·주유·통신·온라인쇼핑·소셜커머스) · C그룹 7%(스포츠·대중교통·패션·뷰티·편의점) · D그룹 10%(택시·커피·제과/패스트푸드·배달앱·구독/영화) · 티타늄 서비스(공항라운지·발레파킹, 전월 30만원 이상)</p>
+        <dl class="bank-meta">
+          <div class="bank-meta-row"><dt>연회비</dt><dd>국내 30,000원(모바일단독 24,000원) / 해외 30,000원(모바일단독 24,000원)</dd></div>
+          <div class="bank-meta-row"><dt>전월실적</dt><dd>전월 50만원 이상(선택서비스)</dd></div>
+          <div class="bank-meta-row"><dt>혜택</dt><dd>20개 영역을 고르는 DIY모드 또는 많이 쓴 영역 자동 캐시백(Auto모드) · A그룹 3%(음식·교육·병원약국·해외/면세점·관리비/공과금) · B그룹 5%(마트·주유·통신·온라인쇼핑·소셜커머스) · C그룹 7%(스포츠·대중교통·패션·뷰티·편의점) · D그룹 10%(택시·커피·제과/패스트푸드·배달앱·구독/영화) · 티타늄 서비스(공항라운지·발레파킹, 전월 30만원 이상)</dd></div>
+        </dl>
+        <p class="bank-sum">자주 쓰는 영역을 직접 조합해 할인받는 카드. 전월 50만원 이상이면 월 1만 6천원, 100만원 이상 3만 2천원, 150만원 이상 4만 8천원 한도가 주어지고, 연회비가 3만원인 만큼 혜택 사용량을 따져보고 결정하는 게 좋습니다.</p>
+        <div class="bank-actions">
+          <button type="button" class="bank-share" data-share-url="https://todayevent.github.io/bank/#bank-kb-easyall-titanium" data-share-title="KB국민카드 · KB국민 Easy all 티타늄카드" data-share-meta="신용카드 · 연회비 국내 30,000원(모바일단독 24,000원) · 2026.12.31 확인" data-share-note="무로그인 이벤트·최저가 핫딜·생활 계산기 👉 https://todayevent.github.io/" aria-label="KB국민카드 · KB국민 Easy all 티타늄카드 공유"><span aria-hidden="true">🔗</span> 공유</button>
+          <a class="bank-go" href="https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09256&amp;mainCC=a" target="_blank" rel="noopener noreferrer" aria-label="KB국민카드 KB국민 Easy all 티타늄카드 공식 안내 보기">공식 안내 보기 →</a>
+        </div>
+      </article>
+      <article class="bank-item bank-card" id="bank-kakaobank-friends-check" data-id="kakaobank-friends-check" data-card="1" data-type="체크카드" data-sector="카드사 (체크)" data-status="active" data-max="0.00" data-bank="카카오뱅크" data-name="카카오뱅크 프렌즈 체크카드" data-url="https://www.kakaobank.com/products/checkcard/" data-deadline="" data-updated="2026-12-31" data-hay="카카오뱅크 카카오뱅크 프렌즈 체크카드 체크카드 카드사 (체크) 실적 조건 없음 평일 0.2% · 주말/공휴일 0.4% 캐시백(전월 실적·적립한도 없음) · 후불교통카드 · 해외결제 · ATM 수수료 무료 전월 실적과 연회비 없이 쓰는 금액 그대로 캐시백을 받는 체크카드. 캐시백은 다음 달 10일에 결제계좌로 입금되고, 상품권·제세공과금·교통카드 이용금액 등은 캐시백 대상에서 빠집니다.">
+        <div class="bank-item-top"><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <h3 class="bank-name"><span class="bank-bank">카카오뱅크</span><span class="bank-sep" aria-hidden="true"> · </span>카카오뱅크 프렌즈 체크카드</h3>
+        <p class="bank-rate-note">평일 0.2% · 주말/공휴일 0.4% 캐시백(전월 실적·적립한도 없음) · 후불교통카드 · 해외결제 · ATM 수수료 무료</p>
+        <dl class="bank-meta">
+          <div class="bank-meta-row"><dt>연회비</dt><dd>국내 없음 / 해외 없음</dd></div>
+          <div class="bank-meta-row"><dt>전월실적</dt><dd>실적 조건 없음</dd></div>
+          <div class="bank-meta-row"><dt>혜택</dt><dd>평일 0.2% · 주말/공휴일 0.4% 캐시백(전월 실적·적립한도 없음) · 후불교통카드 · 해외결제 · ATM 수수료 무료</dd></div>
+        </dl>
+        <p class="bank-sum">전월 실적과 연회비 없이 쓰는 금액 그대로 캐시백을 받는 체크카드. 캐시백은 다음 달 10일에 결제계좌로 입금되고, 상품권·제세공과금·교통카드 이용금액 등은 캐시백 대상에서 빠집니다.</p>
+        <div class="bank-actions">
+          <button type="button" class="bank-share" data-share-url="https://todayevent.github.io/bank/#bank-kakaobank-friends-check" data-share-title="카카오뱅크 · 카카오뱅크 프렌즈 체크카드" data-share-meta="체크카드 · 연회비 국내 없음 · 2026.12.31 확인" data-share-note="무로그인 이벤트·최저가 핫딜·생활 계산기 👉 https://todayevent.github.io/" aria-label="카카오뱅크 · 카카오뱅크 프렌즈 체크카드 공유"><span aria-hidden="true">🔗</span> 공유</button>
+          <a class="bank-go" href="https://www.kakaobank.com/products/checkcard/" target="_blank" rel="noopener noreferrer" aria-label="카카오뱅크 카카오뱅크 프렌즈 체크카드 공식 안내 보기">공식 안내 보기 →</a>
+        </div>
+      </article>
+      <article class="bank-item bank-card" id="bank-kakaobank-the-check" data-id="kakaobank-the-check" data-card="1" data-type="체크카드" data-sector="카드사 (체크)" data-status="active" data-max="0.00" data-bank="카카오뱅크" data-name="카카오뱅크 The 체크카드 with 모두의카드" data-url="https://www.kakaobank.com/products/thecheckcard" data-deadline="" data-updated="2026-12-31" data-hay="카카오뱅크 카카오뱅크 The 체크카드 with 모두의카드 체크카드 카드사 (체크) 실적 조건 없음(지난달 이용실적 없어도 혜택 제공) 혜택팩 선택(어디서나 0.5% 캐시백 · 가성비 브랜드 5% · 소득·세액공제 업종 5%) · 매일 1천원·매월 2만원까지 · 모두의카드(K-패스) 기능 혜택팩을 매일 바꿔 쓸 수 있는 체크카드로 회원당 1장만 발급됩니다. 혜택 기간은 2026.09.21~2027.06.30이고, 결제 즉시 캐시백이 적용됩니다.">
+        <div class="bank-item-top"><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <h3 class="bank-name"><span class="bank-bank">카카오뱅크</span><span class="bank-sep" aria-hidden="true"> · </span>카카오뱅크 The 체크카드 with 모두의카드</h3>
+        <p class="bank-rate-note">혜택팩 선택(어디서나 0.5% 캐시백 · 가성비 브랜드 5% · 소득·세액공제 업종 5%) · 매일 1천원·매월 2만원까지 · 모두의카드(K-패스) 기능</p>
+        <dl class="bank-meta">
+          <div class="bank-meta-row"><dt>연회비</dt><dd>국내 없음 / 해외 없음</dd></div>
+          <div class="bank-meta-row"><dt>전월실적</dt><dd>실적 조건 없음(지난달 이용실적 없어도 혜택 제공)</dd></div>
+          <div class="bank-meta-row"><dt>혜택</dt><dd>혜택팩 선택(어디서나 0.5% 캐시백 · 가성비 브랜드 5% · 소득·세액공제 업종 5%) · 매일 1천원·매월 2만원까지 · 모두의카드(K-패스) 기능</dd></div>
+        </dl>
+        <p class="bank-sum">혜택팩을 매일 바꿔 쓸 수 있는 체크카드로 회원당 1장만 발급됩니다. 혜택 기간은 2026.09.21~2027.06.30이고, 결제 즉시 캐시백이 적용됩니다.</p>
+        <div class="bank-actions">
+          <button type="button" class="bank-share" data-share-url="https://todayevent.github.io/bank/#bank-kakaobank-the-check" data-share-title="카카오뱅크 · 카카오뱅크 The 체크카드 with 모두의카드" data-share-meta="체크카드 · 연회비 국내 없음 · 2026.12.31 확인" data-share-note="무로그인 이벤트·최저가 핫딜·생활 계산기 👉 https://todayevent.github.io/" aria-label="카카오뱅크 · 카카오뱅크 The 체크카드 with 모두의카드 공유"><span aria-hidden="true">🔗</span> 공유</button>
+          <a class="bank-go" href="https://www.kakaobank.com/products/thecheckcard" target="_blank" rel="noopener noreferrer" aria-label="카카오뱅크 카카오뱅크 The 체크카드 with 모두의카드 공식 안내 보기">공식 안내 보기 →</a>
+        </div>
+      </article>
+      <article class="bank-item bank-card" id="bank-kakaobank-travel-check" data-id="kakaobank-travel-check" data-card="1" data-type="체크카드" data-sector="카드사 (체크)" data-status="active" data-max="0.00" data-bank="카카오뱅크" data-name="카카오뱅크 트래블 체크카드" data-url="https://www.kakaobank.com/products/travelcard" data-deadline="" data-updated="2026-12-31" data-hay="카카오뱅크 카카오뱅크 트래블 체크카드 체크카드 카드사 (체크) 전월 국내 30만원 이상(추가혜택) 해외 결제 수수료 면제 · 해외 ATM 출금 수수료 면제(월 5회) · 공항라운지 이용권 2회 무료(전월 국내 30만원 이상) · 국내외 교통업종 5% 캐시백(전월 30만원 이상·월 3천원 한도) 여행·해외결제에 초점을 맞춘 체크카드. 기본 혜택은 실적 조건 없이 제공되고, 라운지·교통 캐시백은 전월 국내 30만원 이상일 때 붙습니다. 혜택 기간은 2026.12.07~2027.12.31입니다.">
+        <div class="bank-item-top"><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <h3 class="bank-name"><span class="bank-bank">카카오뱅크</span><span class="bank-sep" aria-hidden="true"> · </span>카카오뱅크 트래블 체크카드</h3>
+        <p class="bank-rate-note">해외 결제 수수료 면제 · 해외 ATM 출금 수수료 면제(월 5회) · 공항라운지 이용권 2회 무료(전월 국내 30만원 이상) · 국내외 교통업종 5% 캐시백(전월 30만원 이상·월 3천원 한도)</p>
+        <dl class="bank-meta">
+          <div class="bank-meta-row"><dt>연회비</dt><dd>국내 없음 / 해외 없음</dd></div>
+          <div class="bank-meta-row"><dt>전월실적</dt><dd>전월 국내 30만원 이상(추가혜택)</dd></div>
+          <div class="bank-meta-row"><dt>혜택</dt><dd>해외 결제 수수료 면제 · 해외 ATM 출금 수수료 면제(월 5회) · 공항라운지 이용권 2회 무료(전월 국내 30만원 이상) · 국내외 교통업종 5% 캐시백(전월 30만원 이상·월 3천원 한도)</dd></div>
+        </dl>
+        <p class="bank-sum">여행·해외결제에 초점을 맞춘 체크카드. 기본 혜택은 실적 조건 없이 제공되고, 라운지·교통 캐시백은 전월 국내 30만원 이상일 때 붙습니다. 혜택 기간은 2026.12.07~2027.12.31입니다.</p>
+        <div class="bank-actions">
+          <button type="button" class="bank-share" data-share-url="https://todayevent.github.io/bank/#bank-kakaobank-travel-check" data-share-title="카카오뱅크 · 카카오뱅크 트래블 체크카드" data-share-meta="체크카드 · 연회비 국내 없음 · 2026.12.31 확인" data-share-note="무로그인 이벤트·최저가 핫딜·생활 계산기 👉 https://todayevent.github.io/" aria-label="카카오뱅크 · 카카오뱅크 트래블 체크카드 공유"><span aria-hidden="true">🔗</span> 공유</button>
+          <a class="bank-go" href="https://www.kakaobank.com/products/travelcard" target="_blank" rel="noopener noreferrer" aria-label="카카오뱅크 카카오뱅크 트래블 체크카드 공식 안내 보기">공식 안내 보기 →</a>
+        </div>
+      </article>
+      <article class="bank-item bank-card" id="bank-tossbank-check" data-id="tossbank-check" data-card="1" data-type="체크카드" data-sector="카드사 (체크)" data-status="active" data-max="0.00" data-bank="토스뱅크" data-name="토스뱅크 체크카드" data-url="https://www.tossbank.com/product-service/card/check-card" data-deadline="" data-updated="2026-12-31" data-hay="토스뱅크 토스뱅크 체크카드 체크카드 카드사 (체크) 실적 조건 없음 해외 결제 수수료 무료(외화통장 연결 시) · 해외 ATM 출금 수수료 무료(월 5회·US$700까지) · 오프라인 캐시백(편의점·대중교통·음식&amp;음료·마트&amp;백화점·서점·즉석사진·영화관 7개 영역, 결제당 100원 또는 500원·월 10회) 해외 결제·ATM 수수료가 무료인 체크카드. 오프라인 캐시백(스위치 캐시백 시즌6)은 2027년 1월 20일까지이며, 영역별 하루 1회·월 10회·영역별 월 5,000원 한도가 있습니다.">
+        <div class="bank-item-top"><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <h3 class="bank-name"><span class="bank-bank">토스뱅크</span><span class="bank-sep" aria-hidden="true"> · </span>토스뱅크 체크카드</h3>
+        <p class="bank-rate-note">해외 결제 수수료 무료(외화통장 연결 시) · 해외 ATM 출금 수수료 무료(월 5회·US$700까지) · 오프라인 캐시백(편의점·대중교통·음식&amp;음료·마트&amp;백화점·서점·즉석사진·영화관 7개 영역, 결제당 100원 또는 500원·월 10회)</p>
+        <dl class="bank-meta">
+          <div class="bank-meta-row"><dt>연회비</dt><dd>국내 없음 / 해외 없음</dd></div>
+          <div class="bank-meta-row"><dt>전월실적</dt><dd>실적 조건 없음</dd></div>
+          <div class="bank-meta-row"><dt>혜택</dt><dd>해외 결제 수수료 무료(외화통장 연결 시) · 해외 ATM 출금 수수료 무료(월 5회·US$700까지) · 오프라인 캐시백(편의점·대중교통·음식&amp;음료·마트&amp;백화점·서점·즉석사진·영화관 7개 영역, 결제당 100원 또는 500원·월 10회)</dd></div>
+        </dl>
+        <p class="bank-sum">해외 결제·ATM 수수료가 무료인 체크카드. 오프라인 캐시백(스위치 캐시백 시즌6)은 2027년 1월 20일까지이며, 영역별 하루 1회·월 10회·영역별 월 5,000원 한도가 있습니다.</p>
+        <div class="bank-actions">
+          <button type="button" class="bank-share" data-share-url="https://todayevent.github.io/bank/#bank-tossbank-check" data-share-title="토스뱅크 · 토스뱅크 체크카드" data-share-meta="체크카드 · 연회비 국내 없음 · 2026.12.31 확인" data-share-note="무로그인 이벤트·최저가 핫딜·생활 계산기 👉 https://todayevent.github.io/" aria-label="토스뱅크 · 토스뱅크 체크카드 공유"><span aria-hidden="true">🔗</span> 공유</button>
+          <a class="bank-go" href="https://www.tossbank.com/product-service/card/check-card" target="_blank" rel="noopener noreferrer" aria-label="토스뱅크 토스뱅크 체크카드 공식 안내 보기">공식 안내 보기 →</a>
+        </div>
+      </article>
       <!-- BANK_ITEMS_END -->
       </div>
       <p class="bank-empty" id="bankEmpty" hidden>조건에 맞는 상품이 없어요. 검색어나 필터를 바꿔 보세요.</p>
@@ -518,7 +640,7 @@
     <button type="button" class="share-btn" data-share-url="https://todayevent.github.io/bank/" data-share-title="은행 특판·파킹통장 금리 총정리 — 오늘의 줍줍노트" data-share-meta="파킹통장·특판 예금·특판 적금 13건을 공식 공지 기준으로 정리" data-share-note="무로그인 이벤트·최저가 핫딜·생활 계산기 👉 https://todayevent.github.io/"><span class="share-ico" aria-hidden="true">💬</span> 카톡으로 은행 특판 공유하기</button>
 
     <section class="info-note" aria-label="안내">
-      <strong>꼭 확인하세요:</strong> 공식 은행 공지·금융감독원 금융상품한눈에 기준 단순 정보 정리이며, 우대조건·한도 소진에 따라 실제 적용 금리는 달라질 수 있습니다. 표시한 금리는 세전 연이율이고, 우대금리는 조건을 모두 충족하고 만기까지 유지해야 받을 수 있어요. 가입 전 해당 은행 공식 페이지에서 최신 금리·조건을 확인하세요. 이 페이지는 특정 상품 가입을 권유하지 않습니다. <span class="bank-asof">기준일 <span id="bankUpdated">2026.12.31</span> · 총 <span id="bankTotalCount">16</span>건(진행 <span id="bankActiveCount">15</span> · 종료 <span id="bankEndedCount">1</span>) · 예금자보호는 금융회사별 1인당 원금과 이자를 합쳐 1억원까지 · 공식 페이지에서 확인한 정보만 실어요.</span>
+      <strong>꼭 확인하세요:</strong> 공식 은행 공지·금융감독원 금융상품한눈에·카드사 공식 상품 페이지 기준 단순 정보 정리이며, 우대조건·한도 소진·카드 혜택 조건에 따라 실제 적용 금리·혜택은 달라질 수 있습니다. 표시한 금리는 세전 연이율이고, 우대금리는 조건을 모두 충족하고 만기까지 유지해야 받을 수 있어요. 가입 전 해당 은행 공식 페이지에서 최신 금리·조건을 확인하고, 카드 연회비·전월실적·혜택은 카드사 공식 상품 페이지에서 확인하세요. 이 페이지는 특정 상품 가입·카드 발급을 권유하지 않으며 제휴·모집인 발급 링크를 쓰지 않습니다. <span class="bank-asof">기준일 <span id="bankUpdated">2026.12.31</span> · 총 <span id="bankTotalCount">24</span>건(진행 <span id="bankActiveCount">23</span> · 종료 <span id="bankEndedCount">1</span>) · 예금자보호는 금융회사별 1인당 원금과 이자를 합쳐 1억원까지 · 공식 페이지에서 확인한 정보만 실어요.</span>
     </section>
 
     <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span><a href="/sale/">🏷️ 세일</a><a href="/hotdeal/">🔥 핫딜</a><a href="/calc/">🧮 계산기</a><a href="/calendar/">🗓️ 캘린더</a><a href="/cvs/">🏪 편의점</a></nav>
@@ -542,7 +664,7 @@
       <a href="/">이벤트</a>
       <a href="/hotdeal/">핫딜</a>
       <a href="/sale/">세일</a>
-      <a href="/bank/">특판</a>
+      <a href="/bank/">금융</a>
       <a href="/cvs/">편의점</a>
       <a href="/guide/">꿀팁</a>
       <a href="/calc/">계산기</a>
@@ -554,7 +676,7 @@
       <a href="../privacy.html">개인정보 처리 안내</a>
       <a href="../contact.html">문의 안내</a>
     </nav>
-    <p class="disclaimer">공식 은행 공지·금융감독원 금융상품한눈에 기준 단순 정보 정리이며, 우대조건·한도 소진에 따라 실제 적용 금리는 달라질 수 있습니다. 가입 권유가 아닙니다.</p>
+    <p class="disclaimer">공식 은행 공지·금융감독원 금융상품한눈에·카드사 공식 상품 페이지 기준 단순 정보 정리이며, 우대조건·한도 소진·카드 혜택 조건에 따라 실제 적용 금리·혜택은 달라질 수 있습니다. 가입 권유가 아닙니다.</p>
   </footer>
 </div>
 
@@ -572,7 +694,9 @@
   var titleEl = document.getElementById('bankListTitle');
   var emptyEl = document.getElementById('bankEmpty');
   var recoEl = document.getElementById('bankEndedReco');
-  var TYPES = ['파킹통장', '예금', '적금'];
+  var TYPES = ['파킹통장', '예금', '적금', '신용카드', '체크카드'];
+  var CARD_TYPES = ['신용카드', '체크카드'];
+  var DEPOSIT_TYPES = ['파킹통장', '예금', '적금'];
   var SECTORS = ['1금융권', '저축은행·상호금융'];
   var state = { filter: 'all', sort: 'rate', query: '' };
   var indexOf = new Map();
@@ -584,7 +708,7 @@
   function renderReco() {
     if (!recoEl) return;
     if (state.filter !== 'ended') { recoEl.hidden = true; recoEl.innerHTML = ''; return; }
-    var active = items.filter(function (it) { return !isEndedItem(it); });
+    var active = items.filter(function (it) { return !isEndedItem(it) && maxRateOf(it) > 0; });
     active.sort(function (a, b) {
       var d = maxRateOf(b) - maxRateOf(a);
       if (d !== 0) return d;
@@ -610,6 +734,7 @@
       if (!ended) return false;
     } else {
       if (ended) return false;
+      if (state.filter === '특판' && DEPOSIT_TYPES.indexOf(it.getAttribute('data-type')) === -1) return false;
       if (TYPES.indexOf(state.filter) !== -1 && it.getAttribute('data-type') !== state.filter) return false;
       if (SECTORS.indexOf(state.filter) !== -1 && it.getAttribute('data-sector') !== state.filter) return false;
     }
@@ -620,9 +745,14 @@
     return true;
   }
 
+  function cardOnly(shown) {
+    if (!shown.length) return false;
+    return shown.every(function (it) { return it.getAttribute('data-card') === '1'; });
+  }
+
   function ordered(shown) {
     var arr = shown.slice();
-    if (state.sort === 'new') {
+    if (state.sort === 'new' || (CARD_TYPES.indexOf(state.filter) !== -1 && cardOnly(shown))) {
       arr.sort(function (a, b) {
         var ua = a.getAttribute('data-updated') || '', ub = b.getAttribute('data-updated') || '';
         if (ua !== ub) return ua < ub ? 1 : -1;
@@ -650,10 +780,14 @@
     var list = ordered(shown);
     list.forEach(function (it, i) { it.style.order = String(i); });
     renderReco();
-    if (countEl) countEl.textContent = shown.length + '개' + (state.sort === 'new' ? ' · 최신순' : ' · 금리순');
+    var isCardView = CARD_TYPES.indexOf(state.filter) !== -1 || (state.filter === 'all' && cardOnly(shown));
+    var sortLabel = state.filter === 'ended' ? '' : (isCardView ? ' · 혜택순' : (state.sort === 'new' ? ' · 최신순' : ' · 금리순'));
+    if (countEl) countEl.textContent = shown.length + '개' + sortLabel;
     if (titleEl) {
-      if (state.filter === 'ended') titleEl.textContent = '종료된 특판·파킹통장';
-      else if (state.filter === 'all') titleEl.textContent = '전체 특판·파킹통장';
+      if (state.filter === 'ended') titleEl.textContent = '종료된 금융 상품';
+      else if (state.filter === 'all') titleEl.textContent = '전체 금융 상품';
+      else if (state.filter === '특판') titleEl.textContent = '특판 예금·적금·파킹통장';
+      else if (CARD_TYPES.indexOf(state.filter) !== -1) titleEl.textContent = state.filter + ' 혜택';
       else if (TYPES.indexOf(state.filter) !== -1) titleEl.textContent = state.filter + ' 금리';
       else titleEl.textContent = state.filter + ' 상품';
     }

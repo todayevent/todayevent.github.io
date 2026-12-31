@@ -58,7 +58,8 @@
     "url": "https://webzine.smc.seoul.kr/2026/12/event.html",
     "note": "월간 서울의회 웹진 낱말퀴즈",
     "answer": "가로 시민·상생협력·책임의정 / 세로 알파쉽·기초의원·도시경쟁력",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-31",
+    "status": "ended"
   },
   {
     "id": "seoul-edu-1",
@@ -414,7 +415,8 @@
     "announceDate": "2027년 1월 3주차",
     "url": "https://www.plus.gov.kr/",
     "note": "온동네돌봄·모바일신분증·AI국민비서 개선 의견 4문항",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-31",
+    "status": "ended"
   },
   {
     "id": "happyedu-quiz",
@@ -648,7 +650,8 @@
     "announceDate": "개별 안내",
     "url": "https://form.naver.com/response/9y1ZKj5HJeS",
     "note": "SNS 이용 만족도·정책사업 체감도 설문 (약 5분)",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-31",
+    "status": "ended"
   },
   {
     "id": "tongil-plus-survey",
@@ -853,7 +856,8 @@
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSfEg4RdhZgzM_33MEqchv_gh-kfqlKKx2iOf6nU-JudKYZkpA/viewform",
     "note": "웹진 12월호 퀴즈 — 정답 ④ 대한민국 국민통합 런 (구글폼, 이름·휴대전화번호 입력)",
     "answer": "④ 대한민국 국민통합 런",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-31",
+    "status": "ended"
   },
   {
     "id": "kdn-ai-talk-quiz",
@@ -1313,7 +1317,8 @@
     "announceDate": "개별 안내",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSfS5BI7DAFGSRHrSl15XOOa5MN6tOx1jL0FpfkG97N230aR2g/viewform",
     "note": "구글폼 약 3분 — 법제처 공식 SNS 구독·접촉 경험 문항, 이름·휴대전화 입력(이메일 미수집)",
-    "updatedAt": "2026-12-30"
+    "updatedAt": "2026-12-31",
+    "status": "ended"
   },
   {
     "id": "gasapp-mydata-alarm",
@@ -1357,5 +1362,134 @@
     "url": "https://form.naver.com/response/4YFsW9kHEbL",
     "note": "네이버폼 약 5~7분 32문항 — 기본정보(이름·연락처) 후 웹진 이용현황·만족도·개선 의견, 77호 독자 퀴즈 이벤트와 별개",
     "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "postnews-quiz-dec",
+    "title": "우체국과 사람들 알쏭달쏭퀴즈 (12월호)",
+    "organizer": "우정사업본부",
+    "category": "퀴즈",
+    "prize": "커피 모바일상품권",
+    "winners": "15명 추첨",
+    "deadline": "2026-12-31",
+    "deadlineLabel": "12월 31일(목) 마감",
+    "announceDate": "개별 안내",
+    "url": "http://www.postnews.kr/cpost_guest/event.asp",
+    "note": "우체국과 사람들 12월호 알쏭달쏭퀴즈 — 홈페이지에서 3문항 정답·성함·연락처 입력 (로그인 없음)",
+    "answer": "① 우정인재개발원 / ② 백화점상품권 / ③ 라잇썸",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "kvic-survey-2026",
+    "title": "한국벤처투자(KVIC) 1월 기관 만족도 조사",
+    "organizer": "한국벤처투자(KVIC)",
+    "category": "설문",
+    "prize": "네이버페이 포인트 3,000원",
+    "winners": "30명 추첨",
+    "deadline": "2027-01-10",
+    "deadlineLabel": "1월 10일(일) 마감",
+    "announceDate": "개별 안내",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSfSFEMSjEMBnuR_Hh13ei9LgDtAY_aKMQ7zGBBTf1_DmdwSpw/viewform",
+    "note": "구글폼 기관 만족도 조사 — 성함·휴대전화번호 입력, 로그인 없음",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "saemangeum-survey",
+    "title": "새만금개발청 누리집 사용자 만족도 조사",
+    "organizer": "새만금개발청",
+    "category": "설문",
+    "prize": "1만원 상당 상품권",
+    "winners": "추첨(인원 미공지)",
+    "deadline": "2026-12-31",
+    "deadlineLabel": "12월 31일(목) 마감",
+    "announceDate": "개별 문자",
+    "url": "https://saemangeum.go.kr/sda/qustn/form.do?key=2012055223628",
+    "note": "새만금개발청 누리집에서 19문항 7점 척도 설문 — 이름·연락처 입력, 로그인 없음",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "gwe-gambling-quiz",
+    "title": "청소년 도박 예방 웹드라마 시청자 퀴즈",
+    "organizer": "강원특별자치도교육청·강원경찰청",
+    "category": "퀴즈",
+    "prize": "네이버페이 1만원권",
+    "winners": "100명 추첨",
+    "deadline": "2027-01-03",
+    "deadlineLabel": "1월 3일(일) 마감",
+    "announceDate": "2027-01-05",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSdhf4ROobEDr8sOL6XPoiycMbUzkPrBm5qR-v3DNCbay_g-oQ/viewform",
+    "note": "청소년 도박 예방 웹드라마 시청 후 구글폼 5문항 퀴즈 — 정답·이름·연락처 입력, 로그인 없음",
+    "answer": "300만 원 / 꽁머니 / 돈을 걸고 승패에 따라 나누어 갖기 / 보호자나 전문기관에 도움 요청 / 1336",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "seongbuk-quiz-jan27",
+    "title": "성북소리 1월호 독자퀴즈",
+    "organizer": "성북구",
+    "category": "퀴즈",
+    "prize": "모바일 쿠폰 1매",
+    "winners": "20명 추첨",
+    "deadline": "2027-01-10",
+    "deadlineLabel": "1월 10일(일) 마감",
+    "announceDate": "개별 안내",
+    "url": "https://form.naver.com/response/GH9ltBBWh5l",
+    "note": "성북소리 1월호 기사 「이웃천사 부동산 중개보수 50% 감경」 빈칸 퀴즈 — 네이버폼, 정답·성함·연락처 입력",
+    "answer": "③ 50%",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "seongbuk-cover-vote-2026",
+    "title": "2026 성북소리 가장 기억에 남는 표지 투표",
+    "organizer": "성북구",
+    "category": "투표",
+    "prize": "모바일 쿠폰 1매",
+    "winners": "20명 추첨",
+    "deadline": "2027-01-10",
+    "deadlineLabel": "1월 10일(일) 마감",
+    "announceDate": "개별 안내",
+    "url": "https://form.naver.com/response/DAhX93p4ohH",
+    "note": "2026년 성북소리 표지 중 가장 기억에 남는 호 투표 — 네이버폼, 로그인 없음",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "peanutpick-survey-2027",
+    "title": "피넛Pick 2027 새해 이용 만족도 조사",
+    "organizer": "피넛Pick",
+    "category": "설문",
+    "prize": "스타벅스 아메리카노 Tall",
+    "winners": "3명 추첨",
+    "deadline": "2027-01-03",
+    "deadlineLabel": "1월 3일(일) 마감",
+    "announceDate": "2027-01-04",
+    "url": "https://peanutpick.com/survey-2027/",
+    "note": "피넛Pick 홈페이지에서 4문항 만족도 조사 — 이름·연락처 입력, 로그인 없음, 발표 1/4 문자",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "maxbon-newyear-2027",
+    "title": "2027년 맥스봉에게 새해 덕담 한마디",
+    "organizer": "맥스봉 탐구생활(맥소노미)",
+    "category": "단순응모",
+    "prize": "네이버페이 3,000원 쿠폰",
+    "winners": "참여자 전원",
+    "deadline": "2027-01-08",
+    "deadlineLabel": "1월 8일(금) 마감",
+    "announceDate": "2027-01-13 확인·2027-01-15 발송",
+    "url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=xfVq7k9oOUWetmR5OvCAJ4TgmR4Tbg1IkriubUI5MFpUNUhSTkZWUVFTS0ZURlJLT1czNVJLTkk0Ty4u",
+    "note": "마이크로소프트 폼 2단계 — 2027년 맥스봉에게 듣고 싶은 이야기 선택 + 이메일 입력·동의, 참여자 전원 쿠폰",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "kpoll-budget-eval-2027",
+    "title": "우체국물류지원단 국민 눈높이 기준 예산 운용 적정성 설문",
+    "organizer": "우체국물류지원단",
+    "category": "설문",
+    "prize": "기프티콘 추첨",
+    "winners": "추첨(인원 미공지)",
+    "deadline": "2027-01-08",
+    "deadlineLabel": "1월 8일(금) 마감",
+    "announceDate": "개별 안내",
+    "url": "https://form.naver.com/response/JYEFNB3PWv4",
+    "note": "네이버폼 26문항 5점 척도 설문 — 예산 운용 적정성, 경품 응모 시 연락처 입력",
+    "updatedAt": "2026-12-31"
   }
 ]
