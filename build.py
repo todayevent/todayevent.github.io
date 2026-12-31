@@ -30,6 +30,7 @@ SALE_INDEX_PATH = ROOT / "sale" / "index.html"
 BANK_RATES_PATH = ROOT / "bank" / "rates.json"
 BANK_INDEX_PATH = ROOT / "bank" / "index.html"
 BANK_CARDS_PATH = ROOT / "bank" / "cards.json"
+BANK_MVNO_PATH = ROOT / "bank" / "mvno.json"
 SITEMAP_PATH = ROOT / "sitemap.xml"
 INDEX_PATH = ROOT / "index.html"
 RSS_PATH = ROOT / "rss.xml"
@@ -1072,6 +1073,110 @@ def load_bank_cards():
     return data
 
 
+MVNO_NETWORKS = ("SKT", "KT", "LG U+")
+MVNO_REQUIRED = ("carrier", "name", "network", "data", "voice", "sms", "priceText", "period", "normalPrice", "contract", "summary", "url", "checkedAt")
+
+
+def load_bank_mvno():
+    """bank/mvno.json(알뜰폰허브·통신사 공식 페이지로 확인한 알뜰폰 특가 요금제)을 검증하고 돌려준다.
+    제휴·추천인 링크와 가입 권유 문구를 막기 위해 공식 https 링크·확인일·요금·기간·약정 표기가 없는 항목은 빌드를 멈춘다."""
+    if not BANK_MVNO_PATH.exists():
+        raise SystemExit("bank/mvno.json is missing")
+    data = json.loads(BANK_MVNO_PATH.read_text(encoding="utf-8"))
+    if not isinstance(data, list) or not data:
+        raise SystemExit("bank/mvno.json must be a non-empty JSON array")
+    seen = set()
+    for it in data:
+        if not isinstance(it, dict):
+            raise SystemExit("bank/mvno.json item must be an object")
+        iid = str(it.get("id") or "").strip()
+        if not iid or iid in seen:
+            raise SystemExit(f"bank/mvno.json item id is missing or duplicated: {iid!r}")
+        seen.add(iid)
+        for key in MVNO_REQUIRED:
+            if not str(it.get(key) or "").strip():
+                raise SystemExit(f"bank/mvno.json item is missing {key}: {iid}")
+        if it.get("network") not in MVNO_NETWORKS:
+            raise SystemExit(f"bank/mvno.json item has unknown network: {iid} -> {it.get('network')!r}")
+        if it.get("status") not in BANK_STATUSES:
+            raise SystemExit(f"bank/mvno.json item has unknown status: {iid} -> {it.get('status')!r}")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(it.get("checkedAt") or "")):
+            raise SystemExit(f"bank/mvno.json item checkedAt must be YYYY-MM-DD: {iid}")
+        end = it.get("eventEnd")
+        if end is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(end)):
+            raise SystemExit(f"bank/mvno.json item eventEnd must be YYYY-MM-DD or null: {iid} -> {end!r}")
+        try:
+            price = float(it.get("price"))
+        except (TypeError, ValueError):
+            raise SystemExit(f"bank/mvno.json item price must be a number: {iid}")
+        if not (0 <= price <= 200000):
+            raise SystemExit(f"bank/mvno.json item price is out of range: {iid} -> {price}")
+        url = str(it.get("url") or "")
+        if not url.startswith("https://"):
+            raise SystemExit(f"bank/mvno.json item must use an official https URL: {iid}")
+        if any(bad in url for bad in ("link.coupang.com", "toss.shopping", "utm_source=", "utm_medium=", "affiliate", "ref=", "recommend")):
+            raise SystemExit(f"bank/mvno.json item must link to an official MVNO/hub page, not an affiliate/referral link: {iid}")
+        blob = json.dumps(it, ensure_ascii=False)
+        if any(word in blob for word in ("무조건 가입", "무조건 발급", "수익 보장", "혜택 보장", "추천 1위", "대박", "최저가 보장")):
+            raise SystemExit(f"bank/mvno.json item contains a promotional/guarantee phrase: {iid}")
+    return data
+
+
+def bank_mvno_html(it):
+    iid = esc(it["id"])
+    carrier = esc(it["carrier"])
+    name = esc(it["name"])
+    network = esc(it["network"])
+    spec = esc(it["spec"])
+    data = esc(it["data"])
+    voice = esc(it["voice"])
+    sms = esc(it["sms"])
+    price_text = esc(it["priceText"])
+    period = esc(it["period"])
+    normal = esc(it["normalPrice"])
+    contract = esc(it["contract"])
+    summary = esc(it["summary"])
+    url = esc(it["url"])
+    checked = esc(it["checkedAt"])
+    checked_label = checked.replace("-", ".")
+    status = it["status"]
+    ended = status == "ended"
+    price_num = f"{float(it.get('price') or 0):.0f}"
+    ntype = esc(f"{it['network']}망")
+    event_end = esc(str(it.get("eventEnd") or ""))
+    hay = esc(" ".join(str(it.get(k, "")) for k in ("carrier", "name", "network", "spec", "data", "voice", "sms", "contract", "summary", "priceText")))
+    badges = [
+        '<span class="bank-badge is-mvno">알뜰폰</span>',
+        f'<span class="bank-badge is-net">{ntype}</span>',
+        f'<span class="bank-badge is-sector">{spec}</span>',
+    ]
+    if ended:
+        badges.append('<span class="bank-badge is-ended">종료</span>')
+    badges_html = "".join(badges)
+    share_title = esc(f"{it['carrier']} · {it['name']}")
+    share_meta = esc(f"알뜰폰 · {it['network']}망 · {it['priceText']}({it['period']}) · {checked_label} 확인")
+    share_url = esc(f"https://todayevent.github.io/bank/#bank-{it['id']}")
+    return (
+        f'      <article class="bank-item bank-mvno{" is-ended" if ended else ""}" id="bank-{iid}" data-id="{iid}" data-card="mvno" data-type="{ntype}" data-sector="{network}" data-status="{status}" data-max="{price_num}" data-bank="{carrier}" data-name="{name}" data-url="{url}" data-deadline="{event_end}" data-updated="{checked}" data-hay="{hay}">\n'
+        f'        <div class="bank-item-top">{badges_html}<span class="bank-checked">{checked_label} 확인</span></div>\n'
+        f'        <h3 class="bank-name"><span class="bank-bank">{carrier}</span><span class="bank-sep" aria-hidden="true"> · </span>{name}</h3>\n'
+        f'        <div class="bank-rate-row"><strong class="bank-rate-max">{price_text}</strong><span class="bank-rate-base">{period} 할인 · 이후 {normal}</span></div>\n'
+        f'        <dl class="bank-meta">\n'
+        f'          <div class="bank-meta-row"><dt>데이터</dt><dd>{data}</dd></div>\n'
+        f'          <div class="bank-meta-row"><dt>통화</dt><dd>{voice}</dd></div>\n'
+        f'          <div class="bank-meta-row"><dt>문자</dt><dd>{sms}</dd></div>\n'
+        f'          <div class="bank-meta-row"><dt>할인 후</dt><dd>{normal} ({period} 할인 종료 후)</dd></div>\n'
+        f'          <div class="bank-meta-row"><dt>약정</dt><dd>{contract}</dd></div>\n'
+        f'        </dl>\n'
+        f'        <p class="bank-sum">{summary}</p>\n'
+        f'        <div class="bank-actions">\n'
+        f'          <button type="button" class="bank-share" data-share-url="{share_url}" data-share-title="{share_title}" data-share-meta="{share_meta}" data-share-note="{esc(BANK_PROMO_NOTE)}" aria-label="{share_title} 공유"><span aria-hidden="true">🔗</span> 공유</button>\n'
+        f'          <a class="bank-go" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{carrier} {name} 공식 안내 보기">공식 안내 보기 →</a>\n'
+        f'        </div>\n'
+        f'      </article>'
+    )
+
+
 def bank_card_html(card):
     iid = esc(card["id"])
     bank = esc(card["bank"])
@@ -1177,24 +1282,27 @@ def bank_item_html(it):
     )
 
 
-def build_bank_page(rates, cards=None):
-    """bank/index.html 정적 스냅샷(검색 크롤러용)을 bank/rates.json·bank/cards.json에서 다시 쓴다.
+def build_bank_page(rates, cards=None, mvno=None):
+    """bank/index.html 정적 스냅샷(검색 크롤러용)을 bank/rates.json·bank/cards.json·bank/mvno.json에서 다시 쓴다.
     종료(status=ended) 상품은 삭제하지 않고 진행 중 상품 뒤에 그대로 싣는다(기본 화면은 '종료' 칩을 눌러야 보임)."""
     if not BANK_INDEX_PATH.exists():
         raise SystemExit("bank/index.html is missing")
     html = BANK_INDEX_PATH.read_text(encoding="utf-8")
     cards = cards or []
+    mvno = mvno or []
     active_rates = [it for it in rates if it["status"] != "ended"]
     ended_rates = [it for it in rates if it["status"] == "ended"]
     active_cards = [c for c in cards if c["status"] != "ended"]
     ended_cards = [c for c in cards if c["status"] == "ended"]
-    ordered_rates = active_rates + active_cards + ended_rates + ended_cards
-    all_items = list(rates) + list(cards)
-    active_count = len(active_rates) + len(active_cards)
-    ended_count = len(ended_rates) + len(ended_cards)
+    active_mvno = [m for m in mvno if m["status"] != "ended"]
+    ended_mvno = [m for m in mvno if m["status"] == "ended"]
+    all_items = list(rates) + list(cards) + list(mvno)
+    active_count = len(active_rates) + len(active_cards) + len(active_mvno)
+    ended_count = len(ended_rates) + len(ended_cards) + len(ended_mvno)
     rows = "\n".join(
         [bank_item_html(it) for it in active_rates + ended_rates]
         + [bank_card_html(c) for c in active_cards + ended_cards]
+        + [bank_mvno_html(m) for m in active_mvno + ended_mvno]
     )
     html, n = re.subn(
         re.escape(BANK_START) + r".*?" + re.escape(BANK_END),
@@ -1865,7 +1973,8 @@ def main():
     sale_count = build_sale_page(sales_data)
     bank_rates = load_bank_rates()
     bank_cards = load_bank_cards()
-    bank_count = build_bank_page(bank_rates, bank_cards)
+    bank_mvno = load_bank_mvno()
+    bank_count = build_bank_page(bank_rates, bank_cards, bank_mvno)
     monthly_pages = build_monthly_pages(events, high, coupons, sales_data, cvs_data, today)
     ensure_monthly_sitemap(monthly_pages)
     ensure_sitemap()
@@ -1889,9 +1998,9 @@ def main():
     )
     print(f"Built sale/index.html: {sale_count} brand sales")
     print(
-        f"Built bank/index.html: {bank_count} items (rates={len(bank_rates)}, cards={len(bank_cards)}, "
-        f"active={sum(1 for it in bank_rates + bank_cards if it['status'] != 'ended')}, "
-        f"ended={sum(1 for it in bank_rates + bank_cards if it['status'] == 'ended')})"
+        f"Built bank/index.html: {bank_count} items (rates={len(bank_rates)}, cards={len(bank_cards)}, mvno={len(bank_mvno)}, "
+        f"active={sum(1 for it in bank_rates + bank_cards + bank_mvno if it['status'] != 'ended')}, "
+        f"ended={sum(1 for it in bank_rates + bank_cards + bank_mvno if it['status'] == 'ended')})"
     )
     print(f"Built monthly pages: {', '.join(monthly_pages)}")
 
