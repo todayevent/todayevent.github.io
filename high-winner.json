@@ -16,7 +16,8 @@
     "url": "https://www.instagram.com/p/DgeM5AUI9YV/",
     "infoUrl": "https://hanpun.xyz/e/7a4b21dd78.html",
     "note": "#유네스코 #한지 해시태그와 함께 축하·응원 댓글 → DM으로 성함·우편번호·주소 전달.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "naver-blog-report",
@@ -881,7 +882,8 @@
     "url": "https://eapp.emart.com/news/notice_view.do?seq=72695",
     "infoUrl": "https://store.emart.com/news/leaflet.do",
     "note": "행사기간 2026.12.24~12.30 · 행사기간 내 이마트에서 3만원 이상 결제 후 이마트앱 이벤트 페이지에서 응모 · 경품은 이마트콘(1등 5만원 100명·2등 2만원 200명·3등 1만원 300명·4등 3천원 2,733명), 발표 2027.01.08 · 룰렛 할인쿠폰(매일 선착순 2만명)·e머니 룰렛(매일 선착순 10만명)은 별도.",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "dobong-carbon-mileage-2027",
@@ -919,7 +921,8 @@
     "url": "https://sktmembership.tworld.co.kr/mps/pc-bff/program/tday.do",
     "infoUrl": "https://all.adot.ai/web/relay/lounge/event/t-membership-intro",
     "note": "당일 2026.12.30 09:00~23:50 · T 멤버십 앱에서만 참여 가능(PC·모바일 웹 불가) · 만 14세 이상 T 멤버십 할인형·적립형 고객(T 우주 LITE 제외) · T day > 에이닷올 혜택 카드 [응모하기] > '모두의 AI' 퀴즈 정답 입력(힌트: '1532-1000'에 무엇이든 물어보세요) > 참여하기 · 본인 명의 카드당 1회 · 발표 2027.01.06 오후 2시 이후 T 멤버십 앱 > MY > 쿠폰함 · 쿠폰 사용 2027.01.06~02.04(일부 매장 제외) · 같은 기간 선착순 100% 랜덤쿠폰(에이닷올 발도장) 이벤트는 별도.",
-    "updatedAt": "2026-12-30"
+    "updatedAt": "2026-12-30",
+    "status": "ended"
   },
   {
     "id": "soil-50th-draw-2026",
@@ -1056,5 +1059,24 @@
     "infoUrl": "https://blog.naver.com/dongbu_promy/224528189265",
     "note": "이벤트 기간 ~2026.12.31 10:00 · 시작 시 카카오 로그인 필수 · 밸런스게임 5문항(A/B 선택) 후 즉석 룰렛 추첨(매일 1회, 당첨 시 내일 다시 도전) · 당첨 경품 네이버페이 2,000원 · 소문내기 점수만큼 룰렛 기회 추가, 타자왕 상위 10명 배달의민족 3만원권 별도 · 당첨 인원 1,000명은 정리 사이트(이벤트모아·이벤트하우스) 기준, 공식 페이지엔 미표기.",
     "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "lguplus-one-2027-plan",
+    "organizer": "LG유플러스 (U+one 플러스)",
+    "title": "새해맞이 이벤트 — 2027년 계획 댓글 달고 네이버페이 2,027명 추첨",
+    "prize": "네이버페이 1만원권 1명 · 5천원권 1명 · 1천원권 2,025명",
+    "winners": "2,027명 추첨",
+    "winnerCount": 2027,
+    "deadline": "2027-01-25",
+    "deadlineText": "01/25",
+    "announceDate": "2027-02-03 (개별 연락)",
+    "tags": [
+      "로그인",
+      "앱 필요"
+    ],
+    "url": "https://app.lguplus.com/plus/detail/475",
+    "infoUrl": "https://eventmoa.net/event/u1798520497840-d3903b05",
+    "note": "이벤트 기간 2026.12.28~2027.01.25 · U+one 플러스 피드에서 2027년에 이루고 싶은 계획과 플러스에 바라는 점을 댓글로 남기고 '댓글 남기고 이벤트 응모하기'까지 완료해야 응모 · 앱(U+one)·웹(app.lguplus.com)에서 참여, 통신사 무관(제보 계정 요약) · 임직원·법인 고객 제외 · 유플러스닷컴의 다른 이벤트와 중복 참여 가능 · 발표 2027.2.3 개별 연락.",
+    "updatedAt": "2026-12-31"
   }
 ]
