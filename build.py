@@ -125,7 +125,7 @@ BANNER_AFTER_ROW = 5
 PAGE_SIZE = 20
 
 # 상단 8탭 내비게이션 최종 순서(2026-12-31 확정).
-# 1줄: 이벤트 · 핫딜 · 세일 · 특판(/bank/) / 2줄: 편의점 · 꿀팁 · 계산기 · 테스트.
+# 1줄: 이벤트 · 핫딜 · 세일 · 편의점(/cvs/) / 2줄: 재테크(/bank/) · 꿀팁 · 계산기 · 테스트.
 # 🗓️ 캘린더는 8탭에서 내려 / 상단 보조 링크와 전 코너 하단 '이어서 보기' 바에 둔다(삭제 금지).
 # build.py는 이벤트 목록·요약 숫자만 다시 쓰므로 내비게이션은 그대로 남아야 한다.
 # 4칸 × 2줄 그리드(390·320px 꽉 찬 배치)이므로 링크 중 하나라도 사라지면 빌드를 멈추고 알린다.
@@ -145,8 +145,8 @@ NAV_LINKS = (
     'href="/" aria-current="page"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>',
     'href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>',
     'href="/sale/"><span class="nav-ico" aria-hidden="true">🏷️</span>세일</a>',
-    'href="/bank/"><span class="nav-ico" aria-hidden="true">🏦</span>금융</a>',
     'href="/cvs/"><span class="nav-ico" aria-hidden="true">🏪</span>편의점</a>',
+    'href="/bank/"><span class="nav-ico" aria-hidden="true">💰</span>재테크</a>',
     'href="/guide/"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>',
     f'href="/calc/"><span class="nav-ico" aria-hidden="true">{CALC_ICON_SVG}</span>계산기</a>',
     'href="/quiz/"><span class="nav-ico" aria-hidden="true">🧪</span>테스트</a>',
@@ -1217,7 +1217,7 @@ def build_bank_page(rates, cards=None):
         if c != 1:
             raise SystemExit(f"bank/index.html snapshot marker not found: {pattern}")
     html = ensure_ga4(html)
-    if '/bank/" aria-current="page"' not in html or '>🏦</span>금융</a>' not in html:
+    if '/bank/" aria-current="page"' not in html or '>💰</span>재테크</a>' not in html:
         raise SystemExit("bank/index.html is missing the 8-tab nav current link")
     BANK_INDEX_PATH.write_text(html, encoding="utf-8")
     return len(all_items)
@@ -1262,15 +1262,15 @@ MONTHLY_NAV = (
     '        <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>\n'
     '        <a href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>\n'
     '        <a href="/sale/"><span class="nav-ico" aria-hidden="true">🏷️</span>세일</a>\n'
-    '        <a href="/bank/"><span class="nav-ico" aria-hidden="true">🏦</span>금융</a>\n'
     '        <a href="/cvs/"><span class="nav-ico" aria-hidden="true">🏪</span>편의점</a>\n'
+    '        <a href="/bank/"><span class="nav-ico" aria-hidden="true">💰</span>재테크</a>\n'
     '        <a href="/guide/" aria-current="page"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>\n'
     '        <a href="/calc/"><span class="nav-ico" aria-hidden="true">🧮</span>계산기</a>\n'
     '        <a href="/quiz/"><span class="nav-ico" aria-hidden="true">🧪</span>테스트</a>'
 )
 MONTHLY_FOOTER_LINKS = (
     '      <a href="/">이벤트</a>\n      <a href="/hotdeal/">핫딜</a>\n      <a href="/sale/">세일</a>\n'
-    '      <a href="/bank/">금융</a>\n      <a href="/cvs/">편의점</a>\n      <a href="/guide/">꿀팁</a>\n'
+    '      <a href="/cvs/">편의점</a>\n      <a href="/bank/">재테크</a>\n      <a href="/guide/">꿀팁</a>\n'
     '      <a href="/calc/">계산기</a>\n      <a href="/quiz/">테스트</a>\n      <a href="/compare/">비교표</a>\n'
     '      <a href="/calendar/">2027 캘린더</a>\n      <a href="/checklist/">체크리스트</a>\n'
     '      <a href="../about.html">사이트 소개</a>\n      <a href="../privacy.html">개인정보 처리 안내</a>\n      <a href="../contact.html">문의 안내</a>'
@@ -1550,8 +1550,8 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
     rel12 = (
         '  <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span>'
         '<a href="/guide/monthly-2027-01.html">🗓 2027년 1월 모음</a><a href="/">🎁 이벤트</a>'
-        '<a href="/sale/">🏷️ 세일</a><a href="/bank/">🏦 금융</a>'
-        '<a href="/cvs/">🏪 편의점</a><a href="/calendar/">🗓️ 캘린더</a></nav>'
+        '<a href="/sale/">🏷️ 세일</a><a href="/cvs/">🏪 편의점</a>'
+        '<a href="/bank/">💰 재테크</a><a href="/calendar/">🗓️ 캘린더</a></nav>'
     )
     ld12 = {
         "@context": "https://schema.org",
@@ -1682,7 +1682,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
     rel1 = (
         '  <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span>'
         '<a href="/guide/monthly-2026-12.html">📅 12월 결산</a><a href="/">🎁 이벤트</a>'
-        '<a href="/sale/">🏷️ 세일</a><a href="/bank/">🏦 금융</a>'
+        '<a href="/sale/">🏷️ 세일</a><a href="/bank/">💰 재테크</a>'
         '<a href="/calendar/">🗓️ 캘린더</a></nav>'
     )
     ld1 = {
