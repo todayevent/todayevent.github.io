@@ -27,6 +27,8 @@ CVS_PATH = ROOT / "cvs.json"
 CVS_INDEX_PATH = ROOT / "cvs" / "index.html"
 SALES_PATH = ROOT / "sales.json"
 SALE_INDEX_PATH = ROOT / "sale" / "index.html"
+BANK_RATES_PATH = ROOT / "bank" / "rates.json"
+BANK_INDEX_PATH = ROOT / "bank" / "index.html"
 SITEMAP_PATH = ROOT / "sitemap.xml"
 INDEX_PATH = ROOT / "index.html"
 RSS_PATH = ROOT / "rss.xml"
@@ -121,8 +123,9 @@ COUPANG_BANNER_HTML = (
 BANNER_AFTER_ROW = 5
 PAGE_SIZE = 20
 
-# 상단 8탭 내비게이션 최종 순서(1줄: 이벤트·핫딜·편의점·세일 / 2줄: 계산기·캘린더·테스트·꿀팁).
-# 2026-12-29 🏷️ 세일(/sale/) 신설과 함께 비교표·체크는 상단 8탭에서 내리고 footer-links·더 둘러보기와 sitemap에 남긴다.
+# 상단 8탭 내비게이션 최종 순서(2026-12-31 냠냠님 확정).
+# 1줄: 이벤트 · 핫딜 · 세일 · 특판(/bank/) / 2줄: 편의점 · 꿀팁 · 계산기 · 테스트.
+# 🗓️ 캘린더는 8탭에서 내려 / 상단 보조 링크와 전 코너 하단 '이어서 보기' 바에 둔다(삭제 금지).
 # build.py는 이벤트 목록·요약 숫자만 다시 쓰므로 내비게이션은 그대로 남아야 한다.
 # 4칸 × 2줄 그리드(390·320px 꽉 찬 배치)이므로 링크 중 하나라도 사라지면 빌드를 멈추고 알린다.
 CALC_ICON_SVG = (
@@ -140,12 +143,12 @@ CALC_ICON_SVG = (
 NAV_LINKS = (
     'href="/" aria-current="page"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>',
     'href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>',
-    'href="/cvs/"><span class="nav-ico" aria-hidden="true">🏪</span>편의점</a>',
     'href="/sale/"><span class="nav-ico" aria-hidden="true">🏷️</span>세일</a>',
-    f'href="/calc/"><span class="nav-ico" aria-hidden="true">{CALC_ICON_SVG}</span>계산기</a>',
-    'href="/calendar/"><span class="nav-ico" aria-hidden="true">🗓️</span>캘린더</a>',
-    'href="/quiz/"><span class="nav-ico" aria-hidden="true">🧪</span>테스트</a>',
+    'href="/bank/"><span class="nav-ico" aria-hidden="true">🏦</span>특판</a>',
+    'href="/cvs/"><span class="nav-ico" aria-hidden="true">🏪</span>편의점</a>',
     'href="/guide/"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>',
+    f'href="/calc/"><span class="nav-ico" aria-hidden="true">{CALC_ICON_SVG}</span>계산기</a>',
+    'href="/quiz/"><span class="nav-ico" aria-hidden="true">🧪</span>테스트</a>',
 )
 
 
@@ -961,6 +964,166 @@ def build_sale_page(sales):
     return len(sales)
 
 
+BANK_TYPES = ("파킹통장", "예금", "적금")
+BANK_SECTORS = ("1금융권", "저축은행·상호금융")
+BANK_STATUSES = ("active", "ended")
+BANK_TYPE_CLASS = {"파킹통장": "is-parking", "예금": "is-deposit", "적금": "is-saving"}
+BANK_START = "<!-- BANK_ITEMS_START -->"
+BANK_END = "<!-- BANK_ITEMS_END -->"
+BANK_PROMO_NOTE = "무로그인 이벤트·최저가 핫딜·생활 계산기 👉 https://todayevent.github.io/"
+BANK_REQUIRED = ("bank", "name", "type", "sector", "status", "rateNote", "term", "limit", "condition", "periodLabel", "summary", "url", "checkedAt")
+
+
+def load_bank_rates():
+    """bank/rates.json(공식 공지로 확인한 파킹통장·특판 예금·적금 목록)을 검증하고 그대로 돌려준다.
+    새 상품은 bank/rates.json만 고친 뒤 build.py를 돌리면 /bank/ 정적 스냅샷·sitemap이 갱신된다.
+    지어낸 금리를 막기 위해 최고금리·기본금리·확인일·공식 https 링크가 빠진 항목은 빌드를 멈춘다."""
+    if not BANK_RATES_PATH.exists():
+        raise SystemExit("bank/rates.json is missing")
+    data = json.loads(BANK_RATES_PATH.read_text(encoding="utf-8"))
+    if not isinstance(data, list) or not data:
+        raise SystemExit("bank/rates.json must be a non-empty JSON array")
+    seen = set()
+    for it in data:
+        if not isinstance(it, dict):
+            raise SystemExit("bank/rates.json item must be an object")
+        iid = str(it.get("id") or "").strip()
+        if not iid or iid in seen:
+            raise SystemExit(f"bank/rates.json item id is missing or duplicated: {iid!r}")
+        seen.add(iid)
+        for key in BANK_REQUIRED:
+            if not str(it.get(key) or "").strip():
+                raise SystemExit(f"bank/rates.json item is missing {key}: {iid}")
+        if it.get("type") not in BANK_TYPES:
+            raise SystemExit(f"bank/rates.json item has unknown type: {iid} -> {it.get('type')!r}")
+        if it.get("sector") not in BANK_SECTORS:
+            raise SystemExit(f"bank/rates.json item has unknown sector: {iid} -> {it.get('sector')!r}")
+        if it.get("status") not in BANK_STATUSES:
+            raise SystemExit(f"bank/rates.json item has unknown status: {iid} -> {it.get('status')!r}")
+        try:
+            max_rate = float(it.get("maxRate"))
+        except (TypeError, ValueError):
+            raise SystemExit(f"bank/rates.json item maxRate must be a number: {iid}")
+        if not (0 < max_rate <= 30):
+            raise SystemExit(f"bank/rates.json item maxRate is out of range: {iid} -> {max_rate}")
+        base = it.get("baseRate")
+        if base is not None:
+            try:
+                base = float(base)
+            except (TypeError, ValueError):
+                raise SystemExit(f"bank/rates.json item baseRate must be a number or null: {iid}")
+            if base > max_rate:
+                raise SystemExit(f"bank/rates.json item baseRate is higher than maxRate: {iid}")
+        dl = it.get("deadline")
+        if dl is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(dl)):
+            raise SystemExit(f"bank/rates.json item deadline must be YYYY-MM-DD or null: {iid} -> {dl!r}")
+        for key in ("checkedAt", "deadline"):
+            val = it.get(key)
+            if val and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(val)):
+                raise SystemExit(f"bank/rates.json item {key} must be YYYY-MM-DD: {iid} -> {val!r}")
+        url = str(it.get("url") or "")
+        if not url.startswith("https://"):
+            raise SystemExit(f"bank/rates.json item must use an official https URL: {iid}")
+        if any(bad in url for bad in ("link.coupang.com", "toss.shopping", "utm_source=", "utm_medium=")):
+            raise SystemExit(f"bank/rates.json item must link to an official bank/FSS page, not an affiliate link: {iid}")
+        if any(word in json.dumps(it, ensure_ascii=False) for word in ("무조건 가입", "수익 보장", "대박")):
+            raise SystemExit(f"bank/rates.json item contains a promotional/guarantee phrase: {iid}")
+    return data
+
+
+def bank_item_html(it):
+    iid = esc(it["id"])
+    bank = esc(it["bank"])
+    name = esc(it["name"])
+    btype = esc(it["type"])
+    sector = esc(it["sector"])
+    status = esc(it["status"])
+    ended = it["status"] == "ended"
+    max_rate = float(it["maxRate"])
+    base_rate = it.get("baseRate")
+    rate_note = esc(it["rateNote"])
+    term = esc(it["term"])
+    limit = esc(it["limit"])
+    condition = esc(it["condition"])
+    period = esc(it["periodLabel"])
+    summary = esc(it["summary"])
+    url = esc(it["url"])
+    checked = esc(it["checkedAt"])
+    deadline = esc(it.get("deadline") or "")
+    hay = esc(" ".join(str(it.get(k, "")) for k in ("bank", "name", "type", "sector", "rateNote", "term", "condition", "summary")))
+    type_cls = BANK_TYPE_CLASS.get(it["type"], "is-parking")
+    badges = [
+        f'<span class="bank-badge {type_cls}">{btype}</span>',
+        f'<span class="bank-badge is-sector">{sector}</span>',
+    ]
+    if ended:
+        badges.append('<span class="bank-badge is-ended">종료</span>')
+    badges_html = "".join(badges)
+    base_html = f'<span class="bank-rate-base">기본 연 {base_rate:.2f}%</span>' if base_rate is not None else ""
+    checked_label = checked.replace("-", ".")
+    share_title = esc(f"{it['bank']} · {it['name']}")
+    share_meta = esc(f"최고 연 {max_rate:.2f}% · {it['type']} · {checked_label} 확인")
+    share_url = esc(f"https://todayevent.github.io/bank/#bank-{it['id']}")
+    return (
+        f'      <article class="bank-item{" is-ended" if ended else ""}" id="bank-{iid}" data-id="{iid}" data-type="{btype}" data-sector="{sector}" '
+        f'data-status="{status}" data-max="{max_rate:.2f}" data-bank="{bank}" data-name="{name}" data-url="{url}" '
+        f'data-deadline="{deadline}" data-updated="{checked}" data-hay="{hay}">\n'
+        f'        <div class="bank-item-top">{badges_html}<span class="bank-checked">{checked_label} 확인</span></div>\n'
+        f'        <h3 class="bank-name"><span class="bank-bank">{bank}</span><span class="bank-sep" aria-hidden="true"> · </span>{name}</h3>\n'
+        f'        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 {max_rate:.2f}%</strong>{base_html}</div>\n'
+        f'        <p class="bank-rate-note">{rate_note}</p>\n'
+        f'        <dl class="bank-meta">\n'
+        f'          <div class="bank-meta-row"><dt>기간</dt><dd>{term}</dd></div>\n'
+        f'          <div class="bank-meta-row"><dt>한도</dt><dd>{limit}</dd></div>\n'
+        f'          <div class="bank-meta-row"><dt>우대</dt><dd>{condition}</dd></div>\n'
+        f'          <div class="bank-meta-row"><dt>판매</dt><dd>{period}</dd></div>\n'
+        f'        </dl>\n'
+        f'        <p class="bank-sum">{summary}</p>\n'
+        f'        <div class="bank-actions">\n'
+        f'          <button type="button" class="bank-share" data-share-url="{share_url}" data-share-title="{share_title}" data-share-meta="{share_meta}" data-share-note="{esc(BANK_PROMO_NOTE)}" aria-label="{share_title} 공유"><span aria-hidden="true">🔗</span> 공유</button>\n'
+        f'          <a class="bank-go" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{bank} {name} 공식 안내 보기">공식 안내 보기 →</a>\n'
+        f'        </div>\n'
+        f'      </article>'
+    )
+
+
+def build_bank_page(rates):
+    """bank/index.html 정적 스냅샷(검색 크롤러용)을 bank/rates.json에서 다시 쓴다.
+    종료(status=ended) 상품은 삭제하지 않고 진행 중 상품 뒤에 그대로 싣는다(기본 화면은 '종료' 칩을 눌러야 보임)."""
+    if not BANK_INDEX_PATH.exists():
+        raise SystemExit("bank/index.html is missing")
+    html = BANK_INDEX_PATH.read_text(encoding="utf-8")
+    active_rates = [it for it in rates if it["status"] != "ended"]
+    ended_rates = [it for it in rates if it["status"] == "ended"]
+    ordered_rates = active_rates + ended_rates
+    rows = "\n".join(bank_item_html(it) for it in ordered_rates)
+    html, n = re.subn(
+        re.escape(BANK_START) + r".*?" + re.escape(BANK_END),
+        lambda m: BANK_START + "\n" + rows + "\n      " + BANK_END,
+        html,
+        count=1,
+        flags=re.S,
+    )
+    if n != 1:
+        raise SystemExit("BANK_ITEMS_START / BANK_ITEMS_END markers not found in bank/index.html")
+    stamp = max(str(it["checkedAt"]) for it in rates).replace("-", ".")
+    for pattern, value in (
+        (r'(<span id="bankUpdated">)[^<]*(</span>)', stamp),
+        (r'(<span id="bankTotalCount">)\d+(</span>)', str(len(rates))),
+        (r'(<span id="bankActiveCount">)\d+(</span>)', str(len(active_rates))),
+        (r'(<span id="bankEndedCount">)\d+(</span>)', str(len(ended_rates))),
+        (r'(<span id="bankCount" aria-live="polite">)\d+(개</span>)', str(len(active_rates))),
+    ):
+        html, c = re.subn(pattern, lambda m, v=value: f"{m.group(1)}{v}{m.group(2)}", html, count=1)
+        if c != 1:
+            raise SystemExit(f"bank/index.html snapshot marker not found: {pattern}")
+    html = ensure_ga4(html)
+    if '/bank/" aria-current="page"' not in html or '>🏦</span>특판</a>' not in html:
+        raise SystemExit("bank/index.html is missing the 8-tab nav current link")
+    BANK_INDEX_PATH.write_text(html, encoding="utf-8")
+    return len(rates)
+
+
 def ensure_sitemap():
     """sitemap.xml에 /cvs/·/sale/를 추가하되 /compare/·/checklist/ 항목은 절대 지우지 않는다(멱등)."""
     if not SITEMAP_PATH.exists():
@@ -973,7 +1136,7 @@ def ensure_sitemap():
             raise SystemExit("sitemap.xml is missing /checklist/")
     changed = False
     today_stamp = (datetime.now(KST)).date().isoformat()
-    for slug in ("cvs", "sale"):
+    for slug in ("cvs", "sale", "bank"):
         loc = f"<loc>https://todayevent.github.io/{slug}/</loc>"
         if loc not in text:
             entry = (
@@ -999,18 +1162,19 @@ def ensure_sitemap():
 MONTHLY_NAV = (
     '        <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>\n'
     '        <a href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>\n'
-    '        <a href="/cvs/"><span class="nav-ico" aria-hidden="true">🏪</span>편의점</a>\n'
     '        <a href="/sale/"><span class="nav-ico" aria-hidden="true">🏷️</span>세일</a>\n'
+    '        <a href="/bank/"><span class="nav-ico" aria-hidden="true">🏦</span>특판</a>\n'
+    '        <a href="/cvs/"><span class="nav-ico" aria-hidden="true">🏪</span>편의점</a>\n'
+    '        <a href="/guide/" aria-current="page"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>\n'
     '        <a href="/calc/"><span class="nav-ico" aria-hidden="true">🧮</span>계산기</a>\n'
-    '        <a href="/calendar/"><span class="nav-ico" aria-hidden="true">🗓️</span>캘린더</a>\n'
-    '        <a href="/quiz/"><span class="nav-ico" aria-hidden="true">🧪</span>테스트</a>\n'
-    '        <a href="/guide/" aria-current="page"><span class="nav-ico" aria-hidden="true">💡</span>꿀팁</a>'
+    '        <a href="/quiz/"><span class="nav-ico" aria-hidden="true">🧪</span>테스트</a>'
 )
 MONTHLY_FOOTER_LINKS = (
-    '      <a href="/">이벤트</a>\n      <a href="/hotdeal/">핫딜</a>\n      <a href="/cvs/">편의점</a>\n'
-    '      <a href="/sale/">세일</a>\n      <a href="/guide/">꿀팁</a>\n      <a href="/calc/">계산기</a>\n'
-    '      <a href="/quiz/">테스트</a>\n      <a href="/compare/">비교표</a>\n      <a href="/calendar/">2027 캘린더</a>\n'
-    '      <a href="/checklist/">체크리스트</a>\n      <a href="../about.html">사이트 소개</a>\n      <a href="../privacy.html">개인정보 처리 안내</a>'
+    '      <a href="/">이벤트</a>\n      <a href="/hotdeal/">핫딜</a>\n      <a href="/sale/">세일</a>\n'
+    '      <a href="/bank/">특판</a>\n      <a href="/cvs/">편의점</a>\n      <a href="/guide/">꿀팁</a>\n'
+    '      <a href="/calc/">계산기</a>\n      <a href="/quiz/">테스트</a>\n      <a href="/compare/">비교표</a>\n'
+    '      <a href="/calendar/">2027 캘린더</a>\n      <a href="/checklist/">체크리스트</a>\n'
+    '      <a href="../about.html">사이트 소개</a>\n      <a href="../privacy.html">개인정보 처리 안내</a>'
 )
 
 
@@ -1287,7 +1451,8 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
     rel12 = (
         '  <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span>'
         '<a href="/guide/monthly-2027-01.html">🗓 2027년 1월 모음</a><a href="/">🎁 이벤트</a>'
-        '<a href="/sale/">🏷️ 세일</a><a href="/cvs/">🏪 편의점</a></nav>'
+        '<a href="/sale/">🏷️ 세일</a><a href="/bank/">🏦 특판</a>'
+        '<a href="/cvs/">🏪 편의점</a><a href="/calendar/">🗓️ 캘린더</a></nav>'
     )
     ld12 = {
         "@context": "https://schema.org",
@@ -1418,7 +1583,8 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today):
     rel1 = (
         '  <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span>'
         '<a href="/guide/monthly-2026-12.html">📅 12월 결산</a><a href="/">🎁 이벤트</a>'
-        '<a href="/sale/">🏷️ 세일</a><a href="/calendar/">🗓️ 캘린더</a></nav>'
+        '<a href="/sale/">🏷️ 세일</a><a href="/bank/">🏦 특판</a>'
+        '<a href="/calendar/">🗓️ 캘린더</a></nav>'
     )
     ld1 = {
         "@context": "https://schema.org",
@@ -1598,6 +1764,8 @@ def main():
     cvs_counts = build_cvs_page(cvs_data)
     sales_data = load_sales()
     sale_count = build_sale_page(sales_data)
+    bank_rates = load_bank_rates()
+    bank_count = build_bank_page(bank_rates)
     monthly_pages = build_monthly_pages(events, high, coupons, sales_data, cvs_data, today)
     ensure_monthly_sitemap(monthly_pages)
     ensure_sitemap()
@@ -1620,6 +1788,11 @@ def main():
         f"· 세븐 {cvs_counts['seven']} · 이마트24 {cvs_counts['emart24']}), month={cvs_data['month']}, updatedAt={cvs_data['updatedAt']}"
     )
     print(f"Built sale/index.html: {sale_count} brand sales")
+    print(
+        f"Built bank/index.html: {bank_count} rates ("
+        f"active={sum(1 for it in bank_rates if it['status'] != 'ended')}, "
+        f"ended={sum(1 for it in bank_rates if it['status'] == 'ended')})"
+    )
     print(f"Built monthly pages: {', '.join(monthly_pages)}")
 
 
