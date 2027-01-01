@@ -17,6 +17,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from html import escape, unescape
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 EVENTS_PATH = ROOT / "events.json"
@@ -597,11 +598,15 @@ def hw_row_html(ev, today):
     note = f'<p class="hw-note">{esc(ev.get("note"))}</p>' if ev.get("note") else ""
     tag_attr = esc("|".join(ev.get("tags") or []))
     ended_attr = " data-ended=\"1\"" if is_ended(ev, today) else ""
+    save_btn = (
+        f'<button type="button" class="save-btn" data-save-id="hw:{esc(ev.get("id"))}" data-save-page="home" data-save-title="{title}" '
+        f'data-save-sub="{esc(hw_share_meta(ev))}" data-save-url="{url}" aria-pressed="false" aria-label="{title} 찜하기" title="찜하기">♡</button>'
+    )
     return (
         f'      <article class="hw-card{closed_class}" data-id="{esc(ev.get("id"))}" data-tags="{tag_attr}"{ended_attr}>\n'
         f'        <div class="hw-top">\n'
         f'          <span class="hw-winners">{esc(ev.get("winners"))}</span>\n'
-        f'          <span class="dday hw-dday {cls}">{esc(label)}</span>\n'
+        f'          <span class="dday hw-dday {cls}">{esc(label)}</span>{save_btn}\n'
         f'        </div>\n'
         f'        <a class="hw-title" href="{url}" target="_blank" rel="noopener noreferrer" title="{title}">{title}</a>\n'
         f'        <div class="hw-org">{esc(ev.get("organizer"))}</div>\n'
@@ -652,13 +657,17 @@ def answer_html(ev):
     )
 
 
-def row_html(ev, today):
+def row_html(ev, today, prefix="ev"):
     d = days_left(ev.get("deadline"), today)
     cls, label = badge_for(ev, d)
     closed_class = " is-closed" if is_ended(ev, today) else ""
     ended_attr = " data-ended=\"1\"" if is_ended(ev, today) else ""
     url = esc(ev.get("url"))
     title = esc(ev.get("title"))
+    save_btn = (
+        f'<button type="button" class="save-btn" data-save-id="{prefix}:{esc(ev.get("id"))}" data-save-page="home" data-save-title="{title}" '
+        f'data-save-sub="{esc(share_meta_for(ev))}" data-save-url="{url}" aria-pressed="false" aria-label="{title} 찜하기" title="찜하기">♡</button>'
+    )
     parts = []
     if ev.get("organizer"):
         parts.append(f'<span class="org">{esc(ev.get("organizer"))}</span>')
@@ -672,6 +681,7 @@ def row_html(ev, today):
         f'      <article class="event-row{closed_class}" data-id="{esc(ev.get("id"))}"{ended_attr}>\n'
         f'        <div class="row-top">\n'
         f'          <a class="ev-title" href="{url}" target="_blank" rel="noopener noreferrer" title="{title}">{title}</a>\n'
+        f'          {save_btn}\n'
         f'          <span class="dday {cls}">{esc(label)}</span>\n'
         f'        </div>\n'
         f'        <div class="row-bottom">\n'
@@ -1189,9 +1199,18 @@ def bank_mvno_html(it):
     share_title = esc(f"{it['carrier']} · {it['name']}")
     share_meta = esc(f"알뜰폰 · {it['network']}망 · {it['priceText']}({it['period']}) · {checked_label} 확인")
     share_url = esc(f"https://todayevent.github.io/bank/#bank-{it['id']}")
+    save_title = esc(f"{it['carrier']} {it['name']}")
+    save_sub = esc(f"알뜰폰 · {it['network']}망 · {it['priceText']}({it['period']})")
+    save_btn = (
+        f'<button type="button" class="save-btn" data-save-id="bank:{iid}" data-save-page="bank" data-save-title="{save_title}" '
+        f'data-save-sub="{save_sub}" data-save-url="{url}" aria-pressed="false" aria-label="{save_title} 찜하기" title="찜하기">♡</button>'
+    )
+    alt_html = ''
+    if ended:
+        alt_html = '\n        <a class="bank-alt" href="#bankPanel" data-bank-alt="mvno">대체 상품 보기 → 진행 중인 알뜰폰 요금제</a>'
     return (
         f'      <article class="bank-item bank-mvno{" is-ended" if ended else ""}" id="bank-{iid}" data-id="{iid}" data-card="mvno" data-type="{ntype}" data-sector="{network}" data-status="{status}" data-max="{price_num}" data-bank="{carrier}" data-name="{name}" data-url="{url}" data-deadline="{event_end}" data-updated="{checked}" data-hay="{hay}">\n'
-        f'        <div class="bank-item-top">{badges_html}<span class="bank-checked">{checked_label} 확인</span></div>\n'
+        f'        <div class="bank-item-top">{badges_html}<span class="bank-item-end"><span class="bank-checked">{checked_label} 확인</span>{save_btn}</span></div>\n'
         f'        <h3 class="bank-name"><span class="bank-bank">{carrier}</span><span class="bank-sep" aria-hidden="true"> · </span>{name}</h3>\n'
         f'        <div class="bank-rate-row"><strong class="bank-rate-max">{price_text}</strong><span class="bank-rate-base">{period} 할인 · 이후 {normal}</span></div>\n'
         f'        <dl class="bank-meta">\n'
@@ -1201,7 +1220,7 @@ def bank_mvno_html(it):
         f'          <div class="bank-meta-row"><dt>할인 후</dt><dd>{normal} ({period} 할인 종료 후)</dd></div>\n'
         f'          <div class="bank-meta-row"><dt>약정</dt><dd>{contract}</dd></div>\n'
         f'        </dl>\n'
-        f'        <p class="bank-sum">{summary}</p>\n'
+        f'        <p class="bank-sum">{summary}</p>{alt_html}\n'
         f'        <div class="bank-actions">\n'
         f'          <button type="button" class="bank-share" data-share-url="{share_url}" data-share-title="{share_title}" data-share-meta="{share_meta}" data-share-note="{esc(BANK_PROMO_NOTE)}" aria-label="{share_title} 공유"><span aria-hidden="true">🔗</span> 공유</button>\n'
         f'          <a class="bank-go" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{carrier} {name} 공식 안내 보기">공식 안내 보기 →</a>\n'
@@ -1238,11 +1257,21 @@ def bank_card_html(card):
     share_title = esc(f"{card['bank']} · {card['name']}")
     share_meta = esc(f"{card['type']} · 연회비 국내 {card['annualFeeDomestic']} · {checked_label} 확인")
     share_url = esc(f"https://todayevent.github.io/bank/#bank-{card['id']}")
+    save_title = esc(f"{card['bank']} {card['name']}")
+    save_sub = esc(f"{card['type']} · 연회비 국내 {card['annualFeeDomestic']} · {card['sector']}")
+    save_btn = (
+        f'<button type="button" class="save-btn" data-save-id="bank:{iid}" data-save-page="bank" data-save-title="{save_title}" '
+        f'data-save-sub="{save_sub}" data-save-url="{url}" aria-pressed="false" aria-label="{save_title} 찜하기" title="찜하기">♡</button>'
+    )
+    alt_html = ''
+    if ended:
+        alt_tab = "credit" if card["type"] == "신용카드" else "check"
+        alt_html = f'\n        <a class="bank-alt" href="#bankPanel" data-bank-alt="{alt_tab}">대체 상품 보기 → 진행 중인 카드</a>'
     return (
         f'      <article class="bank-item bank-card{" is-ended" if ended else ""}" id="bank-{iid}" data-id="{iid}" data-card="1" data-type="{ctype}" data-sector="{sector}" '
         f'data-status="{status}" data-max="0.00" data-bank="{bank}" data-name="{name}" data-url="{url}" '
         f'data-deadline="" data-updated="{checked}" data-hay="{hay}">\n'
-        f'        <div class="bank-item-top">{badges_html}<span class="bank-checked">{checked_label} 확인</span></div>\n'
+        f'        <div class="bank-item-top">{badges_html}<span class="bank-item-end"><span class="bank-checked">{checked_label} 확인</span>{save_btn}</span></div>\n'
         f'        <h3 class="bank-name"><span class="bank-bank">{bank}</span><span class="bank-sep" aria-hidden="true"> · </span>{name}</h3>\n'
         f'        <p class="bank-rate-note">{benefits}</p>\n'
         f'        <dl class="bank-meta">\n'
@@ -1250,7 +1279,7 @@ def bank_card_html(card):
         f'          <div class="bank-meta-row"><dt>전월실적</dt><dd>{spend}</dd></div>\n'
         f'          <div class="bank-meta-row"><dt>혜택</dt><dd>{benefits}</dd></div>\n'
         f'        </dl>\n'
-        f'        <p class="bank-sum">{summary}</p>\n'
+        f'        <p class="bank-sum">{summary}</p>{alt_html}\n'
         f'        <div class="bank-actions">\n'
         f'          <button type="button" class="bank-share" data-share-url="{share_url}" data-share-title="{share_title}" data-share-meta="{share_meta}" data-share-note="{esc(BANK_PROMO_NOTE)}" aria-label="{share_title} 공유"><span aria-hidden="true">🔗</span> 공유</button>\n'
         f'          <a class="bank-go" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{bank} {name} 공식 안내 보기">공식 안내 보기 →</a>\n'
@@ -1292,13 +1321,30 @@ def bank_item_html(it):
     share_title = esc(f"{it['bank']} · {it['name']}")
     share_meta = esc(f"최고 연 {max_rate:.2f}% · {it['type']} · {checked_label} 확인")
     share_url = esc(f"https://todayevent.github.io/bank/#bank-{it['id']}")
+    save_title = esc(f"{it['bank']} {it['name']}")
+    save_sub = esc(f"최고 연 {max_rate:.2f}% · {it['type']}")
+    save_btn = (
+        f'<button type="button" class="save-btn" data-save-id="bank:{iid}" data-save-page="bank" data-save-title="{save_title}" '
+        f'data-save-sub="{save_sub}" data-save-url="{url}" aria-pressed="false" aria-label="{save_title} 찜하기" title="찜하기">♡</button>'
+    )
+    # 진행 중 예적금·파킹통장 → /calc/ 세후 이자 계산기로 최고금리·상품유형을 넘겨 바로 계산
+    calc_type = {"적금": "saving", "예금": "deposit", "파킹통장": "deposit"}.get(it["type"], "deposit")
+    calc_html = ""
+    if not ended:
+        calc_html = (
+            f'<a class="bank-calc-link" href="/calc/?rate={max_rate:.2f}&type={calc_type}" '
+            f'aria-label="{save_title} 최고 연 {max_rate:.2f}%로 세후 이자 계산하기">이자 계산 →</a>'
+        )
+    alt_html = ''
+    if ended:
+        alt_html = '\n        <a class="bank-alt" href="#bankPanel" data-bank-alt="deposit">대체 상품 보기 → 진행 중인 예적금</a>'
     return (
         f'      <article class="bank-item{" is-ended" if ended else ""}" id="bank-{iid}" data-id="{iid}" data-type="{btype}" data-sector="{sector}" '
         f'data-status="{status}" data-max="{max_rate:.2f}" data-bank="{bank}" data-name="{name}" data-url="{url}" '
         f'data-deadline="{deadline}" data-updated="{checked}" data-hay="{hay}">\n'
-        f'        <div class="bank-item-top">{badges_html}<span class="bank-checked">{checked_label} 확인</span></div>\n'
+        f'        <div class="bank-item-top">{badges_html}<span class="bank-item-end"><span class="bank-checked">{checked_label} 확인</span>{save_btn}</span></div>\n'
         f'        <h3 class="bank-name"><span class="bank-bank">{bank}</span><span class="bank-sep" aria-hidden="true"> · </span>{name}</h3>\n'
-        f'        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 {max_rate:.2f}%</strong>{base_html}</div>\n'
+        f'        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 {max_rate:.2f}%</strong>{base_html}{calc_html}</div>\n'
         f'        <p class="bank-rate-note">{rate_note}</p>\n'
         f'        <dl class="bank-meta">\n'
         f'          <div class="bank-meta-row"><dt>기간</dt><dd>{term}</dd></div>\n'
@@ -1306,7 +1352,7 @@ def bank_item_html(it):
         f'          <div class="bank-meta-row"><dt>우대</dt><dd>{condition}</dd></div>\n'
         f'          <div class="bank-meta-row"><dt>판매</dt><dd>{period}</dd></div>\n'
         f'        </dl>\n'
-        f'        <p class="bank-sum">{summary}</p>\n'
+        f'        <p class="bank-sum">{summary}</p>{alt_html}\n'
         f'        <div class="bank-actions">\n'
         f'          <button type="button" class="bank-share" data-share-url="{share_url}" data-share-title="{share_title}" data-share-meta="{share_meta}" data-share-note="{esc(BANK_PROMO_NOTE)}" aria-label="{share_title} 공유"><span aria-hidden="true">🔗</span> 공유</button>\n'
         f'          <a class="bank-go" href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{bank} {name} 공식 안내 보기">공식 안내 보기 →</a>\n'
@@ -1362,6 +1408,212 @@ def build_bank_page(rates, cards=None, mvno=None):
         raise SystemExit("bank/index.html is missing the 8-tab nav current link")
     BANK_INDEX_PATH.write_text(html, encoding="utf-8")
     return len(all_items)
+
+
+# ---------------------------------------------------------------------------
+# 홈 상단 '오늘 꼭 챙길 TOP 3' · 통합 검색 인덱스 · 공통 도구(검색/찜/TOP5) 주입
+# ---------------------------------------------------------------------------
+TOP3_START = "<!-- TOP3_START -->"
+TOP3_END = "<!-- TOP3_END -->"
+TOP3_TAG = {"event": ("이벤트", "is-event"), "hotdeal": ("핫딜", "is-hot"), "bank": ("재테크", "is-bank")}
+SAVED_PAGES = ("index.html", "hotdeal/index.html", "bank/index.html")
+TOP5_PAGES = ("hotdeal/index.html", "sale/index.html", "bank/index.html")
+SITE_PAGES = (
+    "index.html", "hotdeal/index.html", "sale/index.html", "cvs/index.html", "bank/index.html",
+    "guide/index.html", "calc/index.html", "quiz/index.html", "compare/index.html",
+    "calendar/index.html", "checklist/index.html",
+)
+SEARCH_CSS = '<link rel="stylesheet" href="/assets/search.css">'
+SEARCH_JS = '<script src="/assets/search.js" defer></script>'
+SAVED_CSS = '<link rel="stylesheet" href="/assets/saved.css">'
+SAVED_JS = '<script src="/assets/saved.js" defer></script>'
+TOP5_CSS = '<link rel="stylesheet" href="/assets/top5.css">'
+TOP5_JS = '<script src="/assets/top5.js" defer></script>'
+SEARCH_BTN_HTML = (
+    '<button type="button" class="search-btn" id="globalSearchBtn" aria-haspopup="dialog" '
+    'aria-controls="globalSearchModal" aria-label="통합 검색" title="통합 검색">🔎</button>'
+)
+PIN_BTN_RE = re.compile(r'([ \t]*)(<button type="button" class="pin-btn" id="pinHomeBtn"[^>]*>📌 홈 화면 추가</button>)')
+
+
+def deals_of(data):
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict) and isinstance(data.get("deals"), list):
+        return data["deals"]
+    return []
+
+
+def pick_top3(events, deals, rates, today):
+    """라이브 JSON만 보고 오늘의 TOP 3를 고른다(하드코딩·추측 0).
+    ① 가장 빨리 마감하는 진행 중 무로그인 이벤트 ② isHot→isNew→최신 확인 핫딜 ③ 최고금리 진행 중 예적금/파킹통장."""
+    today_s = today.isoformat()
+    # ① 이벤트
+    ev_pick = None
+    dated = [ev for ev in events if not is_ended(ev, today) and ev.get("deadline")]
+    if dated:
+        ev_pick = sorted(dated, key=lambda ev: (days_left(ev.get("deadline"), today), str(ev.get("title") or "")))[0]
+    else:
+        undated = [ev for ev in events if not is_ended(ev, today)]
+        ev_pick = sorted(undated, key=lambda ev: str(ev.get("title") or ""))[0] if undated else None
+    # ② 핫딜
+    deal_pick = None
+    active_deals = []
+    for i, d in enumerate(deals):
+        if not isinstance(d, dict) or not d.get("title"):
+            continue
+        if str(d.get("status") or "").lower() == "ended":
+            continue
+        dl = d.get("deadline")
+        if dl and str(dl) < today_s:
+            continue
+        active_deals.append((i, d))
+    if active_deals:
+        ordered = sorted(active_deals, key=lambda x: x[0])
+        ordered.sort(key=lambda x: str(x[1].get("verifiedAt") or ""), reverse=True)
+        ordered.sort(key=lambda x: (0 if x[1].get("isHot") else 1, 0 if x[1].get("isNew") else 1))
+        deal_pick = ordered[0][1]
+    # ③ 재테크(최고금리 진행 중)
+    rate_pick = None
+    active_rates = [
+        (i, r) for i, r in enumerate(rates or [])
+        if isinstance(r, dict) and r.get("status") != "ended" and float(r.get("maxRate") or 0) > 0
+    ]
+    if active_rates:
+        active_rates.sort(key=lambda x: (-float(x[1]["maxRate"]), 0 if x[1].get("isHot") else 1, x[0]))
+        rate_pick = active_rates[0][1]
+    return {"event": ev_pick, "deal": deal_pick, "rate": rate_pick}
+
+
+def top3_row_html(idx, kind, title, meta, href, ext):
+    label, cls = TOP3_TAG[kind]
+    tgt = ' target="_blank" rel="noopener noreferrer"' if ext else ""
+    return (
+        f'      <li class="top3-row"><a class="top3-link" href="{esc(href)}"{tgt}>'
+        f'<span class="top3-rank" aria-hidden="true">{idx}</span>'
+        f'<span class="top3-tag {cls}">{label}</span>'
+        f'<span class="top3-title">{esc(title)}</span>'
+        f'<span class="top3-meta">{esc(meta)}</span></a></li>'
+    )
+
+
+def build_top3(events, deals, rates, today):
+    picks = pick_top3(events, deals, rates, today)
+    rows = []
+    ev = picks["event"]
+    if ev:
+        _, label = badge_for(ev, days_left(ev.get("deadline"), today))
+        rows.append(top3_row_html(len(rows) + 1, "event", ev.get("title") or "", label, ev.get("url") or "#", True))
+    d = picks["deal"]
+    if d:
+        price_bits = [d.get("discount"), d.get("price") or d.get("priceText")]
+        meta = " ".join(str(x) for x in price_bits if x) or "특가"
+        rows.append(top3_row_html(len(rows) + 1, "hotdeal", d.get("title") or "", meta, "/hotdeal/", False))
+    r = picks["rate"]
+    if r:
+        rows.append(
+            top3_row_html(
+                len(rows) + 1, "bank", f"{r.get('bank')} {r.get('name')}",
+                f"최고 연 {float(r.get('maxRate') or 0):.2f}%", f"/bank/#bank-{r.get('id')}", False,
+            )
+        )
+    return "\n".join(rows)
+
+
+def clip_text(value, limit):
+    text = re.sub(r"\s+", " ", str(value or "")).strip()
+    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+
+
+def build_search_index(events, high, coupons, always_points, deals, sales, rates, cards, mvno, cvs_data, today):
+    """통합 검색용 정적 인덱스(search-index.json). 라이브 JSON에서만 만들고 초기 페이지 로드는 건드리지 않는다.
+    이벤트·핫딜·세일·재테크·꿀팁은 객체 배열, 편의점 5,970여 건은 [상품명,브랜드,행사,개당가] 배열로 압축한다."""
+    items = []
+
+    def add(t, s, c, u, x=0):
+        t = str(t or "").strip()
+        u = str(u or "").strip()
+        if not t or not u:
+            return
+        items.append({"t": t, "s": clip_text(s, 110), "c": c, "u": u, "x": 1 if x else 0})
+
+    for ev in list(events or []) + list(high or []) + list(coupons or []):
+        sub = " · ".join(str(p) for p in (ev.get("organizer"), ev.get("prize")) if p)
+        add(ev.get("title"), sub, "event", ev.get("url"), 1)
+    for it in always_points or []:
+        add(it.get("title"), it.get("summary"), "event", it.get("url"), 1)
+    for d in deals or []:
+        if not isinstance(d, dict):
+            continue
+        price_bits = [d.get("discount"), d.get("price") or d.get("priceText")]
+        sub = " · ".join(str(x) for x in [d.get("category"), " ".join(x for x in price_bits if x), d.get("source") or d.get("merchant")] if x)
+        # 핫딜 결과는 사이트 안 필터 화면(/hotdeal/?q=)으로 보내 대가성 문구를 함께 보게 한다.
+        add(d.get("title"), sub, "hotdeal", "/hotdeal/?q=" + quote(str(d.get("title") or "")), 0)
+    for s in sales or []:
+        if not isinstance(s, dict):
+            continue
+        sub = " · ".join(str(x) for x in [s.get("brand"), s.get("category"), s.get("periodLabel")] if x)
+        add(s.get("title"), (sub + " · " + str(s.get("brand")) if s.get("brand") else sub), "sale", s.get("url"), 1)
+    for r in rates or []:
+        sub = f"{r.get('type')} · 최고 연 {float(r.get('maxRate') or 0):.2f}%" + (" · 종료" if r.get("status") == "ended" else "")
+        add(f"{r.get('bank')} {r.get('name')}", sub, "bank", f"/bank/#bank-{r.get('id')}", 0)
+    for c in cards or []:
+        sub = f"{c.get('type')} · {c.get('sector')} · {c.get('benefits')}" + (" · 종료" if c.get("status") == "ended" else "")
+        add(f"{c.get('bank')} {c.get('name')}", sub, "bank", f"/bank/#bank-{c.get('id')}", 0)
+    for m in mvno or []:
+        sub = f"알뜰폰 {m.get('network')}망 · {m.get('priceText')}({m.get('period')})" + (" · 종료" if m.get("status") == "ended" else "")
+        add(f"{m.get('carrier')} {m.get('name')}", sub, "bank", f"/bank/#bank-{m.get('id')}", 0)
+    for art in read_guide_articles(today):
+        link = str(art.get("link") or "")
+        u = "/" + link[len(SITE_URL):] if link.startswith(SITE_URL) else link
+        add(art.get("title"), art.get("description"), "guide", u, 0)
+    cvs = []
+    for it in (cvs_data or {}).get("items", []):
+        cvs.append([str(it.get("name") or ""), str(it.get("brand") or ""), str(it.get("promo") or ""), int(it.get("unitPrice") or 0)])
+    payload = {"v": today.isoformat(), "items": items, "cvs": cvs}
+    (ROOT / "search-index.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return len(items), len(cvs)
+
+
+def ensure_site_tools():
+    """전 메인 페이지에 통합 검색(🔎)·찜(saved)·TOP5 복사(top5) 자산 링크와 🔎 버튼을 멱등하게 넣는다.
+    - 🔎 버튼은 기존 📌 홈 화면 추가 버튼 바로 옆(같은 줄)에 들어간다.
+    - index.html은 빌드 막판에 새로 쓰이므로 이 함수를 main() 맨 끝에서 호출한다."""
+    for rel in SITE_PAGES:
+        path = ROOT / rel
+        if not path.exists():
+            raise SystemExit(f"site tools: page missing: {rel}")
+        html = path.read_text(encoding="utf-8")
+        before = html
+        css = [SEARCH_CSS]
+        js = [SEARCH_JS]
+        if rel in SAVED_PAGES:
+            css.append(SAVED_CSS)
+            js.append(SAVED_JS)
+        if rel in TOP5_PAGES:
+            css.append(TOP5_CSS)
+            js.append(TOP5_JS)
+        for tag in css:
+            if tag not in html:
+                if "</head>" not in html:
+                    raise SystemExit(f"site tools: </head> missing in {rel}")
+                html = html.replace("</head>", tag + "\n</head>", 1)
+        for tag in js:
+            if tag not in html:
+                if "</body>" not in html:
+                    raise SystemExit(f"site tools: </body> missing in {rel}")
+                html = html.replace("</body>", tag + "\n</body>", 1)
+        if 'id="globalSearchBtn"' not in html:
+            html, n = PIN_BTN_RE.subn(lambda m: m.group(1) + m.group(2) + "\n" + m.group(1) + SEARCH_BTN_HTML, html, count=1)
+            if n != 1:
+                raise SystemExit(f"site tools: pin button anchor missing in {rel}")
+        for tag in css + js:
+            if tag not in html:
+                raise SystemExit(f"site tools: failed to inject {tag} in {rel}")
+        if 'id="globalSearchBtn"' not in html:
+            raise SystemExit(f"site tools: failed to inject the search button in {rel}")
+        if html != before:
+            path.write_text(html, encoding="utf-8")
 
 
 def ensure_sitemap():
@@ -1970,7 +2222,7 @@ def main():
     coupon_ongoing = [ev for ev in coupon_ordered if not is_ended(ev, today)]
     coupon_ended = [ev for ev in coupon_ordered if is_ended(ev, today)]
     coupon_rows = "\n".join(
-        row_html(ev, today) for ev in (coupon_ongoing[:PAGE_SIZE] + coupon_ended)
+        row_html(ev, today, "cp") for ev in (coupon_ongoing[:PAGE_SIZE] + coupon_ended)
     )
 
     html = INDEX_PATH.read_text(encoding="utf-8")
@@ -2061,6 +2313,31 @@ def main():
     ensure_monthly_sitemap(monthly_pages)
     ensure_sitemap()
 
+    # 홈 상단 '오늘 꼭 챙길 TOP 3' 정적 스냅샷(브라우저 스크립트가 라이브 JSON으로 다시 그린다) + 통합 검색 인덱스
+    deals_data = json.loads((ROOT / "hotdeal" / "deals.json").read_text(encoding="utf-8"))
+    deals_list = deals_of(deals_data)
+    top3_rows = build_top3(events, deals_list, bank_rates, today)
+    new_html, top3_count = re.subn(
+        re.escape(TOP3_START) + r".*?" + re.escape(TOP3_END),
+        lambda m: TOP3_START + "\n" + top3_rows + "\n      " + TOP3_END,
+        new_html,
+        count=1,
+        flags=re.S,
+    )
+    if top3_count != 1:
+        raise SystemExit("TOP3_START / TOP3_END markers not found in index.html")
+    new_html, top3_asof = re.subn(
+        r'(<span class="top3-asof" id="top3Asof">)[^<]*(</span>)',
+        lambda m: f"{m.group(1)}{today.strftime('%Y.%m.%d')} 기준{m.group(2)}",
+        new_html,
+        count=1,
+    )
+    if top3_asof != 1:
+        raise SystemExit("top3Asof marker not found in index.html")
+    search_items, search_cvs = build_search_index(
+        events, high, coupons, always_points, deals_list, sales_data, bank_rates, bank_cards, bank_mvno, cvs_data, today
+    )
+
     new_html = ensure_ga4(new_html)
     new_html = ensure_share_bar(new_html)
     new_html = ensure_naver_verification(new_html)
@@ -2068,6 +2345,7 @@ def main():
     assert_eight_tab_nav(new_html)
     assert_event_subtabs(new_html)
     INDEX_PATH.write_text(new_html, encoding="utf-8")
+    ensure_site_tools()
     rss_items = build_rss(events, high, coupons, today)
     print(
         f"Built index.html: {len(events)} events, high-winner={len(high)}, coupons={len(coupons)}, "
@@ -2085,6 +2363,8 @@ def main():
         f"ended={sum(1 for it in bank_rates + bank_cards + bank_mvno if it['status'] == 'ended')})"
     )
     print(f"Built monthly pages: {', '.join(monthly_pages)}")
+    print(f"Built TOP 3 snapshot: {top3_rows.count('<li class=')} rows; search-index.json: {search_items} items + {search_cvs} cvs")
+    print("Ensured site tools: global search button/assets on", len(SITE_PAGES), "pages")
 
 
 if __name__ == "__main__":

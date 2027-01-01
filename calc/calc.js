@@ -930,6 +930,16 @@
     var params;
     try { params = new URLSearchParams(location.search); } catch (e) { return null; }
     var t = params.get('t');
+    // /bank/ 상품의 '이자 계산 →' 링크 지원: ?rate=15.00&type=saving|deposit (t 없이 와도 예·적금 이자 계산기로 바로 연결)
+    if ((!t || TOOLS.indexOf(t) === -1) && (params.has('rate') || params.has('type'))) {
+      t = 'interest';
+      params.set('t', 'interest');
+      var typeParam = String(params.get('type') || '').trim().toLowerCase();
+      if (!params.has('mode')) {
+        if (typeParam === 'saving' || typeParam === 'savings' || typeParam === '적금') params.set('mode', 'savings');
+        else if (typeParam) params.set('mode', 'deposit');
+      }
+    }
     if (!t || TOOLS.indexOf(t) === -1) return null;
     var panel = $('panel-' + t);
     if (!panel) return null;
@@ -944,6 +954,11 @@
         el.value = v;
       }
     });
+    // 적금 모드로 바로 열면 월 납입액 기본값(50만원)으로 맞춰 준다(원금 값을 따로 넘긴 경우는 그대로).
+    if (t === 'interest' && val('intMode') === 'savings' && !params.has('principal')) {
+      var principalSav = $('intPrincipal');
+      if (principalSav) principalSav.value = INTEREST_PRINCIPAL_DEFAULT.savings;
+    }
     if (t === 'interest') {
       applyInterestModeUi(val('intMode') === 'savings' ? 'savings' : 'deposit');
     }

@@ -93,6 +93,11 @@
 .cvs-search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .cvs-chips { padding: 0; margin: 0; flex-wrap: nowrap; }
 .cvs-chips .mchip { min-height: 30px; padding: 0 10px; font-size: 11.5px; }
+/* 품목 칩(상품명 키워드 분류) — 320px에서도 줄바꿈 없이 한 줄 가로 스크롤 */
+.cvs-cat-chips { margin-top: -3px; }
+.cvs-cat-chips .mchip { min-height: 28px; padding: 0 9px; font-size: 11px; background: var(--surface-2); }
+.cvs-cat-chips .mchip.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.cvs-cat-chips .mchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cvs-count-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 10px; min-width: 0; }
 .cvs-count-row h2 { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.025em; line-height: 1.3; min-width: 0; }
 .cvs-count-row span { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
@@ -107,7 +112,8 @@
 .cvs-price { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
 .cvs-orig { font-size: 11.5px; font-weight: 600; color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
 .cvs-arrow { font-size: 11px; color: var(--faint); }
-.cvs-unit { font-size: 15.5px; font-weight: 800; letter-spacing: -.025em; color: var(--text); }
+/* 개당 가격 알약: 1+1은 정가÷2, 2+1은 정가×2÷3 (cvs.json unitPrice와 동일) */
+.cvs-unit { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.45; white-space: nowrap; }
 .cvs-note { margin: 3px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); }
 .cvs-empty { margin: 10px 0 0; padding: 14px 10px; border-radius: 12px; background: var(--surface-2); border: 1px dashed var(--border); text-align: center; font-size: 12px; color: var(--muted); }
 /* 30개씩 페이지네이션 — 홈 이벤트 목록 .page-btn과 같은 알약 버튼 스타일 */
@@ -131,8 +137,9 @@
 @media (max-width: 380px) {
   .cvs-item { padding: 9px 10px; }
   .cvs-name { font-size: 13px; }
-  .cvs-unit { font-size: 14.5px; }
+  .cvs-unit { font-size: 12px; padding: 1px 7px; }
   .cvs-chips .mchip { padding: 0 8px; font-size: 11px; }
+  .cvs-cat-chips .mchip { padding: 0 8px; font-size: 10.6px; }
   .cvs-sub-tabs .sub-tab { font-size: 11.5px; letter-spacing: -.04em; }
 }
 @media (max-width: 350px) {
@@ -146,6 +153,7 @@
   .cvs-page-info { min-height: 38px; font-size: 12px; }
 }
 </style>
+<link rel="stylesheet" href="/assets/search.css">
 </head>
 <body>
 <div class="wrap">
@@ -159,6 +167,7 @@
         </span>
       </a>
       <button type="button" class="pin-btn" id="pinHomeBtn" aria-haspopup="dialog" aria-controls="pinModal">📌 홈 화면 추가</button>
+      <button type="button" class="search-btn" id="globalSearchBtn" aria-haspopup="dialog" aria-controls="globalSearchModal" aria-label="통합 검색" title="통합 검색">🔎</button>
       <nav class="top-nav" aria-label="주요 메뉴">
         <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>
         <a href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>
@@ -195,8 +204,15 @@
           <button type="button" class="mchip active" data-filter="all" aria-pressed="true">전체</button>
           <button type="button" class="mchip" data-filter="1+1" aria-pressed="false">1+1</button>
           <button type="button" class="mchip" data-filter="2+1" aria-pressed="false">2+1</button>
-          <button type="button" class="mchip" data-filter="생필품" aria-pressed="false">생필품</button>
-          <button type="button" class="mchip" data-filter="식품" aria-pressed="false">식품</button>
+        </div>
+        <div class="mchips cvs-chips cvs-cat-chips" id="cvsCatChips" role="group" aria-label="품목 필터">
+          <button type="button" class="mchip active" data-kcat="전체" aria-pressed="true">전체</button>
+          <button type="button" class="mchip" data-kcat="음료" aria-pressed="false">음료</button>
+          <button type="button" class="mchip" data-kcat="커피" aria-pressed="false">커피</button>
+          <button type="button" class="mchip" data-kcat="라면" aria-pressed="false">라면</button>
+          <button type="button" class="mchip" data-kcat="과자" aria-pressed="false">과자</button>
+          <button type="button" class="mchip" data-kcat="아이스크림" aria-pressed="false">아이스크림</button>
+          <button type="button" class="mchip" data-kcat="기타" aria-pressed="false">기타</button>
         </div>
       </div>
       <div class="cvs-count-row">
@@ -426,6 +442,8 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.sub-tab[data-brand]'));
   var chipWrap = document.getElementById('cvsChips');
   var chips = chipWrap ? Array.prototype.slice.call(chipWrap.querySelectorAll('.mchip')) : [];
+  var catWrap = document.getElementById('cvsCatChips');
+  var catChips = catWrap ? Array.prototype.slice.call(catWrap.querySelectorAll('.mchip')) : [];
   var searchEl = document.getElementById('cvsSearch');
   var countEl = document.getElementById('cvsCount');
   var titleEl = document.getElementById('cvsBrandTitle');
@@ -435,9 +453,30 @@
   var NAMES = { cu: 'CU', gs25: 'GS25', seven: '세븐일레븐', emart24: '이마트24' };
   var TAB_COUNT_IDS = { cu: 'cvsTabCountCu', gs25: 'cvsTabCountGs25', seven: 'cvsTabCountSeven', emart24: 'cvsTabCountEmart24' };
   var PAGE_SIZE = 30;
-  var state = { brand: 'cu', filter: 'all', query: '', page: 1 };
+  var state = { brand: 'cu', filter: 'all', kcat: '전체', query: '', page: 1 };
   var items = null; // fetch('../cvs.json') 성공 시 전체 데이터 배열
   var brandCounts = null;
+
+  /* ===== 품목 분류(상품명 키워드 결정적 매칭) =====
+     상품명에 아래 키워드가 있는지 차례로 살핀다: 비식품(기타) → 아이스크림 → 커피 → 음료 → 라면 → 과자 → 기타.
+     이름만으로 분류하므로 원본 cvs.json의 category(음료/간식/식품/생필품)와 달라도 상품명에 맞게 보인다. */
+  var KCAT_NONFOOD = ['샴푸','린스','컨디셔너','트리트먼트','바디워시','바디로션','세럼','크림','패드','물티슈','기저귀','팬티','세제','섬유유연제','치약','칫솔','비누','마스크','립','왁스','클렌징','핸드워시','핸드크림','주방세제','표백','수세미','키친타월','화장지','휴지','생리대','면도','헤어','염색','미스트','선크림','쿠션','토너','에센스','수딩젤','과탄산','스킨','로션','폼','스프레이','오일','파우더','블랙헤드','네일','향수','데오','스크럽','마스카라','아이섀도','틴트','립밤','브러시','수건','양말','장갑','티슈','랩','호일','비닐','면봉','가그린','리스테린','구강','치실','배터리','건전지','LED','충전','케이블'];
+  var KCAT_RULES = [
+    ['아이스크림', ['아이스크림','아이스박스','아이스바','빙과','파인트','빙수','젤라또','소르베','모나카','메로나','투게더','월드콘','비비빅','요맘때','설레임','죠스바','빵빠레','엔초','더위사냥','돼지바','수박바','스크류바','구구콘','누가바','하겐','라라스윗','끌레도르','바프','꾸덕바','체리바','소다바','요거바','몬스터바','밀크바','요구르트바','쿠앤크','셔벗','싸만코','붕어싸만코','찰떡아이스','쿠키샌드','모찌파인트','생요거트','타코야끼','왕실쿠키샌드']],
+    ['커피', ['커피','아메리카노','라떼','모카','콜드브루','에스프레소','카푸치노','카페라떼','바닐라라떼','돌체','카누','맥심','조지아','레쓰비','칸타타','스타벅스','폴바셋','할리스','투썸','빽다방','더치','핫초코','핫초콜릿','밀크티','티오피','아카페라','카페오르조','바리스타','콘트라베이스','마스터라떼','카페','커피빈','이디야','맥스웰','연유라떼','흑당라떼','말차라떼','녹차라떼','초코라떼','카페모카']],
+    ['음료', ['음료','생수','먹는샘물','샘물','풍성수','주스','쥬스','탄산','콜라','사이다','우유','두유','베지밀','요구르트','야쿠르트','요플레','에이드','스무디','비타민','이온','파워에이드','게토레이','포카리스웨트','식혜','수정과','밀크','워터','탄산수','트레비','아이시스','삼다수','백산수','단백질','프로틴','드링크','레드불','몬스터','핫식스','박카스','홍삼','유산균','이온음료','쿨피스','데미소다','환타','스프라이트','펩시','칠성','웰치스','쌕쌕','옥수수수염차','보리차','녹차','우롱차','홍차','자스민','콤부차','아이스티','매실','알로에','코코팜','포카리','링티','액티비아','비요뜨','오요','덴마크','솔의눈','여명','컨디션','모구모구','토닉워터','스파클링','아침에주스','델몬트','얼라이브','미에로','나랑드','웰그린','옐로우','티젠','담터','헛개','오미자','율무차','유자차','생강차','대추차','둥굴레','결명자','루이보스','캐모마일','페퍼민트','히비스커스','보이차','우엉차','칡차','꿀물','매실차','레몬차','국화차','쌍화차','과수원','아임리얼','빅토리아','오랑지나','썬키스트','2프로','액티더블','코크','얼박사','에너지','보리','누룽지','호박팥','어메징오트','OYO','뉴트','드링킹','플레인']],
+    ['라면', ['라면','사발','컵면','소컵','대컵','컵누들','누들','우동','사리','짜파게티','짜장','짬뽕','국수','소면','당면','쫄면','막국수','냉면','라멘','쌀국수','칼국수','수제비','떡국','떡볶이','라볶이','너구리','안성탕면','신라면','진라면','삼양라면','열라면','후루룩','큰사발','컵라면','봉지면','컵밥','컵반','덮밥','볶음밥','국밥','찌개','곰탕','사골','육개장','설렁탕','미역국','국물']],
+    ['과자', ['과자','스낵','포카칩','새우깡','고구마깡','짱구','초코파이','쿠키','크래커','젤리','캔디','초콜릿','초코','케이크','파이','츄','껌','팝콘','마시멜로','약과','한과','프레첼','시리얼','씨리얼','그래놀라','양갱','엿','와플','도넛','마카롱','브라우니','머핀','사탕','땅콩','아몬드','견과','호두','캐슈','건빵','비스킷','마카다미아','콘칩','감자칩','썬칩','스윙칩','고래밥','꼬깔콘','바나나킥','치토스','오징어','몽쉘','오예스','크런키','카라멜콘','프링글스','오레오','오즈바','에이스','하베스트','넛츠','너트','캐드버리','데어리밀크','이클립스','마즈','스니커즈','엠앤엠','츄파춥스','인크레더블','후르트텔','맥스봉','육포','맛밤','군밤','고구마스틱','감자스틱','쿠크다스','샌드','웨하스','빼빼로','칩','허쉬','롯데샌드','참크래커','버터링','소보로','단팥','호빵','붕어빵','찐빵','도라야키','카스테라','오다리','사브레','갤럭시팝','크런치','마가렛트']]
+  ];
+  function kcatOf(name) {
+    var s = String(name || '');
+    for (var n = 0; n < KCAT_NONFOOD.length; n++) { if (s.indexOf(KCAT_NONFOOD[n]) !== -1) return '기타'; }
+    for (var r = 0; r < KCAT_RULES.length; r++) {
+      var kws = KCAT_RULES[r][1];
+      for (var k = 0; k < kws.length; k++) { if (s.indexOf(kws[k]) !== -1) return KCAT_RULES[r][0]; }
+    }
+    return '기타';
+  }
 
   function fmt(n) {
     try { return Number(n).toLocaleString('ko-KR'); } catch (e) { return String(n); }
@@ -450,7 +489,7 @@
   function itemHtml(it) {
     var promoCls = it.promo === '1+1' ? 'is-11' : 'is-21';
     var note = it.compareNote ? '\n        <p class="cvs-note">' + esc(it.compareNote) + '</p>' : '';
-    return '      <article class="cvs-item" data-brand="' + esc(it.brand) + '" data-promo="' + esc(it.promo) + '" data-category="' + esc(it.category) + '" data-name="' + esc(it.name) + '">\n' +
+    return '      <article class="cvs-item" data-brand="' + esc(it.brand) + '" data-promo="' + esc(it.promo) + '" data-category="' + esc(it.category) + '" data-kcat="' + esc(kcatOf(it.name)) + '" data-name="' + esc(it.name) + '">\n' +
       '        <div class="cvs-item-top">\n' +
       '          <span class="cvs-badge ' + promoCls + '">' + esc(it.promo) + '</span>\n' +
       '          <span class="cvs-cat">' + esc(it.category) + '</span>\n' +
@@ -468,6 +507,7 @@
     } else if (f !== 'all') {
       if (it.category !== f) return false;
     }
+    if (state.kcat !== '전체' && kcatOf(it.name) !== state.kcat) return false;
     if (state.query) {
       var hay = (it.name || '') + ' ' + (it.category || '') + ' ' + (it.promo || '');
       if (hay.toLowerCase().indexOf(state.query) === -1) return false;
@@ -568,6 +608,19 @@
     });
   });
 
+  catChips.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.kcat = btn.getAttribute('data-kcat') || '전체';
+      state.page = 1;
+      catChips.forEach(function (c) {
+        var on = c === btn;
+        c.classList.toggle('active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
   if (searchEl) {
     searchEl.addEventListener('input', function () {
       state.query = String(searchEl.value || '').trim().toLowerCase();
@@ -603,6 +656,14 @@
   }
 
   var initial = String(location.hash || '').replace('#', '');
+  // 통합 검색에서 넘어올 때: /cvs/?q=상품명#브랜드 → 검색어를 미리 채우고 바로 걸러 보여 준다.
+  try {
+    var qParam = new URLSearchParams(location.search).get('q');
+    if (qParam) {
+      state.query = String(qParam).trim().toLowerCase();
+      if (searchEl) searchEl.value = String(qParam).trim();
+    }
+  } catch (e) {}
   selectBrand(NAMES[initial] ? initial : 'cu', false);
 
   // cvs.json은 한 번만 받아 전체 데이터로 페이지네이션·검색·필터를 수행한다.
@@ -622,5 +683,6 @@
 })();
 </script>
 <script src="/assets/a2hs.js" defer></script>
+<script src="/assets/search.js" defer></script>
 </body>
 </html>

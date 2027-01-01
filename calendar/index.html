@@ -71,6 +71,32 @@
   ]
 }
 </script>
+<style>
+/* 매달 1일 챙길 것 — 5개 체크리스트 (localStorage donjup:monthly-check:YYYY-MM · 매년 매달 새로 시작) */
+.mcheck { padding: 12px 12px 10px; }
+.mcheck .card-head { align-items: flex-start; margin-bottom: 8px; }
+.mcheck .card-head > div { flex: 1 1 auto; min-width: 0; }
+.mcheck-progress { flex: 0 0 auto; align-self: center; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 800; white-space: nowrap; }
+.mcheck-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.mcheck-item { display: flex; align-items: center; gap: 7px; padding: 7px 9px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2); min-width: 0; }
+.mcheck-item.is-done { background: var(--surface); }
+.mcheck-input { flex: 0 0 auto; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.mcheck-text { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; line-height: 1.4; letter-spacing: -.015em; color: var(--text); cursor: pointer; overflow-wrap: anywhere; }
+.mcheck-input:checked + .mcheck-text { color: var(--faint); text-decoration: line-through; }
+.mcheck-input:checked ~ .mcheck-go-group { opacity: .65; }
+.mcheck-go-group { flex: 0 0 auto; display: inline-flex; gap: 4px; }
+.mcheck-go { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 26px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--accent); font-size: 10.8px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+.mcheck-go:hover { border-color: var(--accent); }
+.mcheck-go:focus-visible, .mcheck-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 359px) {
+  .mcheck { padding: 10px 10px 8px; }
+  .mcheck-text { font-size: 11.8px; }
+  .mcheck-go { padding: 0 6px; font-size: 10px; }
+  .mcheck-item { padding: 6px 7px; gap: 5px; }
+  .mcheck-go-group { gap: 3px; }
+}
+</style>
+<link rel="stylesheet" href="/assets/search.css">
 </head>
 <body>
 <div class="wrap">
@@ -84,6 +110,7 @@
         </span>
       </a>
       <button type="button" class="pin-btn" id="pinHomeBtn" aria-haspopup="dialog" aria-controls="pinModal">📌 홈 화면 추가</button>
+      <button type="button" class="search-btn" id="globalSearchBtn" aria-haspopup="dialog" aria-controls="globalSearchModal" aria-label="통합 검색" title="통합 검색">🔎</button>
       <nav class="top-nav" aria-label="주요 메뉴">
         <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>
         <a href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>
@@ -123,6 +150,44 @@
       <button type="button" class="sub-tab" role="tab" id="tab-monthly" aria-controls="monthly" aria-selected="true" data-subtab="monthly"><span class="tab-ico" aria-hidden="true">📅</span>2027 월별 일정</button>
       <button type="button" class="sub-tab" role="tab" id="tab-urgent" aria-controls="urgent" aria-selected="false" tabindex="-1" data-subtab="urgent"><span class="tab-ico" aria-hidden="true">⏰</span>마감 임박</button>
     </div>
+
+    <section class="card mcheck" id="monthlyCheck" aria-labelledby="mcheckTitle">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true">🧾</span>
+        <div>
+          <h2 id="mcheckTitle">매달 1일 챙길 것</h2>
+          <p class="card-sub"><span id="mcheckMonth">2027년 1월</span> · 매달 새로 시작돼요 (이 기기에만 저장)</p>
+        </div>
+        <span class="mcheck-progress" id="mcheckProgress" aria-live="polite">0 / 5</span>
+      </div>
+      <ul class="mcheck-list" id="mcheckList">
+        <li class="mcheck-item">
+          <input type="checkbox" class="mcheck-input" id="mcheck-cvs" data-mcheck="cvs">
+          <label class="mcheck-text" for="mcheck-cvs">편의점 1+1 새 행사 확인</label>
+          <a class="mcheck-go" href="/cvs/">편의점 →</a>
+        </li>
+        <li class="mcheck-item">
+          <input type="checkbox" class="mcheck-input" id="mcheck-bank-rate" data-mcheck="bank-rate">
+          <label class="mcheck-text" for="mcheck-bank-rate">특판 예적금·파킹통장 금리 점검</label>
+          <a class="mcheck-go" href="/bank/">재테크 →</a>
+        </li>
+        <li class="mcheck-item">
+          <input type="checkbox" class="mcheck-input" id="mcheck-bank-mvno" data-mcheck="bank-mvno">
+          <label class="mcheck-text" for="mcheck-bank-mvno">알뜰폰 이달 0원·특가 요금제 확인</label>
+          <a class="mcheck-go" href="/bank/">재테크 →</a>
+        </li>
+        <li class="mcheck-item">
+          <input type="checkbox" class="mcheck-input" id="mcheck-bank-card" data-mcheck="bank-card">
+          <label class="mcheck-text" for="mcheck-bank-card">신용·체크카드 전월 실적·단종 공지 확인</label>
+          <a class="mcheck-go" href="/bank/">재테크 →</a>
+        </li>
+        <li class="mcheck-item">
+          <input type="checkbox" class="mcheck-input" id="mcheck-sale" data-mcheck="sale">
+          <label class="mcheck-text" for="mcheck-sale">이달 브랜드 세일·이벤트 마감 체크</label>
+          <span class="mcheck-go-group"><a class="mcheck-go" href="/sale/">세일 →</a><a class="mcheck-go" href="/">이벤트 →</a></span>
+        </li>
+      </ul>
+    </section>
 
     <section class="card" id="monthly" role="tabpanel" aria-labelledby="tab-monthly" data-subtab-panel="monthly">
       <div class="card-head">
@@ -620,6 +685,64 @@
 </div>
 
 <div class="share-toast" data-share-toast role="status" aria-live="polite"></div>
+<script>
+/* 매달 1일 챙길 것 5개 체크리스트 — localStorage 'donjup:monthly-check:YYYY-MM'(KST)에만 저장 → 새 달이 되면 자동으로 비어진다. */
+(function () {
+  var PREFIX = 'donjup:monthly-check:';
+  var inputs = Array.prototype.slice.call(document.querySelectorAll('.mcheck-input'));
+  if (!inputs.length) return;
+  var progressEl = document.getElementById('mcheckProgress');
+  var monthEl = document.getElementById('mcheckMonth');
+  function kstYm() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit' }).formatToParts(new Date());
+      var pick = function (t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value; return ''; };
+      return pick('year') + '-' + pick('month');
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2);
+    }
+  }
+  var ym = kstYm();
+  var KEY = PREFIX + ym;
+  if (monthEl) monthEl.textContent = Number(ym.slice(0, 4)) + '년 ' + Number(ym.slice(5, 7)) + '월';
+
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter(function (x) { return typeof x === 'string'; }) : [];
+    } catch (e) { return []; }
+  }
+  function save(ids) {
+    try { window.localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) { /* 저장 불가 환경 무시 */ }
+  }
+  function apply() {
+    var ids = load(), done = 0;
+    inputs.forEach(function (inp) {
+      var on = ids.indexOf(inp.getAttribute('data-mcheck')) !== -1;
+      inp.checked = on;
+      if (inp.parentNode && inp.parentNode.classList) inp.parentNode.classList.toggle('is-done', on);
+      if (on) done += 1;
+    });
+    if (progressEl) progressEl.textContent = done + ' / ' + inputs.length + (done === inputs.length ? ' 완료' : '');
+  }
+  inputs.forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      var ids = load();
+      var id = inp.getAttribute('data-mcheck');
+      if (inp.checked) {
+        if (ids.indexOf(id) === -1) ids.push(id);
+      } else {
+        ids = ids.filter(function (x) { return x !== id; });
+      }
+      save(ids);
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
 <script src="/assets/share-bar.js" defer></script>
 <script>
 (function () {
@@ -755,5 +878,6 @@
 })();
 </script>
 <script src="/assets/a2hs.js" defer></script>
+<script src="/assets/search.js" defer></script>
 </body>
 </html>

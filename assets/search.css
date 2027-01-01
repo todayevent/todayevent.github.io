@@ -1,0 +1,293 @@
+/* 돈줍는날 통합 검색 — 상단 🔎 버튼 + 라이브 JSON(search-index.json) 검색 모달 (전 메인 페이지 공통)
+   - 초기 로드 비용 0: search-index.json은 모달을 처음 열 때 한 번만 지연 요청한다.
+   - 색·간격은 각 페이지의 CSS 변수(--surface, --border, --accent, --muted 등)를 그대로 따른다. */
+
+/* ===== 상단 🔎 버튼 (📌 홈 화면 추가 옆) ===== */
+.search-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border, #e3e8ef);
+  background: var(--surface, #fff);
+  color: var(--muted, #5d6673);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow, none);
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .12s ease, color .12s ease, background .12s ease, transform .08s ease;
+}
+.search-btn:hover { border-color: var(--accent, #1f6feb); color: var(--accent, #1f6feb); }
+.search-btn:active { transform: scale(.96); }
+.search-btn:focus-visible { outline: 2px solid var(--accent, #1f6feb); outline-offset: 2px; }
+
+/* ===== 검색 모달 ===== */
+.gsearch-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14px 10px calc(14px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+.gsearch-modal[hidden] { display: none; }
+.gsearch-backdrop { position: absolute; inset: 0; background: rgba(16,24,40,.5); }
+.gsearch-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+  min-height: 0;
+  border-radius: 18px;
+  border: 1px solid var(--border, #e3e8ef);
+  background: var(--surface, #fff);
+  color: var(--text, #111214);
+  box-shadow: 0 16px 40px rgba(16,24,40,.28);
+  overflow: hidden;
+}
+.gsearch-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 10px 8px;
+  border-bottom: 1px solid var(--divider, #eceff4);
+  min-width: 0;
+}
+.gsearch-form {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border, #e3e8ef);
+  background: var(--surface-2, #f7f8fa);
+}
+.gsearch-form:focus-within { border-color: var(--accent, #1f6feb); box-shadow: 0 0 0 3px var(--accent-soft, #eaf2ff); }
+.gsearch-ico { flex: 0 0 auto; font-size: 13.5px; line-height: 1; }
+.gsearch-input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text, #111214);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.gsearch-input::placeholder { color: var(--faint, #8b95a1); font-weight: 500; }
+.gsearch-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.gsearch-close {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border, #e3e8ef);
+  border-radius: 999px;
+  background: var(--surface-2, #f7f8fa);
+  color: var(--muted, #5d6673);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.gsearch-close:hover { border-color: var(--accent, #1f6feb); color: var(--accent, #1f6feb); }
+.gsearch-close:focus-visible { outline: 2px solid var(--accent, #1f6feb); outline-offset: 2px; }
+
+.gsearch-chips {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 8px 10px 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.gsearch-chips::-webkit-scrollbar { display: none; }
+.gchip {
+  flex: 0 0 auto;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #e3e8ef);
+  background: var(--surface, #fff);
+  color: var(--muted, #5d6673);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.gchip.active { background: var(--text, #111214); border-color: var(--text, #111214); color: var(--surface, #fff); font-weight: 800; }
+.gchip:focus-visible { outline: 2px solid var(--accent, #1f6feb); outline-offset: 2px; }
+
+.gsearch-status {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0 12px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.4;
+  color: var(--muted, #5d6673);
+}
+.gsearch-list {
+  flex: 1 1 auto;
+  list-style: none;
+  margin: 0;
+  padding: 0 6px 6px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  min-height: 0;
+}
+.gsearch-list li { min-width: 0; }
+.gresult {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 7px;
+  border-radius: 11px;
+  text-decoration: none;
+  color: var(--text, #111214);
+  min-width: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.gresult:hover, .gresult:focus-visible { background: var(--surface-2, #f7f8fa); outline: none; }
+.gsearch-list li + li .gresult { border-top: 1px solid var(--divider, #eceff4); border-radius: 0 0 11px 11px; }
+.gresult-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.gresult-badge.is-ev { background: var(--accent-soft, #eaf2ff); color: var(--accent, #1f6feb); }
+.gresult-badge.is-hot { background: var(--today-bg, #feeceb); color: var(--today, #b42318); }
+.gresult-badge.is-sale { background: var(--warn-bg, #fff6e5); color: var(--warn-text, #7d4a00); }
+.gresult-badge.is-cvs { background: var(--good-bg, #e6f6f0); color: var(--good, #0e6b54); }
+.gresult-badge.is-bank { background: var(--money-bg, #fef0c7); color: var(--money-text, #8a4b00); }
+.gresult-badge.is-guide { background: #f1ebff; color: #6d28d9; }
+.gresult-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.gresult-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.015em;
+  color: var(--text, #111214);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gresult-title mark { background: rgba(255, 214, 0, .38); color: inherit; border-radius: 3px; padding: 0 1px; }
+.gresult-sub {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--muted, #5d6673);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gresult-go { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--faint, #8b95a1); line-height: 1; }
+
+.gsearch-empty {
+  margin: 6px 8px 10px;
+  padding: 18px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--border, #e3e8ef);
+  background: var(--surface-2, #f7f8fa);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted, #5d6673);
+}
+.gsearch-empty strong { display: block; margin-bottom: 2px; font-size: 13px; color: var(--text, #111214); }
+.gsearch-quick { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 10px; }
+.gsearch-quick button {
+  border: 1px solid var(--border, #e3e8ef);
+  background: var(--surface, #fff);
+  color: var(--accent, #1f6feb);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.gsearch-quick button:focus-visible { outline: 2px solid var(--accent, #1f6feb); outline-offset: 2px; }
+.gsearch-foot {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 7px 12px 9px;
+  border-top: 1px solid var(--divider, #eceff4);
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--faint, #8b95a1);
+  text-align: center;
+}
+@media (prefers-color-scheme: dark) {
+  .gsearch-backdrop { background: rgba(0,0,0,.62); }
+  .gsearch-sheet { box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+  .gresult-badge.is-guide { background: rgba(167,139,250,.18); color: #c4b5fd; }
+}
+/* 320px대 소형 화면: 🔎가 혼자 다음 줄로 떨어지지 않게 브랜드 글자를 살짝 줄여 빈자리를 만든다. */
+.head-top .brand { min-width: 0; }
+.head-top .brand-text { min-width: 0; }
+@media (max-width: 359px) {
+  .search-btn { width: 30px; height: 30px; font-size: 12.5px; }
+  .head-top { column-gap: 8px; }
+  .head-top .brand { flex: 1 1 0%; }
+  .head-top .brand-text { flex: 1 1 auto; }
+  .head-top .brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .head-top .pin-btn { padding: 0 7px; font-size: 10.6px; }
+}
+/* 홈(/): 제목 줄(h1 + 📌 + 🔎)이 320px에서도 한 줄에 들어가도록 살짝 조인다. */
+@media (max-width: 359px) {
+  .brand-title-row { gap: 3px 4px; }
+  .brand-title-row h1 { font-size: 18.5px; letter-spacing: -.035em; }
+  .brand-title-row .pin-btn { height: 28px; padding: 0 6px; font-size: 10.2px; }
+  .brand-title-row .search-btn { width: 28px; height: 28px; font-size: 12px; }
+}
+@media (max-width: 359px) {
+  .gsearch-modal { padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); }
+  .gsearch-sheet { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 15px; }
+  .gsearch-head { padding: 8px 8px 6px; }
+  .gsearch-chips { padding: 6px 8px 4px; }
+  .gresult { padding: 8px 6px; gap: 6px; }
+  .gresult-badge { min-width: 42px; font-size: 9.6px; padding: 2px 6px; }
+  .gresult-title { font-size: 12.4px; }
+}
+html.gsearch-open, html.gsearch-open body { overflow: hidden; }

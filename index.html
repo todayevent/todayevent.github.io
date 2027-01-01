@@ -1128,6 +1128,49 @@
   .cal-quick .cal-quick-arrow { margin-left: auto; color: var(--accent); font-weight: 800; flex: 0 0 auto; }
   .cal-quick:hover { border-color: var(--accent); color: var(--accent); }
   .cal-quick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ===== 오늘 꼭 챙길 TOP 3 (라이브 JSON 자동 · 슬림 3줄) ===== */
+  .top3 {
+    padding: 8px 10px 6px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .top3-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 2px; min-width: 0; }
+  .top3-head h2 { margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; color: var(--text); white-space: nowrap; }
+  .top3-asof { font-size: 10.5px; font-weight: 700; color: var(--faint); white-space: nowrap; }
+  .top3-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-width: 0; }
+  .top3-row { min-width: 0; }
+  .top3-link { display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 3px 0; border-top: 1px solid var(--divider); text-decoration: none; color: var(--text); min-width: 0; }
+  .top3-row:first-child .top3-link { border-top: 0; }
+  .top3-rank { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); font-size: 10.5px; font-weight: 800; line-height: 1; }
+  .top3-row:nth-child(1) .top3-rank { background: #e5484d; border-color: #e5484d; color: #ffffff; }
+  .top3-row:nth-child(2) .top3-rank { background: var(--text); border-color: var(--text); color: var(--surface); }
+  .top3-tag { flex: 0 0 auto; display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 1.5; letter-spacing: -.01em; white-space: nowrap; }
+  .top3-tag.is-event { background: var(--accent-soft); color: var(--accent); }
+  .top3-tag.is-hot { background: var(--today-bg); color: var(--today); }
+  .top3-tag.is-bank { background: var(--money-bg); color: var(--money-text); }
+  .top3-title { flex: 1 1 0%; min-width: 0; font-size: 12.5px; font-weight: 700; line-height: 1.35; letter-spacing: -.015em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top3-meta { flex: 0 0 auto; max-width: 46%; font-size: 10.5px; font-weight: 800; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top3-link:hover .top3-title { text-decoration: underline; text-underline-offset: 2px; }
+  .top3-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  @media (max-width: 359px) {
+    .top3 { padding: 7px 9px 5px; }
+    .top3-title { font-size: 12px; }
+    .top3-meta { max-width: 38%; font-size: 10px; }
+  }
+
+  /* ===== 📲 홈 화면 추가 슬림 배너 (1회·강제 팝업 없음 · ✕ 누르면 30일 숨김) ===== */
+  .pwa-slim { display: flex; align-items: center; gap: 2px; padding: 2px 4px 2px 0; border-radius: 12px; border: 1px solid var(--border); background: var(--accent-soft); min-width: 0; }
+  .pwa-slim[hidden] { display: none; }
+  .pwa-slim-main { flex: 1 1 auto; display: flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 2px 0 10px; border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 12px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; text-align: left; cursor: pointer; min-width: 0; }
+  .pwa-slim-t { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pwa-slim-arrow { flex: 0 0 auto; font-size: 12px; font-weight: 800; }
+  .pwa-slim-x { flex: 0 0 auto; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 12px; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pwa-slim-x:hover { color: var(--text); background: var(--surface); }
+  .pwa-slim-main:focus-visible, .pwa-slim-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 <script type="application/ld+json">
 {
@@ -1143,6 +1186,8 @@
 <link rel="stylesheet" href="/assets/related-bar.css">
   <link rel="stylesheet" href="/assets/site-nav.css">
   <link rel="stylesheet" href="/assets/a2hs.css">
+<link rel="stylesheet" href="/assets/search.css">
+<link rel="stylesheet" href="/assets/saved.css">
 </head>
 <body>
 <div class="wrap">
@@ -1157,6 +1202,7 @@
           <div class="brand-title-row">
             <h1>💰 돈줍는날</h1>
             <button type="button" class="pin-btn" id="pinHomeBtn" aria-haspopup="dialog" aria-controls="pinModal">📌 홈 화면 추가</button>
+            <button type="button" class="search-btn" id="globalSearchBtn" aria-haspopup="dialog" aria-controls="globalSearchModal" aria-label="통합 검색" title="통합 검색">🔎</button>
           </div>
           <p class="subtitle">오늘 안 챙기면 손해! 이벤트·핫딜·특판·1+1</p>
         </div>
@@ -1174,7 +1220,26 @@
     </div>
   </header>
 
+  <aside class="pwa-slim" id="pwaSlim" aria-label="홈 화면 추가 안내" hidden>
+    <button type="button" class="pwa-slim-main" id="pwaSlimOpen"><span aria-hidden="true">📲</span><span class="pwa-slim-t">홈 화면에 추가하고 매일 열어보기</span><span class="pwa-slim-arrow" aria-hidden="true">→</span></button>
+    <button type="button" class="pwa-slim-x" id="pwaSlimClose" aria-label="30일 동안 보지 않기" title="30일 동안 보지 않기">✕</button>
+  </aside>
+
   <a class="cal-quick" href="/calendar/" aria-label="2027 캘린더 — 월별 일정과 이벤트 마감일 한눈에 보기"><span aria-hidden="true">🗓️</span><span class="cal-quick-t">2027 캘린더 · 월별 일정·마감 한눈에</span><span class="cal-quick-arrow" aria-hidden="true">→</span></a>
+
+  <section class="top3" id="top3Box" aria-labelledby="top3Title">
+    <div class="top3-head">
+      <h2 id="top3Title">오늘 꼭 챙길 TOP 3</h2>
+      <span class="top3-asof" id="top3Asof">2027.01.01 기준</span>
+    </div>
+    <ol class="top3-list" id="top3List">
+<!-- TOP3_START -->
+      <li class="top3-row"><a class="top3-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdhf4ROobEDr8sOL6XPoiycMbUzkPrBm5qR-v3DNCbay_g-oQ/viewform" target="_blank" rel="noopener noreferrer"><span class="top3-rank" aria-hidden="true">1</span><span class="top3-tag is-event">이벤트</span><span class="top3-title">청소년 도박 예방 웹드라마 시청자 퀴즈</span><span class="top3-meta">D-2</span></a></li>
+      <li class="top3-row"><a class="top3-link" href="/hotdeal/"><span class="top3-rank" aria-hidden="true">2</span><span class="top3-tag is-hot">핫딜</span><span class="top3-title">리퀴드 고농축 라벤더 세탁세제, 2.5L, 4개</span><span class="top3-meta">참고가 8,870원</span></a></li>
+      <li class="top3-row"><a class="top3-link" href="/bank/#bank-yegaram-pinkspider-v6"><span class="top3-rank" aria-hidden="true">3</span><span class="top3-tag is-bank">재테크</span><span class="top3-title">예가람저축은행 핑크스파이더스 V6 적금</span><span class="top3-meta">최고 연 15.00%</span></a></li>
+      <!-- TOP3_END -->
+    </ol>
+  </section>
 
   <nav class="sub-tabs" id="eventSubTabs" role="tablist" aria-label="이벤트 종류">
     <button type="button" class="sub-tab active" id="subtabCut" role="tab" aria-selected="true" aria-controls="panelCut" data-subtab="cut">간편 응모</button>
@@ -1227,6 +1292,7 @@
       <button type="button" class="chip sort-chip active" data-sort="deadline" aria-pressed="true">마감임박</button>
       <button type="button" class="chip sort-chip" data-sort="new" aria-pressed="false">신규</button>
       <span class="chip-sep" aria-hidden="true"></span>
+      <button type="button" class="chip save-chip" data-filter="찜" aria-pressed="false">♥ 찜 <span data-save-count="ev:">0</span></button>
       <button type="button" class="chip active" data-filter="전체" aria-pressed="true">전체</button>
       <button type="button" class="chip" data-filter="종료" aria-pressed="false">종료</button>
       <button type="button" class="chip" data-filter="urgent3" aria-pressed="false">3일 내 마감</button>
@@ -1249,6 +1315,7 @@
       <article class="event-row" data-id="gwe-gambling-quiz">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSdhf4ROobEDr8sOL6XPoiycMbUzkPrBm5qR-v3DNCbay_g-oQ/viewform" target="_blank" rel="noopener noreferrer" title="청소년 도박 예방 웹드라마 시청자 퀴즈">청소년 도박 예방 웹드라마 시청자 퀴즈</a>
+          <button type="button" class="save-btn" data-save-id="ev:gwe-gambling-quiz" data-save-page="home" data-save-title="청소년 도박 예방 웹드라마 시청자 퀴즈" data-save-sub="네이버페이 1만원권 · 1월 3일(일) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSdhf4ROobEDr8sOL6XPoiycMbUzkPrBm5qR-v3DNCbay_g-oQ/viewform" aria-pressed="false" aria-label="청소년 도박 예방 웹드라마 시청자 퀴즈 찜하기" title="찜하기">♡</button>
           <span class="dday soon">D-2</span>
         </div>
         <div class="row-bottom">
@@ -1263,6 +1330,7 @@
       <article class="event-row" data-id="peanutpick-survey-2027">
         <div class="row-top">
           <a class="ev-title" href="https://peanutpick.com/survey-2027/" target="_blank" rel="noopener noreferrer" title="피넛Pick 2027 새해 이용 만족도 조사">피넛Pick 2027 새해 이용 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:peanutpick-survey-2027" data-save-page="home" data-save-title="피넛Pick 2027 새해 이용 만족도 조사" data-save-sub="스타벅스 아메리카노 Tall · 1월 3일(일) 마감" data-save-url="https://peanutpick.com/survey-2027/" aria-pressed="false" aria-label="피넛Pick 2027 새해 이용 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday soon">D-2</span>
         </div>
         <div class="row-bottom">
@@ -1276,6 +1344,7 @@
       <article class="event-row" data-id="kjdi-quiz">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSexYEPikhLbbbAys4K_UfFzZ0Aefb_NIMwJ9pQpbVC2iDSvAQ/viewform" target="_blank" rel="noopener noreferrer" title="한국지역정보개발원 초성퀴즈 (지역정보화 152호)">한국지역정보개발원 초성퀴즈 (지역정보화 152호)</a>
+          <button type="button" class="save-btn" data-save-id="ev:kjdi-quiz" data-save-page="home" data-save-title="한국지역정보개발원 초성퀴즈 (지역정보화 152호)" data-save-sub="도미노피자 기프트콘 · 1월 3일(일) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSexYEPikhLbbbAys4K_UfFzZ0Aefb_NIMwJ9pQpbVC2iDSvAQ/viewform" aria-pressed="false" aria-label="한국지역정보개발원 초성퀴즈 (지역정보화 152호) 찜하기" title="찜하기">♡</button>
           <span class="dday soon">D-2</span>
         </div>
         <div class="row-bottom">
@@ -1290,6 +1359,7 @@
       <article class="event-row" data-id="nise-naming">
         <div class="row-top">
           <a class="ev-title" href="https://sv.nise.go.kr/guide.do?key=AAABcA" target="_blank" rel="noopener noreferrer" title="「특수교육 실태조사 데이터 활용 시스템」 명칭 공모전">「특수교육 실태조사 데이터 활용 시스템」 명칭 공모전</a>
+          <button type="button" class="save-btn" data-save-id="ev:nise-naming" data-save-page="home" data-save-title="「특수교육 실태조사 데이터 활용 시스템」 명칭 공모전" data-save-sub="상품권 20만원·5만원 · 1월 4일(월) 마감" data-save-url="https://sv.nise.go.kr/guide.do?key=AAABcA" aria-pressed="false" aria-label="「특수교육 실태조사 데이터 활용 시스템」 명칭 공모전 찜하기" title="찜하기">♡</button>
           <span class="dday soon">D-3</span>
         </div>
         <div class="row-bottom">
@@ -1303,6 +1373,7 @@
       <article class="event-row" data-id="kigam-newsletter-survey">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/FJ79E5yC8NY" target="_blank" rel="noopener noreferrer" title="KIGAM e-소식지 《지질자원사람》·SNS 채널 만족도조사">KIGAM e-소식지 《지질자원사람》·SNS 채널 만족도조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:kigam-newsletter-survey" data-save-page="home" data-save-title="KIGAM e-소식지 《지질자원사람》·SNS 채널 만족도조사" data-save-sub="네이버페이 1만원 · 1월 7일(목) 마감" data-save-url="https://form.naver.com/response/FJ79E5yC8NY" aria-pressed="false" aria-label="KIGAM e-소식지 《지질자원사람》·SNS 채널 만족도조사 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-6</span>
         </div>
         <div class="row-bottom">
@@ -1320,6 +1391,7 @@
       <article class="event-row" data-id="gwangmyeong-talk">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/j36IRASjSb" target="_blank" rel="noopener noreferrer" title="2027년 광명시 시민과의 대화 사전 설문조사">2027년 광명시 시민과의 대화 사전 설문조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:gwangmyeong-talk" data-save-page="home" data-save-title="2027년 광명시 시민과의 대화 사전 설문조사" data-save-sub="커피 쿠폰 · 1월 8일(금) 18시 마감" data-save-url="https://form.naver.com/response/j36IRASjSb" aria-pressed="false" aria-label="2027년 광명시 시민과의 대화 사전 설문조사 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-7</span>
         </div>
         <div class="row-bottom">
@@ -1333,6 +1405,7 @@
       <article class="event-row" data-id="maxbon-newyear-2027">
         <div class="row-top">
           <a class="ev-title" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=xfVq7k9oOUWetmR5OvCAJ4TgmR4Tbg1IkriubUI5MFpUNUhSTkZWUVFTS0ZURlJLT1czNVJLTkk0Ty4u" target="_blank" rel="noopener noreferrer" title="2027년 맥스봉에게 새해 덕담 한마디">2027년 맥스봉에게 새해 덕담 한마디</a>
+          <button type="button" class="save-btn" data-save-id="ev:maxbon-newyear-2027" data-save-page="home" data-save-title="2027년 맥스봉에게 새해 덕담 한마디" data-save-sub="네이버페이 3,000원 쿠폰 · 1월 8일(금) 마감" data-save-url="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=xfVq7k9oOUWetmR5OvCAJ4TgmR4Tbg1IkriubUI5MFpUNUhSTkZWUVFTS0ZURlJLT1czNVJLTkk0Ty4u" aria-pressed="false" aria-label="2027년 맥스봉에게 새해 덕담 한마디 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-7</span>
         </div>
         <div class="row-bottom">
@@ -1346,6 +1419,7 @@
       <article class="event-row" data-id="soodal-quiz">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/APdqZKtiNhC" target="_blank" rel="noopener noreferrer" title="[수달코리아] 신제품 &#x27;멀티 스프레이&#x27; 출시 기념 퀴즈 이벤트">[수달코리아] 신제품 &#x27;멀티 스프레이&#x27; 출시 기념 퀴즈 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:soodal-quiz" data-save-page="home" data-save-title="[수달코리아] 신제품 &#x27;멀티 스프레이&#x27; 출시 기념 퀴즈 이벤트" data-save-sub="스타벅스 모바일 상품권 5만원·3만원 + 멀티 스프레이 · 1월 8일(금) 마감" data-save-url="https://form.naver.com/response/APdqZKtiNhC" aria-pressed="false" aria-label="[수달코리아] 신제품 &#x27;멀티 스프레이&#x27; 출시 기념 퀴즈 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-7</span>
         </div>
         <div class="row-bottom">
@@ -1360,6 +1434,7 @@
       <article class="event-row" data-id="koagi-sabo">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSd3rbBoEpR9TrSgZz-jen6KpsFy11g1o3d9N9kP2i7AgmaAhw/viewform" target="_blank" rel="noopener noreferrer" title="사보 《녹녹, 자연을 두드리다》 2026년 가을·겨울호 만족도 조사">사보 《녹녹, 자연을 두드리다》 2026년 가을·겨울호 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:koagi-sabo" data-save-page="home" data-save-title="사보 《녹녹, 자연을 두드리다》 2026년 가을·겨울호 만족도 조사" data-save-sub="투썸플레이스 아메리카노 · 1월 8일(금) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSd3rbBoEpR9TrSgZz-jen6KpsFy11g1o3d9N9kP2i7AgmaAhw/viewform" aria-pressed="false" aria-label="사보 《녹녹, 자연을 두드리다》 2026년 가을·겨울호 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-7</span>
         </div>
         <div class="row-bottom">
@@ -1373,6 +1448,7 @@
       <article class="event-row" data-id="kpoll-budget-eval-2027">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/JYEFNB3PWv4" target="_blank" rel="noopener noreferrer" title="우체국물류지원단 국민 눈높이 기준 예산 운용 적정성 설문">우체국물류지원단 국민 눈높이 기준 예산 운용 적정성 설문</a>
+          <button type="button" class="save-btn" data-save-id="ev:kpoll-budget-eval-2027" data-save-page="home" data-save-title="우체국물류지원단 국민 눈높이 기준 예산 운용 적정성 설문" data-save-sub="기프티콘 추첨 · 1월 8일(금) 마감" data-save-url="https://form.naver.com/response/JYEFNB3PWv4" aria-pressed="false" aria-label="우체국물류지원단 국민 눈높이 기준 예산 운용 적정성 설문 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-7</span>
         </div>
         <div class="row-bottom">
@@ -1386,6 +1462,7 @@
       <article class="event-row" data-id="keit-techfocus-quiz">
         <div class="row-top">
           <a class="ev-title" href="https://www.techfocus.kr/quiz.php" target="_blank" rel="noopener noreferrer" title="《테크 포커스》 vol.38 독자 퀴즈 이벤트">《테크 포커스》 vol.38 독자 퀴즈 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:keit-techfocus-quiz" data-save-page="home" data-save-title="《테크 포커스》 vol.38 독자 퀴즈 이벤트" data-save-sub="모바일 커피 교환권 · 1월 9일(토) 마감" data-save-url="https://www.techfocus.kr/quiz.php" aria-pressed="false" aria-label="《테크 포커스》 vol.38 독자 퀴즈 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-8</span>
         </div>
         <div class="row-bottom">
@@ -1400,6 +1477,7 @@
       <article class="event-row" data-id="seongbuk-cover-vote-2026">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/DAhX93p4ohH" target="_blank" rel="noopener noreferrer" title="2026 성북소리 가장 기억에 남는 표지 투표">2026 성북소리 가장 기억에 남는 표지 투표</a>
+          <button type="button" class="save-btn" data-save-id="ev:seongbuk-cover-vote-2026" data-save-page="home" data-save-title="2026 성북소리 가장 기억에 남는 표지 투표" data-save-sub="모바일 쿠폰 1매 · 1월 10일(일) 마감" data-save-url="https://form.naver.com/response/DAhX93p4ohH" aria-pressed="false" aria-label="2026 성북소리 가장 기억에 남는 표지 투표 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-9</span>
         </div>
         <div class="row-bottom">
@@ -1413,6 +1491,7 @@
       <article class="event-row" data-id="gangseo-gubo-quiz-dec">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLScQIb6UnN71x2AaC_bdk8o-SW1N5t51p1eZ_8JB7hKQ-wY2rw/viewform" target="_blank" rel="noopener noreferrer" title="2026년 12월 강서구보 퀴즈 이벤트">2026년 12월 강서구보 퀴즈 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:gangseo-gubo-quiz-dec" data-save-page="home" data-save-title="2026년 12월 강서구보 퀴즈 이벤트" data-save-sub="모바일 상품권 2만원권 · 1월 10일(일) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLScQIb6UnN71x2AaC_bdk8o-SW1N5t51p1eZ_8JB7hKQ-wY2rw/viewform" aria-pressed="false" aria-label="2026년 12월 강서구보 퀴즈 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-9</span>
         </div>
         <div class="row-bottom">
@@ -1427,6 +1506,7 @@
       <article class="event-row" data-id="prog-ai-campus">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLScaT_mHxue-dUsG5zFV1b34nrAZHP5shSD8Sxtz64C3DDU-IA/viewform" target="_blank" rel="noopener noreferrer" title="[AI 캠퍼스 이벤트] 프로그래머스와 역량(羊) 키우기">[AI 캠퍼스 이벤트] 프로그래머스와 역량(羊) 키우기</a>
+          <button type="button" class="save-btn" data-save-id="ev:prog-ai-campus" data-save-page="home" data-save-title="[AI 캠퍼스 이벤트] 프로그래머스와 역량(羊) 키우기" data-save-sub="배달의민족 5만원·투썸 아메리카노·취업 포트폴리오 가이드 · 1월 10일(일) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLScaT_mHxue-dUsG5zFV1b34nrAZHP5shSD8Sxtz64C3DDU-IA/viewform" aria-pressed="false" aria-label="[AI 캠퍼스 이벤트] 프로그래머스와 역량(羊) 키우기 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-9</span>
         </div>
         <div class="row-bottom">
@@ -1440,6 +1520,7 @@
       <article class="event-row" data-id="kyowon-winter">
         <div class="row-top">
           <a class="ev-title" href="https://www.kyowonedu.com/KEP/EVT/2026/WINTERCODE.jsp" target="_blank" rel="noopener noreferrer" title="겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라!">겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라!</a>
+          <button type="button" class="save-btn" data-save-id="ev:kyowon-winter" data-save-page="home" data-save-title="겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라!" data-save-sub="도미노피자·투썸 케이크·스타벅스 카페라떼 · 1월 10일(일) 마감" data-save-url="https://www.kyowonedu.com/KEP/EVT/2026/WINTERCODE.jsp" aria-pressed="false" aria-label="겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라! 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-9</span>
         </div>
         <div class="row-bottom">
@@ -1453,6 +1534,7 @@
       <article class="event-row" data-id="seongbuk-quiz-jan27">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/GH9ltBBWh5l" target="_blank" rel="noopener noreferrer" title="성북소리 1월호 독자퀴즈">성북소리 1월호 독자퀴즈</a>
+          <button type="button" class="save-btn" data-save-id="ev:seongbuk-quiz-jan27" data-save-page="home" data-save-title="성북소리 1월호 독자퀴즈" data-save-sub="모바일 쿠폰 1매 · 1월 10일(일) 마감" data-save-url="https://form.naver.com/response/GH9ltBBWh5l" aria-pressed="false" aria-label="성북소리 1월호 독자퀴즈 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-9</span>
         </div>
         <div class="row-bottom">
@@ -1467,6 +1549,7 @@
       <article class="event-row" data-id="kvic-survey-2026">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSfSFEMSjEMBnuR_Hh13ei9LgDtAY_aKMQ7zGBBTf1_DmdwSpw/viewform" target="_blank" rel="noopener noreferrer" title="한국벤처투자(KVIC) 1월 기관 만족도 조사">한국벤처투자(KVIC) 1월 기관 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:kvic-survey-2026" data-save-page="home" data-save-title="한국벤처투자(KVIC) 1월 기관 만족도 조사" data-save-sub="네이버페이 포인트 3,000원 · 1월 10일(일) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSfSFEMSjEMBnuR_Hh13ei9LgDtAY_aKMQ7zGBBTf1_DmdwSpw/viewform" aria-pressed="false" aria-label="한국벤처투자(KVIC) 1월 기관 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-9</span>
         </div>
         <div class="row-bottom">
@@ -1480,6 +1563,7 @@
       <article class="event-row" data-id="kdn-ai-talk-quiz">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/1MRbjaNBase" target="_blank" rel="noopener noreferrer" title="KD&amp;U 12월호 AI 톡톡 Ep.6 퀴즈 이벤트">KD&amp;U 12월호 AI 톡톡 Ep.6 퀴즈 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:kdn-ai-talk-quiz" data-save-page="home" data-save-title="KD&amp;U 12월호 AI 톡톡 Ep.6 퀴즈 이벤트" data-save-sub="1만원 상당 커피 기프티콘 · 1월 15일(금) 마감 (폼 1월 16일 00:00까지)" data-save-url="https://form.naver.com/response/1MRbjaNBase" aria-pressed="false" aria-label="KD&amp;U 12월호 AI 톡톡 Ep.6 퀴즈 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-14</span>
         </div>
         <div class="row-bottom">
@@ -1494,6 +1578,7 @@
       <article class="event-row" data-id="kdn-life-quiz">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/KDYgEkmi1HF" target="_blank" rel="noopener noreferrer" title="KD&amp;U KDN LIFE 탐구생활 Ep.12 퀴즈 이벤트">KD&amp;U KDN LIFE 탐구생활 Ep.12 퀴즈 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:kdn-life-quiz" data-save-page="home" data-save-title="KD&amp;U KDN LIFE 탐구생활 Ep.12 퀴즈 이벤트" data-save-sub="1만원 상당 커피 기프티콘 · 1월 15일(금) 마감 (폼 1월 16일 00:00까지)" data-save-url="https://form.naver.com/response/KDYgEkmi1HF" aria-pressed="false" aria-label="KD&amp;U KDN LIFE 탐구생활 Ep.12 퀴즈 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-14</span>
         </div>
         <div class="row-bottom">
@@ -1508,6 +1593,7 @@
       <article class="event-row" data-id="word-quiz-1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSdiSTxQnnhkIXU3uq_OpbLplxnTb5DFetv1thHoOKIOplbnXQ/viewform" target="_blank" rel="noopener noreferrer" title="요즘말 능력고사 1탄, 나는 몇 점?">요즘말 능력고사 1탄, 나는 몇 점?</a>
+          <button type="button" class="save-btn" data-save-id="ev:word-quiz-1" data-save-page="home" data-save-title="요즘말 능력고사 1탄, 나는 몇 점?" data-save-sub="커피 쿠폰 · 1월 15일(금) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSdiSTxQnnhkIXU3uq_OpbLplxnTb5DFetv1thHoOKIOplbnXQ/viewform" aria-pressed="false" aria-label="요즘말 능력고사 1탄, 나는 몇 점? 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-14</span>
         </div>
         <div class="row-bottom">
@@ -1521,6 +1607,7 @@
       <article class="event-row is-closed" data-id="fruit-love" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://nanumnews.or.kr/event/event.html" target="_blank" rel="noopener noreferrer" title="12월 웹진 이모지 퀴즈">12월 웹진 이모지 퀴즈</a>
+          <button type="button" class="save-btn" data-save-id="ev:fruit-love" data-save-page="home" data-save-title="12월 웹진 이모지 퀴즈" data-save-sub="커피 기프티콘 · 12월 31일(목) 마감" data-save-url="https://nanumnews.or.kr/event/event.html" aria-pressed="false" aria-label="12월 웹진 이모지 퀴즈 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1535,6 +1622,7 @@
       <article class="event-row is-closed" data-id="nabo-quiz" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020" target="_blank" rel="noopener noreferrer" title="12월 재정 퀴즈">12월 재정 퀴즈</a>
+          <button type="button" class="save-btn" data-save-id="ev:nabo-quiz" data-save-page="home" data-save-title="12월 재정 퀴즈" data-save-sub="커피쿠폰 · 12월 31일(목) 마감" data-save-url="https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020" aria-pressed="false" aria-label="12월 재정 퀴즈 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1549,6 +1637,7 @@
       <article class="event-row is-closed" data-id="seoul-suicide-vote" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSfIR2Hm-96_bVvwb2W-jGJmISWN6AexELEpkPXLco07bxhaMw/viewform" target="_blank" rel="noopener noreferrer" title="2026 서울시자살예방센터 10대 뉴스 — 올해의 사업 투표">2026 서울시자살예방센터 10대 뉴스 — 올해의 사업 투표</a>
+          <button type="button" class="save-btn" data-save-id="ev:seoul-suicide-vote" data-save-page="home" data-save-title="2026 서울시자살예방센터 10대 뉴스 — 올해의 사업 투표" data-save-sub="5,000원 상당 기프티콘 · 12월 31일(목) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSfIR2Hm-96_bVvwb2W-jGJmISWN6AexELEpkPXLco07bxhaMw/viewform" aria-pressed="false" aria-label="2026 서울시자살예방센터 10대 뉴스 — 올해의 사업 투표 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1562,6 +1651,7 @@
       <article class="event-row is-closed" data-id="ts-magazine-quiz" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform" target="_blank" rel="noopener noreferrer" title="2026년 &lt;TS 매거진&gt; 겨울호 &#x27;오늘도 무사고&#x27; 안전수칙 퀴즈 이벤트">2026년 &lt;TS 매거진&gt; 겨울호 &#x27;오늘도 무사고&#x27; 안전수칙 퀴즈 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:ts-magazine-quiz" data-save-page="home" data-save-title="2026년 &lt;TS 매거진&gt; 겨울호 &#x27;오늘도 무사고&#x27; 안전수칙 퀴즈 이벤트" data-save-sub="TS 여행용 파우치 · 12월 31일(목) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform" aria-pressed="false" aria-label="2026년 &lt;TS 매거진&gt; 겨울호 &#x27;오늘도 무사고&#x27; 안전수칙 퀴즈 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1576,6 +1666,7 @@
       <article class="event-row is-closed" data-id="ts-magazine-review" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSeuo12tvBzaOSwT7iZybQRBtnSe7Kehxuimef7Qv4YSysRxRQ/viewform" target="_blank" rel="noopener noreferrer" title="2026년 &lt;TS 매거진&gt; 겨울호 독자 후기">2026년 &lt;TS 매거진&gt; 겨울호 독자 후기</a>
+          <button type="button" class="save-btn" data-save-id="ev:ts-magazine-review" data-save-page="home" data-save-title="2026년 &lt;TS 매거진&gt; 겨울호 독자 후기" data-save-sub="커피 교환권 · 12월 31일(목) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSeuo12tvBzaOSwT7iZybQRBtnSe7Kehxuimef7Qv4YSysRxRQ/viewform" aria-pressed="false" aria-label="2026년 &lt;TS 매거진&gt; 겨울호 독자 후기 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1589,6 +1680,7 @@
       <article class="event-row is-closed" data-id="ts-magazine-photo" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSeioX9pDihYfD9PN4GeHuCXy7ebh49j_zWTiqWM2uWXVqm3zQ/viewform" target="_blank" rel="noopener noreferrer" title="2026년 &lt;TS 매거진&gt; 겨울호 사진 속 공간 맞추기 이벤트">2026년 &lt;TS 매거진&gt; 겨울호 사진 속 공간 맞추기 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:ts-magazine-photo" data-save-page="home" data-save-title="2026년 &lt;TS 매거진&gt; 겨울호 사진 속 공간 맞추기 이벤트" data-save-sub="커피 교환권 · 12월 31일(목) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSeioX9pDihYfD9PN4GeHuCXy7ebh49j_zWTiqWM2uWXVqm3zQ/viewform" aria-pressed="false" aria-label="2026년 &lt;TS 매거진&gt; 겨울호 사진 속 공간 맞추기 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1603,6 +1695,7 @@
       <article class="event-row is-closed" data-id="gunsan-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/K2yehtXILkv" target="_blank" rel="noopener noreferrer" title="2026년 군산시 공식 홍보채널 이용 만족도 조사">2026년 군산시 공식 홍보채널 이용 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:gunsan-survey" data-save-page="home" data-save-title="2026년 군산시 공식 홍보채널 이용 만족도 조사" data-save-sub="CJ상품권 1만원 · 12월 31일(목) 마감" data-save-url="https://form.naver.com/response/K2yehtXILkv" aria-pressed="false" aria-label="2026년 군산시 공식 홍보채널 이용 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1616,6 +1709,7 @@
       <article class="event-row is-closed" data-id="busan-port-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform" target="_blank" rel="noopener noreferrer" title="2026년 부산항만공사 홈페이지 만족도 조사">2026년 부산항만공사 홈페이지 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:busan-port-survey" data-save-page="home" data-save-title="2026년 부산항만공사 홈페이지 만족도 조사" data-save-sub="모바일 커피 쿠폰 · 12월 31일(목) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform" aria-pressed="false" aria-label="2026년 부산항만공사 홈페이지 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1629,6 +1723,7 @@
       <article class="event-row is-closed" data-id="suncheon-newsletter" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/KR6kMKBvSHQ" target="_blank" rel="noopener noreferrer" title="2026년 순천소식지 만족도 설문조사">2026년 순천소식지 만족도 설문조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:suncheon-newsletter" data-save-page="home" data-save-title="2026년 순천소식지 만족도 설문조사" data-save-sub="모바일 기프티콘 1만원 상당 · 12월 31일(목) 마감" data-save-url="https://form.naver.com/response/KR6kMKBvSHQ" aria-pressed="false" aria-label="2026년 순천소식지 만족도 설문조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1642,6 +1737,7 @@
       <article class="event-row is-closed" data-id="filmhall-show" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSdgcLGkQFIB6QqM_PeHbMbJ-g0GcEgwdug7zZ8LlI04kPlBEg/viewform" target="_blank" rel="noopener noreferrer" title="2026년 영화의전당 고객만족도조사(공연)">2026년 영화의전당 고객만족도조사(공연)</a>
+          <button type="button" class="save-btn" data-save-id="ev:filmhall-show" data-save-page="home" data-save-title="2026년 영화의전당 고객만족도조사(공연)" data-save-sub="영화 관람권 1인 2매 · 12월 31일(목) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSdgcLGkQFIB6QqM_PeHbMbJ-g0GcEgwdug7zZ8LlI04kPlBEg/viewform" aria-pressed="false" aria-label="2026년 영화의전당 고객만족도조사(공연) 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1655,6 +1751,7 @@
       <article class="event-row is-closed" data-id="filmhall-movie" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://forms.gle/49oHRspkCgQL1p2n6" target="_blank" rel="noopener noreferrer" title="2026년 영화의전당 고객만족도조사(영화)">2026년 영화의전당 고객만족도조사(영화)</a>
+          <button type="button" class="save-btn" data-save-id="ev:filmhall-movie" data-save-page="home" data-save-title="2026년 영화의전당 고객만족도조사(영화)" data-save-sub="영화 관람권 1인 2매 · 12월 31일(목) 마감" data-save-url="https://forms.gle/49oHRspkCgQL1p2n6" aria-pressed="false" aria-label="2026년 영화의전당 고객만족도조사(영화) 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1668,6 +1765,7 @@
       <article class="event-row is-closed" data-id="mofa-data-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLScQ2TeN1-daJUhCVi9Ss4c9gDHqPTRHJ9nSBr27vkIeovv18g/viewform" target="_blank" rel="noopener noreferrer" title="2026년 외교부 공공데이터 대국민 수요조사">2026년 외교부 공공데이터 대국민 수요조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:mofa-data-survey" data-save-page="home" data-save-title="2026년 외교부 공공데이터 대국민 수요조사" data-save-sub="모바일 기프티콘 1만원 · 12월 31일(목) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLScQ2TeN1-daJUhCVi9Ss4c9gDHqPTRHJ9nSBr27vkIeovv18g/viewform" aria-pressed="false" aria-label="2026년 외교부 공공데이터 대국민 수요조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1681,6 +1779,7 @@
       <article class="event-row is-closed" data-id="scnu-culture-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/D25PZOD6WD3" target="_blank" rel="noopener noreferrer" title="2026년 청년 문화공간 이용 만족도 조사">2026년 청년 문화공간 이용 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:scnu-culture-survey" data-save-page="home" data-save-title="2026년 청년 문화공간 이용 만족도 조사" data-save-sub="커피 쿠폰 · 12월 31일(목) 마감" data-save-url="https://form.naver.com/response/D25PZOD6WD3" aria-pressed="false" aria-label="2026년 청년 문화공간 이용 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1694,6 +1793,7 @@
       <article class="event-row is-closed" data-id="incheon-g20" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://campaign.daum-kg.net/2028g20incheon/m/index.html" target="_blank" rel="noopener noreferrer" title="2028 G20 인천 유치 응원 서명">2028 G20 인천 유치 응원 서명</a>
+          <button type="button" class="save-btn" data-save-id="ev:incheon-g20" data-save-page="home" data-save-title="2028 G20 인천 유치 응원 서명" data-save-sub="상품권 3만원·커피 · 12월 31일(목) 마감" data-save-url="https://campaign.daum-kg.net/2028g20incheon/m/index.html" aria-pressed="false" aria-label="2028 G20 인천 유치 응원 서명 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1707,6 +1807,7 @@
       <article class="event-row is-closed" data-id="ts-magazine-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSesO5I65gNsFNRFlwjDeIJex6XRyUXTjP3SfHuaXVx3AmhFxA/viewform" target="_blank" rel="noopener noreferrer" title="&lt;TS매거진&gt; 2026년 하반기 만족도 조사">&lt;TS매거진&gt; 2026년 하반기 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:ts-magazine-survey" data-save-page="home" data-save-title="&lt;TS매거진&gt; 2026년 하반기 만족도 조사" data-save-sub="커피 교환권 · 12월 31일(목) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSesO5I65gNsFNRFlwjDeIJex6XRyUXTjP3SfHuaXVx3AmhFxA/viewform" aria-pressed="false" aria-label="&lt;TS매거진&gt; 2026년 하반기 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1720,6 +1821,7 @@
       <article class="event-row is-closed" data-id="bworld" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://www.bworld.co.kr/benefit/event/bworld-renewal-entry" target="_blank" rel="noopener noreferrer" title="B world 리뉴얼 기념 경품 이벤트">B world 리뉴얼 기념 경품 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:bworld" data-save-page="home" data-save-title="B world 리뉴얼 기념 경품 이벤트" data-save-sub="맥북 에어 M5·다이슨 에어랩·네이버페이 5만원·배달의민족 3만원 · 12월 31일(목) 마감" data-save-url="https://www.bworld.co.kr/benefit/event/bworld-renewal-entry" aria-pressed="false" aria-label="B world 리뉴얼 기념 경품 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1733,6 +1835,7 @@
       <article class="event-row is-closed" data-id="hanbak-1" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://www.hangeul.go.kr/webzine/202612/sub3_1.html" target="_blank" rel="noopener noreferrer" title="『한박웃음』 2026년 12월호 ① 소식지 읽고, 정답 맞히기">『한박웃음』 2026년 12월호 ① 소식지 읽고, 정답 맞히기</a>
+          <button type="button" class="save-btn" data-save-id="ev:hanbak-1" data-save-page="home" data-save-title="『한박웃음』 2026년 12월호 ① 소식지 읽고, 정답 맞히기" data-save-sub="네이버페이 포인트 5,000원 · 12월 31일(목) 마감" data-save-url="https://www.hangeul.go.kr/webzine/202612/sub3_1.html" aria-pressed="false" aria-label="『한박웃음』 2026년 12월호 ① 소식지 읽고, 정답 맞히기 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1747,6 +1850,7 @@
       <article class="event-row is-closed" data-id="spc-smd" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://www.smdnewsroom.co.kr/spc-event-2026-1210/" target="_blank" rel="noopener noreferrer" title="가로세로 낱말 퍼즐">가로세로 낱말 퍼즐</a>
+          <button type="button" class="save-btn" data-save-id="ev:spc-smd" data-save-page="home" data-save-title="가로세로 낱말 퍼즐" data-save-sub="해피콘 등 · 12월 31일(목) 마감" data-save-url="https://www.smdnewsroom.co.kr/spc-event-2026-1210/" aria-pressed="false" aria-label="가로세로 낱말 퍼즐 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1761,6 +1865,7 @@
       <article class="event-row is-closed" data-id="gwangmyeong-bike" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/CYkx3TaltTQ" target="_blank" rel="noopener noreferrer" title="광명시 공공자전거(광명이) 이용실태 및 시민 만족도 조사">광명시 공공자전거(광명이) 이용실태 및 시민 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:gwangmyeong-bike" data-save-page="home" data-save-title="광명시 공공자전거(광명이) 이용실태 및 시민 만족도 조사" data-save-sub="모바일 커피 쿠폰 · 12월 31일(목) 마감" data-save-url="https://form.naver.com/response/CYkx3TaltTQ" aria-pressed="false" aria-label="광명시 공공자전거(광명이) 이용실태 및 시민 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1774,6 +1879,7 @@
       <article class="event-row is-closed" data-id="gov-normal" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/ELzF1DEjgGU" target="_blank" rel="noopener noreferrer" title="국가정상화 프로젝트 만족도 조사">국가정상화 프로젝트 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:gov-normal" data-save-page="home" data-save-title="국가정상화 프로젝트 만족도 조사" data-save-sub="상품권·편의점권 · 12월 31일(목) 마감" data-save-url="https://form.naver.com/response/ELzF1DEjgGU" aria-pressed="false" aria-label="국가정상화 프로젝트 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1787,6 +1893,7 @@
       <article class="event-row is-closed" data-id="namuseum-preference" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/HGXHQpO0R8Z" target="_blank" rel="noopener noreferrer" title="국립농업박물관 문화상품 공모전 선정작 선호도 조사">국립농업박물관 문화상품 공모전 선정작 선호도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:namuseum-preference" data-save-page="home" data-save-title="국립농업박물관 문화상품 공모전 선정작 선호도 조사" data-save-sub="펜슬 파우치 · 12월 31일(목) 마감" data-save-url="https://form.naver.com/response/HGXHQpO0R8Z" aria-pressed="false" aria-label="국립농업박물관 문화상품 공모전 선정작 선호도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1800,6 +1907,7 @@
       <article class="event-row is-closed" data-id="mpm-slogan" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/8KdmBcTRjYg" target="_blank" rel="noopener noreferrer" title="국민추천제 홍보문구 만들기 이벤트">국민추천제 홍보문구 만들기 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:mpm-slogan" data-save-page="home" data-save-title="국민추천제 홍보문구 만들기 이벤트" data-save-sub="커피 쿠폰·우수작 시상(10만/5만원) · 12월 31일(목) 마감" data-save-url="https://form.naver.com/response/8KdmBcTRjYg" aria-pressed="false" aria-label="국민추천제 홍보문구 만들기 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1813,6 +1921,7 @@
       <article class="event-row is-closed" data-id="kocca-game-trend-79-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://kocca.kr/global/2026_9+10/survey.html" target="_blank" rel="noopener noreferrer" title="글로벌 게임산업 트렌드 Vol.79 만족도 조사">글로벌 게임산업 트렌드 Vol.79 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:kocca-game-trend-79-survey" data-save-page="home" data-save-title="글로벌 게임산업 트렌드 Vol.79 만족도 조사" data-save-sub="배달의민족 2만원권·LED 키캡 키링 · 12월 31일(목) 마감" data-save-url="https://kocca.kr/global/2026_9+10/survey.html" aria-pressed="false" aria-label="글로벌 게임산업 트렌드 Vol.79 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1826,6 +1935,7 @@
       <article class="event-row is-closed" data-id="seoul-edu-1" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" title="기본교육 EVENT 01 (교육비전)">기본교육 EVENT 01 (교육비전)</a>
+          <button type="button" class="save-btn" data-save-id="ev:seoul-edu-1" data-save-page="home" data-save-title="기본교육 EVENT 01 (교육비전)" data-save-sub="치킨·커피 · 12월 31일(목) 마감" data-save-url="https://campaign.daum-kg.net/edu4all/" aria-pressed="false" aria-label="기본교육 EVENT 01 (교육비전) 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1840,6 +1950,7 @@
       <article class="event-row is-closed" data-id="seoul-edu-2" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" title="기본교육 EVENT 02 (짝꿍 맞추기)">기본교육 EVENT 02 (짝꿍 맞추기)</a>
+          <button type="button" class="save-btn" data-save-id="ev:seoul-edu-2" data-save-page="home" data-save-title="기본교육 EVENT 02 (짝꿍 맞추기)" data-save-sub="케이크·커피 · 12월 31일(목) 마감" data-save-url="https://campaign.daum-kg.net/edu4all/" aria-pressed="false" aria-label="기본교육 EVENT 02 (짝꿍 맞추기) 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1854,6 +1965,7 @@
       <article class="event-row is-closed" data-id="seoul-edu-3" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://campaign.daum-kg.net/edu4all/" target="_blank" rel="noopener noreferrer" title="기본교육 EVENT 03 (정책방향)">기본교육 EVENT 03 (정책방향)</a>
+          <button type="button" class="save-btn" data-save-id="ev:seoul-edu-3" data-save-page="home" data-save-title="기본교육 EVENT 03 (정책방향)" data-save-sub="피자·커피 · 12월 31일(목) 마감" data-save-url="https://campaign.daum-kg.net/edu4all/" aria-pressed="false" aria-label="기본교육 EVENT 03 (정책방향) 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1867,6 +1979,7 @@
       <article class="event-row is-closed" data-id="ace-etf" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://www.aceetf.co.kr/cs/notice/7544" target="_blank" rel="noopener noreferrer" title="미국AI TOP6 Plus 초성 퀴즈">미국AI TOP6 Plus 초성 퀴즈</a>
+          <button type="button" class="save-btn" data-save-id="ev:ace-etf" data-save-page="home" data-save-title="미국AI TOP6 Plus 초성 퀴즈" data-save-sub="투썸 케이크·음료 · 12월 31일(목) 마감" data-save-url="https://www.aceetf.co.kr/cs/notice/7544" aria-pressed="false" aria-label="미국AI TOP6 Plus 초성 퀴즈 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1881,6 +1994,7 @@
       <article class="event-row is-closed" data-id="korail-best" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/1sMoU0ZbSt3" target="_blank" rel="noopener noreferrer" title="베스트 서비스 국민투표">베스트 서비스 국민투표</a>
+          <button type="button" class="save-btn" data-save-id="ev:korail-best" data-save-page="home" data-save-title="베스트 서비스 국민투표" data-save-sub="아메리카노 · 12월 31일(목) 마감" data-save-url="https://form.naver.com/response/1sMoU0ZbSt3" aria-pressed="false" aria-label="베스트 서비스 국민투표 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1894,6 +2008,7 @@
       <article class="event-row is-closed" data-id="saemangeum-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://saemangeum.go.kr/sda/qustn/form.do?key=2012055223628" target="_blank" rel="noopener noreferrer" title="새만금개발청 누리집 사용자 만족도 조사">새만금개발청 누리집 사용자 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:saemangeum-survey" data-save-page="home" data-save-title="새만금개발청 누리집 사용자 만족도 조사" data-save-sub="1만원 상당 상품권 · 12월 31일(목) 마감" data-save-url="https://saemangeum.go.kr/sda/qustn/form.do?key=2012055223628" aria-pressed="false" aria-label="새만금개발청 누리집 사용자 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1907,6 +2022,7 @@
       <article class="event-row is-closed" data-id="seoul-winter" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://campaign.daum-kg.net/seoul24open/" target="_blank" rel="noopener noreferrer" title="서울윈터페스티벌 스탬프 투어">서울윈터페스티벌 스탬프 투어</a>
+          <button type="button" class="save-btn" data-save-id="ev:seoul-winter" data-save-page="home" data-save-title="서울윈터페스티벌 스탬프 투어" data-save-sub="BBQ 황금올리브치킨+콜라 1.25L·투썸 아메리카노 R · 12월 31일(목) 마감" data-save-url="https://campaign.daum-kg.net/seoul24open/" aria-pressed="false" aria-label="서울윈터페스티벌 스탬프 투어 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1920,6 +2036,7 @@
       <article class="event-row is-closed" data-id="fips-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://ext.fips.go.kr/common/popup/f_questionPopup.jsp" target="_blank" rel="noopener noreferrer" title="수산정보업무포털 서비스 품질 향상 설문">수산정보업무포털 서비스 품질 향상 설문</a>
+          <button type="button" class="save-btn" data-save-id="ev:fips-survey" data-save-page="home" data-save-title="수산정보업무포털 서비스 품질 향상 설문" data-save-sub="모바일 기프티콘 1만원 상당 · 12월 31일(목) 마감" data-save-url="https://ext.fips.go.kr/common/popup/f_questionPopup.jsp" aria-pressed="false" aria-label="수산정보업무포털 서비스 품질 향상 설문 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1933,6 +2050,7 @@
       <article class="event-row is-closed" data-id="moef-polarization" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/Gd9NxO7tNxg" target="_blank" rel="noopener noreferrer" title="양극화 완화 정책제안 공모">양극화 완화 정책제안 공모</a>
+          <button type="button" class="save-btn" data-save-id="ev:moef-polarization" data-save-page="home" data-save-title="양극화 완화 정책제안 공모" data-save-sub="문화상품권 2만원 상당 · 12월 31일(목) 마감" data-save-url="https://form.naver.com/response/Gd9NxO7tNxg" aria-pressed="false" aria-label="양극화 완화 정책제안 공모 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1946,6 +2064,7 @@
       <article class="event-row is-closed" data-id="logitech-lift" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSdEwKFGSXiJyXzd8LtNxQbs9AMxVdlVvJldF2MKD3a02LbhGQ/viewform" target="_blank" rel="noopener noreferrer" title="어쩌다 펭귄 로지텍 LIFT 선물받기 이벤트">어쩌다 펭귄 로지텍 LIFT 선물받기 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:logitech-lift" data-save-page="home" data-save-title="어쩌다 펭귄 로지텍 LIFT 선물받기 이벤트" data-save-sub="로지텍 버티컬 마우스 LIFT · 12월 31일(목) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSdEwKFGSXiJyXzd8LtNxQbs9AMxVdlVvJldF2MKD3a02LbhGQ/viewform" aria-pressed="false" aria-label="어쩌다 펭귄 로지텍 LIFT 선물받기 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1959,6 +2078,7 @@
       <article class="event-row is-closed" data-id="postnews-quiz-dec" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="http://www.postnews.kr/cpost_guest/event.asp" target="_blank" rel="noopener noreferrer" title="우체국과 사람들 알쏭달쏭퀴즈 (12월호)">우체국과 사람들 알쏭달쏭퀴즈 (12월호)</a>
+          <button type="button" class="save-btn" data-save-id="ev:postnews-quiz-dec" data-save-page="home" data-save-title="우체국과 사람들 알쏭달쏭퀴즈 (12월호)" data-save-sub="커피 모바일상품권 · 12월 31일(목) 마감" data-save-url="http://www.postnews.kr/cpost_guest/event.asp" aria-pressed="false" aria-label="우체국과 사람들 알쏭달쏭퀴즈 (12월호) 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1973,6 +2093,7 @@
       <article class="event-row is-closed" data-id="motie-tongsang" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://tongsangnews.kr/common/post/event.html" target="_blank" rel="noopener noreferrer" title="월간 통상 12월 퀴즈">월간 통상 12월 퀴즈</a>
+          <button type="button" class="save-btn" data-save-id="ev:motie-tongsang" data-save-page="home" data-save-title="월간 통상 12월 퀴즈" data-save-sub="커피 기프티콘 · 12월 31일(목) 마감" data-save-url="https://tongsangnews.kr/common/post/event.html" aria-pressed="false" aria-label="월간 통상 12월 퀴즈 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -1987,6 +2108,7 @@
       <article class="event-row is-closed" data-id="ekr-webzine" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://www.ekr.or.kr/Kkrpub/webzine/2026/11+12/event2.html" target="_blank" rel="noopener noreferrer" title="웹진 《흙사랑 물사랑》 11+12월호 독자 퀴즈 이벤트">웹진 《흙사랑 물사랑》 11+12월호 독자 퀴즈 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:ekr-webzine" data-save-page="home" data-save-title="웹진 《흙사랑 물사랑》 11+12월호 독자 퀴즈 이벤트" data-save-sub="배달의민족 5만원권·투썸플레이스 5천원권 · 12월 31일(목) 마감" data-save-url="https://www.ekr.or.kr/Kkrpub/webzine/2026/11+12/event2.html" aria-pressed="false" aria-label="웹진 《흙사랑 물사랑》 11+12월호 독자 퀴즈 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2001,6 +2123,7 @@
       <article class="event-row is-closed" data-id="kepco-quiz" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://kepcoquiz.kr/" target="_blank" rel="noopener noreferrer" title="전력퀴즈 (2차)">전력퀴즈 (2차)</a>
+          <button type="button" class="save-btn" data-save-id="ev:kepco-quiz" data-save-page="home" data-save-title="전력퀴즈 (2차)" data-save-sub="투썸 아메리카노 · 12월 31일(목) 마감" data-save-url="https://kepcoquiz.kr/" aria-pressed="false" aria-label="전력퀴즈 (2차) 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2015,6 +2138,7 @@
       <article class="event-row is-closed" data-id="vegemil-webzine" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://www.vegemil.co.kr/webzine/Q4_2026/event/2" target="_blank" rel="noopener noreferrer" title="정식품 웹진 4분기 낱말 퀴즈 이벤트">정식품 웹진 4분기 낱말 퀴즈 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:vegemil-webzine" data-save-page="home" data-save-title="정식품 웹진 4분기 낱말 퀴즈 이벤트" data-save-sub="백화점 상품권 5만원·넬보스코 쿠키 3종 세트·GS25 5천원권 · 12월 31일(목) 마감" data-save-url="https://www.vegemil.co.kr/webzine/Q4_2026/event/2" aria-pressed="false" aria-label="정식품 웹진 4분기 낱말 퀴즈 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2029,6 +2153,7 @@
       <article class="event-row is-closed" data-id="cheonan-mascot" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/8CLfitHlb5c" target="_blank" rel="noopener noreferrer" title="천안흥타령관 캐릭터 이름을 지어줄래?">천안흥타령관 캐릭터 이름을 지어줄래?</a>
+          <button type="button" class="save-btn" data-save-id="ev:cheonan-mascot" data-save-page="home" data-save-title="천안흥타령관 캐릭터 이름을 지어줄래?" data-save-sub="배달상품권 2만원권·화제의 토스트 상품권 5천원권 · 12월 31일(목) 마감" data-save-url="https://form.naver.com/response/8CLfitHlb5c" aria-pressed="false" aria-label="천안흥타령관 캐릭터 이름을 지어줄래? 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2042,6 +2167,7 @@
       <article class="event-row is-closed" data-id="only1-taeseong" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://www.only1.co.kr/promotion/lecture/2026/1201_12030/index.asp" target="_blank" rel="noopener noreferrer" title="최태성 선생님께 듣고 싶은 한국사 이야기 기대평 이벤트">최태성 선생님께 듣고 싶은 한국사 이야기 기대평 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:only1-taeseong" data-save-page="home" data-save-title="최태성 선생님께 듣고 싶은 한국사 이야기 기대평 이벤트" data-save-sub="한국사 지원금 5만원·GS25 5천원 · 12월 31일(목) 마감" data-save-url="https://www.only1.co.kr/promotion/lecture/2026/1201_12030/index.asp" aria-pressed="false" aria-label="최태성 선생님께 듣고 싶은 한국사 이야기 기대평 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2055,6 +2181,7 @@
       <article class="event-row is-closed" data-id="tongil-plus-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/59eD6Nhi0bG" target="_blank" rel="noopener noreferrer" title="통일플러스센터 홈페이지 2026년도 만족도 설문조사">통일플러스센터 홈페이지 2026년도 만족도 설문조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:tongil-plus-survey" data-save-page="home" data-save-title="통일플러스센터 홈페이지 2026년도 만족도 설문조사" data-save-sub="스타벅스 아메리카노 Tall 모바일 상품권 · 12월 31일(목) 마감" data-save-url="https://form.naver.com/response/59eD6Nhi0bG" aria-pressed="false" aria-label="통일플러스센터 홈페이지 2026년도 만족도 설문조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2068,6 +2195,7 @@
       <article class="event-row is-closed" data-id="happyedu-quiz" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://happyedu.moe.go.kr/happy/happyEventPopup.do?nttId=44319" target="_blank" rel="noopener noreferrer" title="행복한교육 2026 겨울호 빈칸 퀴즈">행복한교육 2026 겨울호 빈칸 퀴즈</a>
+          <button type="button" class="save-btn" data-save-id="ev:happyedu-quiz" data-save-page="home" data-save-title="행복한교육 2026 겨울호 빈칸 퀴즈" data-save-sub="모바일 상품권 · 12월 31일(목) 마감" data-save-url="https://happyedu.moe.go.kr/happy/happyEventPopup.do?nttId=44319" aria-pressed="false" aria-label="행복한교육 2026 겨울호 빈칸 퀴즈 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2082,6 +2210,7 @@
       <article class="event-row is-closed" data-id="aviation-open" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://www.aviation.or.kr/kor/51/event" target="_blank" rel="noopener noreferrer" title="홈페이지 오픈 댓글 이벤트">홈페이지 오픈 댓글 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:aviation-open" data-save-page="home" data-save-title="홈페이지 오픈 댓글 이벤트" data-save-sub="투썸 아메리카노 · 12월 31일(목) 마감" data-save-url="https://www.aviation.or.kr/kor/51/event" aria-pressed="false" aria-label="홈페이지 오픈 댓글 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2095,6 +2224,7 @@
       <article class="event-row is-closed" data-id="kocca-sns-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/9y1ZKj5HJeS" target="_blank" rel="noopener noreferrer" title="2026년 한국콘텐츠진흥원 SNS 이용 만족도 및 정책사업 체감도 조사">2026년 한국콘텐츠진흥원 SNS 이용 만족도 및 정책사업 체감도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:kocca-sns-survey" data-save-page="home" data-save-title="2026년 한국콘텐츠진흥원 SNS 이용 만족도 및 정책사업 체감도 조사" data-save-sub="네이버페이 포인트 1만원권 · 12월 30일(수) 마감" data-save-url="https://form.naver.com/response/9y1ZKj5HJeS" aria-pressed="false" aria-label="2026년 한국콘텐츠진흥원 SNS 이용 만족도 및 정책사업 체감도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2108,6 +2238,7 @@
       <article class="event-row is-closed" data-id="moleg-pr-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSfS5BI7DAFGSRHrSl15XOOa5MN6tOx1jL0FpfkG97N230aR2g/viewform" target="_blank" rel="noopener noreferrer" title="법제처 홍보 만족도 설문조사 이벤트">법제처 홍보 만족도 설문조사 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:moleg-pr-survey" data-save-page="home" data-save-title="법제처 홍보 만족도 설문조사 이벤트" data-save-sub="네이버페이 5천원권 · 12월 30일(수) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSfS5BI7DAFGSRHrSl15XOOa5MN6tOx1jL0FpfkG97N230aR2g/viewform" aria-pressed="false" aria-label="법제처 홍보 만족도 설문조사 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2121,6 +2252,7 @@
       <article class="event-row is-closed" data-id="smc-webzine" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://webzine.smc.seoul.kr/2026/12/event.html" target="_blank" rel="noopener noreferrer" title="월간 &lt;서울의회&gt; 낱말퀴즈">월간 &lt;서울의회&gt; 낱말퀴즈</a>
+          <button type="button" class="save-btn" data-save-id="ev:smc-webzine" data-save-page="home" data-save-title="월간 &lt;서울의회&gt; 낱말퀴즈" data-save-sub="투썸 아박+커피 · 12월 30일(수) 마감" data-save-url="https://webzine.smc.seoul.kr/2026/12/event.html" aria-pressed="false" aria-label="월간 &lt;서울의회&gt; 낱말퀴즈 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2135,6 +2267,7 @@
       <article class="event-row is-closed" data-id="nac-webzine-quiz" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSfEg4RdhZgzM_33MEqchv_gh-kfqlKKx2iOf6nU-JudKYZkpA/viewform" target="_blank" rel="noopener noreferrer" title="웹진 《마음을 잇다》 12월호 퀴즈 이벤트">웹진 《마음을 잇다》 12월호 퀴즈 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:nac-webzine-quiz" data-save-page="home" data-save-title="웹진 《마음을 잇다》 12월호 퀴즈 이벤트" data-save-sub="네이버페이 포인트 1만원권·편의점 모바일 5천원권 · 12월 30일(수) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSfEg4RdhZgzM_33MEqchv_gh-kfqlKKx2iOf6nU-JudKYZkpA/viewform" aria-pressed="false" aria-label="웹진 《마음을 잇다》 12월호 퀴즈 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2149,6 +2282,7 @@
       <article class="event-row is-closed" data-id="gov24-ideas" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://www.plus.gov.kr/" target="_blank" rel="noopener noreferrer" title="정부24 개선의견 이벤트 — 이렇게 바뀌면 좋겠어요!">정부24 개선의견 이벤트 — 이렇게 바뀌면 좋겠어요!</a>
+          <button type="button" class="save-btn" data-save-id="ev:gov24-ideas" data-save-page="home" data-save-title="정부24 개선의견 이벤트 — 이렇게 바뀌면 좋겠어요!" data-save-sub="네이버페이 1만원권 · 12월 30일(수) 마감" data-save-url="https://www.plus.gov.kr/" aria-pressed="false" aria-label="정부24 개선의견 이벤트 — 이렇게 바뀌면 좋겠어요! 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2162,6 +2296,7 @@
       <article class="event-row is-closed" data-id="moj-legislation" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSccPDL1PzMDJzkNRHQfZ01r7cyCkC8oDC97LMxNY1AkNpKQVA/viewform" target="_blank" rel="noopener noreferrer" title="2026년 알기 쉬운 입법예고 설문 조사">2026년 알기 쉬운 입법예고 설문 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:moj-legislation" data-save-page="home" data-save-title="2026년 알기 쉬운 입법예고 설문 조사" data-save-sub="커피 기프티콘 · 12월 29일(화) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSccPDL1PzMDJzkNRHQfZ01r7cyCkC8oDC97LMxNY1AkNpKQVA/viewform" aria-pressed="false" aria-label="2026년 알기 쉬운 입법예고 설문 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2175,6 +2310,7 @@
       <article class="event-row is-closed" data-id="lawmaking-survey-2026" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSccPDL1PzMDJzkNRHQfZ01r7cyCkC8oDC97LMxNY1AkNpKQVA/viewform" target="_blank" rel="noopener noreferrer" title="2026년 알기 쉬운 입법예고 설문 조사">2026년 알기 쉬운 입법예고 설문 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:lawmaking-survey-2026" data-save-page="home" data-save-title="2026년 알기 쉬운 입법예고 설문 조사" data-save-sub="커피 기프티콘 · 12월 29일(화) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSccPDL1PzMDJzkNRHQfZ01r7cyCkC8oDC97LMxNY1AkNpKQVA/viewform" aria-pressed="false" aria-label="2026년 알기 쉬운 입법예고 설문 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2188,6 +2324,7 @@
       <article class="event-row is-closed" data-id="airkorea-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://www.airkorea.or.kr/web/eventPopup" target="_blank" rel="noopener noreferrer" title="2026년 에어코리아 고객만족도 조사">2026년 에어코리아 고객만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:airkorea-survey" data-save-page="home" data-save-title="2026년 에어코리아 고객만족도 조사" data-save-sub="GS25 모바일 상품권 5천원 · 12월 29일(화) 마감" data-save-url="https://www.airkorea.or.kr/web/eventPopup" aria-pressed="false" aria-label="2026년 에어코리아 고객만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2201,6 +2338,7 @@
       <article class="event-row is-closed" data-id="cwma-quiz" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSdtogpS8OlCVRXD0tSkSKhraArBs2tgusnXUhfwzDNZXR9e_Q/viewform" target="_blank" rel="noopener noreferrer" title="건설근로자공제회와 함께하는 겨울철 낱말 퀴즈">건설근로자공제회와 함께하는 겨울철 낱말 퀴즈</a>
+          <button type="button" class="save-btn" data-save-id="ev:cwma-quiz" data-save-page="home" data-save-title="건설근로자공제회와 함께하는 겨울철 낱말 퀴즈" data-save-sub="메가커피 상품권 · 12월 29일(화) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSdtogpS8OlCVRXD0tSkSKhraArBs2tgusnXUhfwzDNZXR9e_Q/viewform" aria-pressed="false" aria-label="건설근로자공제회와 함께하는 겨울철 낱말 퀴즈 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2215,6 +2353,7 @@
       <article class="event-row is-closed" data-id="koem-platform" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/AfJ4VwFUBhq" target="_blank" rel="noopener noreferrer" title="국가해양환경 온라인 교육센터 이용만족도 설문조사">국가해양환경 온라인 교육센터 이용만족도 설문조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:koem-platform" data-save-page="home" data-save-title="국가해양환경 온라인 교육센터 이용만족도 설문조사" data-save-sub="커피 쿠폰·케이크 쿠폰 · 12월 29일(화) 마감" data-save-url="https://form.naver.com/response/AfJ4VwFUBhq" aria-pressed="false" aria-label="국가해양환경 온라인 교육센터 이용만족도 설문조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2228,6 +2367,7 @@
       <article class="event-row is-closed" data-id="seawolf" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/4uyajkjGD3r" target="_blank" rel="noopener noreferrer" title="🎅 1분이면 끝!, 씨울프에게 바란다!">🎅 1분이면 끝!, 씨울프에게 바란다!</a>
+          <button type="button" class="save-btn" data-save-id="ev:seawolf" data-save-page="home" data-save-title="🎅 1분이면 끝!, 씨울프에게 바란다!" data-save-sub="편의점 상품권 3,000원권·팽창식 구명조끼 · 12월 29일(화) 마감" data-save-url="https://form.naver.com/response/4uyajkjGD3r" aria-pressed="false" aria-label="🎅 1분이면 끝!, 씨울프에게 바란다! 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2241,6 +2381,7 @@
       <article class="event-row is-closed" data-id="ggcf-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSeZEkNvsSC-AUp7UPAo_0B0KoZo0xmlur5A40WGzwvPJ0XlSg/viewform" target="_blank" rel="noopener noreferrer" title="2026 경기문화재단 고객소통채널 이용자 만족도 조사">2026 경기문화재단 고객소통채널 이용자 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:ggcf-survey" data-save-page="home" data-save-title="2026 경기문화재단 고객소통채널 이용자 만족도 조사" data-save-sub="GS25 모바일 상품권 2,000원권 · 12월 28일(월) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSeZEkNvsSC-AUp7UPAo_0B0KoZo0xmlur5A40WGzwvPJ0XlSg/viewform" aria-pressed="false" aria-label="2026 경기문화재단 고객소통채널 이용자 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2254,6 +2395,7 @@
       <article class="event-row is-closed" data-id="seoul-sports-portal" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSfYkNrrDTJfk4k3NPvZwKqwoJXp8dGNM7oL4_r1IFeWKcbKDQ/viewform" target="_blank" rel="noopener noreferrer" title="2026 생활체육포털 홈페이지 만족도조사">2026 생활체육포털 홈페이지 만족도조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:seoul-sports-portal" data-save-page="home" data-save-title="2026 생활체육포털 홈페이지 만족도조사" data-save-sub="모바일 커피 쿠폰 · 12월 28일(월) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSfYkNrrDTJfk4k3NPvZwKqwoJXp8dGNM7oL4_r1IFeWKcbKDQ/viewform" aria-pressed="false" aria-label="2026 생활체육포털 홈페이지 만족도조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2267,6 +2409,7 @@
       <article class="event-row is-closed" data-id="olympic-hall-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/7hjqyk9l8hE" target="_blank" rel="noopener noreferrer" title="2026년 올림픽공원 공연장 인지도 조사">2026년 올림픽공원 공연장 인지도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:olympic-hall-survey" data-save-page="home" data-save-title="2026년 올림픽공원 공연장 인지도 조사" data-save-sub="커피 쿠폰 · 12월 28일(월) 마감" data-save-url="https://form.naver.com/response/7hjqyk9l8hE" aria-pressed="false" aria-label="2026년 올림픽공원 공연장 인지도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2280,6 +2423,7 @@
       <article class="event-row is-closed" data-id="gongju-talk" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/BXdSE2kPY8T" target="_blank" rel="noopener noreferrer" title="2026년도 &#x27;흥미진진 공주&#x27; 만족도 및 의견 설문조사">2026년도 &#x27;흥미진진 공주&#x27; 만족도 및 의견 설문조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:gongju-talk" data-save-page="home" data-save-title="2026년도 &#x27;흥미진진 공주&#x27; 만족도 및 의견 설문조사" data-save-sub="CU 모바일교환권 5,000원 · 12월 28일(월) 마감" data-save-url="https://form.naver.com/response/BXdSE2kPY8T" aria-pressed="false" aria-label="2026년도 &#x27;흥미진진 공주&#x27; 만족도 및 의견 설문조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2293,6 +2437,7 @@
       <article class="event-row is-closed" data-id="mof-coast" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://coast.mof.go.kr/coastScene/event/quiz.do" target="_blank" rel="noopener noreferrer" title="연안상식 퀴즈">연안상식 퀴즈</a>
+          <button type="button" class="save-btn" data-save-id="ev:mof-coast" data-save-page="home" data-save-title="연안상식 퀴즈" data-save-sub="기프티콘 5천원 · 12월 28일(월) 마감" data-save-url="https://coast.mof.go.kr/coastScene/event/quiz.do" aria-pressed="false" aria-label="연안상식 퀴즈 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2306,6 +2451,7 @@
       <article class="event-row is-closed" data-id="restylane-event" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://dorestylane.com/gainyourconfidence/" target="_blank" rel="noopener noreferrer" title="&#x27;차주영 레스틸렌&#x27; 검색 이벤트">&#x27;차주영 레스틸렌&#x27; 검색 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:restylane-event" data-save-page="home" data-save-title="&#x27;차주영 레스틸렌&#x27; 검색 이벤트" data-save-sub="그랜드하얏트 서울 숙박권·할리스 아메리카노 · 12월 27일(일) 마감" data-save-url="https://dorestylane.com/gainyourconfidence/" aria-pressed="false" aria-label="&#x27;차주영 레스틸렌&#x27; 검색 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2319,6 +2465,7 @@
       <article class="event-row is-closed" data-id="gangnam-cf-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/JWE3vkc5d1B" target="_blank" rel="noopener noreferrer" title="12월 &lt;홍보 이벤트 만족도 조사&gt;">12월 &lt;홍보 이벤트 만족도 조사&gt;</a>
+          <button type="button" class="save-btn" data-save-id="ev:gangnam-cf-survey" data-save-page="home" data-save-title="12월 &lt;홍보 이벤트 만족도 조사&gt;" data-save-sub="모바일 기프티콘 · 12월 27일(일) 마감" data-save-url="https://form.naver.com/response/JWE3vkc5d1B" aria-pressed="false" aria-label="12월 &lt;홍보 이벤트 만족도 조사&gt; 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2332,6 +2479,7 @@
       <article class="event-row is-closed" data-id="busan-edu-best" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/ACscBoq8Alf" target="_blank" rel="noopener noreferrer" title="2026 부산경제진흥원 BEST 지원사업 투표 이벤트">2026 부산경제진흥원 BEST 지원사업 투표 이벤트</a>
+          <button type="button" class="save-btn" data-save-id="ev:busan-edu-best" data-save-page="home" data-save-title="2026 부산경제진흥원 BEST 지원사업 투표 이벤트" data-save-sub="투썸플레이스 뉴욕치즈 피스 + 아메리카노 R 2잔 · 12월 27일(일) 마감" data-save-url="https://form.naver.com/response/ACscBoq8Alf" aria-pressed="false" aria-label="2026 부산경제진흥원 BEST 지원사업 투표 이벤트 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2345,6 +2493,7 @@
       <article class="event-row is-closed" data-id="drugsafe-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.drugsafe.or.kr/v/lPACrd9aG38LAVw86CJQ" target="_blank" rel="noopener noreferrer" title="2026년 마약청정 대한민국 정보시스템 만족도 조사">2026년 마약청정 대한민국 정보시스템 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:drugsafe-survey" data-save-page="home" data-save-title="2026년 마약청정 대한민국 정보시스템 만족도 조사" data-save-sub="기프티콘 3,000원 · 12월 27일(일) 마감" data-save-url="https://form.drugsafe.or.kr/v/lPACrd9aG38LAVw86CJQ" aria-pressed="false" aria-label="2026년 마약청정 대한민국 정보시스템 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2358,6 +2507,7 @@
       <article class="event-row is-closed" data-id="nmc-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/A2bCh8gFUVm" target="_blank" rel="noopener noreferrer" title="2026년도 국립박물관문화재단 누리집 만족도 조사">2026년도 국립박물관문화재단 누리집 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:nmc-survey" data-save-page="home" data-save-title="2026년도 국립박물관문화재단 누리집 만족도 조사" data-save-sub="커피 기프티콘 · 12월 27일(일) 마감" data-save-url="https://form.naver.com/response/A2bCh8gFUVm" aria-pressed="false" aria-label="2026년도 국립박물관문화재단 누리집 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2371,6 +2521,7 @@
       <article class="event-row is-closed" data-id="gunpo-youth-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSdD2wJFjaMRCBYGZ_iV0GRqnH9alv7943j5bpcsoavk7TjopQ/viewform" target="_blank" rel="noopener noreferrer" title="2026년도 군포시청소년재단 온라인 소통채널 2차 만족도 조사">2026년도 군포시청소년재단 온라인 소통채널 2차 만족도 조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:gunpo-youth-survey" data-save-page="home" data-save-title="2026년도 군포시청소년재단 온라인 소통채널 2차 만족도 조사" data-save-sub="모바일 온누리상품권 1만원권 · 12월 27일(일) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSdD2wJFjaMRCBYGZ_iV0GRqnH9alv7943j5bpcsoavk7TjopQ/viewform" aria-pressed="false" aria-label="2026년도 군포시청소년재단 온라인 소통채널 2차 만족도 조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2384,6 +2535,7 @@
       <article class="event-row is-closed" data-id="ulsan-police-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSdH4o6PAso4q4MoyLq2t8rBkcs0Mj0KF-jJQVKVrYJ18YCHhw/viewform" target="_blank" rel="noopener noreferrer" title="2027년 울산경찰 홍보 활동을 위한 인식도 설문조사">2027년 울산경찰 홍보 활동을 위한 인식도 설문조사</a>
+          <button type="button" class="save-btn" data-save-id="ev:ulsan-police-survey" data-save-page="home" data-save-title="2027년 울산경찰 홍보 활동을 위한 인식도 설문조사" data-save-sub="경찰차 레고·롤린더 달력 · 12월 27일(일) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSdH4o6PAso4q4MoyLq2t8rBkcs0Mj0KF-jJQVKVrYJ18YCHhw/viewform" aria-pressed="false" aria-label="2027년 울산경찰 홍보 활동을 위한 인식도 설문조사 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2397,6 +2549,7 @@
       <article class="event-row is-closed" data-id="kcomics-survey" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/OpDyFxnDr2" target="_blank" rel="noopener noreferrer" title="2027년 한국만화영상진흥원 SNS에 바라는 점은? 설문">2027년 한국만화영상진흥원 SNS에 바라는 점은? 설문</a>
+          <button type="button" class="save-btn" data-save-id="ev:kcomics-survey" data-save-page="home" data-save-title="2027년 한국만화영상진흥원 SNS에 바라는 점은? 설문" data-save-sub="아메리카노 커피 쿠폰 · 12월 27일(일) 마감" data-save-url="https://form.naver.com/response/OpDyFxnDr2" aria-pressed="false" aria-label="2027년 한국만화영상진흥원 SNS에 바라는 점은? 설문 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2410,6 +2563,7 @@
       <article class="event-row is-closed" data-id="daegu-quiz" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=384" target="_blank" rel="noopener noreferrer" title="대구광역시 금주의 QUIZ 제384회">대구광역시 금주의 QUIZ 제384회</a>
+          <button type="button" class="save-btn" data-save-id="ev:daegu-quiz" data-save-page="home" data-save-title="대구광역시 금주의 QUIZ 제384회" data-save-sub="모바일 상품권 5,000원 · 12월 27일(일) 마감" data-save-url="https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=384" aria-pressed="false" aria-label="대구광역시 금주의 QUIZ 제384회 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2424,6 +2578,7 @@
       <article class="event-row is-closed" data-id="seongnam-quiz" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://forms.gle/N9G5fJgRE18RRhTb9" target="_blank" rel="noopener noreferrer" title="장애인식개선 낱말퀴즈 「행복을 잇는 가로세로 퀴즈」">장애인식개선 낱말퀴즈 「행복을 잇는 가로세로 퀴즈」</a>
+          <button type="button" class="save-btn" data-save-id="ev:seongnam-quiz" data-save-page="home" data-save-title="장애인식개선 낱말퀴즈 「행복을 잇는 가로세로 퀴즈」" data-save-sub="다이소 모바일 상품권 5,000원 · 12월 27일(일) 마감" data-save-url="https://forms.gle/N9G5fJgRE18RRhTb9" aria-pressed="false" aria-label="장애인식개선 낱말퀴즈 「행복을 잇는 가로세로 퀴즈」 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2438,6 +2593,7 @@
       <article class="event-row is-closed" data-id="newsmin-awards" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://docs.google.com/forms/d/e/1FAIpQLSeSlLE-1vvtmiibKz3KdaGo_nnvn5nK6UT7SMPJJo0XHsz3kw/viewform" target="_blank" rel="noopener noreferrer" title="제11회 뉴스민 어워즈 2026 올해의 좋은 기사 투표">제11회 뉴스민 어워즈 2026 올해의 좋은 기사 투표</a>
+          <button type="button" class="save-btn" data-save-id="ev:newsmin-awards" data-save-page="home" data-save-title="제11회 뉴스민 어워즈 2026 올해의 좋은 기사 투표" data-save-sub="커피 쿠폰·도서 「2026 KINN 리포트」 · 12월 27일(일) 마감" data-save-url="https://docs.google.com/forms/d/e/1FAIpQLSeSlLE-1vvtmiibKz3KdaGo_nnvn5nK6UT7SMPJJo0XHsz3kw/viewform" aria-pressed="false" aria-label="제11회 뉴스민 어워즈 2026 올해의 좋은 기사 투표 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2451,6 +2607,7 @@
       <article class="event-row is-closed" data-id="jeju-data" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://form.naver.com/response/6HNYBNx9kx1" target="_blank" rel="noopener noreferrer" title="제주 관광 데이터 한 판!">제주 관광 데이터 한 판!</a>
+          <button type="button" class="save-btn" data-save-id="ev:jeju-data" data-save-page="home" data-save-title="제주 관광 데이터 한 판!" data-save-sub="네이버페이 1만원 · 12월 27일(일) 마감" data-save-url="https://form.naver.com/response/6HNYBNx9kx1" aria-pressed="false" aria-label="제주 관광 데이터 한 판! 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2465,6 +2622,7 @@
       <article class="event-row is-closed" data-id="edu-youth" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://campaign.daum-kg.net/shineyouth/" target="_blank" rel="noopener noreferrer" title="청년의 오늘이 더 빛날 수 있도록">청년의 오늘이 더 빛날 수 있도록</a>
+          <button type="button" class="save-btn" data-save-id="ev:edu-youth" data-save-page="home" data-save-title="청년의 오늘이 더 빛날 수 있도록" data-save-sub="투썸 아메리카노 · 12월 27일(일) 마감" data-save-url="https://campaign.daum-kg.net/shineyouth/" aria-pressed="false" aria-label="청년의 오늘이 더 빛날 수 있도록 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2478,6 +2636,7 @@
       <article class="event-row is-closed" data-id="kindo-wish" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://kindohwish.co.kr/" target="_blank" rel="noopener noreferrer" title="킨도 꿈꾸는 소원트리">킨도 꿈꾸는 소원트리</a>
+          <button type="button" class="save-btn" data-save-id="ev:kindo-wish" data-save-page="home" data-save-title="킨도 꿈꾸는 소원트리" data-save-sub="시그니엘 서울 라운지 2인 이용권·메가커피 아이스아메리카노 · 12월 27일(일) 마감" data-save-url="https://kindohwish.co.kr/" aria-pressed="false" aria-label="킨도 꿈꾸는 소원트리 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -2503,6 +2662,7 @@
       <button type="button" class="chip sort-chip" data-sort="new" aria-pressed="false">신규</button>
       <button type="button" class="chip sort-chip" data-sort="winners" aria-pressed="false">추첨인원</button>
       <span class="chip-sep" aria-hidden="true"></span>
+      <button type="button" class="chip save-chip" data-hw-filter="찜" aria-pressed="false">♥ 찜 <span data-save-count="hw:">0</span></button>
       <button type="button" class="chip active" data-hw-filter="전체" aria-pressed="true">전체</button>
       <button type="button" class="chip" data-hw-filter="종료" aria-pressed="false">종료</button>
       <button type="button" class="chip" data-hw-filter="로그인" aria-pressed="false">로그인</button>
@@ -2522,7 +2682,7 @@
       <article class="hw-card" data-id="adot-weekly-mission-w2" data-tags="로그인|앱 필요">
         <div class="hw-top">
           <span class="hw-winners">30,000명 추첨</span>
-          <span class="dday hw-dday soon">D-2</span>
+          <span class="dday hw-dday soon">D-2</span><button type="button" class="save-btn" data-save-id="hw:adot-weekly-mission-w2" data-save-page="home" data-save-title="에이닷올 위클리 미션 2주차 — 대화 미션 하면 올리브영 3,000원" data-save-sub="올리브영 상품권 3,000원권 30,000명 · 01/03 마감" data-save-url="https://all.adot.ai/web/relay/lounge/event/weekly" aria-pressed="false" aria-label="에이닷올 위클리 미션 2주차 — 대화 미션 하면 올리브영 3,000원 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://all.adot.ai/web/relay/lounge/event/weekly" target="_blank" rel="noopener noreferrer" title="에이닷올 위클리 미션 2주차 — 대화 미션 하면 올리브영 3,000원">에이닷올 위클리 미션 2주차 — 대화 미션 하면 올리브영 3,000원</a>
         <div class="hw-org">SK텔레콤 (에이닷올)</div>
@@ -2534,7 +2694,7 @@
       <article class="hw-card" data-id="npay-facesign-draw-2026" data-tags="앱 필요|현장 방문|구매 인증">
         <div class="hw-top">
           <span class="hw-winners">매주 1,021명 추첨</span>
-          <span class="dday hw-dday soon">D-2</span>
+          <span class="dday hw-dday soon">D-2</span><button type="button" class="save-btn" data-save-id="hw:npay-facesign-draw-2026" data-save-page="home" data-save-title="Npay 페이스사인 — 얼굴로 결제하고 매주 최대 100만원 포인트 추첨" data-save-sub="네이버페이 포인트 100만원 1명 · 5만원 20명 · 1만원 1,000명 (매주 1,021명) · 01/03 마감" data-save-url="https://campaign2.naver.com/npay/facesign_10/" aria-pressed="false" aria-label="Npay 페이스사인 — 얼굴로 결제하고 매주 최대 100만원 포인트 추첨 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://campaign2.naver.com/npay/facesign_10/" target="_blank" rel="noopener noreferrer" title="Npay 페이스사인 — 얼굴로 결제하고 매주 최대 100만원 포인트 추첨">Npay 페이스사인 — 얼굴로 결제하고 매주 최대 100만원 포인트 추첨</a>
         <div class="hw-org">네이버페이 (Npay)</div>
@@ -2546,7 +2706,7 @@
       <article class="hw-card" data-id="pukwan-kakao-newyear" data-tags="로그인">
         <div class="hw-top">
           <span class="hw-winners">1,000명 추첨</span>
-          <span class="dday hw-dday soon">D-2</span>
+          <span class="dday hw-dday soon">D-2</span><button type="button" class="save-btn" data-save-id="hw:pukwan-kakao-newyear" data-save-page="home" data-save-title="카카오 간편가입·계정연동 새해 선물 이벤트 — 메가커피 아메리카노" data-save-sub="메가커피 아메리카노 모바일 쿠폰 1,000명 (별도: 선착순 150명 중 15명 추첨 — 1등실 왕복승선권·업그레이드·여행상품권) · 01/03 마감" data-save-url="https://www.pukwan.co.kr/WEB/002007/webcommunity/ma007/detail/487" aria-pressed="false" aria-label="카카오 간편가입·계정연동 새해 선물 이벤트 — 메가커피 아메리카노 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.pukwan.co.kr/WEB/002007/webcommunity/ma007/detail/487" target="_blank" rel="noopener noreferrer" title="카카오 간편가입·계정연동 새해 선물 이벤트 — 메가커피 아메리카노">카카오 간편가입·계정연동 새해 선물 이벤트 — 메가커피 아메리카노</a>
         <div class="hw-org">부관훼리</div>
@@ -2558,7 +2718,7 @@
       <article class="hw-card" data-id="shinhansec-2027-stock" data-tags="SNS 미션">
         <div class="hw-top">
           <span class="hw-winners">1,000명 추첨</span>
-          <span class="dday hw-dday soon">D-2</span>
+          <span class="dday hw-dday soon">D-2</span><button type="button" class="save-btn" data-save-id="hw:shinhansec-2027-stock" data-save-page="home" data-save-title="2027 국내주식 사전 알림 이벤트 — 카카오톡 채널 추가하고 요아정 받자" data-save-sub="요아정 5천원 금액권 · 01/03 마감" data-save-url="https://www.instagram.com/p/Dhe3PIjKJ9o/" aria-pressed="false" aria-label="2027 국내주식 사전 알림 이벤트 — 카카오톡 채널 추가하고 요아정 받자 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.instagram.com/p/Dhe3PIjKJ9o/" target="_blank" rel="noopener noreferrer" title="2027 국내주식 사전 알림 이벤트 — 카카오톡 채널 추가하고 요아정 받자">2027 국내주식 사전 알림 이벤트 — 카카오톡 채널 추가하고 요아정 받자</a>
         <div class="hw-org">신한투자증권</div>
@@ -2570,7 +2730,7 @@
       <article class="hw-card" data-id="hana-newborn-savings" data-tags="로그인|앱 필요">
         <div class="hw-top">
           <span class="hw-winners">2,338명 추첨</span>
-          <span class="dday hw-dday normal">D-4</span>
+          <span class="dday hw-dday normal">D-4</span><button type="button" class="save-btn" data-save-id="hw:hana-newborn-savings" data-save-page="home" data-save-title="신생아 위한 NEW 적금 출시 알림 이벤트 — 알림 신청하고 경품 받자" data-save-sub="크리스피바바 양털이불 1명 · 양털 블랭킷 10명 · 양띠 별돌이 인형 100명 · 파리바게뜨 실키롤케익 200명 · 메가커피 HOT카푸치노 2,027명 · 01/05 마감" data-save-url="https://m.hanabank.com/cont/event/new/event01/1529657_152465.jsp" aria-pressed="false" aria-label="신생아 위한 NEW 적금 출시 알림 이벤트 — 알림 신청하고 경품 받자 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://m.hanabank.com/cont/event/new/event01/1529657_152465.jsp" target="_blank" rel="noopener noreferrer" title="신생아 위한 NEW 적금 출시 알림 이벤트 — 알림 신청하고 경품 받자">신생아 위한 NEW 적금 출시 알림 이벤트 — 알림 신청하고 경품 받자</a>
         <div class="hw-org">하나은행</div>
@@ -2582,7 +2742,7 @@
       <article class="hw-card" data-id="seoul-mvoting" data-tags="로그인">
         <div class="hw-top">
           <span class="hw-winners">1,000명 추첨</span>
-          <span class="dday hw-dday normal">D-4</span>
+          <span class="dday hw-dday normal">D-4</span><button type="button" class="save-btn" data-save-id="hw:seoul-mvoting" data-save-page="home" data-save-title="엠보팅 오픈 기념 이벤트 — 이용 만족도 조사 + 신규 회원가입" data-save-sub="모바일 커피 쿠폰 (이벤트별 500명씩) · 01/05 23:59 마감" data-save-url="https://mvoting.seoul.go.kr/mvoting/voting/policyvote/selectPolicyvote.do?vote_no=100157" aria-pressed="false" aria-label="엠보팅 오픈 기념 이벤트 — 이용 만족도 조사 + 신규 회원가입 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://mvoting.seoul.go.kr/mvoting/voting/policyvote/selectPolicyvote.do?vote_no=100157" target="_blank" rel="noopener noreferrer" title="엠보팅 오픈 기념 이벤트 — 이용 만족도 조사 + 신규 회원가입">엠보팅 오픈 기념 이벤트 — 이용 만족도 조사 + 신규 회원가입</a>
         <div class="hw-org">서울특별시 (서울온·엠보팅)</div>
@@ -2594,7 +2754,7 @@
       <article class="hw-card" data-id="samsung-galaxy-pingu" data-tags="로그인|앱 필요|구매 인증">
         <div class="hw-top">
           <span class="hw-winners">3,000명 추첨</span>
-          <span class="dday hw-dday normal">D-7</span>
+          <span class="dday hw-dday normal">D-7</span><button type="button" class="save-btn" data-save-id="hw:samsung-galaxy-pingu" data-save-page="home" data-save-title="갤럭시 연말 페스타 수험생 응원 핑구 굿즈 패키지 이벤트" data-save-sub="핑구 굿즈 패키지 (10만원 상당 — 스티키 피규어·키링·스티커·마우스패드·데스크매트·슬리퍼·갤럭시 테마 등) 3,000명 · 01/08 마감" data-save-url="https://www.samsung.com/sec/event/galaxy-suneung-2026/promotion/app/suneung" aria-pressed="false" aria-label="갤럭시 연말 페스타 수험생 응원 핑구 굿즈 패키지 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.samsung.com/sec/event/galaxy-suneung-2026/promotion/app/suneung" target="_blank" rel="noopener noreferrer" title="갤럭시 연말 페스타 수험생 응원 핑구 굿즈 패키지 이벤트">갤럭시 연말 페스타 수험생 응원 핑구 굿즈 패키지 이벤트</a>
         <div class="hw-org">삼성전자 (삼성닷컴)</div>
@@ -2606,7 +2766,7 @@
       <article class="hw-card" data-id="aladin-newbook-alert" data-tags="로그인">
         <div class="hw-top">
           <span class="hw-winners">2,500명 추첨</span>
-          <span class="dday hw-dday normal">D-10</span>
+          <span class="dday hw-dday normal">D-10</span><button type="button" class="save-btn" data-save-id="hw:aladin-newbook-alert" data-save-page="home" data-save-title="2027 상반기 우리가 기다릴 책 — 기대신간 알림 신청 이벤트" data-save-sub="적립금 1천원 (알림 신청 2,500명 추첨 · 기대 댓글 500명 추첨) · 01/11 마감" data-save-url="https://aladin.co.kr/events/wevent.aspx?EventId=319296" aria-pressed="false" aria-label="2027 상반기 우리가 기다릴 책 — 기대신간 알림 신청 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://aladin.co.kr/events/wevent.aspx?EventId=319296" target="_blank" rel="noopener noreferrer" title="2027 상반기 우리가 기다릴 책 — 기대신간 알림 신청 이벤트">2027 상반기 우리가 기다릴 책 — 기대신간 알림 신청 이벤트</a>
         <div class="hw-org">알라딘</div>
@@ -2618,7 +2778,7 @@
       <article class="hw-card" data-id="tmoney-npay-auto" data-tags="로그인|앱 필요">
         <div class="hw-top">
           <span class="hw-winners">1,000명 추첨</span>
-          <span class="dday hw-dday normal">D-12</span>
+          <span class="dday hw-dday normal">D-12</span><button type="button" class="save-btn" data-save-id="hw:tmoney-npay-auto" data-save-page="home" data-save-title="Npay 첫 충전! — Npay 자동충전 이용하고 Npay 포인트 1만원 받자" data-save-sub="네이버페이 포인트 1만원 1,000명 (별도: 첫 충전 1,000원 충전쿠폰 전원) · 01/13 마감" data-save-url="https://www.tmoney.co.kr/aeb/cmnctn/news/readNewsView.dev?bdSeqNo=4532" aria-pressed="false" aria-label="Npay 첫 충전! — Npay 자동충전 이용하고 Npay 포인트 1만원 받자 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.tmoney.co.kr/aeb/cmnctn/news/readNewsView.dev?bdSeqNo=4532" target="_blank" rel="noopener noreferrer" title="Npay 첫 충전! — Npay 자동충전 이용하고 Npay 포인트 1만원 받자">Npay 첫 충전! — Npay 자동충전 이용하고 Npay 포인트 1만원 받자</a>
         <div class="hw-org">티머니 × 네이버페이</div>
@@ -2630,7 +2790,7 @@
       <article class="hw-card" data-id="yeskey-fin-cert" data-tags="로그인">
         <div class="hw-top">
           <span class="hw-winners">1,450명 추첨</span>
-          <span class="dday hw-dday normal">D-14</span>
+          <span class="dday hw-dday normal">D-14</span><button type="button" class="save-btn" data-save-id="hw:yeskey-fin-cert" data-save-page="home" data-save-title="금융인증서 연말연시 감사 이벤트" data-save-sub="신세계 상품권 10만원 50명 · 배달의민족 상품권 5만원 100명 · 올리브영 모바일 상품권 1만원 300명 · 스타벅스 e카드 교환권 5천원 1,000명 · 01/15 마감" data-save-url="https://game.yeskey.or.kr/event/63" aria-pressed="false" aria-label="금융인증서 연말연시 감사 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://game.yeskey.or.kr/event/63" target="_blank" rel="noopener noreferrer" title="금융인증서 연말연시 감사 이벤트">금융인증서 연말연시 감사 이벤트</a>
         <div class="hw-org">금융결제원 YESKEY</div>
@@ -2642,7 +2802,7 @@
       <article class="hw-card" data-id="hyundai-myhyundai-push" data-tags="로그인|앱 필요">
         <div class="hw-top">
           <span class="hw-winners">1,150명 추첨</span>
-          <span class="dday hw-dday normal">D-14</span>
+          <span class="dday hw-dday normal">D-14</span><button type="button" class="save-btn" data-save-id="hw:hyundai-myhyundai-push" data-save-page="home" data-save-title="마이현대 앱 푸시 동의 이벤트 — 신세계 상품권·BBQ 치킨·CU 상품권" data-save-sub="신세계 상품권 3만원 50명 · BBQ 황금올리브치킨+콜라 1.25L 100명 · CU 편의점 상품권 5천원 1,000명 · 01/15 마감" data-save-url="https://www.hyundai.com/kr/ko/event/event-myhyundai-push-notification-2026" aria-pressed="false" aria-label="마이현대 앱 푸시 동의 이벤트 — 신세계 상품권·BBQ 치킨·CU 상품권 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.hyundai.com/kr/ko/event/event-myhyundai-push-notification-2026" target="_blank" rel="noopener noreferrer" title="마이현대 앱 푸시 동의 이벤트 — 신세계 상품권·BBQ 치킨·CU 상품권">마이현대 앱 푸시 동의 이벤트 — 신세계 상품권·BBQ 치킨·CU 상품권</a>
         <div class="hw-org">현대자동차 (마이현대)</div>
@@ -2654,7 +2814,7 @@
       <article class="hw-card" data-id="lotte-kancho" data-tags="SNS 미션|구매 인증">
         <div class="hw-top">
           <span class="hw-winners">505명 추첨</span>
-          <span class="dday hw-dday normal">D-16</span>
+          <span class="dday hw-dday normal">D-16</span><button type="button" class="save-btn" data-save-id="hw:lotte-kancho" data-save-page="home" data-save-title="악당 칸쵸를 찾아라! 인증 이벤트" data-save-sub="악당 칸쵸 달력 200 · 렌티큘러 카드 세트 300 · 스탠바이미 2 Max 1 · DJI 오즈모 포켓 4 3 · 티파니 목걸이·팔찌 1 · 01/17 마감" data-save-url="https://kancho-event.com/" aria-pressed="false" aria-label="악당 칸쵸를 찾아라! 인증 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://kancho-event.com/" target="_blank" rel="noopener noreferrer" title="악당 칸쵸를 찾아라! 인증 이벤트">악당 칸쵸를 찾아라! 인증 이벤트</a>
         <div class="hw-org">롯데웰푸드</div>
@@ -2666,7 +2826,7 @@
       <article class="hw-card" data-id="junggu-myeongdong-photo" data-tags="현장 방문">
         <div class="hw-top">
           <span class="hw-winners">500명 추첨</span>
-          <span class="dday hw-dday normal">D-16</span>
+          <span class="dday hw-dday normal">D-16</span><button type="button" class="save-btn" data-save-id="hw:junggu-myeongdong-photo" data-save-page="home" data-save-title="「명동의 겨울은 충무로프렌즈와 함께」 인증샷 이벤트" data-save-sub="편의점 모바일 상품권 5천원권 · 01/17 마감" data-save-url="https://naver.me/5mvdnplQ" aria-pressed="false" aria-label="「명동의 겨울은 충무로프렌즈와 함께」 인증샷 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://naver.me/5mvdnplQ" target="_blank" rel="noopener noreferrer" title="「명동의 겨울은 충무로프렌즈와 함께」 인증샷 이벤트">「명동의 겨울은 충무로프렌즈와 함께」 인증샷 이벤트</a>
         <div class="hw-org">서울 중구</div>
@@ -2678,7 +2838,7 @@
       <article class="hw-card" data-id="dobong-carbon-mileage-2027" data-tags="로그인|앱 필요">
         <div class="hw-top">
           <span class="hw-winners">1,000명 추첨</span>
-          <span class="dday hw-dday normal">D-17</span>
+          <span class="dday hw-dday normal">D-17</span><button type="button" class="save-btn" data-save-id="hw:dobong-carbon-mileage-2027" data-save-page="home" data-save-title="탄소공(Zero)감(減) 비법 공모 연계 — 신규 인증회원 모바일 상품권 추첨" data-save-sub="5,000원 상당 모바일 상품권 (차수별 500명씩 총 1,000명) · 01/18 마감" data-save-url="https://zero-c-mileage.dobong.go.kr/m/page/information.asp" aria-pressed="false" aria-label="탄소공(Zero)감(減) 비법 공모 연계 — 신규 인증회원 모바일 상품권 추첨 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://zero-c-mileage.dobong.go.kr/m/page/information.asp" target="_blank" rel="noopener noreferrer" title="탄소공(Zero)감(減) 비법 공모 연계 — 신규 인증회원 모바일 상품권 추첨">탄소공(Zero)감(減) 비법 공모 연계 — 신규 인증회원 모바일 상품권 추첨</a>
         <div class="hw-org">서울특별시 도봉구 (탄소공감마일리지)</div>
@@ -2690,7 +2850,7 @@
       <article class="hw-card" data-id="rentri-awards" data-tags="로그인|앱 필요|SNS 미션">
         <div class="hw-top">
           <span class="hw-winners">500명 추첨</span>
-          <span class="dday hw-dday normal">D-17</span>
+          <span class="dday hw-dday normal">D-17</span><button type="button" class="save-btn" data-save-id="hw:rentri-awards" data-save-page="home" data-save-title="2026 렌트리 어워즈 — 올해의 행운상" data-save-sub="PS5 1 · 그랜드 하얏트 서울 숙박권 1 · 네이버페이 5,000원 50 · 메가커피 아메리카노 448 · 01/18 23:59 마감" data-save-url="https://www.instagram.com/p/DhO0vRKkm10" aria-pressed="false" aria-label="2026 렌트리 어워즈 — 올해의 행운상 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.instagram.com/p/DhO0vRKkm10" target="_blank" rel="noopener noreferrer" title="2026 렌트리 어워즈 — 올해의 행운상">2026 렌트리 어워즈 — 올해의 행운상</a>
         <div class="hw-org">렌트리</div>
@@ -2702,7 +2862,7 @@
       <article class="hw-card" data-id="coupang-wowcard-3rd" data-tags="앱 필요|구매 인증">
         <div class="hw-top">
           <span class="hw-winners">6,006명 추첨 (6주간)</span>
-          <span class="dday hw-dday normal">D-23</span>
+          <span class="dday hw-dday normal">D-23</span><button type="button" class="save-btn" data-save-id="hw:coupang-wowcard-3rd" data-save-page="home" data-save-title="쿠팡 와우카드 3주년 고객 감사 경품 행사" data-save-sub="매주 상금 1,000만원 1명 · 쿠팡캐시 1만원 1,000명 (6회차) · 01/24 마감" data-save-url="https://news.coupang.com/archives/69418" aria-pressed="false" aria-label="쿠팡 와우카드 3주년 고객 감사 경품 행사 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://news.coupang.com/archives/69418" target="_blank" rel="noopener noreferrer" title="쿠팡 와우카드 3주년 고객 감사 경품 행사">쿠팡 와우카드 3주년 고객 감사 경품 행사</a>
         <div class="hw-org">쿠팡 (KB국민카드·Visa)</div>
@@ -2714,7 +2874,7 @@
       <article class="hw-card" data-id="lguplus-one-2027-plan" data-tags="로그인|앱 필요">
         <div class="hw-top">
           <span class="hw-winners">2,027명 추첨</span>
-          <span class="dday hw-dday normal">D-24</span>
+          <span class="dday hw-dday normal">D-24</span><button type="button" class="save-btn" data-save-id="hw:lguplus-one-2027-plan" data-save-page="home" data-save-title="새해맞이 이벤트 — 2027년 계획 댓글 달고 네이버페이 2,027명 추첨" data-save-sub="네이버페이 1만원권 1명 · 5천원권 1명 · 1천원권 2,025명 · 01/25 마감" data-save-url="https://app.lguplus.com/plus/detail/475" aria-pressed="false" aria-label="새해맞이 이벤트 — 2027년 계획 댓글 달고 네이버페이 2,027명 추첨 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://app.lguplus.com/plus/detail/475" target="_blank" rel="noopener noreferrer" title="새해맞이 이벤트 — 2027년 계획 댓글 달고 네이버페이 2,027명 추첨">새해맞이 이벤트 — 2027년 계획 댓글 달고 네이버페이 2,027명 추첨</a>
         <div class="hw-org">LG유플러스 (U+one 플러스)</div>
@@ -2726,7 +2886,7 @@
       <article class="hw-card" data-id="daishin-newyear-quiz" data-tags="로그인|앱 필요">
         <div class="hw-top">
           <span class="hw-winners">10,015명 추첨</span>
-          <span class="dday hw-dday normal">D-28</span>
+          <span class="dday hw-dday normal">D-28</span><button type="button" class="save-btn" data-save-id="hw:daishin-newyear-quiz" data-save-page="home" data-save-title="2027 새해 福 퀴즈 이벤트 — BHC 양념치킨·포카칩·불닭볶음면" data-save-sub="BHC 양념치킨 세트 500명 · 오리온 포카칩 양파맛 5,000명 · 삼양 불닭볶음면컵 5,000명 · 양모 슬리퍼·담요 세트 5명 · 삭스타즈 양말 5명 · 금옥당 양갱 6구 세트 5명 · 01/29 마감" data-save-url="https://www.daishin.com/" aria-pressed="false" aria-label="2027 새해 福 퀴즈 이벤트 — BHC 양념치킨·포카칩·불닭볶음면 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.daishin.com/" target="_blank" rel="noopener noreferrer" title="2027 새해 福 퀴즈 이벤트 — BHC 양념치킨·포카칩·불닭볶음면">2027 새해 福 퀴즈 이벤트 — BHC 양념치킨·포카칩·불닭볶음면</a>
         <div class="hw-org">대신증권</div>
@@ -2738,7 +2898,7 @@
       <article class="hw-card" data-id="shinsegaepoint-wanjujeon-2027" data-tags="로그인|앱 필요">
         <div class="hw-top">
           <span class="hw-winners">2,027명 추첨</span>
-          <span class="dday hw-dday normal">D-30</span>
+          <span class="dday hw-dday normal">D-30</span><button type="button" class="save-btn" data-save-id="hw:shinsegaepoint-wanjujeon-2027" data-save-page="home" data-save-title="2027년 새해다짐! 매일적립! 신세계포인트 완주전 — 1월 출석하고 다이슨·포인트 2,027명 추첨" data-save-sub="다이슨 공기청정기 2명 · 신세계포인트 50,000P 27명 · 10,000P 227명 · 2,027P 1,771명 · 01/31 마감" data-save-url="https://www.shinsegaepoint.com/evt/eventDetail?eventNo=12824&amp;pageNo=1&amp;endEventFlg=false&amp;frontCallEventTySeCode=20" aria-pressed="false" aria-label="2027년 새해다짐! 매일적립! 신세계포인트 완주전 — 1월 출석하고 다이슨·포인트 2,027명 추첨 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.shinsegaepoint.com/evt/eventDetail?eventNo=12824&amp;pageNo=1&amp;endEventFlg=false&amp;frontCallEventTySeCode=20" target="_blank" rel="noopener noreferrer" title="2027년 새해다짐! 매일적립! 신세계포인트 완주전 — 1월 출석하고 다이슨·포인트 2,027명 추첨">2027년 새해다짐! 매일적립! 신세계포인트 완주전 — 1월 출석하고 다이슨·포인트 2,027명 추첨</a>
         <div class="hw-org">신세계포인트</div>
@@ -2750,7 +2910,7 @@
       <article class="hw-card" data-id="kt-eeumcube-genietv-2027" data-tags="로그인|앱 필요">
         <div class="hw-top">
           <span class="hw-winners">1,000명 추첨</span>
-          <span class="dday hw-dday normal">D-30</span>
+          <span class="dday hw-dday normal">D-30</span><button type="button" class="save-btn" data-save-id="hw:kt-eeumcube-genietv-2027" data-save-page="home" data-save-title="이음큐브 론칭 기념 &lt;말하는 대로&gt; 지니 TV 경품 이벤트 — 스타벅스 아메리카노 950명" data-save-sub="스타벅스 아메리카노 쿠폰 950명 · 이마트 5만원 상품권 20명 · 투썸플레이스 케이크 교환권 20명 · 정관장 홍삼세트(10만원 상당) 10명 · 01/31 마감" data-save-url="https://ax.kt.com/eeumcube" aria-pressed="false" aria-label="이음큐브 론칭 기념 &lt;말하는 대로&gt; 지니 TV 경품 이벤트 — 스타벅스 아메리카노 950명 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://ax.kt.com/eeumcube" target="_blank" rel="noopener noreferrer" title="이음큐브 론칭 기념 &lt;말하는 대로&gt; 지니 TV 경품 이벤트 — 스타벅스 아메리카노 950명">이음큐브 론칭 기념 &lt;말하는 대로&gt; 지니 TV 경품 이벤트 — 스타벅스 아메리카노 950명</a>
         <div class="hw-org">KT</div>
@@ -2762,7 +2922,7 @@
       <article class="hw-card is-closed" data-id="naver-blog-report" data-tags="로그인|SNS 미션" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">45,000명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:naver-blog-report" data-save-page="home" data-save-title="2026 마이 블로그 리포트 발행 이벤트" data-save-sub="네이버페이 포인트 3,000원 · 참여자 전원 OGQ 스티커 · 12/31 23:59 마감" data-save-url="https://event.blog.naver.com/2026-myblogreport" aria-pressed="false" aria-label="2026 마이 블로그 리포트 발행 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://event.blog.naver.com/2026-myblogreport" target="_blank" rel="noopener noreferrer" title="2026 마이 블로그 리포트 발행 이벤트">2026 마이 블로그 리포트 발행 이벤트</a>
         <div class="hw-org">네이버 블로그</div>
@@ -2774,7 +2934,7 @@
       <article class="hw-card is-closed" data-id="woori-vending" data-tags="로그인|앱 필요" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">15,900명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:woori-vending" data-save-page="home" data-save-title="겨울 간식 자판기 이벤트" data-save-sub="메가커피 아메리카노 9,000 · 신라면 5,200 · 배민 3,000원 800 · 호두과자 600 · 크리스피도넛 300 등 · 12/31 마감" data-save-url="https://nwon.wooribank.com/sml/apps/mmh/HMN/NWMMH00015/NWMMH00015_001M/?target=NWFAV00091_003M&amp;evntId=DE0300042" aria-pressed="false" aria-label="겨울 간식 자판기 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://nwon.wooribank.com/sml/apps/mmh/HMN/NWMMH00015/NWMMH00015_001M/?target=NWFAV00091_003M&amp;evntId=DE0300042" target="_blank" rel="noopener noreferrer" title="겨울 간식 자판기 이벤트">겨울 간식 자판기 이벤트</a>
         <div class="hw-org">우리은행</div>
@@ -2786,7 +2946,7 @@
       <article class="hw-card is-closed" data-id="kbank-santa" data-tags="앱 필요|SNS 미션" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">10,520명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:kbank-santa" data-save-page="home" data-save-title="26년 연말 선물 이벤트 — 산타의 배달돕기" data-save-sub="교촌 허니한마리 500 · 메가커피 아메리카노 1만 · 샤넬백·PS5·호텔 식사권 등 · 12/31 마감" data-save-url="https://m.kbanknow.com/banking/k/cZM5Y9h" aria-pressed="false" aria-label="26년 연말 선물 이벤트 — 산타의 배달돕기 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://m.kbanknow.com/banking/k/cZM5Y9h" target="_blank" rel="noopener noreferrer" title="26년 연말 선물 이벤트 — 산타의 배달돕기">26년 연말 선물 이벤트 — 산타의 배달돕기</a>
         <div class="hw-org">케이뱅크</div>
@@ -2798,7 +2958,7 @@
       <article class="hw-card is-closed" data-id="dbins-promy-postbox-2026" data-tags="로그인|SNS 미션" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">6,000명 즉석 당첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:dbins-promy-postbox-2026" data-save-page="home" data-save-title="2026 연말 프로미 우체통 캠페인 — 카드 보내기·안전 퀴즈·SNS 공유 즉석 당첨" data-save-sub="파리바게뜨 연말 케이크 30명 · 신세계 상품권 1만원 50명 · 프로미 우산 100명 · 메가MGC커피 꿀조합 세트 매일 1명 · 메가커피 아메리카노 HOT 매일 39명 · 네이버페이 포인트 5,000원 매일 3명 · 1,000원 매일 47명 · 배달의민족 1만원 100명 · GS25 상품권 1,000원 3,000명 · 12/31 마감" data-save-url="https://dbins-promy.com/event202611" aria-pressed="false" aria-label="2026 연말 프로미 우체통 캠페인 — 카드 보내기·안전 퀴즈·SNS 공유 즉석 당첨 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://dbins-promy.com/event202611" target="_blank" rel="noopener noreferrer" title="2026 연말 프로미 우체통 캠페인 — 카드 보내기·안전 퀴즈·SNS 공유 즉석 당첨">2026 연말 프로미 우체통 캠페인 — 카드 보내기·안전 퀴즈·SNS 공유 즉석 당첨</a>
         <div class="hw-org">DB손해보험 (프로미)</div>
@@ -2810,7 +2970,7 @@
       <article class="hw-card is-closed" data-id="adot-air-daiso" data-tags="로그인|앱 필요" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">5,000명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:adot-air-daiso" data-save-page="home" data-save-title="에이닷올 가입하고 다이소 2,000원 상품권 받으세요!" data-save-sub="다이소 2,000원 상품권 · 미당첨자 전원 air 포인트 2,000P · 12/31 마감" data-save-url="https://all.adot.ai/web/relay/lounge/event/air-event" aria-pressed="false" aria-label="에이닷올 가입하고 다이소 2,000원 상품권 받으세요! 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://all.adot.ai/web/relay/lounge/event/air-event" target="_blank" rel="noopener noreferrer" title="에이닷올 가입하고 다이소 2,000원 상품권 받으세요!">에이닷올 가입하고 다이소 2,000원 상품권 받으세요!</a>
         <div class="hw-org">SK텔레콤 (에이닷올 × air)</div>
@@ -2822,7 +2982,7 @@
       <article class="hw-card is-closed" data-id="adotall-signup" data-tags="로그인|앱 필요" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">3,000명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:adotall-signup" data-save-page="home" data-save-title="에이닷올 출시 기념 회원가입 이벤트" data-save-sub="네이버페이 포인트 2,000원 · 12/31 마감" data-save-url="https://www.tdirect-event.co.kr/promotion/adotall" aria-pressed="false" aria-label="에이닷올 출시 기념 회원가입 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.tdirect-event.co.kr/promotion/adotall" target="_blank" rel="noopener noreferrer" title="에이닷올 출시 기념 회원가입 이벤트">에이닷올 출시 기념 회원가입 이벤트</a>
         <div class="hw-org">SK텔레콤</div>
@@ -2834,7 +2994,7 @@
       <article class="hw-card is-closed" data-id="woori-awards" data-tags="앱 필요" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">3,000명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:woori-awards" data-save-page="home" data-save-title="2026 나 자신 어워즈 — 재미있는 상 이름 남기기" data-save-sub="메가커피 기프티콘 · 12/31 마감" data-save-url="https://smpib.wooribank.com/mpb/woori?withyou=NPCNT0091&amp;target=%2Fmpb%2Fwoori%3Fwithyou%3DNPCOM0557&amp;__STEP=1&amp;eventId=WT0300021" aria-pressed="false" aria-label="2026 나 자신 어워즈 — 재미있는 상 이름 남기기 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://smpib.wooribank.com/mpb/woori?withyou=NPCNT0091&amp;target=%2Fmpb%2Fwoori%3Fwithyou%3DNPCOM0557&amp;__STEP=1&amp;eventId=WT0300021" target="_blank" rel="noopener noreferrer" title="2026 나 자신 어워즈 — 재미있는 상 이름 남기기">2026 나 자신 어워즈 — 재미있는 상 이름 남기기</a>
         <div class="hw-org">우리은행</div>
@@ -2846,7 +3006,7 @@
       <article class="hw-card is-closed" data-id="soil-50th-draw-2026" data-tags="로그인|앱 필요|구매 인증" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">2,680명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:soil-50th-draw-2026" data-save-page="home" data-save-title="S-OIL 창립 50주년 고객 감사 이벤트 — 추가 경품 추첨(갤럭시 폴드8·주유쿠폰 3만원·영화 관람권)" data-save-sub="갤럭시 폴드8 5명 · 갤럭시 워치9 25명 · 텀블러 550명 · 모바일 주유쿠폰 3만원권 550명 · 영화 관람권 2매 및 F&amp;B 할인권 1,550명 · 12/31 마감" data-save-url="https://www.s-oilbonus.com/event/mass2026" aria-pressed="false" aria-label="S-OIL 창립 50주년 고객 감사 이벤트 — 추가 경품 추첨(갤럭시 폴드8·주유쿠폰 3만원·영화 관람권) 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.s-oilbonus.com/event/mass2026" target="_blank" rel="noopener noreferrer" title="S-OIL 창립 50주년 고객 감사 이벤트 — 추가 경품 추첨(갤럭시 폴드8·주유쿠폰 3만원·영화 관람권)">S-OIL 창립 50주년 고객 감사 이벤트 — 추가 경품 추첨(갤럭시 폴드8·주유쿠폰 3만원·영화 관람권)</a>
         <div class="hw-org">S-OIL</div>
@@ -2858,7 +3018,7 @@
       <article class="hw-card is-closed" data-id="allonebank-yearend" data-tags="로그인|앱 필요" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">2,026명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:allonebank-yearend" data-save-page="home" data-save-title="올원 연말 감사제" data-save-sub="투썸 스초생 케이크 500 · 위글위글 기프트박스 400 · 맥도날드 불고기버거 세트 800 · 닌텐도 스위치2 4 · 골드바 1 · 반클리프 펜던트 1 · 12/31 마감" data-save-url="https://nhallonebank.nonghyup.com/service/html/abgateway.html?WEB=Y&amp;SRV_ID=ABCUP1820R&amp;event_no=5451&amp;JNOW_CRT_SQNO=1792302" aria-pressed="false" aria-label="올원 연말 감사제 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://nhallonebank.nonghyup.com/service/html/abgateway.html?WEB=Y&amp;SRV_ID=ABCUP1820R&amp;event_no=5451&amp;JNOW_CRT_SQNO=1792302" target="_blank" rel="noopener noreferrer" title="올원 연말 감사제">올원 연말 감사제</a>
         <div class="hw-org">NH농협은행 NH올원뱅크</div>
@@ -2870,7 +3030,7 @@
       <article class="hw-card is-closed" data-id="shinhan-soltravel-yearend-2026" data-tags="로그인|앱 필요|구매 인증" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">2,026명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:shinhan-soltravel-yearend-2026" data-save-page="home" data-save-title="SOL트래블 체크로 연말 혜택 쏠쏠! — 마이신한포인트 최대 3만P" data-save-sub="마이신한포인트 3만P 1,026명 · 마이신한포인트 1만P 700명 · 투썸플레이스 아메리카노 300명 · 12/31 마감" data-save-url="https://nssol.shinhan.com/link.html?evntSeq=11402&amp;pr_id=SP1301H0012F01" aria-pressed="false" aria-label="SOL트래블 체크로 연말 혜택 쏠쏠! — 마이신한포인트 최대 3만P 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://nssol.shinhan.com/link.html?evntSeq=11402&amp;pr_id=SP1301H0012F01" target="_blank" rel="noopener noreferrer" title="SOL트래블 체크로 연말 혜택 쏠쏠! — 마이신한포인트 최대 3만P">SOL트래블 체크로 연말 혜택 쏠쏠! — 마이신한포인트 최대 3만P</a>
         <div class="hw-org">신한은행</div>
@@ -2882,7 +3042,7 @@
       <article class="hw-card is-closed" data-id="kbank-pedometer" data-tags="로그인|앱 필요" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">2,000명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:kbank-pedometer" data-save-page="home" data-save-title="뚜벅뚜벅 만보기 출시 기념 — 잠곰북희와 뚜벅뚜벅 천천히 걸어요" data-save-sub="현금 1,000원 1,000명 · 현금 5,000원 950명 · 현금 30만원 50명(챌린지 성공자) · 12/31 마감" data-save-url="https://www.kbanknow.com/" aria-pressed="false" aria-label="뚜벅뚜벅 만보기 출시 기념 — 잠곰북희와 뚜벅뚜벅 천천히 걸어요 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.kbanknow.com/" target="_blank" rel="noopener noreferrer" title="뚜벅뚜벅 만보기 출시 기념 — 잠곰북희와 뚜벅뚜벅 천천히 걸어요">뚜벅뚜벅 만보기 출시 기념 — 잠곰북희와 뚜벅뚜벅 천천히 걸어요</a>
         <div class="hw-org">케이뱅크</div>
@@ -2894,7 +3054,7 @@
       <article class="hw-card is-closed" data-id="nhcard-nhpay-action-2026" data-tags="로그인|앱 필요|구매 인증" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">1,600명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:nhcard-nhpay-action-2026" data-save-page="home" data-save-title="NH pay × 박지훈 ACTION — 캐치 이용하고 신세계·올리브영·다이소 상품권 받자" data-save-sub="신세계 모바일상품권 5만원 100명 · 올리브영 모바일상품권 1만원 500명 · 다이소 모바일상품권 3천원 1,000명 · 12/31 마감" data-save-url="https://nhpay.nonghyup.com/gatewayin?menu_scid=BN600001F&amp;NAVIGATE_TYPE=1&amp;EVT_CRT_SQNO=6597" aria-pressed="false" aria-label="NH pay × 박지훈 ACTION — 캐치 이용하고 신세계·올리브영·다이소 상품권 받자 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://nhpay.nonghyup.com/gatewayin?menu_scid=BN600001F&amp;NAVIGATE_TYPE=1&amp;EVT_CRT_SQNO=6597" target="_blank" rel="noopener noreferrer" title="NH pay × 박지훈 ACTION — 캐치 이용하고 신세계·올리브영·다이소 상품권 받자">NH pay × 박지훈 ACTION — 캐치 이용하고 신세계·올리브영·다이소 상품권 받자</a>
         <div class="hw-org">NH농협카드</div>
@@ -2906,7 +3066,7 @@
       <article class="hw-card is-closed" data-id="aladin-2026-record" data-tags="로그인|SNS 미션" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">1,500명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:aladin-2026-record" data-save-page="home" data-save-title="2026 당신의 기록 — 적립금 추첨 이벤트" data-save-sub="적립금 1천원 (SNS 공유 응모 1,000명 · 기록 댓글 500명) · 12/31 마감" data-save-url="https://www.aladin.co.kr/events/wevent.aspx?EventId=316102" aria-pressed="false" aria-label="2026 당신의 기록 — 적립금 추첨 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.aladin.co.kr/events/wevent.aspx?EventId=316102" target="_blank" rel="noopener noreferrer" title="2026 당신의 기록 — 적립금 추첨 이벤트">2026 당신의 기록 — 적립금 추첨 이벤트</a>
         <div class="hw-org">알라딘</div>
@@ -2918,7 +3078,7 @@
       <article class="hw-card is-closed" data-id="cyberedu-newyear-wish" data-tags="SNS 미션" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">1,100명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:cyberedu-newyear-wish" data-save-page="home" data-save-title="2027년 새해 소망 댓글 인증 이벤트 — 컴포즈커피 핫 아메리카노" data-save-sub="컴포즈커피 핫 아메리카노 1,100명 · 12/31 마감" data-save-url="https://www.instagram.com/p/DheNO1HzDMC/" aria-pressed="false" aria-label="2027년 새해 소망 댓글 인증 이벤트 — 컴포즈커피 핫 아메리카노 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.instagram.com/p/DheNO1HzDMC/" target="_blank" rel="noopener noreferrer" title="2027년 새해 소망 댓글 인증 이벤트 — 컴포즈커피 핫 아메리카노">2027년 새해 소망 댓글 인증 이벤트 — 컴포즈커피 핫 아메리카노</a>
         <div class="hw-org">사이버진로교육센터 (한국고용정보원)</div>
@@ -2930,7 +3090,7 @@
       <article class="hw-card is-closed" data-id="shinhan-starbucks-festa" data-tags="로그인|앱 필요|SNS 미션" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">1,080명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:shinhan-starbucks-festa" data-save-page="home" data-save-title="스페셜 페스타 — 아메리카노 365잔 추첨" data-save-sub="스타벅스 아메리카노 365잔 10 · 30잔 20 · MD바우처 2.5만원 50 · 아메리카노 1잔 1,000 · 12/31 23:59 마감" data-save-url="https://www.instagram.com/p/Dgq_RC0JF8_/" aria-pressed="false" aria-label="스페셜 페스타 — 아메리카노 365잔 추첨 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.instagram.com/p/Dgq_RC0JF8_/" target="_blank" rel="noopener noreferrer" title="스페셜 페스타 — 아메리카노 365잔 추첨">스페셜 페스타 — 아메리카노 365잔 추첨</a>
         <div class="hw-org">신한은행×스타벅스</div>
@@ -2942,7 +3102,7 @@
       <article class="hw-card is-closed" data-id="artmore-survey" data-tags="로그인" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">1,000명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:artmore-survey" data-save-page="home" data-save-title="2026 아트모아 이용자 만족도 조사 이벤트" data-save-sub="배달의민족 상품권 5,000원 · 12/31 마감" data-save-url="https://www.artmore.kr/main/main.do" aria-pressed="false" aria-label="2026 아트모아 이용자 만족도 조사 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.artmore.kr/main/main.do" target="_blank" rel="noopener noreferrer" title="2026 아트모아 이용자 만족도 조사 이벤트">2026 아트모아 이용자 만족도 조사 이벤트</a>
         <div class="hw-org">아트모아 (예술경영지원센터)</div>
@@ -2954,7 +3114,7 @@
       <article class="hw-card is-closed" data-id="dbins-minicancer-balance-2026" data-tags="로그인" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">1,000명 즉석 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:dbins-minicancer-balance-2026" data-save-page="home" data-save-title="미니암 밸런스게임 — 5문항 답하고 즉석 룰렛, 네이버페이 2,000원 1,000명" data-save-sub="네이버페이 포인트 2,000원권 1,000명 · 소문내기 타자왕 상위 10명 배달의민족 3만원권(별도) · 12/31 10:00 마감" data-save-url="https://idbins-promotion.com/mini/index.do" aria-pressed="false" aria-label="미니암 밸런스게임 — 5문항 답하고 즉석 룰렛, 네이버페이 2,000원 1,000명 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://idbins-promotion.com/mini/index.do" target="_blank" rel="noopener noreferrer" title="미니암 밸런스게임 — 5문항 답하고 즉석 룰렛, 네이버페이 2,000원 1,000명">미니암 밸런스게임 — 5문항 답하고 즉석 룰렛, 네이버페이 2,000원 1,000명</a>
         <div class="hw-org">DB손해보험 (참좋은암보험)</div>
@@ -2966,7 +3126,7 @@
       <article class="hw-card is-closed" data-id="samsung-2027-samsale-alarm" data-tags="로그인" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">1,000명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:samsung-2027-samsale-alarm" data-save-page="home" data-save-title="2027 삼성전자 세일 페스타 알림신청 이벤트 — 투썸플레이스 아메리카노 1,000명" data-save-sub="투썸플레이스 아메리카노 R 모바일 상품권 1매 · 12/31 17:00 마감" data-save-url="https://www.samsung.com/sec/event/2027-samsungsale/alarm/?eventNo=35878" aria-pressed="false" aria-label="2027 삼성전자 세일 페스타 알림신청 이벤트 — 투썸플레이스 아메리카노 1,000명 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.samsung.com/sec/event/2027-samsungsale/alarm/?eventNo=35878" target="_blank" rel="noopener noreferrer" title="2027 삼성전자 세일 페스타 알림신청 이벤트 — 투썸플레이스 아메리카노 1,000명">2027 삼성전자 세일 페스타 알림신청 이벤트 — 투썸플레이스 아메리카노 1,000명</a>
         <div class="hw-org">삼성전자 (삼성닷컴)</div>
@@ -2978,7 +3138,7 @@
       <article class="hw-card is-closed" data-id="shinhancard-merry-supersol" data-tags="구매 인증" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">1,000명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:shinhancard-merry-supersol" data-save-page="home" data-save-title="미리 메리 슈퍼SOL — 슈퍼SOL 결제하고 결제금액 최대 100% 돌려받기" data-save-sub="결제금액 100% 적립 100명 · 50% 200명 · 10% 700명 (1인 최대 5만P) · 12/31 마감" data-save-url="https://www.shinhancard.com/pconts/html/benefit/event/2014952_2239.html" aria-pressed="false" aria-label="미리 메리 슈퍼SOL — 슈퍼SOL 결제하고 결제금액 최대 100% 돌려받기 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.shinhancard.com/pconts/html/benefit/event/2014952_2239.html" target="_blank" rel="noopener noreferrer" title="미리 메리 슈퍼SOL — 슈퍼SOL 결제하고 결제금액 최대 100% 돌려받기">미리 메리 슈퍼SOL — 슈퍼SOL 결제하고 결제금액 최대 100% 돌려받기</a>
         <div class="hw-org">신한카드</div>
@@ -2990,7 +3150,7 @@
       <article class="hw-card is-closed" data-id="shinhanlife-xmas-quiz" data-tags="로그인" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">1,000명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:shinhanlife-xmas-quiz" data-save-page="home" data-save-title="12월 크리스마스 퀴즈 이벤트 — 산타가 몰래 찾아왔어요!" data-save-sub="신세계이마트 1만원 교환권 · 12/31 마감" data-save-url="https://today.shinhanlife.co.kr/om/WqJpNLHaY178Vep/omevtsm030m.mdv?eid=73pi3NRjz3ytsn4wHojkApULU971tjdgQ&amp;vid=13098969" aria-pressed="false" aria-label="12월 크리스마스 퀴즈 이벤트 — 산타가 몰래 찾아왔어요! 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://today.shinhanlife.co.kr/om/WqJpNLHaY178Vep/omevtsm030m.mdv?eid=73pi3NRjz3ytsn4wHojkApULU971tjdgQ&amp;vid=13098969" target="_blank" rel="noopener noreferrer" title="12월 크리스마스 퀴즈 이벤트 — 산타가 몰래 찾아왔어요!">12월 크리스마스 퀴즈 이벤트 — 산타가 몰래 찾아왔어요!</a>
         <div class="hw-org">신한라이프</div>
@@ -3002,7 +3162,7 @@
       <article class="hw-card is-closed" data-id="khs-sns-survey" data-tags="SNS 미션|배송지" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">700명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:khs-sns-survey" data-save-page="home" data-save-title="2026년 국가유산청 SNS 구독자 설문조사" data-save-sub="2027년 달력 (실물 배송) · 12/31 23:59 마감" data-save-url="https://www.instagram.com/p/Dg6OTjNBtsV/" aria-pressed="false" aria-label="2026년 국가유산청 SNS 구독자 설문조사 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.instagram.com/p/Dg6OTjNBtsV/" target="_blank" rel="noopener noreferrer" title="2026년 국가유산청 SNS 구독자 설문조사">2026년 국가유산청 SNS 구독자 설문조사</a>
         <div class="hw-org">국가유산청</div>
@@ -3014,7 +3174,7 @@
       <article class="hw-card is-closed" data-id="yes24-hanguk-sa-quiz" data-tags="로그인" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">700명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:yes24-hanguk-sa-quiz" data-save-page="home" data-save-title="『흔한남매 방방곡곡 한국사 2』 퀴즈·댓글 이벤트 — YES포인트 1,000원" data-save-sub="YES포인트 1,000원 700명 · 12/31 마감" data-save-url="https://event.yes24.com/template?EventNo=278334" aria-pressed="false" aria-label="『흔한남매 방방곡곡 한국사 2』 퀴즈·댓글 이벤트 — YES포인트 1,000원 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://event.yes24.com/template?EventNo=278334" target="_blank" rel="noopener noreferrer" title="『흔한남매 방방곡곡 한국사 2』 퀴즈·댓글 이벤트 — YES포인트 1,000원">『흔한남매 방방곡곡 한국사 2』 퀴즈·댓글 이벤트 — YES포인트 1,000원</a>
         <div class="hw-org">예스24</div>
@@ -3026,7 +3186,7 @@
       <article class="hw-card is-closed" data-id="lg-uplus-content" data-tags="로그인|앱 필요" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">590명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:lg-uplus-content" data-save-page="home" data-save-title="기억에 남는 콘텐츠 댓글 이벤트" data-save-sub="네이버페이 10만원 5 · 1만원 105 · 3천원 480 · 12/31 마감" data-save-url="https://app.lguplus.com/apcm/html-push?url=%2Fplus%2Fdetail%2F480" aria-pressed="false" aria-label="기억에 남는 콘텐츠 댓글 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://app.lguplus.com/apcm/html-push?url=%2Fplus%2Fdetail%2F480" target="_blank" rel="noopener noreferrer" title="기억에 남는 콘텐츠 댓글 이벤트">기억에 남는 콘텐츠 댓글 이벤트</a>
         <div class="hw-org">LG U+</div>
@@ -3038,7 +3198,7 @@
       <article class="hw-card is-closed" data-id="tiger-yearend-2026" data-tags="SNS 미션|구매 인증" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">507명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:tiger-yearend-2026" data-save-page="home" data-save-title="2026 TIGER 연말감사제 이벤트" data-save-sub="반얀트리 호텔 숙박권·네스프레소·다이슨 냉온풍기 등 107명 · TIGER ETF 텀블러 300명 · 에코백 100명 · 12/31 마감" data-save-url="https://investments.miraeasset.com/tigeretf/ko/customer/event/view.do?listCnt=8&amp;pageIndex=1&amp;detailsKey=206&amp;q=&amp;endFlag=" aria-pressed="false" aria-label="2026 TIGER 연말감사제 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://investments.miraeasset.com/tigeretf/ko/customer/event/view.do?listCnt=8&amp;pageIndex=1&amp;detailsKey=206&amp;q=&amp;endFlag=" target="_blank" rel="noopener noreferrer" title="2026 TIGER 연말감사제 이벤트">2026 TIGER 연말감사제 이벤트</a>
         <div class="hw-org">미래에셋자산운용 TIGER ETF</div>
@@ -3050,7 +3210,7 @@
       <article class="hw-card is-closed" data-id="nh-amundi-santa" data-tags="SNS 미션" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">500명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:nh-amundi-santa" data-save-page="home" data-save-title="산타 냠이의 크리스마스 선물 — 공식 SNS 팔로우 이벤트" data-save-sub="배달의민족 모바일상품권 3,000원 · 12/31 마감" data-save-url="https://form.naver.com/response/HDwx3wvLvXk" aria-pressed="false" aria-label="산타 냠이의 크리스마스 선물 — 공식 SNS 팔로우 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://form.naver.com/response/HDwx3wvLvXk" target="_blank" rel="noopener noreferrer" title="산타 냠이의 크리스마스 선물 — 공식 SNS 팔로우 이벤트">산타 냠이의 크리스마스 선물 — 공식 SNS 팔로우 이벤트</a>
         <div class="hw-org">NH-Amundi자산운용</div>
@@ -3062,7 +3222,7 @@
       <article class="hw-card is-closed" data-id="nh-sangho-ohsangwook" data-tags="SNS 미션" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">500명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:nh-sangho-ohsangwook" data-save-page="home" data-save-title="NH콕뱅크×오상욱 CF 인증 이벤트" data-save-sub="투썸플레이스 아메리카노(R) · 12/31 마감" data-save-url="https://naver.me/5eD494dP" aria-pressed="false" aria-label="NH콕뱅크×오상욱 CF 인증 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://naver.me/5eD494dP" target="_blank" rel="noopener noreferrer" title="NH콕뱅크×오상욱 CF 인증 이벤트">NH콕뱅크×오상욱 CF 인증 이벤트</a>
         <div class="hw-org">NH농협상호금융 (NH콕뱅크)</div>
@@ -3074,7 +3234,7 @@
       <article class="hw-card is-closed" data-id="shinhan-lifebilling" data-tags="로그인|구매 인증" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">500명 추첨 (총 521명)</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:shinhan-lifebilling" data-save-page="home" data-save-title="생활요금 정기결제 이벤트 — 최대 2만원 캐시백 + GS편의점 쿠폰 추첨" data-save-sub="GS편의점 쿠폰 5,000원 500명 · 5만원 캐시백 20명 · 100만원 캐시백 1명 (별도: 항목당 5천원 캐시백 최대 2만원) · 12/31 마감" data-save-url="https://www.shinhancard.com/pconts/html/benefit/event/2014978_2239.html" aria-pressed="false" aria-label="생활요금 정기결제 이벤트 — 최대 2만원 캐시백 + GS편의점 쿠폰 추첨 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.shinhancard.com/pconts/html/benefit/event/2014978_2239.html" target="_blank" rel="noopener noreferrer" title="생활요금 정기결제 이벤트 — 최대 2만원 캐시백 + GS편의점 쿠폰 추첨">생활요금 정기결제 이벤트 — 최대 2만원 캐시백 + GS편의점 쿠폰 추첨</a>
         <div class="hw-org">신한카드</div>
@@ -3086,7 +3246,7 @@
       <article class="hw-card is-closed" data-id="sol-etf-quiz" data-tags="로그인" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">500명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:sol-etf-quiz" data-save-page="home" data-save-title="SOL 미국AI광통신TOP2플러스 신규 상장 기념 퀴즈" data-save-sub="메가커피 아메리카노 기프티콘 · 12/31 마감" data-save-url="https://form.naver.com/response/5IJ47nZMnTU" aria-pressed="false" aria-label="SOL 미국AI광통신TOP2플러스 신규 상장 기념 퀴즈 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://form.naver.com/response/5IJ47nZMnTU" target="_blank" rel="noopener noreferrer" title="SOL 미국AI광통신TOP2플러스 신규 상장 기념 퀴즈">SOL 미국AI광통신TOP2플러스 신규 상장 기념 퀴즈</a>
         <div class="hw-org">신한자산운용 SOL ETF</div>
@@ -3098,7 +3258,7 @@
       <article class="hw-card is-closed" data-id="tday-adot-oliveyoung-2026" data-tags="로그인|앱 필요" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">5,000명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:tday-adot-oliveyoung-2026" data-save-page="home" data-save-title="T day 럭키찬스 — 에이닷올 론칭 기념 올리브영 기프트카드 10,000원 추첨" data-save-sub="올리브영 기프트카드 10,000원권 5,000명 · 12/30 23:50 마감" data-save-url="https://sktmembership.tworld.co.kr/mps/pc-bff/program/tday.do" aria-pressed="false" aria-label="T day 럭키찬스 — 에이닷올 론칭 기념 올리브영 기프트카드 10,000원 추첨 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://sktmembership.tworld.co.kr/mps/pc-bff/program/tday.do" target="_blank" rel="noopener noreferrer" title="T day 럭키찬스 — 에이닷올 론칭 기념 올리브영 기프트카드 10,000원 추첨">T day 럭키찬스 — 에이닷올 론칭 기념 올리브영 기프트카드 10,000원 추첨</a>
         <div class="hw-org">SK텔레콤 (T 멤버십 · 에이닷올)</div>
@@ -3110,7 +3270,7 @@
       <article class="hw-card is-closed" data-id="emart-3333-2nd" data-tags="로그인|앱 필요|구매 인증" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">3,333명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:emart-3333-2nd" data-save-page="home" data-save-title="이마트 창립 33주년 삼삼초월 고객감사제 2탄 — 행운의 3,333명 경품행사" data-save-sub="이마트콘 5만원 100명 · 2만원 200명 · 1만원 300명 · 3천원 2,733명 · 12/30 마감" data-save-url="https://eapp.emart.com/news/notice_view.do?seq=72695" aria-pressed="false" aria-label="이마트 창립 33주년 삼삼초월 고객감사제 2탄 — 행운의 3,333명 경품행사 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://eapp.emart.com/news/notice_view.do?seq=72695" target="_blank" rel="noopener noreferrer" title="이마트 창립 33주년 삼삼초월 고객감사제 2탄 — 행운의 3,333명 경품행사">이마트 창립 33주년 삼삼초월 고객감사제 2탄 — 행운의 3,333명 경품행사</a>
         <div class="hw-org">이마트</div>
@@ -3122,7 +3282,7 @@
       <article class="hw-card is-closed" data-id="chunyang-hanji" data-tags="SNS 미션|배송지" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">1,000명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:chunyang-hanji" data-save-page="home" data-save-title="Let&#x27;s Try Hanji — 한지 나눔 캠페인" data-save-sub="기계한지 지젤 미색 A4 10매 (무료 우편배송) · 12/30 마감" data-save-url="https://www.instagram.com/p/DgeM5AUI9YV/" aria-pressed="false" aria-label="Let&#x27;s Try Hanji — 한지 나눔 캠페인 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.instagram.com/p/DgeM5AUI9YV/" target="_blank" rel="noopener noreferrer" title="Let&#x27;s Try Hanji — 한지 나눔 캠페인">Let&#x27;s Try Hanji — 한지 나눔 캠페인</a>
         <div class="hw-org">천양피앤비</div>
@@ -3134,7 +3294,7 @@
       <article class="hw-card is-closed" data-id="coway-yearend-survey" data-tags="로그인" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">2,026명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:coway-yearend-survey" data-save-page="home" data-save-title="2026 연말 감사제 설문 이벤트 — 맞춤 제품 추천받고 커피 받자" data-save-sub="메가커피 아메리카노 쿠폰 · 12/29 마감" data-save-url="https://www.coway.com/event/detail?eventno=410" aria-pressed="false" aria-label="2026 연말 감사제 설문 이벤트 — 맞춤 제품 추천받고 커피 받자 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://www.coway.com/event/detail?eventno=410" target="_blank" rel="noopener noreferrer" title="2026 연말 감사제 설문 이벤트 — 맞춤 제품 추천받고 커피 받자">2026 연말 감사제 설문 이벤트 — 맞춤 제품 추천받고 커피 받자</a>
         <div class="hw-org">코웨이</div>
@@ -3146,7 +3306,7 @@
       <article class="hw-card is-closed" data-id="hyundai-direct-app" data-tags="로그인|앱 필요" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">1,600명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:hyundai-direct-app" data-save-page="home" data-save-title="현대해상 다이렉트 앱 신규 설치 이벤트" data-save-sub="신세계 이마트 상품권 5만원 30명 · 네이버페이 1만원 70명 · 스타벅스 아메리카노 1,000명 · CU 상품권 2,000원 500명 · 12/28 (오늘) 마감" data-save-url="https://direct.hi.co.kr/s/evt008" aria-pressed="false" aria-label="현대해상 다이렉트 앱 신규 설치 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://direct.hi.co.kr/s/evt008" target="_blank" rel="noopener noreferrer" title="현대해상 다이렉트 앱 신규 설치 이벤트">현대해상 다이렉트 앱 신규 설치 이벤트</a>
         <div class="hw-org">현대해상 다이렉트</div>
@@ -3158,7 +3318,7 @@
       <article class="hw-card is-closed" data-id="kibo-kbigx" data-tags="로그인|기업(사업자)" data-ended="1">
         <div class="hw-top">
           <span class="hw-winners">500명 추첨</span>
-          <span class="dday hw-dday closed">종료</span>
+          <span class="dday hw-dday closed">종료</span><button type="button" class="save-btn" data-save-id="hw:kibo-kbigx" data-save-page="home" data-save-title="K-BIGx 사전 오픈 기념 — 기업혁신성장 보고서 조회 이벤트" data-save-sub="커피 모바일 쿠폰 · 12/28 마감" data-save-url="https://form.naver.com/response/Dn6IPwfNWB2" aria-pressed="false" aria-label="K-BIGx 사전 오픈 기념 — 기업혁신성장 보고서 조회 이벤트 찜하기" title="찜하기">♡</button>
         </div>
         <a class="hw-title" href="https://form.naver.com/response/Dn6IPwfNWB2" target="_blank" rel="noopener noreferrer" title="K-BIGx 사전 오픈 기념 — 기업혁신성장 보고서 조회 이벤트">K-BIGx 사전 오픈 기념 — 기업혁신성장 보고서 조회 이벤트</a>
         <div class="hw-org">기술보증기금</div>
@@ -3187,6 +3347,7 @@
       <button type="button" class="chip sort-chip" data-coupon-sort="always" aria-pressed="false">상시</button>
       <button type="button" class="chip sort-chip" data-coupon-sort="click" aria-pressed="false">클릭적립</button>
       <span class="chip-sep" aria-hidden="true"></span>
+      <button type="button" class="chip sort-chip save-chip" data-coupon-sort="saved" aria-pressed="false">♥ 찜 <span data-save-count="cp:">0</span></button>
       <button type="button" class="chip sort-chip" data-coupon-sort="ended" aria-pressed="false">종료</button>
     </div>
   </section>
@@ -3205,6 +3366,7 @@
       <article class="event-row" data-id="npay-click-kbins-15">
         <div class="row-top">
           <a class="ev-title" href="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122601_2612_0959" target="_blank" rel="noopener noreferrer" title="네이버페이 클릭 적립 — KB손해보험 다이렉트 15원">네이버페이 클릭 적립 — KB손해보험 다이렉트 15원</a>
+          <button type="button" class="save-btn" data-save-id="cp:npay-click-kbins-15" data-save-page="home" data-save-title="네이버페이 클릭 적립 — KB손해보험 다이렉트 15원" data-save-sub="15원 즉시 적립 · 1월 1일(금) 마감" data-save-url="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122601_2612_0959" aria-pressed="false" aria-label="네이버페이 클릭 적립 — KB손해보험 다이렉트 15원 찜하기" title="찜하기">♡</button>
           <span class="dday today">오늘 마감</span>
         </div>
         <div class="row-bottom">
@@ -3218,6 +3380,7 @@
       <article class="event-row" data-id="npay-click-npay-10">
         <div class="row-top">
           <a class="ev-title" href="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_car_261226_1756" target="_blank" rel="noopener noreferrer" title="네이버페이 클릭 적립 — 네이버페이 클릭적립 10원">네이버페이 클릭 적립 — 네이버페이 클릭적립 10원</a>
+          <button type="button" class="save-btn" data-save-id="cp:npay-click-npay-10" data-save-page="home" data-save-title="네이버페이 클릭 적립 — 네이버페이 클릭적립 10원" data-save-sub="10원 즉시 적립 · 1월 1일(금) 마감" data-save-url="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_car_261226_1756" aria-pressed="false" aria-label="네이버페이 클릭 적립 — 네이버페이 클릭적립 10원 찜하기" title="찜하기">♡</button>
           <span class="dday today">오늘 마감</span>
         </div>
         <div class="row-bottom">
@@ -3231,6 +3394,7 @@
       <article class="event-row" data-id="npay-click-hanwha-carrot-15">
         <div class="row-top">
           <a class="ev-title" href="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122801_2612_1615" target="_blank" rel="noopener noreferrer" title="네이버페이 클릭 적립 — 한화손보 캐롯 자동차보험 15원">네이버페이 클릭 적립 — 한화손보 캐롯 자동차보험 15원</a>
+          <button type="button" class="save-btn" data-save-id="cp:npay-click-hanwha-carrot-15" data-save-page="home" data-save-title="네이버페이 클릭 적립 — 한화손보 캐롯 자동차보험 15원" data-save-sub="15원 즉시 적립 · 1월 3일(일) 마감" data-save-url="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122801_2612_1615" aria-pressed="false" aria-label="네이버페이 클릭 적립 — 한화손보 캐롯 자동차보험 15원 찜하기" title="찜하기">♡</button>
           <span class="dday soon">D-2</span>
         </div>
         <div class="row-bottom">
@@ -3244,6 +3408,7 @@
       <article class="event-row" data-id="kfc-hotwing-bucket">
         <div class="row-top">
           <a class="ev-title" href="https://www.kfckorea.com/promotion/promotionList/detail/1139" target="_blank" rel="noopener noreferrer" title="KFC 핫윙버켓(6조각) 5,900원 — 한 조각 990원">KFC 핫윙버켓(6조각) 5,900원 — 한 조각 990원</a>
+          <button type="button" class="save-btn" data-save-id="cp:kfc-hotwing-bucket" data-save-page="home" data-save-title="KFC 핫윙버켓(6조각) 5,900원 — 한 조각 990원" data-save-sub="핫윙 6조각 5,900원 · 1월 4일(월) 마감" data-save-url="https://www.kfckorea.com/promotion/promotionList/detail/1139" aria-pressed="false" aria-label="KFC 핫윙버켓(6조각) 5,900원 — 한 조각 990원 찜하기" title="찜하기">♡</button>
           <span class="dday soon">D-3</span>
         </div>
         <div class="row-bottom">
@@ -3257,6 +3422,7 @@
       <article class="event-row" data-id="npay-click-dokkaebi-15">
         <div class="row-top">
           <a class="ev-title" href="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122401_2612_1038" target="_blank" rel="noopener noreferrer" title="네이버페이 클릭 적립 — 도깨비의세계 15원">네이버페이 클릭 적립 — 도깨비의세계 15원</a>
+          <button type="button" class="save-btn" data-save-id="cp:npay-click-dokkaebi-15" data-save-page="home" data-save-title="네이버페이 클릭 적립 — 도깨비의세계 15원" data-save-sub="15원 즉시 적립 · 1월 5일(화) 마감" data-save-url="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122401_2612_1038" aria-pressed="false" aria-label="네이버페이 클릭 적립 — 도깨비의세계 15원 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
@@ -3270,6 +3436,7 @@
       <article class="event-row" data-id="bk-2for6000-7000">
         <div class="row-top">
           <a class="ev-title" href="https://www.burgerking.co.kr/event/detail/1854" target="_blank" rel="noopener noreferrer" title="버거킹 2FOR6000·2FOR7000 — 버거 2개 6,000원·7,000원">버거킹 2FOR6000·2FOR7000 — 버거 2개 6,000원·7,000원</a>
+          <button type="button" class="save-btn" data-save-id="cp:bk-2for6000-7000" data-save-page="home" data-save-title="버거킹 2FOR6000·2FOR7000 — 버거 2개 6,000원·7,000원" data-save-sub="버거 2개 6,000~7,000원 · 1월 5일(화) 마감" data-save-url="https://www.burgerking.co.kr/event/detail/1854" aria-pressed="false" aria-label="버거킹 2FOR6000·2FOR7000 — 버거 2개 6,000원·7,000원 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-4</span>
         </div>
         <div class="row-bottom">
@@ -3283,6 +3450,7 @@
       <article class="event-row" data-id="npay-click-ikea-15">
         <div class="row-top">
           <a class="ev-title" href="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026123101_2701_1213" target="_blank" rel="noopener noreferrer" title="네이버페이 클릭 적립 — 이케아 코리아 15원">네이버페이 클릭 적립 — 이케아 코리아 15원</a>
+          <button type="button" class="save-btn" data-save-id="cp:npay-click-ikea-15" data-save-page="home" data-save-title="네이버페이 클릭 적립 — 이케아 코리아 15원" data-save-sub="15원 즉시 적립 · 1월 13일(수) 마감" data-save-url="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026123101_2701_1213" aria-pressed="false" aria-label="네이버페이 클릭 적립 — 이케아 코리아 15원 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-12</span>
         </div>
         <div class="row-bottom">
@@ -3296,6 +3464,7 @@
       <article class="event-row" data-id="npay-click-lghealth-15">
         <div class="row-top">
           <a class="ev-title" href="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026123001_2612_1035" target="_blank" rel="noopener noreferrer" title="네이버페이 클릭 적립 — LG생활건강 건강기능식품몰 15원">네이버페이 클릭 적립 — LG생활건강 건강기능식품몰 15원</a>
+          <button type="button" class="save-btn" data-save-id="cp:npay-click-lghealth-15" data-save-page="home" data-save-title="네이버페이 클릭 적립 — LG생활건강 건강기능식품몰 15원" data-save-sub="15원 즉시 적립 · 1월 19일(화) 마감" data-save-url="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026123001_2612_1035" aria-pressed="false" aria-label="네이버페이 클릭 적립 — LG생활건강 건강기능식품몰 15원 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-18</span>
         </div>
         <div class="row-bottom">
@@ -3309,6 +3478,7 @@
       <article class="event-row" data-id="npay-click-naver-bud-15">
         <div class="row-top">
           <a class="ev-title" href="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2027010101_2701_1223" target="_blank" rel="noopener noreferrer" title="네이버페이 클릭 적립 — 네이버 버드 15원">네이버페이 클릭 적립 — 네이버 버드 15원</a>
+          <button type="button" class="save-btn" data-save-id="cp:npay-click-naver-bud-15" data-save-page="home" data-save-title="네이버페이 클릭 적립 — 네이버 버드 15원" data-save-sub="15원 즉시 적립 · 1월 31일(일) 마감" data-save-url="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2027010101_2701_1223" aria-pressed="false" aria-label="네이버페이 클릭 적립 — 네이버 버드 15원 찜하기" title="찜하기">♡</button>
           <span class="dday normal">D-30</span>
         </div>
         <div class="row-bottom">
@@ -3322,6 +3492,7 @@
       <article class="event-row is-closed" data-id="npay-click-woori-checkcard-5" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026120706_2612_1231" target="_blank" rel="noopener noreferrer" title="네이버페이 클릭 적립 — Npay 우리체크카드 5원">네이버페이 클릭 적립 — Npay 우리체크카드 5원</a>
+          <button type="button" class="save-btn" data-save-id="cp:npay-click-woori-checkcard-5" data-save-page="home" data-save-title="네이버페이 클릭 적립 — Npay 우리체크카드 5원" data-save-sub="5원 즉시 적립 · 12월 31일(목) 마감" data-save-url="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026120706_2612_1231" aria-pressed="false" aria-label="네이버페이 클릭 적립 — Npay 우리체크카드 5원 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -3335,6 +3506,7 @@
       <article class="event-row is-closed" data-id="npay-click-samsungfire-15" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122501_2612_1439" target="_blank" rel="noopener noreferrer" title="네이버페이 클릭 적립 — 삼성화재 다이렉트 15원">네이버페이 클릭 적립 — 삼성화재 다이렉트 15원</a>
+          <button type="button" class="save-btn" data-save-id="cp:npay-click-samsungfire-15" data-save-page="home" data-save-title="네이버페이 클릭 적립 — 삼성화재 다이렉트 15원" data-save-sub="15원 즉시 적립 · 12월 31일(목) 마감" data-save-url="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122501_2612_1439" aria-pressed="false" aria-label="네이버페이 클릭 적립 — 삼성화재 다이렉트 15원 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -3348,6 +3520,7 @@
       <article class="event-row is-closed" data-id="momstouch-relay3" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://momstouch.co.kr/promotion/relay_store.html" target="_blank" rel="noopener noreferrer" title="맘스터치 후라이드 빅싸이순살(R) 9,900원 — 연말 릴레이 할인 3차">맘스터치 후라이드 빅싸이순살(R) 9,900원 — 연말 릴레이 할인 3차</a>
+          <button type="button" class="save-btn" data-save-id="cp:momstouch-relay3" data-save-page="home" data-save-title="맘스터치 후라이드 빅싸이순살(R) 9,900원 — 연말 릴레이 할인 3차" data-save-sub="빅싸이순살 9,900원 · 12월 31일(목) 마감" data-save-url="https://momstouch.co.kr/promotion/relay_store.html" aria-pressed="false" aria-label="맘스터치 후라이드 빅싸이순살(R) 9,900원 — 연말 릴레이 할인 3차 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -3361,6 +3534,7 @@
       <article class="event-row is-closed" data-id="baemin-npay-coupon" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://pay.naver.com/benefit/payment/list?firstCategory=SEASONAL" target="_blank" rel="noopener noreferrer" title="배달의민족 × 네이버페이 더하기 할인 쿠폰 — 최대 7,000원">배달의민족 × 네이버페이 더하기 할인 쿠폰 — 최대 7,000원</a>
+          <button type="button" class="save-btn" data-save-id="cp:baemin-npay-coupon" data-save-page="home" data-save-title="배달의민족 × 네이버페이 더하기 할인 쿠폰 — 최대 7,000원" data-save-sub="배민 쿠폰 최대 7,000원 · 12월 31일(목) 마감" data-save-url="https://pay.naver.com/benefit/payment/list?firstCategory=SEASONAL" aria-pressed="false" aria-label="배달의민족 × 네이버페이 더하기 할인 쿠폰 — 최대 7,000원 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -3374,6 +3548,7 @@
       <article class="event-row is-closed" data-id="sbux-npay-doublegreen" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://mkt.naver.com/event/mo/starbucksevent" target="_blank" rel="noopener noreferrer" title="스타벅스 × 네이버페이 — 음료 20% 쿠폰 + 20% 포인트 적립">스타벅스 × 네이버페이 — 음료 20% 쿠폰 + 20% 포인트 적립</a>
+          <button type="button" class="save-btn" data-save-id="cp:sbux-npay-doublegreen" data-save-page="home" data-save-title="스타벅스 × 네이버페이 — 음료 20% 쿠폰 + 20% 포인트 적립" data-save-sub="음료 20% 쿠폰 + 20% 적립 · 12월 31일(목) 마감" data-save-url="https://mkt.naver.com/event/mo/starbucksevent" aria-pressed="false" aria-label="스타벅스 × 네이버페이 — 음료 20% 쿠폰 + 20% 포인트 적립 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -3387,6 +3562,7 @@
       <article class="event-row is-closed" data-id="kyochon-luckybox-dec" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://kyochon.com/event/ing_view.asp?event_seq=647" target="_blank" rel="noopener noreferrer" title="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등)">교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등)</a>
+          <button type="button" class="save-btn" data-save-id="cp:kyochon-luckybox-dec" data-save-page="home" data-save-title="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등)" data-save-sub="쿠폰 10종 100% 당첨 · 12월 30일(수) 마감" data-save-url="https://kyochon.com/event/ing_view.asp?event_seq=647" aria-pressed="false" aria-label="교촌치킨 12월 럭키박스 — 꽝 없는 쿠폰 10종 100% 당첨 (허니콤보 교환권 등) 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -3400,6 +3576,7 @@
       <article class="event-row is-closed" data-id="npay-click-iherb-15" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122301_2612_1030" target="_blank" rel="noopener noreferrer" title="네이버페이 클릭 적립 — 아이허브 15원">네이버페이 클릭 적립 — 아이허브 15원</a>
+          <button type="button" class="save-btn" data-save-id="cp:npay-click-iherb-15" data-save-page="home" data-save-title="네이버페이 클릭 적립 — 아이허브 15원" data-save-sub="15원 즉시 적립 · 12월 30일(수) 마감" data-save-url="https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122301_2612_1030" aria-pressed="false" aria-label="네이버페이 클릭 적립 — 아이허브 15원 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -3413,6 +3590,7 @@
       <article class="event-row is-closed" data-id="baskin-npay-family" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://www.baskinrobbins.co.kr/play/event/view.php?seq=682" target="_blank" rel="noopener noreferrer" title="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원)">배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원)</a>
+          <button type="button" class="save-btn" data-save-id="cp:baskin-npay-family" data-save-page="home" data-save-title="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원)" data-save-sub="패밀리 6,000원 할인 · 12월 30일(수) 마감" data-save-url="https://www.baskinrobbins.co.kr/play/event/view.php?seq=682" aria-pressed="false" aria-label="배스킨라빈스 N.Pay FlavMVP — 패밀리 6,000원 할인 (27,900원 → 21,900원) 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -3426,6 +3604,7 @@
       <article class="event-row is-closed" data-id="kakaopay-sbux-1plus1" data-ended="1">
         <div class="row-top">
           <a class="ev-title" href="https://gauntlet.kakaopay.com/promotion/starbucks_2612offline" target="_blank" rel="noopener noreferrer" title="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰">카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰</a>
+          <button type="button" class="save-btn" data-save-id="cp:kakaopay-sbux-1plus1" data-save-page="home" data-save-title="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰" data-save-sub="라떼 1+1 쿠폰 · 12월 30일(수) 마감" data-save-url="https://gauntlet.kakaopay.com/promotion/starbucks_2612offline" aria-pressed="false" aria-label="카카오페이 × 스타벅스 블랙 글레이즈드 라떼 1+1 쿠폰 찜하기" title="찜하기">♡</button>
           <span class="dday closed">종료</span>
         </div>
         <div class="row-bottom">
@@ -3663,7 +3842,7 @@
   var couponSortMode = 'deadline'; // 'deadline' = 마감임박순(기본) | 'new' = 신규순 | 'always' = 상시 포인트·혜택 | 'click' = 클릭적립만
   var CUT_SORT_META = { deadline: '마감 빠른 순', 'new': '최신 등록 순' };
   var HW_SORT_META = { deadline: '마감 빠른 순', 'new': '최신 등록 순', winners: '당첨 인원 많은 순' };
-  var COUPON_SORT_META = { deadline: '마감 빠른 순', 'new': '최신 등록 순', always: '상시 혜택 모음', click: '클릭 적립', ended: '종료' };
+  var COUPON_SORT_META = { deadline: '마감 빠른 순', 'new': '최신 등록 순', always: '상시 혜택 모음', click: '클릭 적립', ended: '종료', saved: '찜' };
   var PAGE = 20;
   var cutPage = 1;
   var hwPage = 1;
@@ -3922,20 +4101,31 @@
     var isAlways = couponSortMode === 'always';
     var isClick = couponSortMode === 'click';
     var isEndedMode = couponSortMode === 'ended';
+    var isSavedMode = couponSortMode === 'saved';
     if (panelCoupon) {
       panelCoupon.classList.toggle('always-mode', isAlways);
       panelCoupon.classList.toggle('click-mode', isClick);
       panelCoupon.classList.toggle('ended-mode', isEndedMode);
     }
-    if (couponListHeadEl) couponListHeadEl.textContent = isAlways ? '상시 포인트·혜택' : (isClick ? '클릭적립 목록' : (isEndedMode ? '종료된 쿠폰·포인트' : '쿠폰·포인트 목록'));
+    if (couponListHeadEl) couponListHeadEl.textContent = isAlways ? '상시 포인트·혜택' : (isClick ? '클릭적립 목록' : (isEndedMode ? '종료된 쿠폰·포인트' : (isSavedMode ? '찜한 쿠폰·포인트' : '쿠폰·포인트 목록')));
     if (couponClickNoteEl) couponClickNoteEl.hidden = !isClick;
     if (!isAlways) setAlwaysRowsFilter('');
+  }
+
+  /* ♡ 내 찜 목록(localStorage donjup:saved · assets/saved.js) 확인 도우미 */
+  function savedHas(id) {
+    return !!(window.DonjupSaved && window.DonjupSaved.has(id));
+  }
+  function syncSavedUi() {
+    if (window.DonjupSaved) window.DonjupSaved.sync();
   }
 
   function matches(ev, today) {
     var d = daysLeft(ev.deadline, today);
     var closed = isEnded(ev, d);
-    if (activeFilter === '종료') {
+    if (activeFilter === '찜') {
+      if (!savedHas('ev:' + ev.id)) return false;
+    } else if (activeFilter === '종료') {
       if (!closed) return false;
     } else {
       if (closed) return false;
@@ -3989,7 +4179,8 @@
     return parts.join(' · ');
   }
 
-  function rowHtml(ev, today) {
+  function rowHtml(ev, today, prefix) {
+    prefix = prefix || 'ev';
     var d = daysLeft(ev.deadline, today);
     var badge = badgeFor(ev, d);
     var closedClass = isEnded(ev, d) ? ' is-closed' : '';
@@ -3998,6 +4189,7 @@
     var title = escapeHtml(ev.title);
     var meta = metaHtml(ev);
     var shareMeta = escapeHtml(cutShareMeta(ev));
+    var saveBtn = '<button type="button" class="save-btn" data-save-id="' + escapeHtml(prefix + ':' + ev.id) + '" data-save-page="home" data-save-title="' + title + '" data-save-sub="' + shareMeta + '" data-save-url="' + url + '" aria-pressed="false" aria-label="' + title + ' 찜하기" title="찜하기">♡</button>';
     var answer = '';
     if (ev.answer) {
       var ansId = 'answer-' + escapeHtml(ev.id);
@@ -4009,6 +4201,7 @@
     return '<article class="event-row' + closedClass + '" data-id="' + escapeHtml(ev.id) + '"' + endedAttr + '>' +
       '<div class="row-top">' +
         '<a class="ev-title" href="' + url + '" target="_blank" rel="noopener noreferrer" title="' + title + '">' + title + '</a>' +
+        saveBtn +
         '<span class="dday ' + badge[0] + '">' + escapeHtml(badge[1]) + '</span>' +
       '</div>' +
       '<div class="row-bottom">' +
@@ -4058,6 +4251,7 @@
   function hwMatches(ev, today) {
     var d = daysLeft(ev.deadline, today);
     var closed = isEnded(ev, d);
+    if (hwFilter === '찜') return savedHas('hw:' + ev.id);
     if (hwFilter === '종료') return closed;
     if (closed) return false;
     if (hwFilter === '전체') return true;
@@ -4085,6 +4279,7 @@
       '<div class="hw-info-row"><dt>발표</dt><dd>' + escapeHtml(announceLabel(ev.announceDate)) + '</dd></div>' +
     '</dl>';
     var shareMeta = escapeHtml(hwShareMeta(ev));
+    var saveBtn = '<button type="button" class="save-btn" data-save-id="hw:' + escapeHtml(ev.id) + '" data-save-page="home" data-save-title="' + title + '" data-save-sub="' + shareMeta + '" data-save-url="' + url + '" aria-pressed="false" aria-label="' + title + ' 찜하기" title="찜하기">♡</button>';
     var actions = '<a class="hw-btn hw-btn-primary" href="' + url + '" target="_blank" rel="noopener noreferrer" aria-label="' + title + ' 공식 페이지에서 참여하기">' + actionLabel(ev, d) + '</a>' +
       (ev.infoUrl ? '<a class="hw-btn" href="' + escapeHtml(ev.infoUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + title + ' 공고 보기">공고</a>' : '') +
       '<button type="button" class="hw-btn share-mini" data-share-url="' + url + '" data-share-title="' + title + '" data-share-meta="' + shareMeta + '" data-share-note="' + SITE_PROMO_NOTE + '" aria-label="' + title + ' 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>';
@@ -4092,6 +4287,7 @@
       '<div class="hw-top">' +
         '<span class="hw-winners">' + escapeHtml(ev.winners) + '</span>' +
         '<span class="dday hw-dday ' + badge[0] + '">' + escapeHtml(badge[1]) + '</span>' +
+        saveBtn +
       '</div>' +
       '<a class="hw-title" href="' + url + '" target="_blank" rel="noopener noreferrer" title="' + title + '">' + title + '</a>' +
       '<div class="hw-org">' + escapeHtml(ev.organizer) + '</div>' +
@@ -4177,6 +4373,7 @@
     // 쿠팡 골드박스 배너는 현재 페이지에서 눈에 보이는 이벤트 5번째 행 바로 뒤에 둔다(5개 이하면 마지막 행 뒤, 행이 없으면 숨김).
     if (rows.length) rows.splice(Math.min(5, rows.length), 0, COUPANG_BANNER_HTML);
     listEl.innerHTML = rows.join('');
+    syncSavedUi();
     listCountEl.textContent = shown.length + '개';
     if (cutSortMetaEl) cutSortMetaEl.textContent = CUT_SORT_META[cutSortMode] || '마감 빠른 순';
     renderPaginationInto(pagEl, cutPage, totalPages, shown.length);
@@ -4216,6 +4413,7 @@
     var start = (hwPage - 1) * PAGE;
     var visible = shown.slice(start, start + PAGE);
     hwListEl.innerHTML = visible.map(function (ev) { return hwRowHtml(ev, today); }).join('');
+    syncSavedUi();
     hwListCountEl.textContent = shown.length + '개';
     if (hwSortMetaEl) hwSortMetaEl.textContent = HW_SORT_META[hwSortMode] || '마감 빠른 순';
     renderPaginationInto(hwPagEl, hwPage, totalPages, shown.length);
@@ -4264,9 +4462,11 @@
     }
     var isClick = couponSortMode === 'click';
     var showEnded = couponSortMode === 'ended';
+    var showSaved = couponSortMode === 'saved';
     var sorted = sortCoupons(today);
     setReco(couponRecoEl, recoOngoing(coupons, today), today, 'coupon', showEnded);
     var shown = sorted.filter(function (ev) {
+      if (showSaved) return savedHas('cp:' + ev.id) && couponMatches(ev);
       var d = daysLeft(ev.deadline, today);
       var closed = isEnded(ev, d);
       if (showEnded ? !closed : closed) return false;
@@ -4277,15 +4477,17 @@
     if (couponPage > totalPages) couponPage = totalPages;
     var start = (couponPage - 1) * PAGE;
     var visible = shown.slice(start, start + PAGE);
-    couponListEl.innerHTML = visible.map(function (ev) { return rowHtml(ev, today); }).join('');
+    couponListEl.innerHTML = visible.map(function (ev) { return rowHtml(ev, today, 'cp'); }).join('');
+    syncSavedUi();
     if (couponListCountEl) couponListCountEl.textContent = shown.length + '개';
     if (couponSortMetaEl) couponSortMetaEl.textContent = COUPON_SORT_META[couponSortMode] || '마감 빠른 순';
     renderPaginationInto(couponPagEl, couponPage, totalPages, shown.length);
     if (couponEmptyEl) {
       var endedVer = couponSortMode === 'ended';
+      var savedVer = couponSortMode === 'saved';
       couponEmptyEl.textContent = isClick
         ? (couponQuery ? '조건에 맞는 클릭적립 쿠폰이 없어요. 검색어를 바꿔 보세요.' : '지금은 표시할 클릭적립 쿠폰이 없어요. 곧 업데이트됩니다.')
-        : (endedVer ? (couponQuery ? '검색 조건에 맞는 종료 쿠폰·포인트가 없어요.' : '종료된 쿠폰·포인트가 없습니다.') : (couponQuery ? '조건에 맞는 쿠폰·포인트가 없어요. 검색어를 바꿔 보세요.' : '등록된 쿠폰·포인트가 없어요. 곧 업데이트됩니다.'));
+        : (endedVer ? (couponQuery ? '검색 조건에 맞는 종료 쿠폰·포인트가 없어요.' : '종료된 쿠폰·포인트가 없습니다.') : (savedVer ? (couponQuery ? '찜한 쿠폰·포인트 중 검색어에 맞는 항목이 없어요.' : '아직 찜한 쿠폰·포인트가 없어요. 카드의 ♡를 누르면 기기에 저장돼요.') : (couponQuery ? '조건에 맞는 쿠폰·포인트가 없어요. 검색어를 바꿔 보세요.' : '등록된 쿠폰·포인트가 없어요. 곧 업데이트됩니다.')));
       couponEmptyEl.hidden = shown.length > 0;
     }
     if (activeTab === 'coupon') {
@@ -4359,6 +4561,8 @@
           events = data;
           render(false);
           if (activeTab === 'cut') updateStatsForTab();
+          top3EvReady = true;
+          renderTop3();
         }
       })
       .catch(function (err) {
@@ -4584,7 +4788,7 @@
       if (!chip) return;
       var mode = chip.getAttribute('data-coupon-sort');
       if (!mode) return;
-      couponSortMode = (mode === 'new' || mode === 'always' || mode === 'click' || mode === 'ended') ? mode : 'deadline';
+      couponSortMode = (mode === 'new' || mode === 'always' || mode === 'click' || mode === 'ended' || mode === 'saved') ? mode : 'deadline';
       couponPage = 1;
       var sortBtns = couponChipsEl.querySelectorAll('.sort-chip');
       for (var s = 0; s < sortBtns.length; s++) {
@@ -4593,7 +4797,7 @@
         sortBtns[s].setAttribute('aria-pressed', onS ? 'true' : 'false');
       }
       applyCouponMode();
-      if (couponLoaded || couponSortMode === 'always' || couponSortMode === 'click') {
+      if (couponLoaded || couponSortMode === 'always' || couponSortMode === 'click' || couponSortMode === 'saved') {
         renderCoupons(false);
       } else {
         // coupons.json을 아직 못 불러온 경우에도 정적 스냅샷 개수·meta만 되돌린다.
@@ -4610,7 +4814,7 @@
     couponSearchEl.addEventListener('input', function () {
       couponQuery = couponSearchEl.value.trim().toLowerCase();
       couponPage = 1;
-      if (couponLoaded || couponSortMode === 'always' || couponSortMode === 'click') renderCoupons(false);
+      if (couponLoaded || couponSortMode === 'always' || couponSortMode === 'click' || couponSortMode === 'saved') renderCoupons(false);
       syncUrl();
     });
   }
@@ -4687,6 +4891,124 @@
     activateFromUrl();
   });
 
+  /* ===== 오늘 꼭 챙길 TOP 3 (라이브 JSON만 보고 고름 · 하드코딩 0) ===== */
+  var top3ListEl = document.getElementById('top3List');
+  var top3Deals = null;
+  var top3Rates = null;
+  var top3EvReady = false;
+  function top3Row(idx, kind, label, cls, title, meta, href, ext) {
+    return '<li class="top3-row"><a class="top3-link" href="' + escapeHtml(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
+      '<span class="top3-rank" aria-hidden="true">' + idx + '</span>' +
+      '<span class="top3-tag ' + cls + '">' + label + '</span>' +
+      '<span class="top3-title">' + escapeHtml(title) + '</span>' +
+      '<span class="top3-meta">' + escapeHtml(meta) + '</span></a></li>';
+  }
+  function renderTop3() {
+    if (!top3ListEl || !top3EvReady || top3Deals === null || top3Rates === null) return;
+    var today = seoulToday();
+    var rows = [];
+    // ① 가장 빨리 마감하는 진행 중 무로그인 이벤트
+    var evActive = events.filter(function (ev) { return !isEnded(ev, daysLeft(ev.deadline, today)); });
+    var dated = evActive.filter(function (ev) { return ev.deadline; });
+    var picked = null;
+    if (dated.length) {
+      dated.sort(function (a, b) {
+        var da = daysLeft(a.deadline, today) - daysLeft(b.deadline, today);
+        if (da !== 0) return da;
+        return String(a.title || '').localeCompare(String(b.title || ''), 'ko');
+      });
+      picked = dated[0];
+    } else if (evActive.length) {
+      evActive.sort(function (a, b) { return String(a.title || '').localeCompare(String(b.title || ''), 'ko'); });
+      picked = evActive[0];
+    }
+    if (picked) {
+      var badge = badgeFor(picked, daysLeft(picked.deadline, today));
+      rows.push(top3Row(rows.length + 1, 'event', '이벤트', 'is-event', picked.title || '', badge[1], picked.url || '#', true));
+    }
+    // ② 핫딜: isHot → isNew → 최신 확인순
+    var activeDeals = top3Deals.map(function (d, i) { return { d: d, i: i }; }).filter(function (x) {
+      var d = x.d;
+      if (!d || !d.title) return false;
+      if (String(d.status || '').toLowerCase() === 'ended') return false;
+      if (d.deadline && String(d.deadline) < today) return false;
+      return true;
+    });
+    activeDeals.sort(function (a, b) {
+      var ha = a.d.isHot ? 0 : 1, hb = b.d.isHot ? 0 : 1;
+      if (ha !== hb) return ha - hb;
+      var na = a.d.isNew ? 0 : 1, nb = b.d.isNew ? 0 : 1;
+      if (na !== nb) return na - nb;
+      var va = String(a.d.verifiedAt || ''), vb = String(b.d.verifiedAt || '');
+      if (va !== vb) return va < vb ? 1 : -1;
+      return a.i - b.i;
+    });
+    if (activeDeals.length) {
+      var dd = activeDeals[0].d;
+      var bits = [dd.discount, dd.price || dd.priceText].filter(Boolean);
+      rows.push(top3Row(rows.length + 1, 'hotdeal', '핫딜', 'is-hot', dd.title, bits.join(' ') || '특가', '/hotdeal/', false));
+    }
+    // ③ 재테크: 진행 중 최고금리
+    var rateRows = top3Rates.map(function (r, i) { return { r: r, i: i }; }).filter(function (x) {
+      return x.r && x.r.status !== 'ended' && Number(x.r.maxRate) > 0;
+    });
+    rateRows.sort(function (a, b) {
+      var d = Number(b.r.maxRate) - Number(a.r.maxRate);
+      if (d !== 0) return d;
+      var ha = a.r.isHot ? 0 : 1, hb = b.r.isHot ? 0 : 1;
+      if (ha !== hb) return ha - hb;
+      return a.i - b.i;
+    });
+    if (rateRows.length) {
+      var rr = rateRows[0].r;
+      rows.push(top3Row(rows.length + 1, 'bank', '재테크', 'is-bank', rr.bank + ' ' + rr.name, '최고 연 ' + Number(rr.maxRate).toFixed(2) + '%', '/bank/#bank-' + rr.id, false));
+    }
+    if (rows.length) top3ListEl.innerHTML = rows.join('');
+  }
+  function loadTop3Extra() {
+    if (!window.fetch) return;
+    var stamp = seoulToday().replace(/-/g, '');
+    fetch('hotdeal/deals.json?v=' + stamp, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) { top3Deals = Array.isArray(data) ? data : ((data && data.deals) || []); renderTop3(); })
+      .catch(function () { /* 실패 시 빌드 스냅샷 유지 */ });
+    fetch('bank/rates.json?v=' + stamp, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) { top3Rates = Array.isArray(data) ? data : []; renderTop3(); })
+      .catch(function () { /* 실패 시 빌드 스냅샷 유지 */ });
+  }
+
+  /* ===== 📲 홈 화면 추가 슬림 배너(1회 · ✕ 누르면 30일 숨김 · 강제 팝업 없음) ===== */
+  function initPwaSlim() {
+    var el = document.getElementById('pwaSlim');
+    if (!el) return;
+    var standalone = false;
+    try {
+      standalone = !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    } catch (e) {}
+    var until = 0;
+    try { until = parseInt(window.localStorage.getItem('donjup:pwa-hide-until') || '0', 10) || 0; } catch (e) {}
+    if (standalone || Date.now() < until) { el.hidden = true; return; }
+    el.hidden = false;
+    var openBtn = document.getElementById('pwaSlimOpen');
+    var closeBtn = document.getElementById('pwaSlimClose');
+    if (openBtn) openBtn.addEventListener('click', function () {
+      var pin = document.getElementById('pinHomeBtn');
+      if (pin) pin.click();
+    });
+    if (closeBtn) closeBtn.addEventListener('click', function () {
+      try { window.localStorage.setItem('donjup:pwa-hide-until', String(Date.now() + 30 * 24 * 60 * 60 * 1000)); } catch (e) {}
+      el.hidden = true;
+    });
+  }
+
+  /* 찜(♥) 저장이 바뀌면 '찜' 필터를 보고 있는 목록만 다시 그린다. */
+  document.addEventListener('donjup:saved-changed', function () {
+    if (activeTab === 'cut' && activeFilter === '찜' && events.length) render(false);
+    else if (activeTab === 'hw' && hwFilter === '찜' && hwLoaded) renderHw(false);
+    else if (activeTab === 'coupon' && couponSortMode === 'saved' && couponLoaded) renderCoupons(false);
+  });
+
   var initState = urlState();
   activeTab = initState.tab;
   if (initState.tab === 'hw') hwPage = initState.page;
@@ -4696,9 +5018,13 @@
   loadEvents();
   ensureHighWinners();
   ensureCoupons();
+  initPwaSlim();
+  loadTop3Extra();
 })();
 </script>
 <script src="/assets/share-bar.js" defer></script>
 <script src="/assets/a2hs.js" defer></script>
+<script src="/assets/search.js" defer></script>
+<script src="/assets/saved.js" defer></script>
 </body>
 </html>

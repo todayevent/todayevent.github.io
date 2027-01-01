@@ -99,9 +99,14 @@
 .bank-chips .chip-sep { flex: 0 0 auto; align-self: center; width: 1px; height: 14px; margin: 0 2px; background: var(--border); }
 .bank-chips .mchip.sort-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 .bank-chips .mchip[data-filter="ended"].active { background: var(--muted); color: var(--surface); border-color: var(--muted); }
-.bank-count-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 10px; min-width: 0; }
-.bank-count-row h2 { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.025em; line-height: 1.3; min-width: 0; }
+.bank-count-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 8px; margin-top: 10px; min-width: 0; }
+.bank-count-row h2 { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.025em; line-height: 1.3; min-width: 0; margin-right: auto; }
 .bank-count-row span { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+/* 종료 상품의 '대체 상품 보기 →' 1줄 링크(지어낸 추천 없음 · 진행 중 목록/탭으로 이동) */
+.bank-alt { display: inline-flex; align-items: center; align-self: flex-start; min-height: 28px; margin-top: 6px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: -.015em; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+.bank-alt:hover { border-color: var(--accent); }
+.bank-alt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bank-item.is-target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .bank-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; min-width: 0; }
 .bank-item { padding: 10px 12px; border-radius: 13px; border: 1px solid var(--border); background: var(--surface); min-width: 0; }
 .bank-item.is-ended { opacity: .66; }
@@ -121,6 +126,7 @@
 .bank-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; margin: 5px 0 0; font-size: 10.5px; font-weight: 600; line-height: 1.4; color: var(--muted); letter-spacing: -.01em; }
 .bank-legend .bank-badge { padding: 1px 6px; font-size: 9.5px; }
 .bank-legend-dot { color: var(--faint); }
+.bank-item-end { margin-left: auto; display: inline-flex; align-items: center; gap: 3px; min-width: 0; }
 .bank-checked { margin-left: auto; font-size: 10px; font-weight: 700; color: var(--faint); white-space: nowrap; }
 .bank-name { margin: 5px 0 0; font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -.02em; }
 .bank-name .bank-bank { font-weight: 800; }
@@ -129,6 +135,10 @@
 .bank-rate-max { font-size: 18px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; color: var(--accent); white-space: nowrap; }
 .bank-rate-base { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .bank-rate-note { margin: 2px 0 0; font-size: 11px; font-weight: 600; line-height: 1.4; color: var(--muted); }
+/* 예적금 → /calc/ 세후 이자 계산기 1클릭 링크(최고금리·상품유형을 쿼리로 전달) */
+.bank-calc-link { flex: 0 0 auto; margin-left: auto; display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: -.015em; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+.bank-calc-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.bank-calc-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bank-meta { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 6px 0 0; min-width: 0; }
 .bank-meta-row { display: flex; align-items: flex-start; gap: 5px; min-width: 0; font-size: 11.5px; line-height: 1.45; }
 .bank-meta-row dt { flex: 0 0 auto; display: inline-block; padding: 0 5px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--border); font-size: 10px; font-weight: 800; color: var(--muted); line-height: 1.6; white-space: nowrap; }
@@ -174,6 +184,9 @@
   .bank-share { padding: 0 7px; font-size: 10.4px; }
 }
 </style>
+<link rel="stylesheet" href="/assets/search.css">
+<link rel="stylesheet" href="/assets/saved.css">
+<link rel="stylesheet" href="/assets/top5.css">
 </head>
 <body>
 <div class="wrap">
@@ -187,6 +200,7 @@
         </span>
       </a>
       <button type="button" class="pin-btn" id="pinHomeBtn" aria-haspopup="dialog" aria-controls="pinModal">📌 홈 화면 추가</button>
+      <button type="button" class="search-btn" id="globalSearchBtn" aria-haspopup="dialog" aria-controls="globalSearchModal" aria-label="통합 검색" title="통합 검색">🔎</button>
       <nav class="top-nav" aria-label="주요 메뉴">
         <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>
         <a href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>
@@ -275,9 +289,11 @@
           <button type="button" class="mchip" data-filter="LG U+망" aria-pressed="false">LG U+망</button>
           <button type="button" class="mchip" data-filter="ended" aria-pressed="false">종료</button>
         </div>
+        <div class="top5-row"><button type="button" class="top5-btn" id="top5CopyBtn" data-top5="bank"><span aria-hidden="true">📋</span> 오늘 TOP 5 복사</button></div>
       </div>
       <div class="bank-count-row">
         <h2 id="bankListTitle">특판 예금·적금·파킹통장</h2>
+        <button type="button" class="save-filter-chip" id="bankSavedChip" aria-pressed="false" aria-label="찜한 상품만 보기">♥ 찜 <span class="save-count" data-save-count="bank:">0</span></button>
         <span id="bankCount" aria-live="polite">43개</span>
       </div>
       <p class="bank-legend" aria-label="배지 안내"><span class="bank-badge is-new">NEW</span> 신규·최근 등록<span class="bank-legend-dot" aria-hidden="true">·</span><span class="bank-badge is-hot">HOT</span> 주목·인기 상품</p>
@@ -285,9 +301,9 @@
       <div class="bank-list" id="bankList">
 <!-- BANK_ITEMS_START -->
       <article class="bank-item" id="bank-kb-2026-3rd-groupbuy-deposit" data-id="kb-2026-3rd-groupbuy-deposit" data-type="예금" data-sector="1금융권" data-status="active" data-max="4.10" data-bank="KB국민은행" data-name="2026-3차 공동구매정기예금" data-url="https://obank.kbstar.com/quics?cc=b061496%3Ab061496&amp;page=C016613" data-deadline="2027-01-11" data-updated="2026-12-31" data-hay="KB국민은행 2026-3차 공동구매정기예금 예금 1금융권 12개월 기본 3.60~3.70%(최종 판매금액 1,000억원 구간) · 이벤트 우대 0.40%p → 최고 4.10% 6개월·12개월 2025.12.01 이후 KB국민은행 정기예금 신규(재예치 포함) 이력이 없거나 가입일 예금 잔액이 2026.12.18보다 가입금액의 50% 이상 늘어난 경우 0.40%p (만기해지 시 적용) 판매 종료 뒤 최종 판매금액으로 기본금리가 정해지고, 이벤트 조건을 채우면 12개월 기준 4.00~4.10%가 적용돼요. 최고금리는 조건부예요.">
-        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-deposit">예금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-deposit">예금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:kb-2026-3rd-groupbuy-deposit" data-save-page="bank" data-save-title="KB국민은행 2026-3차 공동구매정기예금" data-save-sub="최고 연 4.10% · 예금" data-save-url="https://obank.kbstar.com/quics?cc=b061496%3Ab061496&amp;page=C016613" aria-pressed="false" aria-label="KB국민은행 2026-3차 공동구매정기예금 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">KB국민은행</span><span class="bank-sep" aria-hidden="true"> · </span>2026-3차 공동구매정기예금</h3>
-        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 4.10%</strong><span class="bank-rate-base">기본 연 3.60%</span></div>
+        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 4.10%</strong><span class="bank-rate-base">기본 연 3.60%</span><a class="bank-calc-link" href="/calc/?rate=4.10&type=deposit" aria-label="KB국민은행 2026-3차 공동구매정기예금 최고 연 4.10%로 세후 이자 계산하기">이자 계산 →</a></div>
         <p class="bank-rate-note">12개월 기본 3.60~3.70%(최종 판매금액 1,000억원 구간) · 이벤트 우대 0.40%p → 최고 4.10%</p>
         <dl class="bank-meta">
           <div class="bank-meta-row"><dt>기간</dt><dd>6개월·12개월</dd></div>
@@ -302,9 +318,9 @@
         </div>
       </article>
       <article class="bank-item" id="bank-sc-e-greensave" data-id="sc-e-greensave" data-type="예금" data-sector="1금융권" data-status="active" data-max="4.25" data-bank="SC제일은행" data-name="e-그린세이브예금" data-url="https://www.standardchartered.co.kr/np/kr/pl/se/SavingDetail.jsp?CNNCTN_WAY=012345&amp;id=2345" data-deadline="" data-updated="2026-12-31" data-hay="SC제일은행 e-그린세이브예금 예금 1금융권 12개월 기본 4.05% · 우대 최대 0.20%p 1~12개월(월 단위) 은행거래실적 우대 0.10%p(6~12개월·5천만원 이상 가입, 만기일 기준 전전월 말 펀드 3천만원 이상 보유) + 순신규 고객 우대 0.10%p (모두 만기해지 시 적용) 우대 없는 기본금리만으로도 12개월 4.05%로 높은 편이에요. 다만 우대금리는 조건을 채우고 만기에 해지해야 붙어요.">
-        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-deposit">예금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-deposit">예금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:sc-e-greensave" data-save-page="bank" data-save-title="SC제일은행 e-그린세이브예금" data-save-sub="최고 연 4.25% · 예금" data-save-url="https://www.standardchartered.co.kr/np/kr/pl/se/SavingDetail.jsp?CNNCTN_WAY=012345&amp;id=2345" aria-pressed="false" aria-label="SC제일은행 e-그린세이브예금 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">SC제일은행</span><span class="bank-sep" aria-hidden="true"> · </span>e-그린세이브예금</h3>
-        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 4.25%</strong><span class="bank-rate-base">기본 연 4.05%</span></div>
+        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 4.25%</strong><span class="bank-rate-base">기본 연 4.05%</span><a class="bank-calc-link" href="/calc/?rate=4.25&type=deposit" aria-label="SC제일은행 e-그린세이브예금 최고 연 4.25%로 세후 이자 계산하기">이자 계산 →</a></div>
         <p class="bank-rate-note">12개월 기본 4.05% · 우대 최대 0.20%p</p>
         <dl class="bank-meta">
           <div class="bank-meta-row"><dt>기간</dt><dd>1~12개월(월 단위)</dd></div>
@@ -319,9 +335,9 @@
         </div>
       </article>
       <article class="bank-item" id="bank-suhyup-sh-firstmeet-deposit" data-id="suhyup-sh-firstmeet-deposit" data-type="예금" data-sector="1금융권" data-status="active" data-max="4.16" data-bank="Sh수협은행" data-name="Sh첫만남우대예금" data-url="https://finlife.fss.or.kr/" data-deadline="" data-updated="2026-12-31" data-hay="Sh수협은행 Sh첫만남우대예금 예금 1금융권 12개월 기본 3.11% · 우대 최대 1.05%p 12개월 첫거래 우대 1.00%p(최근 1년간 수협은행 예·적금 활동계좌 미보유 고객) + 마케팅 전체 동의 0.05%p (만기해지 시 적용) 첫 거래 고객이면 12개월 최고 4.16%까지 받을 수 있지만, 한도가 3,000만원이고 첫 거래·동의 조건을 못 채우면 기본 3.11%예요.">
-        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-deposit">예금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-deposit">예금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:suhyup-sh-firstmeet-deposit" data-save-page="bank" data-save-title="Sh수협은행 Sh첫만남우대예금" data-save-sub="최고 연 4.16% · 예금" data-save-url="https://finlife.fss.or.kr/" aria-pressed="false" aria-label="Sh수협은행 Sh첫만남우대예금 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">Sh수협은행</span><span class="bank-sep" aria-hidden="true"> · </span>Sh첫만남우대예금</h3>
-        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 4.16%</strong><span class="bank-rate-base">기본 연 3.11%</span></div>
+        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 4.16%</strong><span class="bank-rate-base">기본 연 3.11%</span><a class="bank-calc-link" href="/calc/?rate=4.16&type=deposit" aria-label="Sh수협은행 Sh첫만남우대예금 최고 연 4.16%로 세후 이자 계산하기">이자 계산 →</a></div>
         <p class="bank-rate-note">12개월 기본 3.11% · 우대 최대 1.05%p</p>
         <dl class="bank-meta">
           <div class="bank-meta-row"><dt>기간</dt><dd>12개월</dd></div>
@@ -336,9 +352,9 @@
         </div>
       </article>
       <article class="bank-item" id="bank-yegaram-pinkspider-v6" data-id="yegaram-pinkspider-v6" data-type="적금" data-sector="저축은행·상호금융" data-status="active" data-max="15.00" data-bank="예가람저축은행" data-name="핑크스파이더스 V6 적금" data-url="https://www.yegaramsb.co.kr/deposit/product.frm?CATEGORY_CODE=PC00000009&amp;LINK_ACT=BBS_SELECT&amp;PDCD=P000000150&amp;PRD_TYCD=D&amp;txGbnCd=P" data-deadline="2027-02-16" data-updated="2026-12-31" data-hay="예가람저축은행 핑크스파이더스 V6 적금 적금 저축은행·상호금융 12개월 기본 4.00% · 우대 최대 11.00%p(성적 연동) 12개월(정액적립식) 흥국생명 여자배구 2026-2027시즌 성적 연동 — 정규시즌 승리 1회당 0.20%p(최대 7.20%p) + 플레이오프 진출 0.80%p + 챔피언결정전 진출 1.00%p + 우승 2.00%p(만기해지 시 확정) 기본금리 4.00%는 확정이고, 구단 성적에 따라 우대금리가 만기해지 때 일괄 적용돼요. 중도해지 시 우대금리는 없어요.">
-        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-saving">적금</span><span class="bank-badge is-sector">저축은행·상호금융</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-saving">적금</span><span class="bank-badge is-sector">저축은행·상호금융</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:yegaram-pinkspider-v6" data-save-page="bank" data-save-title="예가람저축은행 핑크스파이더스 V6 적금" data-save-sub="최고 연 15.00% · 적금" data-save-url="https://www.yegaramsb.co.kr/deposit/product.frm?CATEGORY_CODE=PC00000009&amp;LINK_ACT=BBS_SELECT&amp;PDCD=P000000150&amp;PRD_TYCD=D&amp;txGbnCd=P" aria-pressed="false" aria-label="예가람저축은행 핑크스파이더스 V6 적금 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">예가람저축은행</span><span class="bank-sep" aria-hidden="true"> · </span>핑크스파이더스 V6 적금</h3>
-        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 15.00%</strong><span class="bank-rate-base">기본 연 4.00%</span></div>
+        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 15.00%</strong><span class="bank-rate-base">기본 연 4.00%</span><a class="bank-calc-link" href="/calc/?rate=15.00&type=saving" aria-label="예가람저축은행 핑크스파이더스 V6 적금 최고 연 15.00%로 세후 이자 계산하기">이자 계산 →</a></div>
         <p class="bank-rate-note">12개월 기본 4.00% · 우대 최대 11.00%p(성적 연동)</p>
         <dl class="bank-meta">
           <div class="bank-meta-row"><dt>기간</dt><dd>12개월(정액적립식)</dd></div>
@@ -353,9 +369,9 @@
         </div>
       </article>
       <article class="bank-item" id="bank-woori-together2" data-id="woori-together2" data-type="적금" data-sector="1금융권" data-status="active" data-max="9.00" data-bank="우리은행" data-name="우리금융 다함께 적금 2" data-url="https://spot.wooribank.com/pot/jcc?PLM_PDCD=P010002603&amp;PRD_CD=P010002603&amp;PRD_YN=Y&amp;__ID=c010358&amp;pPRD_DSCD=01&amp;withyou=PODEP0021" data-deadline="" data-updated="2026-12-31" data-hay="우리은행 우리금융 다함께 적금 2 적금 1금융권 12개월 기본 3.50% · 우대 최대 5.50%p 12개월(자유적립식) 계열사 우대 최대 2.0%p + 거래 우대 최대 0.5%p + 신규 우대 최대 3.0%p(직전 반기 말 우리은행 계좌 미보유 3.0%p, 직전 6개월 예·적금 미보유 2.0%p). 전화 또는 SMS 마케팅 동의 만기까지 유지 우리WON뱅킹 비대면 전용 특판 적금. 계열사 거래·신규 고객 조건을 모두 채워야 최고 9.00%가 붙어요.">
-        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-saving">적금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-saving">적금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:woori-together2" data-save-page="bank" data-save-title="우리은행 우리금융 다함께 적금 2" data-save-sub="최고 연 9.00% · 적금" data-save-url="https://spot.wooribank.com/pot/jcc?PLM_PDCD=P010002603&amp;PRD_CD=P010002603&amp;PRD_YN=Y&amp;__ID=c010358&amp;pPRD_DSCD=01&amp;withyou=PODEP0021" aria-pressed="false" aria-label="우리은행 우리금융 다함께 적금 2 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">우리은행</span><span class="bank-sep" aria-hidden="true"> · </span>우리금융 다함께 적금 2</h3>
-        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 9.00%</strong><span class="bank-rate-base">기본 연 3.50%</span></div>
+        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 9.00%</strong><span class="bank-rate-base">기본 연 3.50%</span><a class="bank-calc-link" href="/calc/?rate=9.00&type=saving" aria-label="우리은행 우리금융 다함께 적금 2 최고 연 9.00%로 세후 이자 계산하기">이자 계산 →</a></div>
         <p class="bank-rate-note">12개월 기본 3.50% · 우대 최대 5.50%p</p>
         <dl class="bank-meta">
           <div class="bank-meta-row"><dt>기간</dt><dd>12개월(자유적립식)</dd></div>
@@ -370,9 +386,9 @@
         </div>
       </article>
       <article class="bank-item" id="bank-kyobosbi-myhome" data-id="kyobosbi-myhome" data-type="적금" data-sector="저축은행·상호금융" data-status="active" data-max="8.00" data-bank="교보SBI저축은행" data-name="마이홈 정기적금" data-url="https://finlife.fss.or.kr/" data-deadline="" data-updated="2026-12-31" data-hay="교보SBI저축은행 마이홈 정기적금 적금 저축은행·상호금융 12개월 기본 4.00% · 우대 최대 4.00%p 12개월(정액적립식) 세대주 0.1%p + 청년(19~39세) 0.9%p + 소득취약(총급여 3,600만원 또는 종합소득 2,600만원 이하) 1.0%p + 전세사기피해자 2.0%p 무주택 개인 대상 스마트폰 전용 적금. 우대조건은 만기해지 시 자동 적용돼요. (연결된 은행 홈페이지가 일시중단 상태라 금융감독원 금융상품한눈에 공시 기준으로 정리)">
-        <div class="bank-item-top"><span class="bank-badge is-saving">적금</span><span class="bank-badge is-sector">저축은행·상호금융</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-saving">적금</span><span class="bank-badge is-sector">저축은행·상호금융</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:kyobosbi-myhome" data-save-page="bank" data-save-title="교보SBI저축은행 마이홈 정기적금" data-save-sub="최고 연 8.00% · 적금" data-save-url="https://finlife.fss.or.kr/" aria-pressed="false" aria-label="교보SBI저축은행 마이홈 정기적금 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">교보SBI저축은행</span><span class="bank-sep" aria-hidden="true"> · </span>마이홈 정기적금</h3>
-        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 8.00%</strong><span class="bank-rate-base">기본 연 4.00%</span></div>
+        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 8.00%</strong><span class="bank-rate-base">기본 연 4.00%</span><a class="bank-calc-link" href="/calc/?rate=8.00&type=saving" aria-label="교보SBI저축은행 마이홈 정기적금 최고 연 8.00%로 세후 이자 계산하기">이자 계산 →</a></div>
         <p class="bank-rate-note">12개월 기본 4.00% · 우대 최대 4.00%p</p>
         <dl class="bank-meta">
           <div class="bank-meta-row"><dt>기간</dt><dd>12개월(정액적립식)</dd></div>
@@ -387,9 +403,9 @@
         </div>
       </article>
       <article class="bank-item" id="bank-hana-oneulbuteo" data-id="hana-oneulbuteo" data-type="적금" data-sector="1금융권" data-status="active" data-max="7.70" data-bank="하나은행" data-name="오늘부터, 하나 적금" data-url="https://www.hanabank.com/cont/mall/mall08/mall0801/mall080102/1510520_115157.jsp" data-deadline="2027-12-31" data-updated="2026-12-31" data-hay="하나은행 오늘부터, 하나 적금 적금 1금융권 6개월 기본 2.00% · 우대 최대 5.70%p 6개월(자유적립식) 첫거래 4.70%p(가입 전일 기준 6개월 하나은행 상품 미보유) + 자동이체 0.50%p(3회 이상) + 마케팅 동의 0.50%p 신규·장기 미거래 고객용 적금. 우대금리는 만기해지 시에만 적용되고 일부해지는 안 돼요.">
-        <div class="bank-item-top"><span class="bank-badge is-saving">적금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-saving">적금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:hana-oneulbuteo" data-save-page="bank" data-save-title="하나은행 오늘부터, 하나 적금" data-save-sub="최고 연 7.70% · 적금" data-save-url="https://www.hanabank.com/cont/mall/mall08/mall0801/mall080102/1510520_115157.jsp" aria-pressed="false" aria-label="하나은행 오늘부터, 하나 적금 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">하나은행</span><span class="bank-sep" aria-hidden="true"> · </span>오늘부터, 하나 적금</h3>
-        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 7.70%</strong><span class="bank-rate-base">기본 연 2.00%</span></div>
+        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 7.70%</strong><span class="bank-rate-base">기본 연 2.00%</span><a class="bank-calc-link" href="/calc/?rate=7.70&type=saving" aria-label="하나은행 오늘부터, 하나 적금 최고 연 7.70%로 세후 이자 계산하기">이자 계산 →</a></div>
         <p class="bank-rate-note">6개월 기본 2.00% · 우대 최대 5.70%p</p>
         <dl class="bank-meta">
           <div class="bank-meta-row"><dt>기간</dt><dd>6개월(자유적립식)</dd></div>
@@ -404,9 +420,9 @@
         </div>
       </article>
       <article class="bank-item" id="bank-busan-the-special" data-id="busan-the-special" data-type="예금" data-sector="1금융권" data-status="active" data-max="4.20" data-bank="부산은행" data-name="더(The) 특판 정기예금" data-url="https://www.busanbank.co.kr/ib20/mnu/FPMPDTDT0000001?FPCD=0010100160" data-deadline="2027-11-30" data-updated="2026-12-31" data-hay="부산은행 더(The) 특판 정기예금 예금 1금융권 12개월 기본 2.10% · 우대 최대 2.10%p 1·3·6·12·24·36개월(12개월 기준) 금융정보·혜택알림 동의 0.10%p + 신규고객(최근 1년 정기예금 해지 이력 없음·미보유) 1.40%p 또는 정기예금 중도해지고객 0.30%p + 특판우대 0.60%p 인터넷·모바일뱅킹 전용 특판 정기예금. 우대조건을 모두 채우면 12개월 최고 4.20%예요.">
-        <div class="bank-item-top"><span class="bank-badge is-deposit">예금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-deposit">예금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:busan-the-special" data-save-page="bank" data-save-title="부산은행 더(The) 특판 정기예금" data-save-sub="최고 연 4.20% · 예금" data-save-url="https://www.busanbank.co.kr/ib20/mnu/FPMPDTDT0000001?FPCD=0010100160" aria-pressed="false" aria-label="부산은행 더(The) 특판 정기예금 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">부산은행</span><span class="bank-sep" aria-hidden="true"> · </span>더(The) 특판 정기예금</h3>
-        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 4.20%</strong><span class="bank-rate-base">기본 연 2.10%</span></div>
+        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 4.20%</strong><span class="bank-rate-base">기본 연 2.10%</span><a class="bank-calc-link" href="/calc/?rate=4.20&type=deposit" aria-label="부산은행 더(The) 특판 정기예금 최고 연 4.20%로 세후 이자 계산하기">이자 계산 →</a></div>
         <p class="bank-rate-note">12개월 기본 2.10% · 우대 최대 2.10%p</p>
         <dl class="bank-meta">
           <div class="bank-meta-row"><dt>기간</dt><dd>1·3·6·12·24·36개월(12개월 기준)</dd></div>
@@ -421,9 +437,9 @@
         </div>
       </article>
       <article class="bank-item" id="bank-ok-parkingflex" data-id="ok-parkingflex" data-type="파킹통장" data-sector="저축은행·상호금융" data-status="active" data-max="3.01" data-bank="OK저축은행" data-name="OK파킹플렉스통장" data-url="https://www.oksavingsbank.com/product/withdraw/parking.jsp" data-deadline="" data-updated="2026-12-31" data-hay="OK저축은행 OK파킹플렉스통장 파킹통장 저축은행·상호금융 500만원 이하 3.01% · 3억원 이하 2.40% · 3억원 초과 1.50% 제한 없음(입출금자유) 우대조건 없음(금액 구간별 차등금리) 우대조건 없이 구간별 금리가 적용돼요. 이자는 매월 셋째 주 토요일 다음 날과 해지 시에 지급돼요.">
-        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-parking">파킹통장</span><span class="bank-badge is-sector">저축은행·상호금융</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-parking">파킹통장</span><span class="bank-badge is-sector">저축은행·상호금융</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:ok-parkingflex" data-save-page="bank" data-save-title="OK저축은행 OK파킹플렉스통장" data-save-sub="최고 연 3.01% · 파킹통장" data-save-url="https://www.oksavingsbank.com/product/withdraw/parking.jsp" aria-pressed="false" aria-label="OK저축은행 OK파킹플렉스통장 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">OK저축은행</span><span class="bank-sep" aria-hidden="true"> · </span>OK파킹플렉스통장</h3>
-        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 3.01%</strong></div>
+        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 3.01%</strong><a class="bank-calc-link" href="/calc/?rate=3.01&type=deposit" aria-label="OK저축은행 OK파킹플렉스통장 최고 연 3.01%로 세후 이자 계산하기">이자 계산 →</a></div>
         <p class="bank-rate-note">500만원 이하 3.01% · 3억원 이하 2.40% · 3억원 초과 1.50%</p>
         <dl class="bank-meta">
           <div class="bank-meta-row"><dt>기간</dt><dd>제한 없음(입출금자유)</dd></div>
@@ -438,9 +454,9 @@
         </div>
       </article>
       <article class="bank-item" id="bank-pepper-parking5" data-id="pepper-parking5" data-type="파킹통장" data-sector="저축은행·상호금융" data-status="active" data-max="3.00" data-bank="페퍼저축은행" data-name="페퍼스 파킹통장5" data-url="https://pepperbank.kr/product/deposite/view.pepper?prdSn=98" data-deadline="" data-updated="2026-12-31" data-hay="페퍼저축은행 페퍼스 파킹통장5 파킹통장 저축은행·상호금융 5천만원 이하 3.0% · 5천만원 초과 1.0% 제한 없음(입출금자유) 우대조건 없음(디지털페퍼 앱 전용) 하루만 맡겨도 이자가 붙어요. 이자는 3·6·9·12월 셋째 주 토요일 결산 후 다음 날 원금에 가산돼요.">
-        <div class="bank-item-top"><span class="bank-badge is-parking">파킹통장</span><span class="bank-badge is-sector">저축은행·상호금융</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-parking">파킹통장</span><span class="bank-badge is-sector">저축은행·상호금융</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:pepper-parking5" data-save-page="bank" data-save-title="페퍼저축은행 페퍼스 파킹통장5" data-save-sub="최고 연 3.00% · 파킹통장" data-save-url="https://pepperbank.kr/product/deposite/view.pepper?prdSn=98" aria-pressed="false" aria-label="페퍼저축은행 페퍼스 파킹통장5 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">페퍼저축은행</span><span class="bank-sep" aria-hidden="true"> · </span>페퍼스 파킹통장5</h3>
-        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 3.00%</strong></div>
+        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 3.00%</strong><a class="bank-calc-link" href="/calc/?rate=3.00&type=deposit" aria-label="페퍼저축은행 페퍼스 파킹통장5 최고 연 3.00%로 세후 이자 계산하기">이자 계산 →</a></div>
         <p class="bank-rate-note">5천만원 이하 3.0% · 5천만원 초과 1.0%</p>
         <dl class="bank-meta">
           <div class="bank-meta-row"><dt>기간</dt><dd>제한 없음(입출금자유)</dd></div>
@@ -455,9 +471,9 @@
         </div>
       </article>
       <article class="bank-item" id="bank-sbi-cider" data-id="sbi-cider" data-type="파킹통장" data-sector="저축은행·상호금융" data-status="active" data-max="2.70" data-bank="SBI저축은행" data-name="사이다입출금통장" data-url="https://finlife.fss.or.kr/" data-deadline="" data-updated="2026-12-31" data-hay="SBI저축은행 사이다입출금통장 파킹통장 저축은행·상호금융 1억원 이하 2.7% · 1억원 초과 0.2% 제한 없음(입출금자유) 우대조건 없음(사이다뱅크 앱) 별도 실적 조건 없이 1억원까지 연 2.7%가 적용돼요. 이자는 매월 말일 결산 후 다음 달 1일에 지급돼요. (연결된 은행 홈페이지가 일시중단 상태라 금융감독원 금융상품한눈에 공시 기준으로 정리)">
-        <div class="bank-item-top"><span class="bank-badge is-parking">파킹통장</span><span class="bank-badge is-sector">저축은행·상호금융</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-parking">파킹통장</span><span class="bank-badge is-sector">저축은행·상호금융</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:sbi-cider" data-save-page="bank" data-save-title="SBI저축은행 사이다입출금통장" data-save-sub="최고 연 2.70% · 파킹통장" data-save-url="https://finlife.fss.or.kr/" aria-pressed="false" aria-label="SBI저축은행 사이다입출금통장 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">SBI저축은행</span><span class="bank-sep" aria-hidden="true"> · </span>사이다입출금통장</h3>
-        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 2.70%</strong></div>
+        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 2.70%</strong><a class="bank-calc-link" href="/calc/?rate=2.70&type=deposit" aria-label="SBI저축은행 사이다입출금통장 최고 연 2.70%로 세후 이자 계산하기">이자 계산 →</a></div>
         <p class="bank-rate-note">1억원 이하 2.7% · 1억원 초과 0.2%</p>
         <dl class="bank-meta">
           <div class="bank-meta-row"><dt>기간</dt><dd>제한 없음(입출금자유)</dd></div>
@@ -472,9 +488,9 @@
         </div>
       </article>
       <article class="bank-item" id="bank-kakao-safebox" data-id="kakao-safebox" data-type="파킹통장" data-sector="1금융권" data-status="active" data-max="2.70" data-bank="카카오뱅크" data-name="세이프박스" data-url="https://kakaobank.com/products/safeboxes" data-deadline="" data-updated="2026-12-31" data-hay="카카오뱅크 세이프박스 파킹통장 1금융권 1억원 이하 1.80% · 1억원 초과 2.70% 제한 없음(입출금자유) 우대조건 없음(금리쿠폰 별도) 입출금통장에 연결해 여유자금을 보관하는 계좌예요. 매월 넷째 금요일 다음 날 또는 요청한 날 이자가 들어와요.">
-        <div class="bank-item-top"><span class="bank-badge is-parking">파킹통장</span><span class="bank-badge is-sector">1금융권</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-parking">파킹통장</span><span class="bank-badge is-sector">1금융권</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:kakao-safebox" data-save-page="bank" data-save-title="카카오뱅크 세이프박스" data-save-sub="최고 연 2.70% · 파킹통장" data-save-url="https://kakaobank.com/products/safeboxes" aria-pressed="false" aria-label="카카오뱅크 세이프박스 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">카카오뱅크</span><span class="bank-sep" aria-hidden="true"> · </span>세이프박스</h3>
-        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 2.70%</strong></div>
+        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 2.70%</strong><a class="bank-calc-link" href="/calc/?rate=2.70&type=deposit" aria-label="카카오뱅크 세이프박스 최고 연 2.70%로 세후 이자 계산하기">이자 계산 →</a></div>
         <p class="bank-rate-note">1억원 이하 1.80% · 1억원 초과 2.70%</p>
         <dl class="bank-meta">
           <div class="bank-meta-row"><dt>기간</dt><dd>제한 없음(입출금자유)</dd></div>
@@ -489,9 +505,9 @@
         </div>
       </article>
       <article class="bank-item" id="bank-kbank-plusbox" data-id="kbank-plusbox" data-type="파킹통장" data-sector="1금융권" data-status="active" data-max="2.50" data-bank="케이뱅크" data-name="플러스박스" data-url="https://www.kbanknow.com/web/product/deposit/plusbox" data-deadline="" data-updated="2026-12-31" data-hay="케이뱅크 플러스박스 파킹통장 1금융권 5천만원 이하 1.81% · 5천만원 초과분 2.50% 제한 없음(입출금자유) 우대조건 없음(금액 구간별 차등금리) 조건 없이 구간별 금리가 적용돼요. 이자는 매월 넷째 주 토요일 결산되고 &#x27;바로 이자받기&#x27;도 돼요.">
-        <div class="bank-item-top"><span class="bank-badge is-parking">파킹통장</span><span class="bank-badge is-sector">1금융권</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-parking">파킹통장</span><span class="bank-badge is-sector">1금융권</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:kbank-plusbox" data-save-page="bank" data-save-title="케이뱅크 플러스박스" data-save-sub="최고 연 2.50% · 파킹통장" data-save-url="https://www.kbanknow.com/web/product/deposit/plusbox" aria-pressed="false" aria-label="케이뱅크 플러스박스 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">케이뱅크</span><span class="bank-sep" aria-hidden="true"> · </span>플러스박스</h3>
-        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 2.50%</strong></div>
+        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 2.50%</strong><a class="bank-calc-link" href="/calc/?rate=2.50&type=deposit" aria-label="케이뱅크 플러스박스 최고 연 2.50%로 세후 이자 계산하기">이자 계산 →</a></div>
         <p class="bank-rate-note">5천만원 이하 1.81% · 5천만원 초과분 2.50%</p>
         <dl class="bank-meta">
           <div class="bank-meta-row"><dt>기간</dt><dd>제한 없음(입출금자유)</dd></div>
@@ -506,7 +522,7 @@
         </div>
       </article>
       <article class="bank-item is-ended" id="bank-jb-123" data-id="jb-123" data-type="예금" data-sector="1금융권" data-status="ended" data-max="4.20" data-bank="전북은행" data-name="JB 123 정기예금(만기일시지급식)" data-url="https://finlife.fss.or.kr/" data-deadline="2026-12-31" data-updated="2027-01-01" data-hay="전북은행 JB 123 정기예금(만기일시지급식) 예금 1금융권 12개월 기본 3.60% · 우대 최대 0.60%p 12개월 이벤트우대 최대 0.60%p — 가입일 직전 6개월 당행 원화정기예금 미보유 0.50%p + 개인(신용)정보 수집·이용 동의 0.10%p (이벤트 2026.5.28~12.31 가입분, 최초 1년 한정) 이벤트 우대(최대 0.60%p)가 2026.12.31 가입분까지로 종료됐어요. 2027.1.1부터는 이벤트 우대 없이 기본금리만 적용돼요.">
-        <div class="bank-item-top"><span class="bank-badge is-deposit">예금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-badge is-ended">종료</span><span class="bank-checked">2027.01.01 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-deposit">예금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-badge is-ended">종료</span><span class="bank-item-end"><span class="bank-checked">2027.01.01 확인</span><button type="button" class="save-btn" data-save-id="bank:jb-123" data-save-page="bank" data-save-title="전북은행 JB 123 정기예금(만기일시지급식)" data-save-sub="최고 연 4.20% · 예금" data-save-url="https://finlife.fss.or.kr/" aria-pressed="false" aria-label="전북은행 JB 123 정기예금(만기일시지급식) 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">전북은행</span><span class="bank-sep" aria-hidden="true"> · </span>JB 123 정기예금(만기일시지급식)</h3>
         <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 4.20%</strong><span class="bank-rate-base">기본 연 3.60%</span></div>
         <p class="bank-rate-note">12개월 기본 3.60% · 우대 최대 0.60%p</p>
@@ -517,13 +533,14 @@
           <div class="bank-meta-row"><dt>판매</dt><dd>이벤트 우대 2026.05.28 ~ 2026.12.31</dd></div>
         </dl>
         <p class="bank-sum">이벤트 우대(최대 0.60%p)가 2026.12.31 가입분까지로 종료됐어요. 2027.1.1부터는 이벤트 우대 없이 기본금리만 적용돼요.</p>
+        <a class="bank-alt" href="#bankPanel" data-bank-alt="deposit">대체 상품 보기 → 진행 중인 예적금</a>
         <div class="bank-actions">
           <button type="button" class="bank-share" data-share-url="https://todayevent.github.io/bank/#bank-jb-123" data-share-title="전북은행 · JB 123 정기예금(만기일시지급식)" data-share-meta="최고 연 4.20% · 예금 · 2027.01.01 확인" data-share-note="돈줍는날 — 오늘 안 챙기면 손해! 이벤트·핫딜·생활 계산기 👉 https://todayevent.github.io/" aria-label="전북은행 · JB 123 정기예금(만기일시지급식) 공유"><span aria-hidden="true">🔗</span> 공유</button>
           <a class="bank-go" href="https://finlife.fss.or.kr/" target="_blank" rel="noopener noreferrer" aria-label="전북은행 JB 123 정기예금(만기일시지급식) 공식 안내 보기">공식 안내 보기 →</a>
         </div>
       </article>
       <article class="bank-item is-ended" id="bank-kn-ddeundeun2" data-id="kn-ddeundeun2" data-type="예금" data-sector="1금융권" data-status="ended" data-max="4.10" data-bank="경남은행" data-name="The든든예금(시즌2)" data-url="https://www.knbank.co.kr/ib20/mnu/FPMDPT020108000?FNC_PRD_DIS_CD=01&amp;FNC_PRD_NO=0000210872&amp;ib20_cur_mnu=FPMDPT020108000&amp;ib20_cur_wgt=FPMDPT110LSTV00M&amp;ib20_wc=FPMDPT110LSTV00M%3AFPMDPT221DETV00M" data-deadline="2026-12-31" data-updated="2027-01-01" data-hay="경남은행 The든든예금(시즌2) 예금 1금융권 12개월 기본 2.55% · 우대 최대 1.55%p 3·6·9·12개월(12개월 기준) 이벤트금리 최대 1.10%p(12개월, 가입고객 모두) + 마케팅·모바일메시지 동의 0.05%p + 신규고객 0.40%p(최근 12개월 정기예금 신규·해지 이력 없음) FSS 공시 판매 종료일(2026.12.31)이 지나 종료된 상품이에요. 2027년 1월 재출시 여부는 경남은행 공지를 확인하세요.">
-        <div class="bank-item-top"><span class="bank-badge is-deposit">예금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-badge is-ended">종료</span><span class="bank-checked">2027.01.01 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-deposit">예금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-badge is-ended">종료</span><span class="bank-item-end"><span class="bank-checked">2027.01.01 확인</span><button type="button" class="save-btn" data-save-id="bank:kn-ddeundeun2" data-save-page="bank" data-save-title="경남은행 The든든예금(시즌2)" data-save-sub="최고 연 4.10% · 예금" data-save-url="https://www.knbank.co.kr/ib20/mnu/FPMDPT020108000?FNC_PRD_DIS_CD=01&amp;FNC_PRD_NO=0000210872&amp;ib20_cur_mnu=FPMDPT020108000&amp;ib20_cur_wgt=FPMDPT110LSTV00M&amp;ib20_wc=FPMDPT110LSTV00M%3AFPMDPT221DETV00M" aria-pressed="false" aria-label="경남은행 The든든예금(시즌2) 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">경남은행</span><span class="bank-sep" aria-hidden="true"> · </span>The든든예금(시즌2)</h3>
         <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 4.10%</strong><span class="bank-rate-base">기본 연 2.55%</span></div>
         <p class="bank-rate-note">12개월 기본 2.55% · 우대 최대 1.55%p</p>
@@ -534,13 +551,14 @@
           <div class="bank-meta-row"><dt>판매</dt><dd>2025.01.02 ~ 2026.12.31 (FSS 공시 판매 종료일·한도 소진 시 조기종료)</dd></div>
         </dl>
         <p class="bank-sum">FSS 공시 판매 종료일(2026.12.31)이 지나 종료된 상품이에요. 2027년 1월 재출시 여부는 경남은행 공지를 확인하세요.</p>
+        <a class="bank-alt" href="#bankPanel" data-bank-alt="deposit">대체 상품 보기 → 진행 중인 예적금</a>
         <div class="bank-actions">
           <button type="button" class="bank-share" data-share-url="https://todayevent.github.io/bank/#bank-kn-ddeundeun2" data-share-title="경남은행 · The든든예금(시즌2)" data-share-meta="최고 연 4.10% · 예금 · 2027.01.01 확인" data-share-note="돈줍는날 — 오늘 안 챙기면 손해! 이벤트·핫딜·생활 계산기 👉 https://todayevent.github.io/" aria-label="경남은행 · The든든예금(시즌2) 공유"><span aria-hidden="true">🔗</span> 공유</button>
           <a class="bank-go" href="https://www.knbank.co.kr/ib20/mnu/FPMDPT020108000?FNC_PRD_DIS_CD=01&amp;FNC_PRD_NO=0000210872&amp;ib20_cur_mnu=FPMDPT020108000&amp;ib20_cur_wgt=FPMDPT110LSTV00M&amp;ib20_wc=FPMDPT110LSTV00M%3AFPMDPT221DETV00M" target="_blank" rel="noopener noreferrer" aria-label="경남은행 The든든예금(시즌2) 공식 안내 보기">공식 안내 보기 →</a>
         </div>
       </article>
       <article class="bank-item is-ended" id="bank-ibk-dday-xmas" data-id="ibk-dday-xmas" data-type="적금" data-sector="1금융권" data-status="ended" data-max="13.75" data-bank="IBK기업은행" data-name="IBK D-day 적금(미리 메리크리스마스)" data-url="https://ibk.co.kr/event/ingDetailEvent.ibk?evnt_dscd=H&amp;evnt_srno=103660&amp;pageId=" data-deadline="2026-12-21" data-updated="2026-12-31" data-hay="IBK기업은행 IBK D-day 적금(미리 메리크리스마스) 적금 1금융권 31일 기본 2.70% · 우대 최대 11.05%p 31일(자유적립식) 출석체크 20회 완료 9.55%p + 목표달성 축하금리 1.00%p + 최초고객 0.50%p 연말 한정으로 판매가 끝난 31일 단기 특판 적금이에요. 기록 보존용으로 남겨 둡니다.">
-        <div class="bank-item-top"><span class="bank-badge is-saving">적금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-badge is-ended">종료</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-saving">적금</span><span class="bank-badge is-sector">1금융권</span><span class="bank-badge is-ended">종료</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:ibk-dday-xmas" data-save-page="bank" data-save-title="IBK기업은행 IBK D-day 적금(미리 메리크리스마스)" data-save-sub="최고 연 13.75% · 적금" data-save-url="https://ibk.co.kr/event/ingDetailEvent.ibk?evnt_dscd=H&amp;evnt_srno=103660&amp;pageId=" aria-pressed="false" aria-label="IBK기업은행 IBK D-day 적금(미리 메리크리스마스) 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">IBK기업은행</span><span class="bank-sep" aria-hidden="true"> · </span>IBK D-day 적금(미리 메리크리스마스)</h3>
         <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 13.75%</strong><span class="bank-rate-base">기본 연 2.70%</span></div>
         <p class="bank-rate-note">31일 기본 2.70% · 우대 최대 11.05%p</p>
@@ -551,13 +569,14 @@
           <div class="bank-meta-row"><dt>판매</dt><dd>2026.12.08 ~ 2026.12.21 (판매 종료)</dd></div>
         </dl>
         <p class="bank-sum">연말 한정으로 판매가 끝난 31일 단기 특판 적금이에요. 기록 보존용으로 남겨 둡니다.</p>
+        <a class="bank-alt" href="#bankPanel" data-bank-alt="deposit">대체 상품 보기 → 진행 중인 예적금</a>
         <div class="bank-actions">
           <button type="button" class="bank-share" data-share-url="https://todayevent.github.io/bank/#bank-ibk-dday-xmas" data-share-title="IBK기업은행 · IBK D-day 적금(미리 메리크리스마스)" data-share-meta="최고 연 13.75% · 적금 · 2026.12.31 확인" data-share-note="돈줍는날 — 오늘 안 챙기면 손해! 이벤트·핫딜·생활 계산기 👉 https://todayevent.github.io/" aria-label="IBK기업은행 · IBK D-day 적금(미리 메리크리스마스) 공유"><span aria-hidden="true">🔗</span> 공유</button>
           <a class="bank-go" href="https://ibk.co.kr/event/ingDetailEvent.ibk?evnt_dscd=H&amp;evnt_srno=103660&amp;pageId=" target="_blank" rel="noopener noreferrer" aria-label="IBK기업은행 IBK D-day 적금(미리 메리크리스마스) 공식 안내 보기">공식 안내 보기 →</a>
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-shinhan-mrlife" data-id="shinhan-mrlife" data-card="1" data-type="신용카드" data-sector="카드사 (신용)" data-status="active" data-max="0.00" data-bank="신한카드" data-name="신한카드 Mr.Life" data-url="https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html" data-deadline="" data-updated="2026-12-31" data-hay="신한카드 신한카드 Mr.Life 신용카드 카드사 (신용) 전월 30만원 이상(구간별 한도) 전기·도시가스·통신요금 10% 할인 · 편의점·병원/약국·세탁소 상시 10% · 야간(21시~9시) 온라인쇼핑·택시·식음료 10% · 주말 할인마트 10%·주유 리터당 60원 공과금·생활비 위주로 쓰는 사람이 쓰기 좋은 생활비 카드. 전월 이용금액 구간(30만/50만/100만원)에 따라 서비스별 월 할인한도가 달라지고, 가족카드는 발급할 수 없습니다.">
-        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:shinhan-mrlife" data-save-page="bank" data-save-title="신한카드 신한카드 Mr.Life" data-save-sub="신용카드 · 연회비 국내 15,000원 · 카드사 (신용)" data-save-url="https://www.shinhancard.com/pconts/html/card/apply/credit/1187937_2207.html" aria-pressed="false" aria-label="신한카드 신한카드 Mr.Life 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">신한카드</span><span class="bank-sep" aria-hidden="true"> · </span>신한카드 Mr.Life</h3>
         <p class="bank-rate-note">전기·도시가스·통신요금 10% 할인 · 편의점·병원/약국·세탁소 상시 10% · 야간(21시~9시) 온라인쇼핑·택시·식음료 10% · 주말 할인마트 10%·주유 리터당 60원</p>
         <dl class="bank-meta">
@@ -572,7 +591,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-samsung-taptap-o" data-id="samsung-taptap-o" data-card="1" data-type="신용카드" data-sector="카드사 (신용)" data-status="active" data-max="0.00" data-bank="삼성카드" data-name="삼성카드 taptap O" data-url="https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1483" data-deadline="" data-updated="2026-12-31" data-hay="삼성카드 삼성카드 taptap O 신용카드 카드사 (신용) 전월 30만원 이상 대중교통·택시 10% 할인(월 5천원) · 이동통신요금 10% 할인(월 5천원) · 라이프스타일 패키지(쇼핑 7% 할인·커피 30~50% 할인 등 선택) · 해외 1.3% 적립 교통·통신·커피·쇼핑을 골고루 쓰는 사람에게 맞춘 카드. 라이프스타일 패키지는 매달 앱에서 바꿀 수 있고 발급월에는 제공되지 않습니다. 전월 이용금액에서는 대중교통·택시·상품권 등이 빠집니다.">
-        <div class="bank-item-top"><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:samsung-taptap-o" data-save-page="bank" data-save-title="삼성카드 삼성카드 taptap O" data-save-sub="신용카드 · 연회비 국내 10,000원 · 카드사 (신용)" data-save-url="https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1483" aria-pressed="false" aria-label="삼성카드 삼성카드 taptap O 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">삼성카드</span><span class="bank-sep" aria-hidden="true"> · </span>삼성카드 taptap O</h3>
         <p class="bank-rate-note">대중교통·택시 10% 할인(월 5천원) · 이동통신요금 10% 할인(월 5천원) · 라이프스타일 패키지(쇼핑 7% 할인·커피 30~50% 할인 등 선택) · 해외 1.3% 적립</p>
         <dl class="bank-meta">
@@ -587,7 +606,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-hyundai-zero-edition3" data-id="hyundai-zero-edition3" data-card="1" data-type="신용카드" data-sector="카드사 (신용)" data-status="active" data-max="0.00" data-bank="현대카드" data-name="현대카드ZERO Edition3(할인형)" data-url="https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZROE3&amp;cardflag=RC" data-deadline="" data-updated="2026-12-31" data-hay="현대카드 현대카드ZERO Edition3(할인형) 신용카드 카드사 (신용) 실적 조건 없음 실적·한도 제한 없이 국내외 가맹점 0.8% 청구 할인 · 할인 횟수·이용 한도 제한 없음 · X 긴급할인(선지급 포인트) 전월 실적을 채우지 않아도 쓰는 만큼 0.8%가 할인되는 단순한 카드. 공과금·등록금·상품권·후불하이패스 등은 할인에서 빠지고, 해외 이용 시 국제브랜드 수수료와 해외서비스 수수료는 할인 대상이 아닙니다.">
-        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:hyundai-zero-edition3" data-save-page="bank" data-save-title="현대카드 현대카드ZERO Edition3(할인형)" data-save-sub="신용카드 · 연회비 국내 15,000원 · 카드사 (신용)" data-save-url="https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=ZROE3&amp;cardflag=RC" aria-pressed="false" aria-label="현대카드 현대카드ZERO Edition3(할인형) 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">현대카드</span><span class="bank-sep" aria-hidden="true"> · </span>현대카드ZERO Edition3(할인형)</h3>
         <p class="bank-rate-note">실적·한도 제한 없이 국내외 가맹점 0.8% 청구 할인 · 할인 횟수·이용 한도 제한 없음 · X 긴급할인(선지급 포인트)</p>
         <dl class="bank-meta">
@@ -602,7 +621,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-kb-easyall-titanium" data-id="kb-easyall-titanium" data-card="1" data-type="신용카드" data-sector="카드사 (신용)" data-status="active" data-max="0.00" data-bank="KB국민카드" data-name="KB국민 Easy all 티타늄카드" data-url="https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09256&amp;mainCC=a" data-deadline="" data-updated="2026-12-31" data-hay="KB국민카드 KB국민 Easy all 티타늄카드 신용카드 카드사 (신용) 전월 50만원 이상(선택서비스) 20개 영역을 고르는 DIY모드 또는 많이 쓴 영역 자동 캐시백(Auto모드) · A그룹 3%(음식·교육·병원약국·해외/면세점·관리비/공과금) · B그룹 5%(마트·주유·통신·온라인쇼핑·소셜커머스) · C그룹 7%(스포츠·대중교통·패션·뷰티·편의점) · D그룹 10%(택시·커피·제과/패스트푸드·배달앱·구독/영화) · 티타늄 서비스(공항라운지·발레파킹, 전월 30만원 이상) 자주 쓰는 영역을 직접 조합해 할인받는 카드. 전월 50만원 이상이면 월 1만 6천원, 100만원 이상 3만 2천원, 150만원 이상 4만 8천원 한도가 주어지고, 연회비가 3만원인 만큼 혜택 사용량을 따져보고 결정하는 게 좋습니다.">
-        <div class="bank-item-top"><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:kb-easyall-titanium" data-save-page="bank" data-save-title="KB국민카드 KB국민 Easy all 티타늄카드" data-save-sub="신용카드 · 연회비 국내 30,000원(모바일단독 24,000원) · 카드사 (신용)" data-save-url="https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09256&amp;mainCC=a" aria-pressed="false" aria-label="KB국민카드 KB국민 Easy all 티타늄카드 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">KB국민카드</span><span class="bank-sep" aria-hidden="true"> · </span>KB국민 Easy all 티타늄카드</h3>
         <p class="bank-rate-note">20개 영역을 고르는 DIY모드 또는 많이 쓴 영역 자동 캐시백(Auto모드) · A그룹 3%(음식·교육·병원약국·해외/면세점·관리비/공과금) · B그룹 5%(마트·주유·통신·온라인쇼핑·소셜커머스) · C그룹 7%(스포츠·대중교통·패션·뷰티·편의점) · D그룹 10%(택시·커피·제과/패스트푸드·배달앱·구독/영화) · 티타늄 서비스(공항라운지·발레파킹, 전월 30만원 이상)</p>
         <dl class="bank-meta">
@@ -617,7 +636,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-kakaobank-friends-check" data-id="kakaobank-friends-check" data-card="1" data-type="체크카드" data-sector="카드사 (체크)" data-status="active" data-max="0.00" data-bank="카카오뱅크" data-name="카카오뱅크 프렌즈 체크카드" data-url="https://www.kakaobank.com/products/checkcard/" data-deadline="" data-updated="2026-12-31" data-hay="카카오뱅크 카카오뱅크 프렌즈 체크카드 체크카드 카드사 (체크) 실적 조건 없음 평일 0.2% · 주말/공휴일 0.4% 캐시백(전월 실적·적립한도 없음) · 후불교통카드 · 해외결제 · ATM 수수료 무료 전월 실적과 연회비 없이 쓰는 금액 그대로 캐시백을 받는 체크카드. 캐시백은 다음 달 10일에 결제계좌로 입금되고, 상품권·제세공과금·교통카드 이용금액 등은 캐시백 대상에서 빠집니다.">
-        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:kakaobank-friends-check" data-save-page="bank" data-save-title="카카오뱅크 카카오뱅크 프렌즈 체크카드" data-save-sub="체크카드 · 연회비 국내 없음 · 카드사 (체크)" data-save-url="https://www.kakaobank.com/products/checkcard/" aria-pressed="false" aria-label="카카오뱅크 카카오뱅크 프렌즈 체크카드 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">카카오뱅크</span><span class="bank-sep" aria-hidden="true"> · </span>카카오뱅크 프렌즈 체크카드</h3>
         <p class="bank-rate-note">평일 0.2% · 주말/공휴일 0.4% 캐시백(전월 실적·적립한도 없음) · 후불교통카드 · 해외결제 · ATM 수수료 무료</p>
         <dl class="bank-meta">
@@ -632,7 +651,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-kakaobank-the-check" data-id="kakaobank-the-check" data-card="1" data-type="체크카드" data-sector="카드사 (체크)" data-status="active" data-max="0.00" data-bank="카카오뱅크" data-name="카카오뱅크 The 체크카드 with 모두의카드" data-url="https://www.kakaobank.com/products/thecheckcard" data-deadline="" data-updated="2026-12-31" data-hay="카카오뱅크 카카오뱅크 The 체크카드 with 모두의카드 체크카드 카드사 (체크) 실적 조건 없음(지난달 이용실적 없어도 혜택 제공) 혜택팩 선택(어디서나 0.5% 캐시백 · 가성비 브랜드 5% · 소득·세액공제 업종 5%) · 매일 1천원·매월 2만원까지 · 모두의카드(K-패스) 기능 혜택팩을 매일 바꿔 쓸 수 있는 체크카드로 회원당 1장만 발급됩니다. 혜택 기간은 2026.09.21~2027.06.30이고, 결제 즉시 캐시백이 적용됩니다.">
-        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:kakaobank-the-check" data-save-page="bank" data-save-title="카카오뱅크 카카오뱅크 The 체크카드 with 모두의카드" data-save-sub="체크카드 · 연회비 국내 없음 · 카드사 (체크)" data-save-url="https://www.kakaobank.com/products/thecheckcard" aria-pressed="false" aria-label="카카오뱅크 카카오뱅크 The 체크카드 with 모두의카드 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">카카오뱅크</span><span class="bank-sep" aria-hidden="true"> · </span>카카오뱅크 The 체크카드 with 모두의카드</h3>
         <p class="bank-rate-note">혜택팩 선택(어디서나 0.5% 캐시백 · 가성비 브랜드 5% · 소득·세액공제 업종 5%) · 매일 1천원·매월 2만원까지 · 모두의카드(K-패스) 기능</p>
         <dl class="bank-meta">
@@ -647,7 +666,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-kakaobank-travel-check" data-id="kakaobank-travel-check" data-card="1" data-type="체크카드" data-sector="카드사 (체크)" data-status="active" data-max="0.00" data-bank="카카오뱅크" data-name="카카오뱅크 트래블 체크카드" data-url="https://www.kakaobank.com/products/travelcard" data-deadline="" data-updated="2026-12-31" data-hay="카카오뱅크 카카오뱅크 트래블 체크카드 체크카드 카드사 (체크) 전월 국내 30만원 이상(추가혜택) 해외 결제 수수료 면제 · 해외 ATM 출금 수수료 면제(월 5회) · 공항라운지 이용권 2회 무료(전월 국내 30만원 이상) · 국내외 교통업종 5% 캐시백(전월 30만원 이상·월 3천원 한도) 여행·해외결제에 초점을 맞춘 체크카드. 기본 혜택은 실적 조건 없이 제공되고, 라운지·교통 캐시백은 전월 국내 30만원 이상일 때 붙습니다. 혜택 기간은 2026.12.07~2027.12.31입니다.">
-        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:kakaobank-travel-check" data-save-page="bank" data-save-title="카카오뱅크 카카오뱅크 트래블 체크카드" data-save-sub="체크카드 · 연회비 국내 없음 · 카드사 (체크)" data-save-url="https://www.kakaobank.com/products/travelcard" aria-pressed="false" aria-label="카카오뱅크 카카오뱅크 트래블 체크카드 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">카카오뱅크</span><span class="bank-sep" aria-hidden="true"> · </span>카카오뱅크 트래블 체크카드</h3>
         <p class="bank-rate-note">해외 결제 수수료 면제 · 해외 ATM 출금 수수료 면제(월 5회) · 공항라운지 이용권 2회 무료(전월 국내 30만원 이상) · 국내외 교통업종 5% 캐시백(전월 30만원 이상·월 3천원 한도)</p>
         <dl class="bank-meta">
@@ -662,7 +681,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-tossbank-check" data-id="tossbank-check" data-card="1" data-type="체크카드" data-sector="카드사 (체크)" data-status="active" data-max="0.00" data-bank="토스뱅크" data-name="토스뱅크 체크카드" data-url="https://www.tossbank.com/product-service/card/check-card" data-deadline="" data-updated="2026-12-31" data-hay="토스뱅크 토스뱅크 체크카드 체크카드 카드사 (체크) 실적 조건 없음 해외 결제 수수료 무료(외화통장 연결 시) · 해외 ATM 출금 수수료 무료(월 5회·US$700까지) · 오프라인 캐시백(편의점·대중교통·음식&amp;음료·마트&amp;백화점·서점·즉석사진·영화관 7개 영역, 결제당 100원 또는 500원·월 10회) 해외 결제·ATM 수수료가 무료인 체크카드. 오프라인 캐시백(스위치 캐시백 시즌6)은 2027년 1월 20일까지이며, 영역별 하루 1회·월 10회·영역별 월 5,000원 한도가 있습니다.">
-        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:tossbank-check" data-save-page="bank" data-save-title="토스뱅크 토스뱅크 체크카드" data-save-sub="체크카드 · 연회비 국내 없음 · 카드사 (체크)" data-save-url="https://www.tossbank.com/product-service/card/check-card" aria-pressed="false" aria-label="토스뱅크 토스뱅크 체크카드 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">토스뱅크</span><span class="bank-sep" aria-hidden="true"> · </span>토스뱅크 체크카드</h3>
         <p class="bank-rate-note">해외 결제 수수료 무료(외화통장 연결 시) · 해외 ATM 출금 수수료 무료(월 5회·US$700까지) · 오프라인 캐시백(편의점·대중교통·음식&amp;음료·마트&amp;백화점·서점·즉석사진·영화관 7개 영역, 결제당 100원 또는 500원·월 10회)</p>
         <dl class="bank-meta">
@@ -677,7 +696,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-kb-my-wesh" data-id="kb-my-wesh" data-card="1" data-type="신용카드" data-sector="카드사 (신용)" data-status="active" data-max="0.00" data-bank="KB국민카드" data-name="KB국민 My WE:SH 카드" data-url="https://card.kbcard.com/cards/products/credit-cards/kb-my-wesh-card" data-deadline="" data-updated="2026-12-31" data-hay="KB국민카드 KB국민 My WE:SH 카드 신용카드 카드사 (신용) 전월 40만원 이상 KB Pay 10% 청구할인(월 5,000원·건당 2,500원) · 음식점·편의점(GS25·CU) 10%(월 5,000원) · 이동통신 10%·OTT 30%(월 5,000원) · 선택 서비스팩 1개(배달·커피 5% / 택시·커피 5%·영화관 30% / 미용실·스포츠·온라인서점·올리브영 5%) · 생일 달 선택 서비스 한도 2배 · 전월실적 채워드림(연 2회·최대 5만원) KB Pay·외식·편의점·통신·OTT를 기본으로 할인받고, 배달·커피·영화·미용실 등 3가지 서비스팩 중 1개를 골라 추가 할인받는 카드. 전월 이용실적 40만원 이상일 때 혜택이 제공되고, 상품권·아파트관리비·공과금·교통요금 등은 실적에서 빠집니다.">
-        <div class="bank-item-top"><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:kb-my-wesh" data-save-page="bank" data-save-title="KB국민카드 KB국민 My WE:SH 카드" data-save-sub="신용카드 · 연회비 국내 15,000원(모바일단독 9,000원) · 카드사 (신용)" data-save-url="https://card.kbcard.com/cards/products/credit-cards/kb-my-wesh-card" aria-pressed="false" aria-label="KB국민카드 KB국민 My WE:SH 카드 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">KB국민카드</span><span class="bank-sep" aria-hidden="true"> · </span>KB국민 My WE:SH 카드</h3>
         <p class="bank-rate-note">KB Pay 10% 청구할인(월 5,000원·건당 2,500원) · 음식점·편의점(GS25·CU) 10%(월 5,000원) · 이동통신 10%·OTT 30%(월 5,000원) · 선택 서비스팩 1개(배달·커피 5% / 택시·커피 5%·영화관 30% / 미용실·스포츠·온라인서점·올리브영 5%) · 생일 달 선택 서비스 한도 2배 · 전월실적 채워드림(연 2회·최대 5만원)</p>
         <dl class="bank-meta">
@@ -692,7 +711,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-lotte-loca-365" data-id="lotte-loca-365" data-card="1" data-type="신용카드" data-sector="카드사 (신용)" data-status="active" data-max="0.00" data-bank="롯데카드" data-name="LOCA 365 카드" data-url="https://www.lottecard.co.kr/xfront/card/card-detail/?vtCdKndC=P14028-A14028" data-deadline="" data-updated="2026-12-31" data-hay="롯데카드 LOCA 365 카드 신용카드 카드사 (신용) 전월 50만원 이상(본인·가족카드 합산) 아파트관리비·공과금(도시가스·전기)·이동통신·대중교통·보험료·학습지·배달앱 10% 결제일 할인(영역별 월 5,000원·월 최대 35,000원) · 스트리밍 1,500원 할인(월 1회) · 국내 가맹점 2~3개월 무이자 할부 관리비·통신비·교통비·보험료 등 매달 나가는 생활요금을 10%씩 할인받는 카드. 지난달 50만원 이상 이용 시 혜택이 제공되고, 생활업종 할인은 건당 2만원 이상 결제 건에 적용됩니다. 연회비가 2만원이라 실제 절감액을 따져보고 고르는 게 좋습니다.">
-        <div class="bank-item-top"><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:lotte-loca-365" data-save-page="bank" data-save-title="롯데카드 LOCA 365 카드" data-save-sub="신용카드 · 연회비 국내 20,000원 · 카드사 (신용)" data-save-url="https://www.lottecard.co.kr/xfront/card/card-detail/?vtCdKndC=P14028-A14028" aria-pressed="false" aria-label="롯데카드 LOCA 365 카드 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">롯데카드</span><span class="bank-sep" aria-hidden="true"> · </span>LOCA 365 카드</h3>
         <p class="bank-rate-note">아파트관리비·공과금(도시가스·전기)·이동통신·대중교통·보험료·학습지·배달앱 10% 결제일 할인(영역별 월 5,000원·월 최대 35,000원) · 스트리밍 1,500원 할인(월 1회) · 국내 가맹점 2~3개월 무이자 할부</p>
         <dl class="bank-meta">
@@ -707,7 +726,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-hana-wonder2-free" data-id="hana-wonder2-free" data-card="1" data-type="신용카드" data-sector="카드사 (신용)" data-status="active" data-max="0.00" data-bank="하나카드" data-name="원더카드 2.0 FREE" data-url="https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=16780" data-deadline="" data-updated="2026-12-31" data-hay="하나카드 원더카드 2.0 FREE 신용카드 카드사 (신용) 실적 조건 없음 국내외 가맹점 0.7% 청구할인(한도 없음) · 온라인 간편결제 1.2%(하나페이·삼성페이·네이버페이·카카오페이 등) · 쿠팡·마트·베이커리 2% · 대중교통 3% (청구할인 통합 월 5만원) · 국내 5만원 이상 2~3개월 무이자 할부 · 해외결제를 외화 하나머니로 바꾸는 트래블 스위치(수수료 면제) 전월 실적 없이 전 가맹점 0.7%, 온라인 간편결제 1.2%, 쿠팡·마트·베이커리 2%, 대중교통 3%를 챙기는 기본형 카드. 간편결제 할인은 온라인 결제 건에 한하고, 무이자할부 이용금액은 혜택에서 빠집니다.">
-        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:hana-wonder2-free" data-save-page="bank" data-save-title="하나카드 원더카드 2.0 FREE" data-save-sub="신용카드 · 연회비 국내 12,000원 · 카드사 (신용)" data-save-url="https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=16780" aria-pressed="false" aria-label="하나카드 원더카드 2.0 FREE 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">하나카드</span><span class="bank-sep" aria-hidden="true"> · </span>원더카드 2.0 FREE</h3>
         <p class="bank-rate-note">국내외 가맹점 0.7% 청구할인(한도 없음) · 온라인 간편결제 1.2%(하나페이·삼성페이·네이버페이·카카오페이 등) · 쿠팡·마트·베이커리 2% · 대중교통 3% (청구할인 통합 월 5만원) · 국내 5만원 이상 2~3개월 무이자 할부 · 해외결제를 외화 하나머니로 바꾸는 트래블 스위치(수수료 면제)</p>
         <dl class="bank-meta">
@@ -722,7 +741,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-nh-zgm-discount" data-id="nh-zgm-discount" data-card="1" data-type="신용카드" data-sector="카드사 (신용)" data-status="active" data-max="0.00" data-bank="NH농협카드" data-name="zgm 할인카드" data-url="https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010515" data-deadline="" data-updated="2026-12-31" data-hay="NH농협카드 zgm 할인카드 신용카드 카드사 (신용) 전월 40만원 이상 국내 전 가맹점 1%·NH페이 온라인·해외 2% 청구할인(일 1만원·월 통합 4만원) · 생활할인(공과금·이동통신·새벽배송·대형마트·보험·반려동물 10%, 디지털구독 30%, 영역당 월 5,000원·월 2만원) · 전 세계 공항라운지 연 2회 무료 전 가맹점 기본 할인에 관리비·통신비·배달·마트 등 생활비 할인을 더한 카드. 기본할인과 생활할인 중 큰 혜택 하나만 적용되고, 공과금·후불교통·택시 이용금액 등은 전월 실적에서 빠집니다. 연회비가 2만 7천원대라 할인 한도를 꼭 확인하세요.">
-        <div class="bank-item-top"><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:nh-zgm-discount" data-save-page="bank" data-save-title="NH농협카드 zgm 할인카드" data-save-sub="신용카드 · 연회비 국내 27,000원(모바일 21,000원) · 카드사 (신용)" data-save-url="https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010515" aria-pressed="false" aria-label="NH농협카드 zgm 할인카드 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">NH농협카드</span><span class="bank-sep" aria-hidden="true"> · </span>zgm 할인카드</h3>
         <p class="bank-rate-note">국내 전 가맹점 1%·NH페이 온라인·해외 2% 청구할인(일 1만원·월 통합 4만원) · 생활할인(공과금·이동통신·새벽배송·대형마트·보험·반려동물 10%, 디지털구독 30%, 영역당 월 5,000원·월 2만원) · 전 세계 공항라운지 연 2회 무료</p>
         <dl class="bank-meta">
@@ -737,7 +756,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-woori-jeongseok2-shoppingplus" data-id="woori-jeongseok2-shoppingplus" data-card="1" data-type="신용카드" data-sector="카드사 (신용)" data-status="active" data-max="0.00" data-bank="우리카드" data-name="카드의정석2 SHOPPING+" data-url="https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html" data-deadline="" data-updated="2026-12-31" data-hay="우리카드 카드의정석2 SHOPPING+ 신용카드 카드사 (신용) 전월 30만원 이상 온라인 쇼핑 10%·오프라인 쇼핑 10% 청구할인(건당 5만원까지, 전월 실적별 온라인 월 4천~1만6천원·오프라인 월 6천~2만4천원) · 온라인 4대 간편결제(삼성페이·네이버페이·카카오페이·PAYCO) 5% 추가 · 주말 주유 리터당 60원 · 스타벅스·폴바셋 10% 쿠팡·온라인쇼핑·백화점·마트·아울렛·편의점·올리브영 등 온·오프라인 쇼핑에 몰아 쓰는 카드. 전월 30만원 이상일 때 할인이 시작되고, 할인받은 금액의 50%만 다음 달 실적으로 인정됩니다.">
-        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:woori-jeongseok2-shoppingplus" data-save-page="bank" data-save-title="우리카드 카드의정석2 SHOPPING+" data-save-sub="신용카드 · 연회비 국내 10,000원 · 카드사 (신용)" data-save-url="https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html" aria-pressed="false" aria-label="우리카드 카드의정석2 SHOPPING+ 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">우리카드</span><span class="bank-sep" aria-hidden="true"> · </span>카드의정석2 SHOPPING+</h3>
         <p class="bank-rate-note">온라인 쇼핑 10%·오프라인 쇼핑 10% 청구할인(건당 5만원까지, 전월 실적별 온라인 월 4천~1만6천원·오프라인 월 6천~2만4천원) · 온라인 4대 간편결제(삼성페이·네이버페이·카카오페이·PAYCO) 5% 추가 · 주말 주유 리터당 60원 · 스타벅스·폴바셋 10%</p>
         <dl class="bank-meta">
@@ -752,7 +771,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-shinhan-sol-travel" data-id="shinhan-sol-travel" data-card="1" data-type="신용카드" data-sector="카드사 (신용)" data-status="active" data-max="0.00" data-bank="신한카드" data-name="신한카드 SOL트래블" data-url="https://www.shinhancard.com/pconts/html/card/apply/credit/1227751_2207.html" data-deadline="" data-updated="2026-12-31" data-hay="신한카드 신한카드 SOL트래블 신용카드 카드사 (신용) 전월 국내 40만원 이상 해외 이용 시 국제브랜드 수수료(1%)·해외서비스 수수료(0.18%) 면제 · 환율 100% 우대 · 해외 ATM 인출 수수료(건당 $3) 면제 · 해외 이용금액 0.5%·국내 0.5% 기본 적립 + 여행·교통·쇼핑·맛집·운동 1.5% 추가(월 5만 포인트) · 전 세계 공항라운지 연 3회 해외 결제 수수료와 환전 수수료를 아끼는 데 초점을 맞춘 여행용 카드. 수수료 면제·환율 우대·라운지는 전월 국내 이용금액 40만원 이상일 때 적용되고, 기본 0.5% 적립은 실적과 관계없이 제공됩니다. 연회비가 2만 7천~3만원이라 여행 빈도와 비교해 고르는 게 좋습니다.">
-        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-credit">신용카드</span><span class="bank-badge is-sector">카드사 (신용)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:shinhan-sol-travel" data-save-page="bank" data-save-title="신한카드 신한카드 SOL트래블" data-save-sub="신용카드 · 연회비 국내 27,000원 · 카드사 (신용)" data-save-url="https://www.shinhancard.com/pconts/html/card/apply/credit/1227751_2207.html" aria-pressed="false" aria-label="신한카드 신한카드 SOL트래블 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">신한카드</span><span class="bank-sep" aria-hidden="true"> · </span>신한카드 SOL트래블</h3>
         <p class="bank-rate-note">해외 이용 시 국제브랜드 수수료(1%)·해외서비스 수수료(0.18%) 면제 · 환율 100% 우대 · 해외 ATM 인출 수수료(건당 $3) 면제 · 해외 이용금액 0.5%·국내 0.5% 기본 적립 + 여행·교통·쇼핑·맛집·운동 1.5% 추가(월 5만 포인트) · 전 세계 공항라운지 연 3회</p>
         <dl class="bank-meta">
@@ -767,7 +786,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-kbank-one-check" data-id="kbank-one-check" data-card="1" data-type="체크카드" data-sector="카드사 (체크)" data-status="active" data-max="0.00" data-bank="케이뱅크" data-name="케이뱅크 ONE 체크카드" data-url="https://www.kbanknow.com/web/product/card/one-card" data-deadline="" data-updated="2026-12-31" data-hay="케이뱅크 케이뱅크 ONE 체크카드 체크카드 카드사 (체크) 실적 조건 없음 캐시백 선택형(시즌6) — 369 캐시백(1만원 이상 결제 3의 배수 회차마다 1,000원) · 모두 다 캐시백(오프라인 0.6%·온라인 1.1%) · 여기서 더 캐시백(커피·편의점·배달·통신 3사 등 5%) · 모두의카드(K-패스) 대중교통 캐시백(월 최대 3,000원) · 후불교통카드(월 30만원) 전월 실적과 연회비 없이 매월 캐시백 방식(시즌6 기준)을 골라 쓰는 체크카드. 만 17세 이상 케이뱅크 계좌 보유 고객이 발급할 수 있고, 해외결제 시 VISA 국제브랜드 수수료 1.1%·해외서비스 수수료 0.25%가 별도로 붙습니다. 항공·호텔·렌터카 등 일부 해외 업종은 이용할 수 없습니다.">
-        <div class="bank-item-top"><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:kbank-one-check" data-save-page="bank" data-save-title="케이뱅크 케이뱅크 ONE 체크카드" data-save-sub="체크카드 · 연회비 국내 없음 · 카드사 (체크)" data-save-url="https://www.kbanknow.com/web/product/card/one-card" aria-pressed="false" aria-label="케이뱅크 케이뱅크 ONE 체크카드 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">케이뱅크</span><span class="bank-sep" aria-hidden="true"> · </span>케이뱅크 ONE 체크카드</h3>
         <p class="bank-rate-note">캐시백 선택형(시즌6) — 369 캐시백(1만원 이상 결제 3의 배수 회차마다 1,000원) · 모두 다 캐시백(오프라인 0.6%·온라인 1.1%) · 여기서 더 캐시백(커피·편의점·배달·통신 3사 등 5%) · 모두의카드(K-패스) 대중교통 캐시백(월 최대 3,000원) · 후불교통카드(월 30만원)</p>
         <dl class="bank-meta">
@@ -782,7 +801,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-shinhan-deepdream-check" data-id="shinhan-deepdream-check" data-card="1" data-type="체크카드" data-sector="카드사 (체크)" data-status="active" data-max="0.00" data-bank="신한카드" data-name="신한카드 Deep Dream 체크" data-url="https://www.shinhancard.com/pconts/html/card/apply/check/1188313_2206.html" data-deadline="" data-updated="2026-12-31" data-hay="신한카드 신한카드 Deep Dream 체크 체크카드 카드사 (체크) 전월 20만원 이상(추가 적립) 전월 실적·한도 없이 국내외 0.2% 포인트 적립 · DREAM 영역(할인점·편의점·잡화·영화·커피·해외·이동통신) 0.6% · 가장 많이 쓴 DREAM 영역 1.0% · 주말 주유 리터당 40원 · 택시 3·6·9번째 이용 1,000원 할인(전월 20만원 이상) · 신한은행 수수료 면제 연회비 없이 기본 0.2%를 적립하고, 자주 쓰는 할인점·편의점·커피·해외·통신 영역에서 최대 1%까지 적립되는 체크카드. 전월 20만원 이상이면 추가 적립이 붙고, 적립 한도는 20만/40만/80만원 구간에 따라 월 5천·1만5천·3만 포인트입니다.">
-        <div class="bank-item-top"><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:shinhan-deepdream-check" data-save-page="bank" data-save-title="신한카드 신한카드 Deep Dream 체크" data-save-sub="체크카드 · 연회비 국내 없음 · 카드사 (체크)" data-save-url="https://www.shinhancard.com/pconts/html/card/apply/check/1188313_2206.html" aria-pressed="false" aria-label="신한카드 신한카드 Deep Dream 체크 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">신한카드</span><span class="bank-sep" aria-hidden="true"> · </span>신한카드 Deep Dream 체크</h3>
         <p class="bank-rate-note">전월 실적·한도 없이 국내외 0.2% 포인트 적립 · DREAM 영역(할인점·편의점·잡화·영화·커피·해외·이동통신) 0.6% · 가장 많이 쓴 DREAM 영역 1.0% · 주말 주유 리터당 40원 · 택시 3·6·9번째 이용 1,000원 할인(전월 20만원 이상) · 신한은행 수수료 면제</p>
         <dl class="bank-meta">
@@ -797,7 +816,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-hana-travelog-check" data-id="hana-travelog-check" data-card="1" data-type="체크카드" data-sector="카드사 (체크)" data-status="active" data-max="0.00" data-bank="하나카드" data-name="하나 트래블로그 체크카드" data-url="https://m.hanacard.co.kr/MKCDCM1010M.web?CD_PD_SEQ=19090" data-deadline="" data-updated="2026-12-31" data-hay="하나카드 하나 트래블로그 체크카드 체크카드 카드사 (체크) 실적 조건 없음 해외 가맹점 이용 수수료 면제(해외서비스 수수료·국제브랜드 수수료) · 해외 ATM 인출 수수료 면제 · 국내 가맹점 5% 하나머니 적립(편의점·베이커리·커피전문점·대중교통·구독·생활비 등 영역별) · 외화 하나머니 즉시 결제 · 해외원화결제(DCC) 차단 원화 계좌로 국내 결제를 하고, 해외에서는 외화 하나머니에서 바로 차감되는 여행용 체크카드. 국내 가맹점 5% 하나머니 적립이 기본이고 해외 이용·ATM 인출 수수료가 면제됩니다. 해외 ATM 이용 시 현지 운영사 수수료는 별도일 수 있습니다.">
-        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:hana-travelog-check" data-save-page="bank" data-save-title="하나카드 하나 트래블로그 체크카드" data-save-sub="체크카드 · 연회비 국내 없음 · 카드사 (체크)" data-save-url="https://m.hanacard.co.kr/MKCDCM1010M.web?CD_PD_SEQ=19090" aria-pressed="false" aria-label="하나카드 하나 트래블로그 체크카드 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">하나카드</span><span class="bank-sep" aria-hidden="true"> · </span>하나 트래블로그 체크카드</h3>
         <p class="bank-rate-note">해외 가맹점 이용 수수료 면제(해외서비스 수수료·국제브랜드 수수료) · 해외 ATM 인출 수수료 면제 · 국내 가맹점 5% 하나머니 적립(편의점·베이커리·커피전문점·대중교통·구독·생활비 등 영역별) · 외화 하나머니 즉시 결제 · 해외원화결제(DCC) 차단</p>
         <dl class="bank-meta">
@@ -812,7 +831,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-kb-nori2-check-kbpay" data-id="kb-nori2-check-kbpay" data-card="1" data-type="체크카드" data-sector="카드사 (체크)" data-status="active" data-max="0.00" data-bank="KB국민카드" data-name="KB국민 노리2 체크카드(KB Pay)" data-url="https://card.kbcard.com/cards/products/check-cards/kb-nori2-check-card-kbpay-type" data-deadline="" data-updated="2026-12-31" data-hay="KB국민카드 KB국민 노리2 체크카드(KB Pay) 체크카드 카드사 (체크) 전월 20만원 이상 스타벅스·커피빈 10% 환급할인(월 3,000원, 실적 조건 없음) · 구글플레이·앱스토어 10%(월 5,000원) · 인터파크 티켓 10%(월 7,000원) · 올리브영·미용실 5% · GS25·CU 5% · 넷플릭스·유튜브 프리미엄 1,000원 · 배달의민족·요기요 1,000원 · SKT·KT·LG U+ 2,500원 · CGV 4,000원 · 에버랜드·롯데월드 15,000원 · KB Pay 2% 추가(전월 30만원 이상) — 월 통합 할인한도 2만~5만원 커피·모바일·문화·뷰티·편의점·구독·배달·통신·영화·놀이공원까지 일상 영역을 골고루 할인되는 체크카드. 커피 할인은 실적 조건 없이, 나머지 일상 혜택은 전월 20만원 이상, KB Pay 추가 할인은 전월 30만원 이상일 때 제공됩니다.">
-        <div class="bank-item-top"><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:kb-nori2-check-kbpay" data-save-page="bank" data-save-title="KB국민카드 KB국민 노리2 체크카드(KB Pay)" data-save-sub="체크카드 · 연회비 국내 없음 · 카드사 (체크)" data-save-url="https://card.kbcard.com/cards/products/check-cards/kb-nori2-check-card-kbpay-type" aria-pressed="false" aria-label="KB국민카드 KB국민 노리2 체크카드(KB Pay) 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">KB국민카드</span><span class="bank-sep" aria-hidden="true"> · </span>KB국민 노리2 체크카드(KB Pay)</h3>
         <p class="bank-rate-note">스타벅스·커피빈 10% 환급할인(월 3,000원, 실적 조건 없음) · 구글플레이·앱스토어 10%(월 5,000원) · 인터파크 티켓 10%(월 7,000원) · 올리브영·미용실 5% · GS25·CU 5% · 넷플릭스·유튜브 프리미엄 1,000원 · 배달의민족·요기요 1,000원 · SKT·KT·LG U+ 2,500원 · CGV 4,000원 · 에버랜드·롯데월드 15,000원 · KB Pay 2% 추가(전월 30만원 이상) — 월 통합 할인한도 2만~5만원</p>
         <dl class="bank-meta">
@@ -827,7 +846,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-woori-wibee-travel-check" data-id="woori-wibee-travel-check" data-card="1" data-type="체크카드" data-sector="카드사 (체크)" data-status="active" data-max="0.00" data-bank="우리카드" data-name="위비트래블 체크카드" data-url="https://m.wooricard.com/dcmw/yh1/crd/crd01/M1CRD101S02.do" data-deadline="" data-updated="2026-12-31" data-hay="우리카드 위비트래블 체크카드 체크카드 카드사 (체크) 전월 국내 20만원 이상 해외 이용 수수료 면제(해외서비스 수수료 건당 US$0.5·국제브랜드 수수료 1%, 실적 조건 없음) · 해외 5% 캐시백 · 쇼핑(쿠팡·무신사·29CM·올리브영)·푸드(스타벅스 사이렌오더·배민·쿠팡이츠·컬리)·일상(버스·지하철·통신비) 5% 캐시백 · 통합 월 캐시백 한도 1만/2만/3만원(전월 20/50/70만원) 해외 결제 수수료가 면제되고 국내외 주요 가맹점에서 5% 캐시백을 주는 여행용 체크카드. 캐시백은 전월 국내 20만원 이상일 때 시작되고 건당 최대 1,000원·통합 월 1만~3만원 한도가 있습니다. 우리은행 원화·외화 결제계좌를 함께 지정해야 합니다.">
-        <div class="bank-item-top"><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:woori-wibee-travel-check" data-save-page="bank" data-save-title="우리카드 위비트래블 체크카드" data-save-sub="체크카드 · 연회비 국내 없음 · 카드사 (체크)" data-save-url="https://m.wooricard.com/dcmw/yh1/crd/crd01/M1CRD101S02.do" aria-pressed="false" aria-label="우리카드 위비트래블 체크카드 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">우리카드</span><span class="bank-sep" aria-hidden="true"> · </span>위비트래블 체크카드</h3>
         <p class="bank-rate-note">해외 이용 수수료 면제(해외서비스 수수료 건당 US$0.5·국제브랜드 수수료 1%, 실적 조건 없음) · 해외 5% 캐시백 · 쇼핑(쿠팡·무신사·29CM·올리브영)·푸드(스타벅스 사이렌오더·배민·쿠팡이츠·컬리)·일상(버스·지하철·통신비) 5% 캐시백 · 통합 월 캐시백 한도 1만/2만/3만원(전월 20/50/70만원)</p>
         <dl class="bank-meta">
@@ -842,7 +861,7 @@
         </div>
       </article>
       <article class="bank-item bank-card" id="bank-nh-zgm-save-check" data-id="nh-zgm-save-check" data-card="1" data-type="체크카드" data-sector="카드사 (체크)" data-status="active" data-max="0.00" data-bank="NH농협카드" data-name="zgm 저장체크카드" data-url="https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010618" data-deadline="" data-updated="2026-12-31" data-hay="NH농협카드 zgm 저장체크카드 체크카드 카드사 (체크) 전월 30만원 이상 온라인결제(NH페이·카카오페이·삼성페이) 3% · 카페(투썸플레이스·커피빈) 4% · H&amp;B(올리브영) 4% · 디지털콘텐츠(유튜브 프리미엄·넷플릭스·앱스토어·구글플레이) 5% — 전월 30만원 이상 월 3,000원·50만원 이상 월 6,000원 통합 할인 · 전월 50만원 이상 국제공항 라운지 연 1회 커피·올리브영·온라인 간편결제·구독 서비스에 맞춘 알뜰 체크카드. 전월 30만원 이상이면 통합 월 3,000원, 50만원 이상이면 6,000원까지 할인되고, 각 할인은 건당 1만원 이상 결제 건에 적용됩니다.">
-        <div class="bank-item-top"><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-check">체크카드</span><span class="bank-badge is-sector">카드사 (체크)</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:nh-zgm-save-check" data-save-page="bank" data-save-title="NH농협카드 zgm 저장체크카드" data-save-sub="체크카드 · 연회비 국내 없음 · 카드사 (체크)" data-save-url="https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010618" aria-pressed="false" aria-label="NH농협카드 zgm 저장체크카드 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">NH농협카드</span><span class="bank-sep" aria-hidden="true"> · </span>zgm 저장체크카드</h3>
         <p class="bank-rate-note">온라인결제(NH페이·카카오페이·삼성페이) 3% · 카페(투썸플레이스·커피빈) 4% · H&amp;B(올리브영) 4% · 디지털콘텐츠(유튜브 프리미엄·넷플릭스·앱스토어·구글플레이) 5% — 전월 30만원 이상 월 3,000원·50만원 이상 월 6,000원 통합 할인 · 전월 50만원 이상 국제공항 라운지 연 1회</p>
         <dl class="bank-meta">
@@ -857,7 +876,7 @@
         </div>
       </article>
       <article class="bank-item bank-mvno" id="bank-gogo-lte-200-10gb" data-id="gogo-lte-200-10gb" data-card="mvno" data-type="SKT망" data-sector="SKT" data-status="active" data-max="10" data-bank="고고팩토리" data-name="고고 LTE 200분/10GB_hub" data-url="https://www.mvnohub.kr/event/events/9292.do" data-deadline="2026-12-31" data-updated="2026-12-31" data-hay="고고팩토리 고고 LTE 200분/10GB_hub SKT LTE 10GB 200분 200건 무약정 알뜰폰허브 전용 SKT망 LTE 요금제. 7개월간 월 10원, 이후 월 18,700원에 데이터 10GB·통화 200분·문자 200건이 제공됩니다. 할인은 개통일부터 일할 계산되고, 프로모션은 조기 종료·변경될 수 있습니다. 월 10원">
-        <div class="bank-item-top"><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">SKT망</span><span class="bank-badge is-sector">LTE</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">SKT망</span><span class="bank-badge is-sector">LTE</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:gogo-lte-200-10gb" data-save-page="bank" data-save-title="고고팩토리 고고 LTE 200분/10GB_hub" data-save-sub="알뜰폰 · SKT망 · 월 10원(7개월)" data-save-url="https://www.mvnohub.kr/event/events/9292.do" aria-pressed="false" aria-label="고고팩토리 고고 LTE 200분/10GB_hub 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">고고팩토리</span><span class="bank-sep" aria-hidden="true"> · </span>고고 LTE 200분/10GB_hub</h3>
         <div class="bank-rate-row"><strong class="bank-rate-max">월 10원</strong><span class="bank-rate-base">7개월 할인 · 이후 월 18,700원</span></div>
         <dl class="bank-meta">
@@ -874,7 +893,7 @@
         </div>
       </article>
       <article class="bank-item bank-mvno" id="bank-gogo-lte-300-5gb" data-id="gogo-lte-300-5gb" data-card="mvno" data-type="SKT망" data-sector="SKT" data-status="active" data-max="10" data-bank="고고팩토리" data-name="고고 LTE 300분/5GB_hub" data-url="https://www.mvnohub.kr/event/events/9292.do" data-deadline="2026-12-31" data-updated="2026-12-31" data-hay="고고팩토리 고고 LTE 300분/5GB_hub SKT LTE 5GB 300분 300건 무약정 알뜰폰허브 전용 SKT망 LTE 요금제. 7개월간 월 10원, 이후 월 12,100원에 데이터 5GB·통화 300분·문자 300건이 제공됩니다. 할인 종료 후에는 정상 요금이 청구됩니다. 월 10원">
-        <div class="bank-item-top"><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">SKT망</span><span class="bank-badge is-sector">LTE</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">SKT망</span><span class="bank-badge is-sector">LTE</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:gogo-lte-300-5gb" data-save-page="bank" data-save-title="고고팩토리 고고 LTE 300분/5GB_hub" data-save-sub="알뜰폰 · SKT망 · 월 10원(7개월)" data-save-url="https://www.mvnohub.kr/event/events/9292.do" aria-pressed="false" aria-label="고고팩토리 고고 LTE 300분/5GB_hub 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">고고팩토리</span><span class="bank-sep" aria-hidden="true"> · </span>고고 LTE 300분/5GB_hub</h3>
         <div class="bank-rate-row"><strong class="bank-rate-max">월 10원</strong><span class="bank-rate-base">7개월 할인 · 이후 월 12,100원</span></div>
         <dl class="bank-meta">
@@ -891,7 +910,7 @@
         </div>
       </article>
       <article class="bank-item bank-mvno" id="bank-gogo-5g-200-10gb" data-id="gogo-5g-200-10gb" data-card="mvno" data-type="KT망" data-sector="KT" data-status="active" data-max="10" data-bank="고고팩토리" data-name="5G 200분/10GB_hub" data-url="https://www.mvnohub.kr/event/events/9291.do" data-deadline="2026-12-31" data-updated="2026-12-31" data-hay="고고팩토리 5G 200분/10GB_hub KT 5G 10GB 200분 100건 무약정(4개월 번호이동 제한) 알뜰폰허브 전용 KT망 5G 요금제. 7개월간 월 10원, 이후 월 18,700원에 데이터 10GB·통화 200분·문자 100건이 제공됩니다. 가입 시 4개월간 번호이동 제한 서비스가 적용되고, 기간 내 해지 시 할인 반환금이 생길 수 있습니다. 월 10원">
-        <div class="bank-item-top"><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">KT망</span><span class="bank-badge is-sector">5G</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">KT망</span><span class="bank-badge is-sector">5G</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:gogo-5g-200-10gb" data-save-page="bank" data-save-title="고고팩토리 5G 200분/10GB_hub" data-save-sub="알뜰폰 · KT망 · 월 10원(7개월)" data-save-url="https://www.mvnohub.kr/event/events/9291.do" aria-pressed="false" aria-label="고고팩토리 5G 200분/10GB_hub 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">고고팩토리</span><span class="bank-sep" aria-hidden="true"> · </span>5G 200분/10GB_hub</h3>
         <div class="bank-rate-row"><strong class="bank-rate-max">월 10원</strong><span class="bank-rate-base">7개월 할인 · 이후 월 18,700원</span></div>
         <dl class="bank-meta">
@@ -908,7 +927,7 @@
         </div>
       </article>
       <article class="bank-item bank-mvno" id="bank-eg-7-unlimited-7g-1" data-id="eg-7-unlimited-7g-1" data-card="mvno" data-type="KT망" data-sector="KT" data-status="active" data-max="1800" data-bank="이지모바일" data-name="EG 7무제한 7G+1(밀리의 서재+매월10GB)" data-url="https://www.mvnohub.kr/event/events/8839.do" data-deadline="2026-12-31" data-updated="2026-12-31" data-hay="이지모바일 EG 7무제한 7G+1(밀리의 서재+매월10GB) KT LTE 7GB+1Mbps(매월 10GB 추가) 무제한 무제한 무약정 KT망 LTE 요금제. 7개월간 월 1,800원, 이후 월 22,000원에 데이터 7GB(소진 후 1Mbps)와 매월 추가 10GB, 통화·문자 무제한이 제공되고 밀리의 서재 이용권이 붙습니다. 월 1,800원">
-        <div class="bank-item-top"><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">KT망</span><span class="bank-badge is-sector">LTE</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">KT망</span><span class="bank-badge is-sector">LTE</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:eg-7-unlimited-7g-1" data-save-page="bank" data-save-title="이지모바일 EG 7무제한 7G+1(밀리의 서재+매월10GB)" data-save-sub="알뜰폰 · KT망 · 월 1,800원(7개월)" data-save-url="https://www.mvnohub.kr/event/events/8839.do" aria-pressed="false" aria-label="이지모바일 EG 7무제한 7G+1(밀리의 서재+매월10GB) 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">이지모바일</span><span class="bank-sep" aria-hidden="true"> · </span>EG 7무제한 7G+1(밀리의 서재+매월10GB)</h3>
         <div class="bank-rate-row"><strong class="bank-rate-max">월 1,800원</strong><span class="bank-rate-base">7개월 할인 · 이후 월 22,000원</span></div>
         <dl class="bank-meta">
@@ -925,7 +944,7 @@
         </div>
       </article>
       <article class="bank-item bank-mvno" id="bank-eg-7-unlimited-100g-5-cu" data-id="eg-7-unlimited-100g-5-cu" data-card="mvno" data-type="KT망" data-sector="KT" data-status="active" data-max="11900" data-bank="이지모바일" data-name="EG 7무제한 100G+5(CU할인)" data-url="https://www.mvnohub.kr/event/events/9208.do" data-deadline="2027-01-31" data-updated="2026-12-31" data-hay="이지모바일 EG 7무제한 100G+5(CU할인) KT LTE 100GB+5Mbps 무제한 무제한 무약정 KT망 LTE 요금제. 7개월간 월 11,900원, 이후 월 44,550원에 데이터 100GB(소진 후 5Mbps)와 통화·문자 무제한이 제공됩니다. CU 할인 혜택이 포함된 허브 전용 상품입니다. 월 11,900원">
-        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">KT망</span><span class="bank-badge is-sector">LTE</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-new">NEW</span><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">KT망</span><span class="bank-badge is-sector">LTE</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:eg-7-unlimited-100g-5-cu" data-save-page="bank" data-save-title="이지모바일 EG 7무제한 100G+5(CU할인)" data-save-sub="알뜰폰 · KT망 · 월 11,900원(7개월)" data-save-url="https://www.mvnohub.kr/event/events/9208.do" aria-pressed="false" aria-label="이지모바일 EG 7무제한 100G+5(CU할인) 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">이지모바일</span><span class="bank-sep" aria-hidden="true"> · </span>EG 7무제한 100G+5(CU할인)</h3>
         <div class="bank-rate-row"><strong class="bank-rate-max">월 11,900원</strong><span class="bank-rate-base">7개월 할인 · 이후 월 44,550원</span></div>
         <dl class="bank-meta">
@@ -942,7 +961,7 @@
         </div>
       </article>
       <article class="bank-item bank-mvno" id="bank-eg-data-6gb-emart24" data-id="eg-data-6gb-emart24" data-card="mvno" data-type="LG U+망" data-sector="LG U+" data-status="active" data-max="0" data-bank="이지모바일" data-name="[체감가0원]이지 데이터 6GB(이마트24+EG쿠폰팩)" data-url="https://www.mvnohub.kr/event/events/9124.do" data-deadline="2027-01-31" data-updated="2026-12-31" data-hay="이지모바일 [체감가0원]이지 데이터 6GB(이마트24+EG쿠폰팩) LG U+ LTE 6GB 200분 100건 무약정 LG U+망 LTE 요금제. 6개월간 월 0원, 이후 월 14,300원에 데이터 6GB·통화 200분·문자 100건이 제공됩니다. 이마트24 쿠폰팩(월 5,000원 상당·4개월)이 붙은 허브 전용 상품이며, 쿠폰은 개통 후 회원가입·유지 조건이 있습니다. 월 0원">
-        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">LG U+망</span><span class="bank-badge is-sector">LTE</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">LG U+망</span><span class="bank-badge is-sector">LTE</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:eg-data-6gb-emart24" data-save-page="bank" data-save-title="이지모바일 [체감가0원]이지 데이터 6GB(이마트24+EG쿠폰팩)" data-save-sub="알뜰폰 · LG U+망 · 월 0원(6개월)" data-save-url="https://www.mvnohub.kr/event/events/9124.do" aria-pressed="false" aria-label="이지모바일 [체감가0원]이지 데이터 6GB(이마트24+EG쿠폰팩) 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">이지모바일</span><span class="bank-sep" aria-hidden="true"> · </span>[체감가0원]이지 데이터 6GB(이마트24+EG쿠폰팩)</h3>
         <div class="bank-rate-row"><strong class="bank-rate-max">월 0원</strong><span class="bank-rate-base">6개월 할인 · 이후 월 14,300원</span></div>
         <dl class="bank-meta">
@@ -959,7 +978,7 @@
         </div>
       </article>
       <article class="bank-item bank-mvno" id="bank-eg-5g-data-10gb-1-100" data-id="eg-5g-data-10gb-1-100" data-card="mvno" data-type="LG U+망" data-sector="LG U+" data-status="active" data-max="10" data-bank="이지모바일" data-name="[5G]이지 데이터 10GB+1/100분" data-url="https://www.mvnohub.kr/event/events/9124.do" data-deadline="2027-01-31" data-updated="2026-12-31" data-hay="이지모바일 [5G]이지 데이터 10GB+1/100분 LG U+ 5G 10GB+1Mbps 100분 100건 무약정 LG U+망 5G 요금제. 6개월간 월 10원, 이후 월 19,800원에 데이터 10GB(소진 후 1Mbps)·통화 100분·문자 100건이 제공됩니다. 프로모션 기간이 끝나면 정상 요금이 청구됩니다. 월 10원">
-        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">LG U+망</span><span class="bank-badge is-sector">5G</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-hot">HOT</span><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">LG U+망</span><span class="bank-badge is-sector">5G</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:eg-5g-data-10gb-1-100" data-save-page="bank" data-save-title="이지모바일 [5G]이지 데이터 10GB+1/100분" data-save-sub="알뜰폰 · LG U+망 · 월 10원(6개월)" data-save-url="https://www.mvnohub.kr/event/events/9124.do" aria-pressed="false" aria-label="이지모바일 [5G]이지 데이터 10GB+1/100분 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">이지모바일</span><span class="bank-sep" aria-hidden="true"> · </span>[5G]이지 데이터 10GB+1/100분</h3>
         <div class="bank-rate-row"><strong class="bank-rate-max">월 10원</strong><span class="bank-rate-base">6개월 할인 · 이후 월 19,800원</span></div>
         <dl class="bank-meta">
@@ -976,7 +995,7 @@
         </div>
       </article>
       <article class="bank-item bank-mvno" id="bank-chance-5g-250-9gb" data-id="chance-5g-250-9gb" data-card="mvno" data-type="LG U+망" data-sector="LG U+" data-status="active" data-max="3300" data-bank="찬스모바일" data-name="5G 250분 9GB" data-url="https://www.mvnohub.kr/event/events/9359.do" data-deadline="2026-12-31" data-updated="2026-12-31" data-hay="찬스모바일 5G 250분 9GB LG U+ 5G 9GB 250분 50건 무약정(93일 이내 해지 제한·할인 반환금) LG U+망 5G 요금제. 6개월간 월 3,300원, 이후 월 13,200원에 데이터 9GB·통화 250분·문자 50건이 제공됩니다. 개통일 기준 93일 이내에는 해지·정지가 제한되고, 유지하지 않으면 할인 반환금이 청구됩니다. 월 3,300원">
-        <div class="bank-item-top"><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">LG U+망</span><span class="bank-badge is-sector">5G</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">LG U+망</span><span class="bank-badge is-sector">5G</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:chance-5g-250-9gb" data-save-page="bank" data-save-title="찬스모바일 5G 250분 9GB" data-save-sub="알뜰폰 · LG U+망 · 월 3,300원(6개월)" data-save-url="https://www.mvnohub.kr/event/events/9359.do" aria-pressed="false" aria-label="찬스모바일 5G 250분 9GB 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">찬스모바일</span><span class="bank-sep" aria-hidden="true"> · </span>5G 250분 9GB</h3>
         <div class="bank-rate-row"><strong class="bank-rate-max">월 3,300원</strong><span class="bank-rate-base">6개월 할인 · 이후 월 13,200원</span></div>
         <dl class="bank-meta">
@@ -993,7 +1012,7 @@
         </div>
       </article>
       <article class="bank-item bank-mvno" id="bank-chance-5g-300-5gb-24m" data-id="chance-5g-300-5gb-24m" data-card="mvno" data-type="LG U+망" data-sector="LG U+" data-status="active" data-max="4900" data-bank="찬스모바일" data-name="실속 300분 5G" data-url="https://www.mvnohub.kr/event/events/9359.do" data-deadline="2026-12-31" data-updated="2026-12-31" data-hay="찬스모바일 실속 300분 5G LG U+ 5G 5GB 300분 200건 무약정(93일 이내 해지 제한·할인 반환금) LG U+망 5G 요금제. 24개월간 월 4,900원, 이후 월 14,300원에 데이터 5GB·통화 300분·문자 200건이 제공됩니다. 할인 기간이 긴 대신 개통 후 93일 이내 해지·정지가 제한됩니다. 월 4,900원">
-        <div class="bank-item-top"><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">LG U+망</span><span class="bank-badge is-sector">5G</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">LG U+망</span><span class="bank-badge is-sector">5G</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:chance-5g-300-5gb-24m" data-save-page="bank" data-save-title="찬스모바일 실속 300분 5G" data-save-sub="알뜰폰 · LG U+망 · 월 4,900원(24개월)" data-save-url="https://www.mvnohub.kr/event/events/9359.do" aria-pressed="false" aria-label="찬스모바일 실속 300분 5G 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">찬스모바일</span><span class="bank-sep" aria-hidden="true"> · </span>실속 300분 5G</h3>
         <div class="bank-rate-row"><strong class="bank-rate-max">월 4,900원</strong><span class="bank-rate-base">24개월 할인 · 이후 월 14,300원</span></div>
         <dl class="bank-meta">
@@ -1010,7 +1029,7 @@
         </div>
       </article>
       <article class="bank-item bank-mvno" id="bank-chance-5g-125gb-5mbps" data-id="chance-5g-125gb-5mbps" data-card="mvno" data-type="LG U+망" data-sector="LG U+" data-status="active" data-max="6400" data-bank="찬스모바일" data-name="알찬 5G 음성기본 125GB+5Mbps" data-url="https://www.mvnohub.kr/event/events/9359.do" data-deadline="2026-12-31" data-updated="2026-12-31" data-hay="찬스모바일 알찬 5G 음성기본 125GB+5Mbps LG U+ 5G 125GB+5Mbps 무제한 무제한 무약정(93일 이내 해지 제한·할인 반환금) LG U+망 5G 요금제. 6개월간 월 6,400원, 이후 월 60,500원에 데이터 125GB(소진 후 5Mbps)와 통화·문자 무제한이 제공됩니다. 할인 종료 후 정상 요금이 크게 오르므로 유지 기간을 확인하세요. 월 6,400원">
-        <div class="bank-item-top"><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">LG U+망</span><span class="bank-badge is-sector">5G</span><span class="bank-checked">2026.12.31 확인</span></div>
+        <div class="bank-item-top"><span class="bank-badge is-mvno">알뜰폰</span><span class="bank-badge is-net">LG U+망</span><span class="bank-badge is-sector">5G</span><span class="bank-item-end"><span class="bank-checked">2026.12.31 확인</span><button type="button" class="save-btn" data-save-id="bank:chance-5g-125gb-5mbps" data-save-page="bank" data-save-title="찬스모바일 알찬 5G 음성기본 125GB+5Mbps" data-save-sub="알뜰폰 · LG U+망 · 월 6,400원(6개월)" data-save-url="https://www.mvnohub.kr/event/events/9359.do" aria-pressed="false" aria-label="찬스모바일 알찬 5G 음성기본 125GB+5Mbps 찜하기" title="찜하기">♡</button></span></div>
         <h3 class="bank-name"><span class="bank-bank">찬스모바일</span><span class="bank-sep" aria-hidden="true"> · </span>알찬 5G 음성기본 125GB+5Mbps</h3>
         <div class="bank-rate-row"><strong class="bank-rate-max">월 6,400원</strong><span class="bank-rate-base">6개월 할인 · 이후 월 60,500원</span></div>
         <dl class="bank-meta">
@@ -1090,6 +1109,7 @@
   var titleEl = document.getElementById('bankListTitle');
   var emptyEl = document.getElementById('bankEmpty');
   var recoEl = document.getElementById('bankEndedReco');
+  var savedChip = document.getElementById('bankSavedChip');
   var TAB_TYPES = { deposit: ['파킹통장', '예금', '적금'], credit: ['신용카드'], check: ['체크카드'], mvno: ['SKT망', 'KT망', 'LG U+망'] };
   var TAB_LABEL = { deposit: '예적금', credit: '신용', check: '체크', mvno: '알뜰폰' };
   var TAB_TITLE = { deposit: '특판 예금·적금·파킹통장', credit: '신용카드 혜택', check: '체크카드 혜택', mvno: '알뜰폰 특가 요금제' };
@@ -1154,7 +1174,9 @@
   function matches(it) {
     if (!inTab(it)) return false;
     var ended = isEndedItem(it);
-    if (state.filter === 'ended') {
+    if (state.filter === '찜') {
+      if (!(window.DonjupSaved && window.DonjupSaved.has('bank:' + (it.getAttribute('data-id') || '')))) return false;
+    } else if (state.filter === 'ended') {
       if (!ended) return false;
     } else {
       if (ended) return false;
@@ -1213,6 +1235,12 @@
     var list = ordered(shown);
     list.forEach(function (it, i) { it.style.order = String(i); });
     renderChips();
+    if (savedChip) {
+      var savedOn = state.filter === '찜';
+      savedChip.classList.toggle('active', savedOn);
+      savedChip.setAttribute('aria-pressed', savedOn ? 'true' : 'false');
+    }
+    if (window.DonjupSaved) window.DonjupSaved.sync();
     renderReco();
     tabBtns.forEach(function (b) {
       var on = b.getAttribute('data-btab') === state.tab;
@@ -1220,16 +1248,19 @@
       b.tabIndex = on ? 0 : -1;
     });
     if (panelEl) panelEl.setAttribute('aria-labelledby', TAB_PANEL_LABEL[state.tab] || 'bankTabDeposit');
-    var sortLabel = state.filter === 'ended' ? '' : ' · ' + (SORT_LABEL[state.sort] || '');
+    var sortLabel = state.filter === 'ended' || state.filter === '찜' ? '' : ' · ' + (SORT_LABEL[state.sort] || '');
     if (countEl) countEl.textContent = shown.length + '개' + sortLabel;
     if (titleEl) {
-      if (state.filter === 'ended') titleEl.textContent = '종료된 ' + (state.tab === 'deposit' ? '금융 상품' : TAB_LABEL[state.tab]);
+      if (state.filter === '찜') titleEl.textContent = '찜한 ' + (state.tab === 'deposit' ? '금융 상품' : TAB_LABEL[state.tab]);
+      else if (state.filter === 'ended') titleEl.textContent = '종료된 ' + (state.tab === 'deposit' ? '금융 상품' : TAB_LABEL[state.tab]);
       else if (state.filter === 'all') titleEl.textContent = TAB_TITLE[state.tab] || '';
       else if (state.tab === 'mvno') titleEl.textContent = state.filter + ' 요금제';
       else titleEl.textContent = state.filter + ' 금리';
     }
     if (emptyEl) {
-      emptyEl.textContent = state.filter === 'ended'
+      if (state.filter === '찜' && state.query) emptyEl.textContent = '찜한 상품 중 검색어에 맞는 상품이 없어요. 검색어를 바꿔 보세요.';
+      else if (state.filter === '찜') emptyEl.textContent = '아직 찜한 상품이 없어요. 카드의 ♡를 누르면 기기에 저장돼요.';
+      else emptyEl.textContent = state.filter === 'ended'
         ? (state.query ? '검색 조건에 맞는 종료 상품이 없어요. 검색어를 바꿔 보세요.' : '종료된 상품이 없어요.')
         : '조건에 맞는 상품이 없어요. 검색어나 필터를 바꿔 보세요.';
       emptyEl.hidden = shown.length !== 0;
@@ -1293,6 +1324,56 @@
     });
   }
 
+  /* '♥ 찜 N' 칩: 찜한 상품만 모아 보기 ↔ 전체 필터 토글 */
+  if (savedChip) {
+    savedChip.addEventListener('click', function () {
+      state.filter = state.filter === '찜' ? 'all' : '찜';
+      render();
+    });
+  }
+
+  /* 종료 상품의 '대체 상품 보기 →' : 같은 탭의 진행 중 목록으로 돌려 보낸다(지어낸 추천 없음). */
+  document.addEventListener('click', function (e) {
+    var alt = e.target && e.target.closest ? e.target.closest('[data-bank-alt]') : null;
+    if (!alt) return;
+    e.preventDefault();
+    var tab = alt.getAttribute('data-bank-alt');
+    if (!TAB_TYPES[tab]) tab = state.tab;
+    state.tab = tab;
+    state.filter = 'all';
+    state.sort = TAB_SORT_DEFAULT[tab];
+    render();
+    var panel = document.getElementById('bankPanel') || listEl;
+    if (panel && panel.scrollIntoView) { try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { panel.scrollIntoView(); } }
+  });
+
+  document.addEventListener('donjup:saved-changed', function () {
+    if (state.filter === '찜') render();
+  });
+
+  /* /bank/#bank-<id> 앵커(통합 검색·TOP 3 링크)로 들어오면 해당 상품이 보이는 탭·필터로 맞추고 스크롤한다. */
+  function focusFromHash() {
+    var h = String(location.hash || '');
+    if (h.indexOf('#bank-') !== 0) return;
+    var el = document.getElementById(h.slice(1));
+    if (!el || !el.classList.contains('bank-item')) return;
+    var type = typeOf(el);
+    var tab = 'mvno';
+    if (type === '예금' || type === '적금' || type === '파킹통장') tab = 'deposit';
+    else if (type === '신용카드') tab = 'credit';
+    else if (type === '체크카드') tab = 'check';
+    state.tab = tab;
+    state.filter = 'all';
+    state.sort = TAB_SORT_DEFAULT[tab];
+    state.query = '';
+    if (searchEl) searchEl.value = '';
+    render();
+    el.classList.add('is-target');
+    setTimeout(function () { el.classList.remove('is-target'); }, 2600);
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', focusFromHash);
+
   if (searchEl) {
     searchEl.addEventListener('input', function () {
       state.query = String(searchEl.value || '').trim().toLowerCase();
@@ -1301,8 +1382,12 @@
   }
 
   render();
+  focusFromHash();
 })();
 </script>
 <script src="/assets/a2hs.js" defer></script>
+<script src="/assets/search.js" defer></script>
+<script src="/assets/saved.js" defer></script>
+<script src="/assets/top5.js" defer></script>
 </body>
 </html>

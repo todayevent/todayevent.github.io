@@ -146,6 +146,8 @@
   .sale-go { padding: 0 8px; font-size: 10.6px; }
 }
 </style>
+<link rel="stylesheet" href="/assets/search.css">
+<link rel="stylesheet" href="/assets/top5.css">
 </head>
 <body>
 <div class="wrap">
@@ -159,6 +161,7 @@
         </span>
       </a>
       <button type="button" class="pin-btn" id="pinHomeBtn" aria-haspopup="dialog" aria-controls="pinModal">📌 홈 화면 추가</button>
+      <button type="button" class="search-btn" id="globalSearchBtn" aria-haspopup="dialog" aria-controls="globalSearchModal" aria-label="통합 검색" title="통합 검색">🔎</button>
       <nav class="top-nav" aria-label="주요 메뉴">
         <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span>이벤트</a>
         <a href="/hotdeal/"><span class="nav-ico" aria-hidden="true">🔥</span>핫딜</a>
@@ -197,6 +200,7 @@
           <button type="button" class="mchip" data-filter="마트·생활" aria-pressed="false">마트·생활</button>
         </div>
       </div>
+      <div class="top5-row"><button type="button" class="top5-btn" id="top5CopyBtn" data-top5="sale"><span aria-hidden="true">📋</span> 오늘 TOP 5 복사</button></div>
       <div class="sale-count-row">
         <h2 id="saleListTitle">전체 브랜드 세일</h2>
         <span id="saleCount" aria-live="polite">51개</span>
@@ -957,5 +961,7 @@
 })();
 </script>
 <script src="/assets/a2hs.js" defer></script>
+<script src="/assets/search.js" defer></script>
+<script src="/assets/top5.js" defer></script>
 </body>
 </html>

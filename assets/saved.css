@@ -1,0 +1,67 @@
+/* ♡ 내 찜 목록 (localStorage donjup:saved · 서버·로그인·개인정보 0) — 홈 / 핫딜 / 재테크 공통
+   - 카드의 ♡ 버튼을 누르면 ♥로 바뀌고 기기에만 저장된다.
+   - 각 페이지 필터 바의 '♥ 찜 N' 칩으로 찜한 항목만 모아 본다. */
+.save-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border, #e3e8ef);
+  background: var(--surface-2, #f7f8fa);
+  color: var(--muted, #5d6673);
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .12s ease, color .12s ease, background .12s ease, transform .08s ease;
+}
+.save-btn:hover { border-color: #e5484d; color: #e5484d; }
+.save-btn:active { transform: scale(.94); }
+.save-btn:focus-visible { outline: 2px solid var(--accent, #1f6feb); outline-offset: 2px; }
+.save-btn.is-saved { color: #e5484d; border-color: #f3b7b9; background: #fff0f0; }
+@media (prefers-color-scheme: dark) {
+  .save-btn.is-saved { background: rgba(229,72,77,.2); border-color: rgba(229,72,77,.6); color: #ff8f85; }
+}
+/* 카드 안 위치 */
+.row-top .save-btn { margin-top: 0; }
+.hw-top .save-btn { margin-left: 1px; width: 26px; height: 26px; font-size: 14px; }
+.deal-item-top .save-btn { margin-left: auto; width: 26px; height: 26px; font-size: 14px; }
+.bank-item-top .save-btn { margin-left: 2px; width: 25px; height: 25px; font-size: 13.5px; }
+
+/* '♥ 찜 N' 필터 칩 — 홈(.chip)·핫딜(.chip) 공통 색 보정 */
+.chip.save-chip { display: inline-flex; align-items: center; gap: 3px; }
+.chip.save-chip.active { background: #e5484d; border-color: #e5484d; color: #fff; }
+.chip.save-chip.is-on { border-color: #f3b7b9; color: #e5484d; }
+.save-filter-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #e3e8ef);
+  background: var(--surface, #fff);
+  color: var(--muted, #5d6673);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .12s ease, color .12s ease, background .12s ease;
+}
+.save-filter-chip:hover { border-color: #e5484d; color: #e5484d; }
+.save-filter-chip.active { background: #e5484d; border-color: #e5484d; color: #fff; }
+.save-filter-chip:focus-visible { outline: 2px solid var(--accent, #1f6feb); outline-offset: 2px; }
+.save-filter-chip .save-count { font-weight: 800; font-variant-numeric: tabular-nums; }
+@media (max-width: 359px) {
+  .save-filter-chip { min-height: 26px; padding: 0 8px; font-size: 10.4px; }
+}
