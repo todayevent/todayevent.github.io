@@ -585,7 +585,7 @@
   var RESULT_PANELS = {
     type: 'typeResult', grade: 'gradeResult', common: 'commonResult', color: 'colorResult',
     psych: 'psychResult', abscolor: 'mcResult', reaction: 'rxResult', timer10: 'tmResult',
-    num25: 'numResult', nummem: 'memResult', 'coin-bear': 'cbResult'
+    num25: 'numResult', nummem: 'memResult', 'coin-bear': 'cbResult', 'spot-cafe': 'scResult'
   };
 
   function syncAffiliates() {
@@ -1089,7 +1089,8 @@
     reaction: 'quiz:reaction:best',
     timer10: 'quiz:timer10:best',
     num25: 'quiz:num25:best',
-    nummem: 'quiz:nummem:best'
+    nummem: 'quiz:nummem:best',
+    'spot-cafe': 'quiz:spot-cafe:best'
   };
   var RECENT_KEYS = {
     type: 'quiz:type:recent',
@@ -1104,7 +1105,8 @@
     { key: 'reaction', icon: '⚡', label: '반응속도' },
     { key: 'timer10', icon: '⏱️', label: '10초 맞추기' },
     { key: 'num25', icon: '🎲', label: '1 to 25' },
-    { key: 'nummem', icon: '🔢', label: '숫자 기억' }
+    { key: 'nummem', icon: '🔢', label: '숫자 기억' },
+    { key: 'spot-cafe', icon: '🔍', label: '틀린그림 찾기' }
   ];
   var RECENT_LABELS = [
     { key: 'type', icon: '🛍️', label: '소비 16유형' },
@@ -1154,6 +1156,7 @@
     if (key === 'timer10') return '±' + ((v.errMs || 0) / 1000).toFixed(2) + '초';
     if (key === 'num25') return Number(v.sec || 0).toFixed(2) + '초';
     if (key === 'nummem') return (v.digits || 0) + '자리';
+    if (key === 'spot-cafe') return v.cleared && v.timeMs ? (v.timeMs / 1000).toFixed(1) + '초' : null;
     return null;
   }
 
@@ -1186,6 +1189,10 @@
     setText($('memBestIntro'), mem && mem.digits
       ? '최고 기록: ' + mem.digits + '자리 · 재미로 보는 기억력 게임이에요'
       : '최고 기록: 아직 없음 · 재미로 보는 기억력 게임이에요');
+    var scBest = readStore(BEST_KEYS['spot-cafe']);
+    setText($('scBestIntro'), scBest && scBest.cleared && scBest.timeMs
+      ? '최고 기록: 5/5 · ' + (scBest.timeMs / 1000).toFixed(1) + '초 · ' + (scBest.score || 0) + '점 · 재미로 즐기는 무료 웹게임이에요'
+      : '최고 기록: 아직 없음 · 재미로 즐기는 무료 웹게임이에요');
   }
 
   /* ---- 결과 축하 꽃가루 + 선택 타일 BEST 칩 (아케이드 폴리시) ---- */
@@ -1218,7 +1225,7 @@
   }
 
   function initResultCelebration() {
-    var ids = ['typeResult', 'gradeResult', 'commonResult', 'colorResult', 'psychResult', 'mcResult', 'rxResult', 'tmResult', 'numResult', 'memResult', 'cbResult'];
+    var ids = ['typeResult', 'gradeResult', 'commonResult', 'colorResult', 'psychResult', 'mcResult', 'rxResult', 'tmResult', 'numResult', 'memResult', 'cbResult', 'scResult'];
     if (typeof MutationObserver === 'undefined') return;
     var obs = new MutationObserver(function (muts) {
       for (var i = 0; i < muts.length; i++) {
@@ -3705,6 +3712,575 @@
     ].join('\n');
   }
 
+
+  /* ---------------- 탭 12: 🔍 곰돌이 카페 틀린그림 찾기 (90초 · 다른 5곳) ---------------- */
+  var SC_TOTAL_MS = 90000;
+  var SC_SPOTS = [
+    { x: 0.148, y: 0.172, r: 0.090, name: '벽시계' },
+    { x: 0.435, y: 0.515, r: 0.090, name: '곰돌이 목도리' },
+    { x: 0.750, y: 0.520, r: 0.080, name: '화분 꽃' },
+    { x: 0.328, y: 0.813, r: 0.062, name: '쿠키 항아리' },
+    { x: 0.610, y: 0.758, r: 0.060, name: '머그컵' }
+  ];
+  var SC_TIP_DEFAULT = '달라진 곳을 찾아 어느 그림이든 누르세요! · 오답은 하트 −1·시간 −3초';
+  var sc = {
+    playing: false, paused: false, zoom: 1,
+    found: [false, false, false, false, false], foundAt: [0, 0, 0, 0, 0],
+    foundCount: 0, hearts: 5, score: 0, combo: 0, maxCombo: 0,
+    timeLeft: SC_TOTAL_MS / 1000, elapsedMs: 0, hintsLeft: 2, hintsUsed: 0,
+    hintIdx: -1, hintUntil: 0, lastTs: 0, raf: 0, lastSecShown: -1,
+    parts: [], floats: [], bursts: [], sound: false, audio: null
+  };
+
+  function scEnsureAudio() {
+    if (sc.audio) {
+      try { if (sc.audio.state === 'suspended') sc.audio.resume(); } catch (e) { /* ignore */ }
+      return;
+    }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try { sc.audio = new AC(); } catch (e) { sc.audio = null; }
+  }
+
+  function scTone(freq, dur, type, vol, delay) {
+    if (!sc.sound || !sc.audio) return;
+    try {
+      var t0 = sc.audio.currentTime + (delay || 0);
+      var osc = sc.audio.createOscillator();
+      var g = sc.audio.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(sc.audio.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.03);
+    } catch (e) { /* ignore */ }
+  }
+
+  function scBeep(kind, n) {
+    if (kind === 'ok') {
+      var base = 620 + Math.min(4, n || 0) * 60;
+      scTone(base, 0.11, 'triangle', 0.09, 0);
+      scTone(base * 1.5, 0.16, 'triangle', 0.08, 0.08);
+    } else if (kind === 'wrong') {
+      scTone(180, 0.18, 'sawtooth', 0.06, 0);
+      scTone(130, 0.2, 'sawtooth', 0.05, 0.09);
+    } else if (kind === 'hint') {
+      scTone(980, 0.12, 'sine', 0.07, 0);
+      scTone(1320, 0.16, 'sine', 0.06, 0.1);
+    } else if (kind === 'clear') {
+      [523, 659, 784, 1047].forEach(function (f, i) { scTone(f, 0.2, 'triangle', 0.09, i * 0.09); });
+    }
+  }
+
+  function scSoundToggle() {
+    sc.sound = !sc.sound;
+    if (sc.sound) { scEnsureAudio(); scTone(880, 0.1, 'sine', 0.07, 0); }
+    var btn = $('scSound');
+    if (btn) {
+      btn.setAttribute('aria-pressed', sc.sound ? 'true' : 'false');
+      btn.textContent = sc.sound ? '🔊 소리' : '🔇 소리';
+    }
+  }
+
+  function scSetTip(text) { setText($('scTip'), text); }
+
+  function scResize() {
+    ['scFxA', 'scFxB'].forEach(function (id) {
+      var c = $(id);
+      if (!c) return;
+      var inner = c.parentNode;
+      var w = inner ? inner.clientWidth : 0;
+      if (!w) return;
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      var px = Math.round(w * dpr);
+      if (c.width !== px || c.height !== px) { c.width = px; c.height = px; }
+    });
+    scDrawAll(performance.now());
+  }
+
+  function scDrawAll(now) {
+    if (!sc.playing) return;
+    scDrawCanvas($('scFxA'), now);
+    scDrawCanvas($('scFxB'), now);
+  }
+
+  function scDrawCanvas(canvas, now) {
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var W = canvas.width;
+    var H = canvas.height;
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    var i;
+    /* 힌트 펄스 링 */
+    if (sc.hintIdx >= 0 && now < sc.hintUntil && !sc.found[sc.hintIdx]) {
+      var hs = SC_SPOTS[sc.hintIdx];
+      var pulse = 1.12 + 0.1 * Math.sin(now / 95);
+      var hx = hs.x * W, hy = hs.y * H, hr = hs.r * W * pulse;
+      ctx.save();
+      ctx.lineWidth = Math.max(2, W * 0.012);
+      ctx.strokeStyle = 'rgba(255,255,255,.95)';
+      ctx.setLineDash([W * 0.022, W * 0.016]);
+      ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.lineWidth = Math.max(2, W * 0.006);
+      ctx.strokeStyle = 'rgba(245,158,11,.95)';
+      ctx.beginPath(); ctx.arc(hx, hy, hr + W * 0.014, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+    /* 찾은 곳 마커 */
+    for (i = 0; i < SC_SPOTS.length; i++) {
+      if (!sc.found[i]) continue;
+      var sp = SC_SPOTS[i];
+      var cx = sp.x * W, cy = sp.y * H, r = sp.r * W;
+      var age = now - sc.foundAt[i];
+      var k = age < 380 ? age / 380 : 1;
+      var pop = age < 380 ? 1 + 0.28 * Math.sin(Math.PI * k) : 1;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, r * pop, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 196, 60, 0.20)';
+      ctx.fill();
+      ctx.lineWidth = Math.max(2, W * 0.009);
+      ctx.strokeStyle = '#f59e0b';
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, r * 0.86 * pop, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(1.5, W * 0.0045);
+      ctx.strokeStyle = '#10b981';
+      ctx.stroke();
+      var br = Math.max(8, r * 0.4 * pop);
+      ctx.beginPath(); ctx.arc(cx, cy, br, 0, Math.PI * 2);
+      ctx.fillStyle = '#10b981';
+      ctx.fill();
+      ctx.lineWidth = Math.max(1.5, W * 0.005);
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - br * 0.42, cy + br * 0.02);
+      ctx.lineTo(cx - br * 0.1, cy + br * 0.34);
+      ctx.lineTo(cx + br * 0.46, cy - br * 0.3);
+      ctx.lineWidth = Math.max(2, br * 0.28);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+      ctx.restore();
+    }
+    /* 퍼짐 링 버스트 */
+    for (i = 0; i < sc.bursts.length; i++) {
+      var b = sc.bursts[i];
+      var bt = (now - b.t0) / b.dur;
+      if (bt < 0 || bt > 1) continue;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(b.x * W, b.y * H, b.r * W * (0.5 + bt * 1.1), 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 201, 60, ' + (0.85 * (1 - bt)).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(2, W * 0.014 * (1 - bt));
+      ctx.stroke();
+      ctx.restore();
+    }
+    /* 반짝임 파티클 */
+    for (i = 0; i < sc.parts.length; i++) {
+      var p = sc.parts[i];
+      var life = p.life / p.max;
+      if (life <= 0) continue;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, life * 1.3));
+      ctx.fillStyle = p.color;
+      var pxp = p.x * W, pyp = p.y * H, pr = p.size * W * (0.4 + life * 0.6);
+      ctx.beginPath();
+      if (p.star) {
+        for (var q = 0; q < 8; q++) {
+          var an = q * Math.PI / 4;
+          var rr = (q % 2 ? pr * 0.38 : pr * 1.25);
+          if (q === 0) ctx.moveTo(pxp + Math.cos(an) * rr, pyp + Math.sin(an) * rr);
+          else ctx.lineTo(pxp + Math.cos(an) * rr, pyp + Math.sin(an) * rr);
+        }
+        ctx.closePath();
+      } else {
+        ctx.arc(pxp, pyp, pr, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      ctx.restore();
+    }
+    /* 점수 팝업 (+100, ✕) */
+    for (i = 0; i < sc.floats.length; i++) {
+      var f = sc.floats[i];
+      var ft = (now - f.t0) / f.dur;
+      if (ft < 0 || ft > 1) continue;
+      var alpha = ft < 0.75 ? 1 : 1 - (ft - 0.75) / 0.25;
+      var fy = (f.y - 0.075 * ft) * H;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      var fs = Math.round(W * (f.big ? 0.072 : 0.05) * (ft < 0.15 ? 0.7 + ft * 2 : 1));
+      ctx.font = '900 ' + fs + 'px "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif';
+      ctx.lineWidth = Math.max(3, W * 0.014);
+      ctx.strokeStyle = 'rgba(255,255,255,.95)';
+      ctx.strokeText(f.text, f.x * W, fy);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, f.x * W, fy);
+      ctx.restore();
+    }
+  }
+
+  function scFloat(x, y, text, color, big) {
+    sc.floats.push({
+      x: Math.max(0.16, Math.min(0.84, x)),
+      y: Math.max(0.12, Math.min(0.87, y)),
+      text: text, color: color, big: !!big,
+      t0: performance.now(), dur: 900
+    });
+    if (sc.floats.length > 14) sc.floats.shift();
+  }
+
+  function scBurst(x, y) {
+    sc.bursts.push({ x: x, y: y, r: 0.12, t0: performance.now(), dur: 520 });
+  }
+
+  function scSpark(x, y, n) {
+    var cols = ['#ffc93c', '#ffd977', '#ff8f6b', '#5fd39b', '#8fc0ff', '#ffffff'];
+    for (var i = 0; i < n; i++) {
+      var a = (Math.PI * 2 * i) / n + Math.random() * 0.5;
+      var spd = 0.1 + Math.random() * 0.22;
+      var life = 0.55 + Math.random() * 0.45;
+      sc.parts.push({
+        x: x, y: y,
+        vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 0.06,
+        life: life, max: life,
+        size: 0.006 + Math.random() * 0.008,
+        color: cols[i % cols.length], star: i % 4 === 0
+      });
+    }
+    if (sc.parts.length > 180) sc.parts.splice(0, sc.parts.length - 180);
+  }
+
+  function scAnimFrames(cls, ms) {
+    ['scFrameA', 'scFrameB'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+      setTimeout(function () { el.classList.remove(cls); }, ms);
+    });
+  }
+  function scShakeFrames() { scAnimFrames('is-shake', 420); }
+  function scPopFrames() { scAnimFrames('is-pop', 460); }
+
+  function scSyncHud() {
+    setText($('scStep'), '찾음 ' + sc.foundCount + ' / ' + SC_SPOTS.length);
+    setText($('scFound'), sc.foundCount + '/' + SC_SPOTS.length);
+    var h = '';
+    for (var i = 0; i < 5; i++) h += i < sc.hearts ? '❤' : '🤍';
+    var he = $('scHearts');
+    if (he) {
+      he.textContent = h;
+      he.setAttribute('aria-label', '남은 하트 ' + Math.max(0, sc.hearts) + '개');
+    }
+    setText($('scScore'), String(sc.score));
+    setText($('scHintN'), String(sc.hintsLeft));
+    var hb = $('scHint');
+    if (hb) hb.disabled = sc.hintsLeft <= 0 || !sc.playing;
+    scUpdateClock();
+  }
+
+  function scUpdateClock() {
+    var sec = Math.max(0, Math.ceil(sc.timeLeft));
+    setText($('scTime'), '⏱ ' + sec + '초');
+    var bar = $('scTimeBar');
+    if (bar) bar.style.width = Math.max(0, Math.min(100, (sc.timeLeft / (SC_TOTAL_MS / 1000)) * 100)).toFixed(2) + '%';
+    var pr = $('scProgress');
+    if (pr) pr.setAttribute('aria-valuenow', String(sec));
+  }
+
+  function scSetZoom(z, silent) {
+    sc.zoom = z;
+    ['scZoom1', 'scZoom15', 'scZoom2'].forEach(function (id) {
+      var b = $(id);
+      if (!b) return;
+      var on = Number(b.getAttribute('data-sc-zoom')) === z;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    ['scFrameA', 'scFrameB'].forEach(function (id) {
+      var fr = $(id);
+      if (fr) fr.classList.toggle('is-zoomed', z > 1);
+    });
+    ['scInnerA', 'scInnerB'].forEach(function (id) {
+      var inner = $(id);
+      if (inner) inner.style.width = (z * 100) + '%';
+    });
+    if (!silent) {
+      ['scFrameA', 'scFrameB'].forEach(function (id) {
+        var fr = $(id);
+        var pan = fr ? fr.querySelector('.sc-pan') : null;
+        if (pan && z > 1) {
+          pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;
+          pan.scrollTop = (pan.scrollHeight - pan.clientHeight) / 2;
+        } else if (pan) {
+          pan.scrollLeft = 0; pan.scrollTop = 0;
+        }
+      });
+    }
+    scResize();
+  }
+
+  function scStart() {
+    scEnsureAudio();
+    if (sc.raf) { cancelAnimationFrame(sc.raf); sc.raf = 0; }
+    sc.playing = true;
+    sc.paused = false;
+    for (var i = 0; i < SC_SPOTS.length; i++) { sc.found[i] = false; sc.foundAt[i] = 0; }
+    sc.foundCount = 0; sc.hearts = 5; sc.score = 0; sc.combo = 0; sc.maxCombo = 0;
+    sc.timeLeft = SC_TOTAL_MS / 1000; sc.elapsedMs = 0;
+    sc.hintsLeft = 2; sc.hintsUsed = 0; sc.hintIdx = -1; sc.hintUntil = 0;
+    sc.parts = []; sc.floats = []; sc.bursts = [];
+    sc.lastTs = 0; sc.lastSecShown = -1;
+    $('scIntro').hidden = true;
+    $('scResult').hidden = true;
+    $('scPlay').hidden = false;
+    scSetTip(SC_TIP_DEFAULT);
+    scSetZoom(1, true);
+    scSyncHud();
+    syncAffiliates();
+    scrollToPanel('panel-spot-cafe');
+    scResize();
+    sc.raf = requestAnimationFrame(scFrame);
+  }
+
+  function scPause() {
+    if (!sc.playing || sc.paused) return;
+    sc.paused = true;
+    if (sc.raf) { cancelAnimationFrame(sc.raf); sc.raf = 0; }
+  }
+
+  function scResume() {
+    if (!sc.playing || !sc.paused) return;
+    sc.paused = false;
+    sc.lastTs = 0;
+    sc.raf = requestAnimationFrame(scFrame);
+  }
+
+  function scFrame(ts) {
+    if (!sc.playing || sc.paused) { sc.raf = 0; return; }
+    if (!sc.lastTs) sc.lastTs = ts;
+    var dt = Math.min(0.1, (ts - sc.lastTs) / 1000);
+    if (dt < 0) dt = 0;
+    sc.lastTs = ts;
+    sc.elapsedMs += dt * 1000;
+    sc.timeLeft -= dt;
+    if (sc.timeLeft <= 0) {
+      sc.timeLeft = 0;
+      scUpdateClock();
+      scFinish('time');
+      return;
+    }
+    var now = performance.now();
+    var i;
+    for (i = sc.parts.length - 1; i >= 0; i--) {
+      var p = sc.parts[i];
+      p.life -= dt;
+      if (p.life <= 0) { sc.parts.splice(i, 1); continue; }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 0.55 * dt;
+      p.vx *= Math.max(0, 1 - 1.2 * dt);
+    }
+    for (i = sc.bursts.length - 1; i >= 0; i--) {
+      if (now - sc.bursts[i].t0 > sc.bursts[i].dur) sc.bursts.splice(i, 1);
+    }
+    for (i = sc.floats.length - 1; i >= 0; i--) {
+      if (now - sc.floats[i].t0 > sc.floats[i].dur) sc.floats.splice(i, 1);
+    }
+    if (sc.hintIdx >= 0 && now >= sc.hintUntil) sc.hintIdx = -1;
+    scDrawAll(now);
+    var sec = Math.ceil(sc.timeLeft);
+    if (sec !== sc.lastSecShown) {
+      sc.lastSecShown = sec;
+      scUpdateClock();
+    }
+    sc.raf = requestAnimationFrame(scFrame);
+  }
+
+  function scTap(nx, ny) {
+    if (!sc.playing || sc.paused) return;
+    var i, hit = -1;
+    for (i = 0; i < SC_SPOTS.length; i++) {
+      if (sc.found[i]) continue;
+      var s = SC_SPOTS[i];
+      var dx = nx - s.x, dy = ny - s.y;
+      if (dx * dx + dy * dy <= s.r * s.r) { hit = i; break; }
+    }
+    if (hit >= 0) { scCorrect(hit); return; }
+    for (i = 0; i < SC_SPOTS.length; i++) {
+      if (!sc.found[i]) continue;
+      var s2 = SC_SPOTS[i];
+      var dx2 = nx - s2.x, dy2 = ny - s2.y;
+      if (dx2 * dx2 + dy2 * dy2 <= s2.r * s2.r) return;
+    }
+    scWrong(nx, ny);
+  }
+
+  function scBindTap(inner) {
+    if (!inner) return;
+    var downX = 0, downY = 0, downOk = false;
+    inner.addEventListener('pointerdown', function (e) {
+      if (e.button && e.button !== 0) return;
+      downX = e.clientX; downY = e.clientY; downOk = true;
+    });
+    inner.addEventListener('pointerup', function (e) {
+      if (!downOk) return;
+      downOk = false;
+      if (Math.abs(e.clientX - downX) > 10 || Math.abs(e.clientY - downY) > 10) return;
+      var r = inner.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var nx = (e.clientX - r.left) / r.width;
+      var ny = (e.clientY - r.top) / r.height;
+      if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return;
+      scTap(nx, ny);
+    });
+    inner.addEventListener('pointercancel', function () { downOk = false; });
+  }
+
+  function scCorrect(i) {
+    var now = performance.now();
+    sc.found[i] = true;
+    sc.foundAt[i] = now;
+    sc.foundCount++;
+    sc.combo++;
+    if (sc.combo > sc.maxCombo) sc.maxCombo = sc.combo;
+    var bonus = sc.combo > 1 ? (sc.combo - 1) * 20 : 0;
+    var gain = 100 + bonus;
+    sc.score += gain;
+    var sp = SC_SPOTS[i];
+    scFloat(sp.x, sp.y - 0.02, '+' + gain, '#d97706', true);
+    if (sc.combo > 1) scFloat(sp.x, sp.y + 0.085, '🔥 ' + sc.combo + '콤보 +' + bonus, '#e11d48', false);
+    scBurst(sp.x, sp.y);
+    scSpark(sp.x, sp.y, sc.combo > 1 ? 22 : 16);
+    scPopFrames();
+    scBeep('ok', sc.combo);
+    scSetTip(SC_TIP_DEFAULT);
+    scSyncHud();
+    if (sc.foundCount >= SC_SPOTS.length) scFinish('clear');
+  }
+
+  function scWrong(nx, ny) {
+    sc.hearts--;
+    sc.combo = 0;
+    sc.timeLeft = Math.max(0, sc.timeLeft - 3);
+    scFloat(nx, ny, '✕', '#ef4444', true);
+    scFloat(nx, ny + 0.085, '하트 −1 · 시간 −3초', '#dc2626', false);
+    scShakeFrames();
+    scBeep('wrong');
+    scSyncHud();
+    if (sc.hearts <= 0) { scFinish('hearts'); return; }
+    if (sc.timeLeft <= 0) { scFinish('time'); }
+  }
+
+  function scHint() {
+    if (!sc.playing || sc.paused || sc.hintsLeft <= 0) return;
+    var idx = -1;
+    for (var i = 0; i < SC_SPOTS.length; i++) {
+      if (!sc.found[i]) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    sc.hintsLeft--;
+    sc.hintsUsed++;
+    sc.hintIdx = idx;
+    sc.hintUntil = performance.now() + 3000;
+    scBeep('hint');
+    scSyncHud();
+    scSetTip('💡 반짝이는 펄스 링이 가리키는 곳을 찾아 누르세요! (3초)');
+  }
+
+  function scTier(cleared, timeMs, foundCount) {
+    if (cleared) {
+      if (timeMs <= 25000) {
+        return {
+          emoji: '🏆', name: '번개 카페 탐정',
+          summary: '5곳을 25초 안에 모두 찾았어요!',
+          desc: '벽시계·목도리·꽃·쿠키·머그컵의 차이를 순식간에 잡아낸 눈썰미예요.'
+        };
+      }
+      if (timeMs <= 50000) {
+        return {
+          emoji: '🥇', name: '곰돌이 카페 탐정',
+          summary: '5곳을 모두 찾아냈어요!',
+          desc: '차분히 비교하는 관찰력이 좋아요. 확대 보기와 힌트를 쓰면 더 빨라질 수 있어요.'
+        };
+      }
+      return {
+        emoji: '😻', name: '카페 단골 탐정',
+        summary: '5곳을 모두 찾아냈어요!',
+        desc: '끝까지 집중해 5곳을 다 찾았어요. 다음엔 힌트 없이 도전해 보세요.'
+      };
+    }
+    return {
+      emoji: '🐻', name: '아쉬운 한 끗',
+      summary: foundCount + '곳을 찾았어요. ' + (5 - foundCount) + '곳이 더 아쉬워요!',
+      desc: '확대 보기(1.5x·2x)와 힌트를 활용해 다시 도전해 보세요. 벽시계·목도리·꽃·쿠키 항아리·머그컵을 유심히 비교해 보세요.'
+    };
+  }
+
+  function scFinish(reason) {
+    if (!sc.playing) return;
+    sc.playing = false;
+    sc.paused = false;
+    if (sc.raf) { cancelAnimationFrame(sc.raf); sc.raf = 0; }
+    var cleared = reason === 'clear';
+    var timeBonus = 0, hintBonus = 0;
+    if (cleared) {
+      timeBonus = Math.round(Math.max(0, sc.timeLeft)) * 10;
+      hintBonus = sc.hintsLeft * 30;
+      sc.score += timeBonus + hintBonus;
+      scBeep('clear');
+    }
+    if (cleared) sc.elapsedMs = Math.max(500, SC_TOTAL_MS - sc.timeLeft * 1000);
+    var timeMs = Math.max(0, sc.elapsedMs);
+    var timeText = (timeMs / 1000).toFixed(1) + '초';
+    var tier = scTier(cleared, timeMs, sc.foundCount);
+    var prev = readStore(BEST_KEYS['spot-cafe']);
+    var prevScore = prev && prev.score ? prev.score : 0;
+    var isNew = cleared && (!prev || !prev.cleared || sc.score > prevScore);
+    if (isNew) writeStore(BEST_KEYS['spot-cafe'], { score: sc.score, timeMs: Math.round(timeMs), found: sc.foundCount, cleared: true });
+    var best = readStore(BEST_KEYS['spot-cafe']);
+    var bestText = best && best.cleared && best.timeMs ? '5/5 · ' + (best.timeMs / 1000).toFixed(1) + '초' : '—';
+    $('scPlay').hidden = true;
+    $('scResult').hidden = false;
+    setText($('scEmoji'), tier.emoji);
+    setText($('scName'), tier.name);
+    var reasonText = reason === 'hearts' ? '하트 소진' : '시간 초과';
+    var scoreLine = sc.foundCount + '/5 · ' + (cleared ? timeText : reasonText) + ' · ' + sc.score + '점';
+    setText($('scResultScore'), scoreLine);
+    setText($('scSummary'), tier.summary);
+    setText($('scDesc'), tier.desc + (cleared ? ' (시간 보너스 +' + timeBonus + '점 · 힌트 보너스 +' + hintBonus + '점)' : ''));
+    setText($('scStatFound'), sc.foundCount + '/5');
+    setText($('scStatTime'), cleared ? timeText : reasonText);
+    setText($('scStatBest'), bestText);
+    $('scNewBest').hidden = !isNew;
+    renderRecordBoard();
+    syncAffiliates();
+    scrollToPanel('panel-spot-cafe');
+  }
+
+  function buildScShareText() {
+    var cleared = sc.foundCount >= SC_SPOTS.length;
+    var timeMs = Math.max(0, sc.elapsedMs);
+    var tier = scTier(cleared, timeMs, sc.foundCount);
+    return [
+      '🔍 곰돌이 카페 틀린그림 찾기 — ' + sc.foundCount + '/5 · ' + (timeMs / 1000).toFixed(1) + '초 · ' + sc.score + '점 · ' + tier.emoji + ' ' + tier.name,
+      tier.summary,
+      '👉 나도 도전하기: 돈줍는날 · https://todayevent.github.io/quiz/#spot-cafe',
+      PROMO_LINE
+    ].join('\n');
+  }
+
   /* ---------------- 🖼️ 결과 카드 이미지 저장 (1080×1080 PNG, 오프스크린 canvas) ---------------- */
   var CARD_LOGO = { img: null, tried: false };
 
@@ -3736,7 +4312,8 @@
     timer10: { game: '딱 10초 맞추기', emoji: '⏱️', emojiId: 'tmEmoji', titleId: 'tmName', scoreId: 'tmScore', lineId: 'tmSummary', hint: '체감으로 10.00초' },
     num25: { game: '1 to 25 숫자 터치', emoji: '🎲', emojiId: 'numEmoji', titleId: 'numName', scoreId: 'numScore', lineId: 'numSummary', hint: '5×5 숫자 순서 터치' },
     nummem: { game: '숫자 기억력 테스트', emoji: '🔢', emojiId: 'memEmoji', titleId: 'memName', scoreId: 'memScore', lineId: 'memSummary', hint: '숫자 기억력 테스트' },
-    'coin-bear': { game: '돈줍는 곰돌이 · 곰돌이 돈줍기', emoji: '🐻', emojiId: 'cbEmoji', titleId: 'cbName', scoreId: 'cbResultScore', lineId: 'cbSummary', hint: '45초 무료 웹게임' }
+    'coin-bear': { game: '돈줍는 곰돌이 · 곰돌이 돈줍기', emoji: '🐻', emojiId: 'cbEmoji', titleId: 'cbName', scoreId: 'cbResultScore', lineId: 'cbSummary', hint: '45초 무료 웹게임' },
+    'spot-cafe': { game: '곰돌이 카페 틀린그림 찾기', emoji: '🔍', emojiId: 'scEmoji', titleId: 'scName', scoreId: 'scResultScore', lineId: 'scSummary', hint: '90초 틀린그림 찾기 5곳' }
   };
 
   function cardData(kind) {
@@ -4057,12 +4634,13 @@
   }
 
   /* ---------------- 탭 전환 ---------------- */
-  var TAB_NAMES = ['type', 'grade', 'common', 'color', 'psych', 'abscolor', 'reaction', 'timer10', 'num25', 'nummem', 'coin-bear'];
+  var TAB_NAMES = ['type', 'grade', 'common', 'color', 'psych', 'abscolor', 'reaction', 'timer10', 'num25', 'nummem', 'coin-bear', 'spot-cafe'];
 
   function selectTab(name, updateHash) {
     if (TAB_NAMES.indexOf(name) < 0) name = 'type';
     if (activeTab === 'color' && name !== 'color') pauseColor();
     if (activeTab === 'coin-bear' && name !== 'coin-bear') cbPause();
+    if (activeTab === 'spot-cafe' && name !== 'spot-cafe') scPause();
     if (activeTab === 'reaction' && name !== 'reaction') rxAbortWait();
     if (activeTab === 'timer10' && name !== 'timer10' && tm.playing) tmCancel();
     if (activeTab === 'num25' && name !== 'num25' && num.playing) numCancel();
@@ -4079,6 +4657,7 @@
     if (name === 'color' && color.playing && color.paused) resumeColorTimer();
     if (name === 'coin-bear' && cb.playing && cb.paused) cbResume();
     if (name === 'coin-bear' && !cb.playing) cbResetPreview();
+    if (name === 'spot-cafe' && sc.playing && sc.paused) scResume();
     if (name === 'reaction' && rx.playing && rx.state === 'idle') rxStateWait();
     syncAffiliates();
     if (updateHash) {
@@ -4171,6 +4750,20 @@
     window.addEventListener('keyup', cbKeyUp);
     window.addEventListener('blur', function () { cb.keyLeft = false; cb.keyRight = false; });
 
+    /* 🔍 곰돌이 카페 틀린그림 찾기 */
+    $('scStart').addEventListener('click', scStart);
+    $('scRetry').addEventListener('click', scStart);
+    $('scShare').addEventListener('click', function () { shareOrCopy(buildScShareText()); });
+    $('scHint').addEventListener('click', scHint);
+    $('scSound').addEventListener('click', scSoundToggle);
+    ['scZoom1', 'scZoom15', 'scZoom2'].forEach(function (id) {
+      var zb = $(id);
+      if (zb) zb.addEventListener('click', function () { scSetZoom(Number(zb.getAttribute('data-sc-zoom')), false); });
+    });
+    scBindTap($('scInnerA'));
+    scBindTap($('scInnerB'));
+    window.addEventListener('resize', function () { if (activeTab === 'spot-cafe' && sc.playing) scResize(); });
+
     /* 🖼️ 결과 카드 이미지 저장 (1080×1080 PNG) — 모든 결과 화면 공통 */
     ensureCardLogo();
     var cardBtns = document.querySelectorAll('.card-btn[data-card]');
@@ -4248,10 +4841,13 @@
       if (document.hidden) {
         if (activeTab === 'color') pauseColor();
         if (activeTab === 'coin-bear') cbPause();
+        if (activeTab === 'spot-cafe') scPause();
       } else if (activeTab === 'color' && color.playing && color.paused) {
         resumeColorTimer();
       } else if (activeTab === 'coin-bear' && cb.playing && cb.paused) {
         cbResume();
+      } else if (activeTab === 'spot-cafe' && sc.playing && sc.paused) {
+        scResume();
       }
     });
   }
