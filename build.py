@@ -869,6 +869,18 @@ def build_cvs_page(data):
         html, c = re.subn(pattern, lambda m, v=value: f"{m.group(1)}{v}{m.group(2)}", html, count=1)
         if c != 1:
             raise SystemExit(f"cvs/index.html snapshot marker not found: {pattern}")
+    # 월간 BEST 20 링크(현재 월 기준 · build_cvs_best_page가 같은 슬러그를 만든다)
+    best_href = f"best-{data['month']}.html"
+    best_block = (
+        "<!-- CVS_BEST_LINK_START -->\n"
+        f'    <a class="cvs-best-link" href="{best_href}"><span aria-hidden="true">🏆</span>'
+        f'<span>{month_label} 편의점 1+1 BEST 20 — 커피·우유·탄산·라면·간식 알짜 20선</span>'
+        '<span class="cvs-best-arrow" aria-hidden="true">→</span></a>\n'
+        "    <!-- CVS_BEST_LINK_END -->"
+    )
+    html, bl = re.subn(re.escape("<!-- CVS_BEST_LINK_START -->") + r".*?" + re.escape("<!-- CVS_BEST_LINK_END -->"), lambda m: best_block, html, count=1, flags=re.S)
+    if bl != 1:
+        raise SystemExit("CVS_BEST_LINK markers not found in cvs/index.html")
     html = ensure_ga4(html)
     if '/cvs/" aria-current="page"' not in html or '>🏪</span>편의점</a>' not in html:
         raise SystemExit("cvs/index.html is missing the 8-tab nav current link")
@@ -1205,12 +1217,15 @@ def bank_mvno_html(it):
         f'<button type="button" class="save-btn" data-save-id="bank:{iid}" data-save-page="bank" data-save-title="{save_title}" '
         f'data-save-sub="{save_sub}" data-save-url="{url}" aria-pressed="false" aria-label="{save_title} 찜하기" title="찜하기">♡</button>'
     )
+    cmp_btn = (
+        f'<button type="button" class="bank-cmp-btn" data-cmp-id="{iid}" aria-pressed="false" aria-label="{save_title} 비교에 담기" title="2개까지 비교">비교</button>'
+    )
     alt_html = ''
     if ended:
         alt_html = '\n        <a class="bank-alt" href="#bankPanel" data-bank-alt="mvno">대체 상품 보기 → 진행 중인 알뜰폰 요금제</a>'
     return (
         f'      <article class="bank-item bank-mvno{" is-ended" if ended else ""}" id="bank-{iid}" data-id="{iid}" data-card="mvno" data-type="{ntype}" data-sector="{network}" data-status="{status}" data-max="{price_num}" data-bank="{carrier}" data-name="{name}" data-url="{url}" data-deadline="{event_end}" data-updated="{checked}" data-hay="{hay}">\n'
-        f'        <div class="bank-item-top">{badges_html}<span class="bank-item-end"><span class="bank-checked">{checked_label} 확인</span>{save_btn}</span></div>\n'
+        f'        <div class="bank-item-top">{badges_html}<span class="bank-item-end"><span class="bank-checked">{checked_label} 확인</span>{cmp_btn}{save_btn}</span></div>\n'
         f'        <h3 class="bank-name"><span class="bank-bank">{carrier}</span><span class="bank-sep" aria-hidden="true"> · </span>{name}</h3>\n'
         f'        <div class="bank-rate-row"><strong class="bank-rate-max">{price_text}</strong><span class="bank-rate-base">{period} 할인 · 이후 {normal}</span></div>\n'
         f'        <dl class="bank-meta">\n'
@@ -1263,6 +1278,9 @@ def bank_card_html(card):
         f'<button type="button" class="save-btn" data-save-id="bank:{iid}" data-save-page="bank" data-save-title="{save_title}" '
         f'data-save-sub="{save_sub}" data-save-url="{url}" aria-pressed="false" aria-label="{save_title} 찜하기" title="찜하기">♡</button>'
     )
+    cmp_btn = (
+        f'<button type="button" class="bank-cmp-btn" data-cmp-id="{iid}" aria-pressed="false" aria-label="{save_title} 비교에 담기" title="2개까지 비교">비교</button>'
+    )
     alt_html = ''
     if ended:
         alt_tab = "credit" if card["type"] == "신용카드" else "check"
@@ -1271,7 +1289,7 @@ def bank_card_html(card):
         f'      <article class="bank-item bank-card{" is-ended" if ended else ""}" id="bank-{iid}" data-id="{iid}" data-card="1" data-type="{ctype}" data-sector="{sector}" '
         f'data-status="{status}" data-max="0.00" data-bank="{bank}" data-name="{name}" data-url="{url}" '
         f'data-deadline="" data-updated="{checked}" data-hay="{hay}">\n'
-        f'        <div class="bank-item-top">{badges_html}<span class="bank-item-end"><span class="bank-checked">{checked_label} 확인</span>{save_btn}</span></div>\n'
+        f'        <div class="bank-item-top">{badges_html}<span class="bank-item-end"><span class="bank-checked">{checked_label} 확인</span>{cmp_btn}{save_btn}</span></div>\n'
         f'        <h3 class="bank-name"><span class="bank-bank">{bank}</span><span class="bank-sep" aria-hidden="true"> · </span>{name}</h3>\n'
         f'        <p class="bank-rate-note">{benefits}</p>\n'
         f'        <dl class="bank-meta">\n'
@@ -1327,6 +1345,9 @@ def bank_item_html(it):
         f'<button type="button" class="save-btn" data-save-id="bank:{iid}" data-save-page="bank" data-save-title="{save_title}" '
         f'data-save-sub="{save_sub}" data-save-url="{url}" aria-pressed="false" aria-label="{save_title} 찜하기" title="찜하기">♡</button>'
     )
+    cmp_btn = (
+        f'<button type="button" class="bank-cmp-btn" data-cmp-id="{iid}" aria-pressed="false" aria-label="{save_title} 비교에 담기" title="2개까지 비교">비교</button>'
+    )
     # 진행 중 예적금·파킹통장 → /calc/ 세후 이자 계산기로 최고금리·상품유형을 넘겨 바로 계산
     calc_type = {"적금": "saving", "예금": "deposit", "파킹통장": "deposit"}.get(it["type"], "deposit")
     calc_html = ""
@@ -1342,7 +1363,7 @@ def bank_item_html(it):
         f'      <article class="bank-item{" is-ended" if ended else ""}" id="bank-{iid}" data-id="{iid}" data-type="{btype}" data-sector="{sector}" '
         f'data-status="{status}" data-max="{max_rate:.2f}" data-bank="{bank}" data-name="{name}" data-url="{url}" '
         f'data-deadline="{deadline}" data-updated="{checked}" data-hay="{hay}">\n'
-        f'        <div class="bank-item-top">{badges_html}<span class="bank-item-end"><span class="bank-checked">{checked_label} 확인</span>{save_btn}</span></div>\n'
+        f'        <div class="bank-item-top">{badges_html}<span class="bank-item-end"><span class="bank-checked">{checked_label} 확인</span>{cmp_btn}{save_btn}</span></div>\n'
         f'        <h3 class="bank-name"><span class="bank-bank">{bank}</span><span class="bank-sep" aria-hidden="true"> · </span>{name}</h3>\n'
         f'        <div class="bank-rate-row"><strong class="bank-rate-max">최고 연 {max_rate:.2f}%</strong>{base_html}{calc_html}</div>\n'
         f'        <p class="bank-rate-note">{rate_note}</p>\n'
@@ -1575,11 +1596,11 @@ def build_search_index(events, high, coupons, always_points, deals, sales, rates
     return len(items), len(cvs)
 
 
-def ensure_site_tools():
+def ensure_site_tools(extra_pages=None):
     """전 메인 페이지에 통합 검색(🔎)·찜(saved)·TOP5 복사(top5) 자산 링크와 🔎 버튼을 멱등하게 넣는다.
     - 🔎 버튼은 기존 📌 홈 화면 추가 버튼 바로 옆(같은 줄)에 들어간다.
     - index.html은 빌드 막판에 새로 쓰이므로 이 함수를 main() 맨 끝에서 호출한다."""
-    for rel in SITE_PAGES:
+    for rel in tuple(SITE_PAGES) + tuple(extra_pages or ()):
         path = ROOT / rel
         if not path.exists():
             raise SystemExit(f"site tools: page missing: {rel}")
@@ -1761,20 +1782,21 @@ def _monthly_shell(slug, title, desc, h1, lede, meta_line, body_html, jsonld, to
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="https://todayevent.github.io/assets/banner.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="351">
-<meta property="og:image:alt" content="돈줍는날 일러스트 — 노트, 선물상자, 커피, 물음표 말풍선">
+<meta property="og:image" content="https://todayevent.github.io/assets/logo-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="돈줍는날 캐릭터 — 돈비를 맞으며 동전을 줍는 곰돌이">
 <meta property="article:published_time" content="{today.isoformat()}">
 <meta property="article:modified_time" content="{today.isoformat()}">
 <meta property="article:section" content="월별 모음">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="https://todayevent.github.io/assets/banner.png">
-<meta name="twitter:image:alt" content="돈줍는날 일러스트 — 노트, 선물상자, 커피, 물음표 말풍선">
+<meta name="twitter:image" content="https://todayevent.github.io/assets/logo-512.png">
+<meta name="twitter:image:alt" content="돈줍는날 캐릭터 — 돈비를 맞으며 동전을 줍는 곰돌이">
 <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="../assets/icon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="guide.css">
@@ -1975,7 +1997,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
                 "articleSection": "월별 모음",
                 "author": {"@type": "Organization", "name": "돈줍는날", "url": SITE_URL},
                 "publisher": {"@type": "Organization", "name": "돈줍는날", "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/icon.png"}},
-                "image": SITE_URL + "assets/banner.png",
+                "image": SITE_URL + "assets/logo-512.png",
                 "mainEntityOfPage": {"@type": "WebPage", "@id": f"{SITE_URL}guide/{slug12}.html"},
                 "isPartOf": {"@type": "CollectionPage", "@id": SITE_URL + "guide/", "name": "꿀팁 가이드"},
             },
@@ -2131,7 +2153,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
                 "articleSection": "월별 모음",
                 "author": {"@type": "Organization", "name": "돈줍는날", "url": SITE_URL},
                 "publisher": {"@type": "Organization", "name": "돈줍는날", "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/icon.png"}},
-                "image": SITE_URL + "assets/banner.png",
+                "image": SITE_URL + "assets/logo-512.png",
                 "mainEntityOfPage": {"@type": "WebPage", "@id": f"{SITE_URL}guide/{slug1}.html"},
                 "isPartOf": {"@type": "CollectionPage", "@id": SITE_URL + "guide/", "name": "꿀팁 가이드"},
             },
@@ -2178,6 +2200,714 @@ def ensure_monthly_sitemap(monthly_pages):
             changed = True
     if changed:
         SITEMAP_PATH.write_text(text, encoding="utf-8")
+
+
+
+
+# ===========================================================================
+# Wave B: 편의점 월간 BEST 20 · 이번 주 마감(/deadline/) · 꿀팁 관련 도구 2줄
+# ===========================================================================
+WEEKDAY_KR = ("월", "화", "수", "목", "금", "토", "일")
+NAV_ITEMS = (
+    ("/", "🎁", "이벤트", "event"),
+    ("/hotdeal/", "🔥", "핫딜", "hotdeal"),
+    ("/sale/", "🏷️", "세일", "sale"),
+    ("/cvs/", "🏪", "편의점", "cvs"),
+    ("/bank/", "💰", "재테크", "bank"),
+    ("/guide/", "💡", "꿀팁", "guide"),
+    ("/calc/", "🧮", "계산기", "calc"),
+    ("/quiz/", "🎮", "게임", "quiz"),
+)
+CALC_SVG_ICO = (
+    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/>'
+    '<rect x="7.5" y="5.5" width="9" height="4" rx="1"/><circle cx="9" cy="13.5" r=".9" fill="currentColor" stroke="none"/>'
+    '<circle cx="12" cy="13.5" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="13.5" r=".9" fill="currentColor" stroke="none"/>'
+    '<circle cx="9" cy="17.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="17.5" r=".9" fill="currentColor" stroke="none"/>'
+    '<circle cx="15" cy="17.5" r=".9" fill="currentColor" stroke="none"/></svg>'
+)
+FOOTER_LIST = (
+    ("/", "이벤트"), ("/hotdeal/", "핫딜"), ("/cvs/", "편의점"), ("/sale/", "세일"), ("/bank/", "재테크"),
+    ("/guide/", "꿀팁"), ("/calc/", "계산기"), ("/quiz/", "게임"), ("/compare/", "비교표"),
+    ("/calendar/", "2027 캘린더"), ("/checklist/", "체크리스트"), ("../about.html", "사이트 소개"),
+    ("../privacy.html", "개인정보 처리 안내"), ("../contact.html", "문의 안내"),
+)
+QUICK_LINKS = (
+    ("/", "🎁", " 간편 응모"), ("/hotdeal/", "🔥", " 핫딜"), ("/bank/", "💰", " 재테크"), ("/guide/", "💡", " 꿀팁"),
+    ("/calc/", "CALC", "계산기"), ("/quiz/", "🎮", " 게임"), ("/compare/", "📊", " 손익 비교표"),
+    ("/calendar/", "🗓️", " 2027 캘린더"), ("/checklist/", "✅", " 체크리스트"), ("/deadline/", "⏳", " 이번 주 마감"),
+)
+
+
+def _page_nav(active_slug):
+    rows = []
+    for href, ico, label, slug in NAV_ITEMS:
+        cur = ' aria-current="page"' if slug == active_slug else ""
+        if slug == "calc":
+            ico_html = f'<span class="nav-ico" aria-hidden="true">{CALC_SVG_ICO}</span>'
+        else:
+            ico_html = f'<span class="nav-ico" aria-hidden="true">{ico}</span>'
+        rows.append(f'        <a href="{href}"{cur}>{ico_html}{label}</a>\n')
+    return "".join(rows)
+
+
+def _page_footer_links():
+    return "\n".join(f'      <a href="{href}">{label}</a>' for href, label in FOOTER_LIST)
+
+
+def _page_quick_links():
+    out = ['    <nav class="quick-links" aria-label="돈줍는날 바로가기">', '      <span class="quick-title">더 둘러보기</span>']
+    for href, ico, label in QUICK_LINKS:
+        if ico == "CALC":
+            out.append(f'      <a href="{href}"><span class="ql-ico" aria-hidden="true">{CALC_SVG_ICO}</span>{label}</a>')
+        else:
+            out.append(f'      <a href="{href}"><span class="nav-ico" aria-hidden="true">{ico}</span>{label}</a>')
+    out.append("    </nav>")
+    return "\n".join(out)
+
+
+def _subpage_head(title, desc, url, extra_jsonld=None, section="돈줍는날"):
+    ld = ""
+    if extra_jsonld is not None:
+        ld = '<script type="application/ld+json">\n' + json.dumps(extra_jsonld, ensure_ascii=False, indent=2) + "\n</script>\n"
+    return f'''<!doctype html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P83LCD21WN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', 'G-P83LCD21WN');
+  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{esc(title)} | 돈줍는날</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="google-site-verification" content="AqbaOCsPT1JjDfMwFLn4PfGN-3UmJYy6llRPB5SL3qw" />
+<meta name="naver-site-verification" content="bd0d36e91e203d7e8b96494fb52dc17eee239d47" />
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="돈줍는날">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{esc(title)} | 돈줍는날">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="https://todayevent.github.io/assets/logo-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="돈줍는날 캐릭터 — 돈비를 맞으며 동전을 줍는 곰돌이">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)} | 돈줍는날">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="https://todayevent.github.io/assets/logo-512.png">
+<meta name="twitter:image:alt" content="돈줍는날 캐릭터 — 돈비를 맞으며 동전을 줍는 곰돌이">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../assets/icon.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="돈줍는날">
+<link rel="stylesheet" href="/assets/extra.css">
+<link rel="stylesheet" href="/assets/share-bar.css">
+<link rel="stylesheet" href="/assets/related-bar.css">
+<link rel="stylesheet" href="/assets/site-nav.css">
+<link rel="stylesheet" href="/assets/a2hs.css">
+{ld}</head>
+'''
+
+
+def _subpage_header(sub_label, active_slug):
+    return f'''<body>
+<div class="wrap">
+  <header class="site-head">
+    <div class="head-top">
+      <a class="brand" href="/" aria-label="돈줍는날 홈으로">
+        <img class="brand-icon" src="../assets/icon.png" alt="" width="56" height="56" decoding="async">
+        <span class="brand-text">
+          <span class="brand-name">돈줍는날</span>
+          <span class="brand-sub">{sub_label}</span>
+        </span>
+      </a>
+      <button type="button" class="pin-btn" id="pinHomeBtn" aria-haspopup="dialog" aria-controls="pinModal">📌 홈 화면 추가</button>
+      <nav class="top-nav" aria-label="주요 메뉴">
+{_page_nav(active_slug)}      </nav>
+    </div>
+  </header>
+'''
+
+
+# ----- 1) 편의점 월간 BEST 20 (cvs/best-YYYY-MM.html) -----
+CVS_BEST_BRAND_NAMES = {"cu": "CU", "gs25": "GS25", "seven": "세븐일레븐", "emart24": "이마트24"}
+CVS_BEST_BRANDS = ("cu", "gs25", "seven", "emart24")
+
+
+def _cvs_food_kind(name):
+    """상품명 키워드로 품목을 결정적으로 분류한다(1+1 행사 소개용 · 판매량·인기 순위 아님)."""
+    import re as _re
+    n = str(name or "")
+    rules = (
+        ("커피", r"커피|카페라떼|아메리카노", r"우유"),
+        ("우유", r"우유", r"커피"),
+        ("탄산·제로", r"제로|콜라|사이다|스파클링|탄산수", r"젤리|푸쉬팝|주물러|캔디|아이스|콤부차|비니거"),
+        ("라면·간편식", r"라면|소컵|대컵|큰컵|컵우동|우동|떡볶이|파스타|짬뽕", r"프레첼|스낵|과자|크런치|젤리|빙수|사탕|껌|초코|빵|케익|샌드"),
+        ("아이스크림", r"아이스크림|아이스바|요거트바|빙수|빙과|파인트|메로나|월드콘|싸만코|투게더", r"에너지"),
+        ("과자·간식", r"과자|스낵|젤리|초코|쿠키|껌|캔디|칩|맥스봉|포카칩|새우깡|빼빼로|오예스|몽쉘", r"우유|커피|음료|ml|ML"),
+        ("생수", r"샘물|생수|삼다수", r"$^"),
+    )
+    for label, inc, exc in rules:
+        if _re.search(inc, n) and not _re.search(exc, n):
+            return label
+    return "기타"
+
+
+def pick_cvs_best20(cvs_data):
+    """cvs.json의 1+1 상품에서 브랜드별 5개씩, 품목(커피→우유→탄산·제로→라면·간편식→아이스크림→과자·간식→생수) 순서로
+    결정적으로 20개를 고른다. 판매량·인기 순위 주장은 하지 않는다."""
+    items = cvs_data.get("items") or []
+    picks = []
+    for brand in CVS_BEST_BRANDS:
+        pool = [it for it in items if it.get("brand") == brand and it.get("promo") == "1+1"]
+        used = set()
+        brand_picks = []
+        for label in ("커피", "우유", "탄산·제로", "라면·간편식", "아이스크림", "과자·간식", "생수"):
+            for it in pool:
+                if it.get("id") in used:
+                    continue
+                if _cvs_food_kind(it.get("name")) != label:
+                    continue
+                used.add(it.get("id"))
+                brand_picks.append({
+                    "brand": brand, "kind": label, "id": it.get("id"), "name": it.get("name"),
+                    "price": int(it.get("price") or 0), "unitPrice": int(it.get("unitPrice") or 0),
+                })
+                break
+            if len(brand_picks) >= 5:
+                break
+        picks.extend(brand_picks)
+    return picks
+
+
+CVS_BEST_CSS = '''
+<style>
+.best-hero-note { margin: 6px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+.best-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
+.best-sum a { display: flex; flex-direction: column; gap: 1px; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--divider); background: var(--surface-2); text-align: center; text-decoration: none; color: var(--text); }
+.best-sum b { font-size: 13px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.best-sum span { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.best-sec { margin-top: 10px; }
+.best-brand-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; min-width: 0; }
+.best-brand-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 54px; height: 28px; padding: 0 10px; border-radius: 999px; background: var(--text); color: var(--surface); font-size: 12px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.best-brand-head h2 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -.025em; }
+.best-brand-head span.best-brand-sub { margin-left: auto; font-size: 10.5px; font-weight: 700; color: var(--faint); white-space: nowrap; }
+.best-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.best-item { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--divider); background: var(--surface-2); min-width: 0; }
+.best-no { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 9px; background: #fff1d6; color: #8a4b00; font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.best-body { flex: 1 1 auto; min-width: 0; }
+.best-name { display: block; font-size: 13px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; color: var(--text); overflow-wrap: anywhere; }
+.best-meta { display: block; margin-top: 2px; font-size: 11px; font-weight: 700; line-height: 1.4; color: var(--muted); }
+.best-kind { display: inline-block; margin-right: 5px; padding: 1px 6px 2px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: -.01em; }
+.best-price { flex: 0 0 auto; text-align: right; white-space: nowrap; }
+.best-unit { display: block; font-size: 14px; font-weight: 800; letter-spacing: -.03em; color: var(--good); }
+.best-orig { display: block; margin-top: 1px; font-size: 10px; font-weight: 700; color: var(--faint); }
+.best-tip { margin: 10px 0 0; padding: 9px 11px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+.best-tip strong { color: var(--text); }
+.best-faq-item { padding: 8px 0 9px; border-top: 1px solid var(--divider); }
+.best-faq-item:first-of-type { border-top: 0; padding-top: 0; }
+.best-faq-item h3 { margin: 0; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.45; color: var(--text); }
+.best-faq-item p { margin: 4px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+@media (max-width: 360px) {
+  .best-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .best-name { font-size: 12.5px; }
+}
+@media print { .site-head, .hero, .quick-links, .back-home, .footer, .share-toast, .best-tip { display: none !important; } }
+</style>
+'''
+
+
+def build_cvs_best_page(cvs_data, today):
+    """cvs/best-YYYY-MM.html — 2027년 1월 편의점 1+1 BEST 20 (실값만 · 판매량 주장 0)."""
+    month = str(cvs_data.get("month") or "")
+    if len(month) != 7 or "-" not in month:
+        return None
+    year_s, mon_s = month.split("-")
+    month_label = f"{year_s}년 {int(mon_s)}월"
+    slug = f"best-{month}"
+    out_path = ROOT / "cvs" / f"{slug}.html"
+    picks = pick_cvs_best20(cvs_data)
+    if len(picks) < 4:
+        return None
+    by_brand = {b: [p for p in picks if p["brand"] == b] for b in CVS_BEST_BRANDS}
+    total_11 = sum(1 for it in (cvs_data.get("items") or []) if it.get("promo") == "1+1")
+    page_url = f"{SITE_URL}cvs/{slug}.html"
+    title = f"{month_label} 편의점 1+1 BEST 20 — 커피·우유·탄산·라면·아이스크림·간식 알짜 20선"
+    desc = (
+        f"{month_label} CU·GS25·세븐일레븐·이마트24 1+1 행사 {total_11:,}개 중에서 커피·우유·탄산·제로·라면·아이스크림·과자·간식 "
+        f"대표 상품을 브랜드별 5개씩 고른 BEST 20. 정가와 개당 가격(1+1 = 정가÷2)을 {today.strftime('%Y.%m.%d')} 기준 실값으로 정리했습니다. "
+        "판매량·인기 순위가 아닌 편집 목록입니다."
+    )
+    faq = [
+        ("2027년 1월 편의점 1+1 행사는 언제까지인가요?",
+         f"{month_label} 1월 1일~31일이에요. 각 사 공식 행사 목록과 편의점도감 공개 집계를 {today.strftime('%Y년 %m월 %d일')} 확인해 정리했어요."),
+        ("BEST 20은 어떤 기준으로 골랐나요?",
+         "판매량이나 인기 순위가 아니라, 1+1 행사 상품 중 커피·우유·탄산·제로·라면·간편식·아이스크림·과자·간식·생수 품목에서 브랜드별 대표 상품 5개씩을 돈줍는날이 고른 편집 목록이에요."),
+        ("개당 가격은 어떻게 계산했나요?",
+         "1+1 행사는 정가를 2로 나눈 개당 가격이에요. 가격은 cvs.json에 정리된 정가 기준이며 점포별 실제 판매가와 다를 수 있어요."),
+    ]
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": page_url + "#webpage",
+                "url": page_url,
+                "name": title + " | 돈줍는날",
+                "description": desc,
+                "inLanguage": "ko-KR",
+                "datePublished": today.isoformat(),
+                "dateModified": today.isoformat(),
+                "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL},
+                "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL,
+                              "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/logo-512.png"}},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": SITE_URL},
+                    {"@type": "ListItem", "position": 2, "name": "편의점 1+1·2+1 행사", "item": SITE_URL + "cvs/"},
+                    {"@type": "ListItem", "position": 3, "name": f"{month_label} 편의점 1+1 BEST 20", "item": page_url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "@id": page_url + "#faq",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq
+                ],
+            },
+        ],
+    }
+    items_ld = []
+    pos = 0
+    for b in CVS_BEST_BRANDS:
+        for p in by_brand[b]:
+            pos += 1
+            items_ld.append({"@type": "ListItem", "position": pos, "name": f"{CVS_BEST_BRAND_NAMES[b]} {p['name']}"})
+    jsonld["@graph"][0]["mainEntity"] = {"@type": "ItemList", "name": f"{month_label} 편의점 1+1 BEST 20", "numberOfItems": pos, "itemListElement": items_ld}
+
+    sections = []
+    for b in CVS_BEST_BRANDS:
+        rows = []
+        for i, p in enumerate(by_brand[b], start=1):
+            rows.append(
+                f'''        <li class="best-item">
+          <span class="best-no">{i}</span>
+          <span class="best-body">
+            <span class="best-name">{esc(p["name"])}</span>
+            <span class="best-meta"><span class="best-kind">{esc(p["kind"])}</span>1+1 행사</span>
+          </span>
+          <span class="best-price"><strong class="best-unit">개당 {p["unitPrice"]:,}원</strong><span class="best-orig">정가 {p["price"]:,}원</span></span>
+        </li>'''
+            )
+        sections.append(
+            f'''    <section class="card best-sec" aria-labelledby="best-{b}">
+      <div class="best-brand-head">
+        <span class="best-brand-chip">{CVS_BEST_BRAND_NAMES[b]}</span>
+        <h2 id="best-{b}">{CVS_BEST_BRAND_NAMES[b]} 1+1 대표 5선</h2>
+        <span class="best-brand-sub">1+1 · 개당가</span>
+      </div>
+      <ol class="best-list">
+{chr(10).join(rows)}
+      </ol>
+    </section>'''
+        )
+
+    sum_links = "\n".join(
+        f'        <a href="/cvs/" aria-label="{CVS_BEST_BRAND_NAMES[b]} 1+1 전체 목록 보기"><b>{CVS_BEST_BRAND_NAMES[b]}</b><span>{len(by_brand[b])}선</span></a>'
+        for b in CVS_BEST_BRANDS
+    )
+    faq_html = "\n".join(
+        f'      <div class="best-faq-item">\n        <h3>Q. {esc(q)}</h3>\n        <p>{esc(a)}</p>\n      </div>' for q, a in faq
+    )
+
+    html = _subpage_head(title, desc, page_url, jsonld) + CVS_BEST_CSS + _subpage_header("편의점 1+1 BEST 20", "cvs")
+    html += f'''
+  <main>
+    <section class="hero" aria-labelledby="bestHeading">
+      <h1 id="bestHeading">🏪 {month_label} 편의점 1+1 BEST 20</h1>
+      <p>CU·GS25·세븐일레븐·이마트24 1+1 행사 중 커피·우유·탄산·라면·아이스크림·간식 대표 20선</p>
+      <p class="best-hero-note">※ 판매량·인기 순위가 아니에요. 1+1 행사 상품 <b>{total_11:,}개</b> 중 품목별 대표 상품을 브랜드별 5개씩 골라 <b>정가·개당 가격(1+1 = 정가÷2)</b>을 그대로 정리한 편집 목록입니다.</p>
+    </section>
+
+    <section class="card" aria-label="브랜드별 5선 요약">
+      <div class="best-sum">
+{sum_links}
+      </div>
+      <p class="best-tip"><strong>이렇게 보세요:</strong> 1+1은 두 개를 사면 정가의 절반 값으로 한 개를 더 받는 것과 같아요. 표시된 <b>개당 가격</b>은 정가÷2로 계산했고, 점포별 재고·행사 여부는 다를 수 있어요. <a href="/cvs/">전체 {total_11:,}개 1+1·2+1 목록 보기 →</a></p>
+    </section>
+
+{chr(10).join(sections)}
+
+    <section class="card" aria-labelledby="bestFaqTitle">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true">❓</span>
+        <div><h2 id="bestFaqTitle">자주 묻는 질문</h2></div>
+      </div>
+{faq_html}
+    </section>
+
+    <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span><a href="/cvs/">🏪 편의점 1+1 전체</a><a href="/deadline/">⏳ 이번 주 마감</a><a href="/hotdeal/">🔥 핫딜</a><a href="/sale/">🏷️ 세일</a><a href="/calendar/">🗓️ 캘린더</a></nav>
+{_page_quick_links()}
+    <p class="back-home"><a href="/cvs/">← 편의점 1+1 전체 목록으로</a></p>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+{_page_footer_links()}
+    </nav>
+    <p class="disclaimer">행사 상품 가격·재고·행사 여부는 점포 사정에 따라 달라질 수 있으며, 표시된 정보는 {today.strftime('%Y.%m.%d')} 확인 시점 기준입니다. 이 목록은 판매량·인기 순위가 아닌 편집 목록입니다.</p>
+  </footer>
+</div>
+
+<div class="share-toast" data-share-toast role="status" aria-live="polite"></div>
+<script src="/assets/share-bar.js" defer></script>
+<script src="/assets/a2hs.js" defer></script>
+</body>
+</html>
+'''
+    out_path.write_text(html, encoding="utf-8")
+    return f"cvs/{slug}.html"
+
+
+# ----- 2) 이번 주 마감 (/deadline/) -----
+DEADLINE_CSS = '''
+<style>
+.dl-lead { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+.dl-pill { display: inline-flex; align-items: center; gap: 3px; padding: 3px 9px 4px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font-size: 11px; font-weight: 800; letter-spacing: -.02em; color: var(--muted); white-space: nowrap; }
+.dl-pill b { color: var(--text); }
+.dl-pill.is-hot { border-color: #f3c56e; background: #fff6e5; color: #8a4b00; }
+.dl-sec { margin-top: 0; }
+.dl-sec .card-head { margin-bottom: 4px; }
+.dl-sec .card-head h2 { display: flex; align-items: baseline; gap: 5px; }
+.dl-cnt { font-size: 12px; font-weight: 800; color: var(--accent); }
+.dl-more { margin-left: auto; flex: 0 0 auto; font-size: 11px; font-weight: 800; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.dl-more:hover { text-decoration: underline; text-underline-offset: 2px; }
+.dl-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.dl-item { border-top: 1px solid var(--divider); }
+.dl-item:first-child { border-top: 0; }
+.dl-link { display: flex; align-items: flex-start; gap: 8px; padding: 8px 0 9px; text-decoration: none; color: var(--text); min-width: 0; }
+.dl-link:hover .dl-title { color: var(--accent); }
+.dl-dday { flex: 0 0 auto; min-width: 50px; height: 24px; padding: 0 7px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+.dl-dday.is-today { background: var(--today-bg); color: var(--today); border-color: rgba(180,35,24,.25); }
+.dl-dday.is-soon { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+.dl-body { flex: 1 1 auto; min-width: 0; }
+.dl-title { display: block; font-size: 13px; font-weight: 800; letter-spacing: -.025em; line-height: 1.4; color: var(--text); overflow-wrap: anywhere; }
+.dl-meta { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.dl-go { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--faint); padding-top: 3px; }
+.dl-empty { margin: 6px 0 2px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.dl-empty a { color: var(--accent); font-weight: 800; text-decoration: none; }
+.dl-note { margin: 0; padding: 9px 11px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border); font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+.dl-note strong { color: var(--text); }
+.dl-note a { color: var(--accent); font-weight: 800; text-decoration: none; }
+@media print { .site-head, .hero, .quick-links, .back-home, .footer, .share-toast { display: none !important; } }
+</style>
+'''
+
+
+def _dl_date(value):
+    s = str(value or "")[:10]
+    try:
+        return datetime.strptime(s, "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+def _dl_label(d):
+    return f"{d.month}월 {d.day}일({WEEKDAY_KR[d.weekday()]})"
+
+
+def _dl_badge(d, today):
+    left = (d - today).days
+    if left <= 0:
+        return '<span class="dl-dday is-today">오늘 마감</span>', "오늘 마감"
+    cls = " is-soon" if left <= 3 else ""
+    return f'<span class="dl-dday{cls}">D-{left}</span>', f"D-{left}"
+
+
+def build_deadline_page(events, high, sales, rates, mvno, today):
+    """deadline/index.html — 오늘부터 7일 안에 마감하는 이벤트·대박 500+·세일·특판·알뜰폰을 한 페이지에 모은다."""
+    end = today + timedelta(days=7)
+    week_end = end.strftime("%Y.%m.%d")
+
+    def in_window(item, key):
+        if str(item.get("status") or "") == "ended":
+            return None
+        d = _dl_date(item.get(key))
+        if not d or d < today or d > end:
+            return None
+        return d
+
+    sec_events, sec_high, sec_sales, sec_rates, sec_mvno = [], [], [], [], []
+    for ev in events:
+        d = in_window(ev, "deadline")
+        if not d:
+            continue
+        sec_events.append((d, ev.get("title") or "", ev.get("organizer") or "", ev.get("prize") or "", ev.get("deadlineLabel") or _dl_label(d), ev.get("url") or "/", ev.get("winners") or ""))
+    for ev in high:
+        d = in_window(ev, "deadline")
+        if not d:
+            continue
+        sec_high.append((d, ev.get("title") or "", ev.get("organizer") or "", ev.get("prize") or "", ev.get("deadlineText") or _dl_label(d), ev.get("url") or "/", ev.get("winners") or ""))
+    for it in sales:
+        d = in_window(it, "deadline")
+        if not d:
+            continue
+        sec_sales.append((d, it.get("title") or "", it.get("brand") or "", it.get("summary") or "", it.get("periodLabel") or _dl_label(d), it.get("url") or "/", it.get("status") or ""))
+    for it in rates:
+        d = in_window(it, "deadline")
+        if not d:
+            continue
+        meta = f"{it.get('bank','')} · {it.get('type','')} · 최고 연 {float(it.get('maxRate') or 0):.2f}%"
+        sec_rates.append((d, it.get("name") or "", it.get("bank") or "", it.get("summary") or "", it.get("periodLabel") or _dl_label(d), it.get("url") or "/", meta))
+    for it in mvno:
+        d = in_window(it, "eventEnd")
+        if not d:
+            continue
+        meta = f"{it.get('carrier','')} · {it.get('network','')}망 · {it.get('priceText','')}({it.get('period','')})"
+        sec_mvno.append((d, it.get("name") or "", it.get("carrier") or "", it.get("summary") or "", f"{it.get('eventPeriod','')} 마감" if it.get("eventPeriod") else _dl_label(d), it.get("url") or "/", meta))
+
+    for lst in (sec_events, sec_high, sec_sales, sec_rates, sec_mvno):
+        lst.sort(key=lambda r: (r[0], r[1]))
+
+    def render_section(icon, key, title, sub, rows, more_href, more_label, corner, empty_text):
+        if rows:
+            items_html = []
+            for d, name, org, meta2, dlabel, url, extra in rows:
+                badge, badge_text = _dl_badge(d, today)
+                meta_bits = [b for b in (org, meta2, extra if key in ("sales", "rates", "mvno") else "") if b]
+                meta_line = " · ".join(str(x) for x in meta_bits if str(x).strip())
+                dtext = str(dlabel or "").strip() or _dl_label(d)
+                if not dtext.endswith("마감"):
+                    dtext += " 마감" 
+                items_html.append(
+                    f'''        <li class="dl-item">
+          <a class="dl-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer">
+            {badge}
+            <span class="dl-body">
+              <span class="dl-title">{esc(name)}</span>
+              <span class="dl-meta">{esc(meta_line)}</span>
+              <span class="dl-meta">{esc(dtext)}</span>
+            </span>
+            <span class="dl-go" aria-hidden="true">↗</span>
+          </a>
+        </li>'''
+                )
+            body = '      <ul class="dl-list">\n' + "\n".join(items_html) + "\n      </ul>"
+        else:
+            body = f'      <p class="dl-empty">{esc(empty_text)} <a href="{corner}">전체 보기 →</a></p>'
+        return f'''    <section class="card dl-sec" id="dl-{key}" aria-labelledby="dlTitle-{key}">
+      <div class="card-head">
+        <span class="card-ico" aria-hidden="true">{icon}</span>
+        <div><h2 id="dlTitle-{key}">{title} <span class="dl-cnt">{len(rows)}건</span></h2><p class="card-sub">{sub}</p></div>
+        <a class="dl-more" href="{more_href}">{more_label} →</a>
+      </div>
+{body}
+    </section>'''
+
+    total = len(sec_events) + len(sec_high) + len(sec_sales) + len(sec_rates) + len(sec_mvno)
+    today_n = sum(1 for lst in (sec_events, sec_high, sec_sales, sec_rates, sec_mvno) for r in lst if r[0] == today)
+
+    page_url = SITE_URL + "deadline/"
+    title = "이번 주 마감 — 7일 안에 끝나는 이벤트·세일·재테크 특판·알뜰폰"
+    desc = (
+        f"오늘({today.strftime('%Y.%m.%d')})부터 7일 안({week_end}까지)에 마감하는 무로그인 이벤트 {len(sec_events)}건, "
+        f"대박 인원 500+ 이벤트 {len(sec_high)}건, 브랜드 세일 {len(sec_sales)}건, 재테크 특판·알뜰폰 특가를 마감 빠른 순으로 모았어요. "
+        "공식 페이지에서 확인하고 마감 직전에 놓치지 마세요."
+    )
+    top_ld = []
+    for d, name, org, meta2, dlabel, url, extra in (sec_events + sec_high + sec_sales + sec_rates + sec_mvno)[:20]:
+        top_ld.append({"@type": "ListItem", "position": len(top_ld) + 1, "name": name, "url": url})
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": page_url + "#webpage",
+                "url": page_url,
+                "name": title + " | 돈줍는날",
+                "description": desc,
+                "inLanguage": "ko-KR",
+                "datePublished": today.isoformat(),
+                "dateModified": today.isoformat(),
+                "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL},
+                "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL,
+                              "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/logo-512.png"}},
+                "mainEntity": {"@type": "ItemList", "numberOfItems": len(top_ld), "itemListElement": top_ld},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": SITE_URL},
+                    {"@type": "ListItem", "position": 2, "name": "이번 주 마감", "item": page_url},
+                ],
+            },
+        ],
+    }
+
+    parts = [
+        render_section("🎁", "event", "무로그인 이벤트", "이름·연락처만으로 참여하는 간편 응모", sec_events, "/", "이벤트 전체", "/", "이번 주에 마감하는 무로그인 이벤트가 없어요."),
+        render_section("🏆", "high", "대박 인원 500+", "추첨 인원 500명 이상 앱·로그인 이벤트", sec_high, "/", "500+ 전체", "/", "이번 주에 마감하는 대박 인원 이벤트가 없어요."),
+        render_section("🏷️", "sale", "브랜드 세일", "공식 확인 브랜드 할인·프로모션", sec_sales, "/sale/", "세일 전체", "/sale/", "이번 주에 마감하는 브랜드 세일이 없어요."),
+        render_section("💰", "rates", "재테크 특판·예적금", "은행 공식 공지 기준 판매 기간", sec_rates, "/bank/", "재테크 전체", "/bank/", "이번 주에 판매가 끝나는 특판·예적금이 없어요."),
+        render_section("📱", "mvno", "알뜰폰 특가", "알뜰폰허브 공식 이벤트 기준", sec_mvno, "/bank/", "알뜰폰 전체", "/bank/", "이번 주에 끝나는 알뜰폰 특가가 없어요."),
+    ]
+
+    html = _subpage_head(title, desc, page_url, jsonld) + DEADLINE_CSS + _subpage_header("⏳ 이번 주 마감", "")
+    html += f'''
+  <main>
+    <section class="hero" aria-labelledby="dlHeading">
+      <h1 id="dlHeading">⏳ 이번 주 마감</h1>
+      <p>{today.strftime('%Y.%m.%d')} 기준 · {week_end}까지 7일 안에 끝나는 이벤트·세일·특판·알뜰폰을 모았어요</p>
+      <div class="dl-lead">
+        <span class="dl-pill is-hot">🔥 마감 임박 총 <b>{total}건</b></span>
+        <span class="dl-pill">⏰ 오늘 마감 <b>{today_n}건</b></span>
+        <span class="dl-pill">🎁 이벤트 <b>{len(sec_events)}</b></span>
+        <span class="dl-pill">🏆 500+ <b>{len(sec_high)}</b></span>
+        <span class="dl-pill">🏷️ 세일 <b>{len(sec_sales)}</b></span>
+      </div>
+    </section>
+
+{chr(10).join(parts)}
+
+    <p class="dl-note"><strong>확인해 두세요:</strong> 각 항목의 마감일·조건·경품은 공식 페이지 기준이며 조기 종료·변경될 수 있어요. 자세한 일정은 <a href="/calendar/">2027 캘린더</a>와 <a href="/">이벤트 전체 목록</a>에서도 볼 수 있어요.</p>
+
+    <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span><a href="/calendar/">🗓️ 2027 캘린더</a><a href="/">🎁 이벤트</a><a href="/sale/">🏷️ 세일</a><a href="/bank/">💰 재테크</a><a href="/cvs/best-2027-01.html">🏪 1월 편의점 1+1 BEST 20</a></nav>
+{_page_quick_links()}
+    <p class="back-home"><a href="/">← 돈줍는날 홈으로</a></p>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+{_page_footer_links()}
+    </nav>
+    <p class="disclaimer">각 항목의 마감일·당첨 조건·혜택은 공식 페이지 기준이며 변경될 수 있습니다. 이 페이지는 {today.strftime('%Y.%m.%d')} 기준 공개 데이터로 자동 정리한 참고 자료입니다.</p>
+  </footer>
+</div>
+
+<div class="share-toast" data-share-toast role="status" aria-live="polite"></div>
+<script src="/assets/share-bar.js" defer></script>
+<script src="/assets/a2hs.js" defer></script>
+</body>
+</html>
+'''
+    out = ROOT / "deadline" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    return total
+
+
+def ensure_sitemap_extra(extra_locs):
+    """새 페이지(/deadline/, /cvs/best-YYYY-MM.html)를 sitemap.xml에 멱등하게 추가한다."""
+    if not SITEMAP_PATH.exists():
+        return
+    text = SITEMAP_PATH.read_text(encoding="utf-8")
+    today_stamp = (datetime.now(KST)).date().isoformat()
+    changed = False
+    for loc_url in extra_locs:
+        loc = f"<loc>{loc_url}</loc>"
+        if loc in text:
+            continue
+        entry = (
+            "  <url>\n"
+            f"    {loc}\n"
+            f"    <lastmod>{today_stamp}</lastmod>\n"
+            "    <changefreq>daily</changefreq>\n"
+            "    <priority>0.8</priority>\n"
+            "  </url>\n"
+        )
+        if "</urlset>" not in text:
+            break
+        text = text.replace("</urlset>", entry + "</urlset>", 1)
+        changed = True
+    if changed:
+        SITEMAP_PATH.write_text(text, encoding="utf-8")
+
+
+# ----- 3) 꿀팁 글 하단 '관련 계산기·코너' 2줄 자동 연결 -----
+GUIDE_TOOLS_START = "<!-- GUIDE_TOOLS_START -->"
+GUIDE_TOOLS_END = "<!-- GUIDE_TOOLS_END -->"
+GUIDE_TOOLS_RULES = (
+    # (파일명 키워드, 1번째 줄 도구, 2번째 줄 코너)
+    (("tax", "rent", "refund", "checklist", "hidden-money", "car-tax", "inspection", "scholarship", "pension", "insurance", "wage", "savings", "card-point"),
+     (("/calc/", "🧮 세후 이자·주휴수당 계산기"), ("/bank/", "💰 특판·파킹통장 금리 비교")),
+     (("/bank/", "💰 재테크 특판·카드·알뜰폰"), ("/calc/", "🧮 할인율·단가 계산기"))),
+    (("ktx", "seollal", "no-login", "event", "monthly", "telecom", "subscription"),
+     (("/", "🎁 무로그인 이벤트"), ("/hotdeal/", "🔥 핫딜")),
+     (("/cvs/", "🏪 편의점 1+1"), ("/calendar/", "🗓️ 2027 캘린더"))),
+)
+
+
+def guide_tools_html(filename, title):
+    low = (filename + " " + title).lower()
+    line1 = (("/calc/", "🧮 생활 계산기"), ("/bank/", "💰 재테크"))
+    line2 = (("/", "🎁 이벤트"), ("/hotdeal/", "🔥 핫딜"))
+    if any(k in low for k in ("tax", "rent", "refund", "checklist", "hidden-money", "car-tax", "inspection", "scholarship", "pension", "insurance", "wage", "savings", "card-point")):
+        line1 = (("/calc/", "🧮 세후 이자·할인율 계산기"), ("/bank/", "💰 특판·파킹통장 금리"))
+        line2 = (("/", "🎁 무로그인 이벤트"), ("/hotdeal/", "🔥 핫딜"))
+    elif any(k in low for k in ("ktx", "seollal", "no-login", "event", "monthly", "telecom", "subscription")):
+        line1 = (("/", "🎁 무로그인 이벤트"), ("/hotdeal/", "🔥 핫딜"))
+        line2 = (("/cvs/", "🏪 편의점 1+1"), ("/calendar/", "🗓️ 2027 캘린더"))
+    elif any(k in low for k in ("bank", "parking", "card", "telecom", "subscription", "youth", "savings")):
+        line1 = (("/bank/", "💰 재테크 특판·카드·알뜰폰"), ("/calc/", "🧮 세후 이자 계산기"))
+        line2 = (("/cvs/", "🏪 편의점 1+1"), ("/deadline/", "⏳ 이번 주 마감"))
+    rows = (
+        f'      <div class="gt-row"><span class="gt-k">관련 계산기·코너</span>'
+        f'<a href="{line1[0][0]}">{esc(line1[0][1])}</a><a href="{line1[1][0]}">{esc(line1[1][1])}</a></div>\n'
+        f'      <div class="gt-row"><span class="gt-k">이어 보기</span>'
+        f'<a href="{line2[0][0]}">{esc(line2[0][1])}</a><a href="{line2[1][0]}">{esc(line2[1][1])}</a></div>'
+    )
+    return (
+        f'{GUIDE_TOOLS_START}\n'
+        '    <nav class="guide-tools" aria-label="관련 계산기·코너">\n'
+        f'{rows}\n'
+        '    </nav>\n'
+        f'    {GUIDE_TOOLS_END}'
+    )
+
+
+def ensure_guide_tools():
+    """모든 꿀팁 글(월별 모음 포함) 하단에 '관련 계산기·코너' 2줄 박스를 멱등하게 넣는다."""
+    guide_dir = ROOT / "guide"
+    if not guide_dir.is_dir():
+        return 0
+    count = 0
+    block_re = re.compile(re.escape(GUIDE_TOOLS_START) + r".*?" + re.escape(GUIDE_TOOLS_END), re.S)
+    for path in sorted(guide_dir.glob("*.html")):
+        if path.name == "index.html":
+            continue
+        html = path.read_text(encoding="utf-8")
+        title = read_title(html) or path.stem
+        block = guide_tools_html(path.name, title)
+        if GUIDE_TOOLS_START in html and GUIDE_TOOLS_END in html:
+            new_html = block_re.sub(lambda m: block, html, count=1)
+        else:
+            # 글 본문이 끝나는 </article> 바로 앞에 넣는다(없으면 </main> 앞).
+            anchor = "  </article>"
+            if anchor in html:
+                new_html = html.replace(anchor, "    " + block + "\n" + anchor, 1)
+            elif "</article>" in html:
+                new_html = html.replace("</article>", "    " + block + "\n  </article>", 1)
+            else:
+                continue
+        if new_html != html:
+            path.write_text(new_html, encoding="utf-8")
+            count += 1
+    return count
 
 
 def main():
@@ -2312,6 +3042,15 @@ def main():
     monthly_pages = build_monthly_pages(events, high, coupons, sales_data, cvs_data, today, cvs_dec=cvs_dec_data)
     ensure_monthly_sitemap(monthly_pages)
     ensure_sitemap()
+    # Wave B: 편의점 월간 BEST 20 · 이번 주 마감 · 꿀팁 하단 관련 도구 2줄
+    best_page = build_cvs_best_page(cvs_data, today)
+    deadline_total = build_deadline_page(events, high, sales_data, bank_rates, bank_mvno, today)
+    extra_locs = [SITE_URL + "deadline/"]
+    if best_page:
+        extra_locs.append(SITE_URL + best_page)
+    ensure_sitemap_extra(extra_locs)
+    guide_tool_pages = ensure_guide_tools()
+    extra_pages = ["deadline/index.html"] + ([best_page] if best_page else [])
 
     # 홈 상단 '오늘 꼭 챙길 TOP 3' 정적 스냅샷(브라우저 스크립트가 라이브 JSON으로 다시 그린다) + 통합 검색 인덱스
     deals_data = json.loads((ROOT / "hotdeal" / "deals.json").read_text(encoding="utf-8"))
@@ -2345,7 +3084,7 @@ def main():
     assert_eight_tab_nav(new_html)
     assert_event_subtabs(new_html)
     INDEX_PATH.write_text(new_html, encoding="utf-8")
-    ensure_site_tools()
+    ensure_site_tools(extra_pages)
     rss_items = build_rss(events, high, coupons, today)
     print(
         f"Built index.html: {len(events)} events, high-winner={len(high)}, coupons={len(coupons)}, "
@@ -2364,7 +3103,8 @@ def main():
     )
     print(f"Built monthly pages: {', '.join(monthly_pages)}")
     print(f"Built TOP 3 snapshot: {top3_rows.count('<li class=')} rows; search-index.json: {search_items} items + {search_cvs} cvs")
-    print("Ensured site tools: global search button/assets on", len(SITE_PAGES), "pages")
+    print("Ensured site tools: global search button/assets on", len(SITE_PAGES) + len(extra_pages), "pages")
+    print(f"Built cvs best page: {best_page or 'skipped'} · deadline/index.html: {deadline_total} items · guide tools: {guide_tool_pages} pages")
 
 
 if __name__ == "__main__":

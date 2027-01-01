@@ -19,10 +19,12 @@
 | `sitemap.xml`, `robots.txt` | 검색엔진 색인용 파일 |
 | `rss.xml` | 네이버 서치어드바이저 제출용 RSS 2.0 피드(메인·핫딜·계산기·꿀팁 가이드 전체). `build.py`가 자동 생성합니다 |
 | `build.py` | `events.json` 기준으로 `index.html`의 정적 초기 목록과 요약 숫자를 다시 만들고, `rss.xml`을 최신 가이드·이벤트 기준으로 다시 생성하는 보조 스크립트 |
-| `assets/banner.png` | 사이트 대표 일러스트 배너 (헤더 배너·`og:image`/`twitter:image` 겸용, 1200×351) |
-| `assets/icon.png` | 사이트 아이콘 (헤더 로고·파비콘, 256×256) |
-| `assets/apple-touch-icon.png` | iOS 홈 화면 아이콘 (180×180) |
-| `favicon.svg` | 초기 SVG 아이콘 (현재 미사용) |
+| `assets/banner.png` | 사이트 대표 일러스트 배너 (돈비 맞으며 동전 줍는 곰돌이, 헤더 배너·`og:image`/`twitter:image` 겸용, 1200×351) |
+| `assets/icon.png` | 사이트 아이콘 (헤더 로고·파비콘, 256×256, 곰돌이 로고) |
+| `assets/logo-192.png` · `assets/logo-512.png` | PWA 매니페스트 아이콘 (192×192 · 512×512, 곰돌이 로고) |
+| `assets/favicon-32.png` · `assets/favicon.ico` | 파비콘 (32×32 PNG · 16/32/48 ICO) |
+| `assets/apple-touch-icon.png` | iOS 홈 화면 아이콘 (180×180, 곰돌이 로고) |
+| `favicon.svg` | 간단 곰돌이 얼굴 SVG 아이콘 |
 | `.nojekyll` | GitHub Pages 정적 파일 그대로 서비스 |
 
 ## `events.json` 형식

@@ -1,0 +1,46 @@
+# 돈줍는날
+
+> 오늘 안 챙기면 손해! 무로그인 이벤트·핫딜·브랜드 세일·편의점 1+1·재테크(특판·카드·알뜰폰)·꿀팁 가이드·생활 계산기·무료 웹게임을 공식 출처로 확인해 매일 정리하는 무료 사이트입니다. 사이트 주소: https://todayevent.github.io/
+
+돈줍는날은 한국어로 작성된 공개 정보 사이트입니다. 로그인·회원가입이 필요 없고, 개인정보를 수집하거나 서버로 보내지 않습니다(개인정보 0건). 모든 목록은 공개된 공식 안내·공시·언론 보도를 교차 확인해 정리하고, 확인 시점과 출처 링크를 함께 표시합니다.
+
+## 주요 코너 (8개 탭)
+
+- [이벤트](https://todayevent.github.io/): 무로그인 간편 응모·앱·로그인 대박 인원(500명+)·쿠폰·포인트를 마감 빠른 순으로 정리. 공개 데이터: https://todayevent.github.io/events.json · https://todayevent.github.io/high-winner.json · https://todayevent.github.io/coupons.json · https://todayevent.github.io/always-points.json
+- [핫딜](https://todayevent.github.io/hotdeal/): 쿠팡·토스 실시간 특가를 가격대·카테고리로 필터. 쿠팡 파트너스·토스쇼핑 쉐어링크 대가성 문구를 표시합니다.
+- [세일](https://todayevent.github.io/sale/): 공식 확인 브랜드 할인·프로모션(진행중·예정·상시·종료 보존). 공개 데이터: https://todayevent.github.io/sales.json
+- [편의점](https://todayevent.github.io/cvs/): CU·GS25·세븐일레븐·이마트24의 1+1·2+1 행사 상품 전수와 개당 가격. 공개 데이터: https://todayevent.github.io/cvs.json — 월간 편집 목록: https://todayevent.github.io/cvs/best-2027-01.html
+- [재테크](https://todayevent.github.io/bank/): 은행 특판·파킹통장(예적금), 신용카드·체크카드, 알뜰폰 특가 요금제를 공식 공지·금융감독원 금융상품한눈에·카드사 공식 페이지·알뜰폰허브 기준으로 정리. 가입·발급 권유가 아니며 제휴·추천인 링크를 쓰지 않습니다. 공개 데이터: https://todayevent.github.io/bank/rates.json · https://todayevent.github.io/bank/cards.json · https://todayevent.github.io/bank/mvno.json
+- [꿀팁](https://todayevent.github.io/guide/): 연말정산·월세 세액공제·자동차세 연납·최저임금·국민연금·고용보험·국가장학금·청년미래적금·편의점·카드 포인트 등 생활 밀착 가이드. 각 글 하단에 공식 참고 자료와 관련 계산기·코너 2줄 바로가기가 있습니다.
+- [계산기](https://todayevent.github.io/calc/): 예·적금 세후 이자, 물타기·평단, 단가 가성비, 할인율, 퇴직금·실업급여·주휴수당·연차수당·전월세 전환 등 9종 생활 계산기. 결과는 참고용이며 투자 권유가 아닙니다.
+- [무료 웹게임·테스트](https://todayevent.github.io/quiz/): 100% 자체 제작 무료 웹게임 7종(돈줍는 곰돌이 — 곰돌이 돈줍기 45초 액션 게임, 다른 색 찾기, 절대색감 테스트, 반응속도 테스트, 딱 10초 맞추기, 1 to 25 숫자 터치, 숫자 기억력 테스트)과 테스트 4종(소비 성향 16유형, 짠테크 등급, 생활 상식, 심리 테스트). 브라우저 안에서만 동작하고 최고 기록은 기기 localStorage에만 저장됩니다. 결과는 1080×1080 PNG 카드 이미지로 저장·공유할 수 있습니다.
+
+## 보조 페이지
+
+- [이번 주 마감](https://todayevent.github.io/deadline/): 오늘부터 7일 안에 마감하는 이벤트·대박 500+·브랜드 세일·재테크 특판·알뜰폰 특가 모음.
+- [2027 캘린더](https://todayevent.github.io/calendar/): 월별 일정과 마감 임박 항목.
+- [손익 비교표](https://todayevent.github.io/compare/) · [체크리스트](https://todayevent.github.io/checklist/): 생활 점검용 보조 도구.
+- [월별 모음](https://todayevent.github.io/guide/monthly-2027-01.html): 2027년 1월 마감 모음. 2026년 12월 결산: https://todayevent.github.io/guide/monthly-2026-12.html
+- [사이트 소개](https://todayevent.github.io/about.html) · [개인정보 처리 안내](https://todayevent.github.io/privacy.html) · [문의 안내](https://todayevent.github.io/contact.html)
+- [RSS](https://todayevent.github.io/rss.xml) · [사이트맵](https://todayevent.github.io/sitemap.xml)
+
+## 정보 출처 원칙
+
+- 정부 부처·공공기관·금융회사·카드사·통신사·편의점 공식 안내를 우선 확인하고, 각 항목에 확인일과 공식 링크를 표시합니다.
+- 이벤트·세일·특판·알뜰폰은 종료 후에도 삭제하지 않고 `종료`로 보존합니다.
+- 거짓·과장·미경험 후기, 지어낸 인기 순위, 허위 할인율은 쓰지 않습니다. 가격·할인율·단가·금리는 공개 데이터의 실값만 표시합니다.
+- 금융 상품은 금융소비자보호법 제22조에 따라 발급·가입 권유나 투자 조언을 하지 않으며, 단순 정보 비교만 제공합니다.
+- 개인정보는 수집하지 않습니다. 게임 기록·찜 목록·체크리스트는 이용자 기기의 localStorage에만 저장됩니다.
+
+## 업데이트 주기 (한국 표준시 KST)
+
+- 자주 바뀌는 코너(이벤트·핫딜·쿠폰·꿀팁·특판/파킹통장): 하루 3회 (09시·14시·19시경)
+- 세일·신용/체크카드·알뜰폰·단종 공지: 매일 14시경 전수 점검
+- 편의점 4사 1+1·2+1: 매월 1일 갱신, 편의점 월간 BEST 20: 매월 생성
+- 이번 주 마감(/deadline/): 빌드 시점 기준 7일 창으로 자동 갱신
+- 방문자가 매번 보는 최신 목록은 각 코너의 JSON 데이터와 페이지 스크립트가 실시간으로 다시 계산합니다.
+
+## 안내
+
+- 이 사이트의 모든 정보는 참고용이며, 신청·납부·가입 전에는 공식 기관·금융회사·브랜드의 최신 안내를 확인하세요.
+- 문의: 사이트 문의 안내 페이지(https://todayevent.github.io/contact.html)를 참고해 주세요.
