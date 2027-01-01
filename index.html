@@ -67,7 +67,6 @@
     --closed-bg: #eef0f3;
     --btn-bg: #111214;
     --btn-fg: #ffffff;
-    --banner-bg: linear-gradient(135deg, #edf3fb 0%, #f1f8f5 100%);
     --shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.04);
   }
   @media (prefers-color-scheme: dark) {
@@ -94,7 +93,6 @@
       --closed-bg: rgba(255,255,255,.07);
       --btn-bg: #f2f4f7;
       --btn-fg: #0e1116;
-      --banner-bg: linear-gradient(135deg, #17212d 0%, #14202a 100%);
       --shadow: none;
     }
   }
@@ -128,22 +126,6 @@
     min-width: 0;
   }
   .site-head { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
-  .banner-frame {
-    margin: 0;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background: var(--banner-bg);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
-  .banner {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1200 / 351;
-    object-fit: cover;
-    object-position: center;
-  }
   .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; min-width: 0; }
   .brand { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 0 2px; }
   .brand-icon {
@@ -1193,9 +1175,6 @@
 <body>
 <div class="wrap">
   <header class="site-head">
-    <figure class="banner-frame">
-      <img class="banner" src="assets/banner.png" alt="돈줍는날 캐릭터 — 돈비를 맞으며 동전을 줍는 곰돌이" width="1200" height="351" fetchpriority="high" decoding="async">
-    </figure>
     <div class="brand-row">
       <div class="brand">
         <img class="brand-icon" src="assets/icon.png" alt="" width="64" height="64" decoding="async">
