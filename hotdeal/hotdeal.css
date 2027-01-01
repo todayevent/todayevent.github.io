@@ -500,6 +500,13 @@ img { max-width: 100%; }
 .deal-cat.toy { background: var(--toy-bg); color: var(--toy-text); }
 .deal-source { font-size: 11px; font-weight: 700; color: var(--faint); white-space: nowrap; }
 .deal-hot { font-size: 10.5px; font-weight: 800; color: var(--today); background: var(--today-bg); padding: 2px 7px 2.5px; border-radius: 999px; white-space: nowrap; }
+/* 초특가 HOT · 최근 등록 NEW 앞배지 (종료 딜에는 표시하지 않음) */
+.deal-flag { display: inline-flex; align-items: center; padding: 2px 7px 2.5px; border-radius: 999px; font-size: 9.8px; font-weight: 800; line-height: 1.4; letter-spacing: .03em; color: #fff; white-space: nowrap; }
+.deal-flag.is-new { background: #0f766e; }
+.deal-flag.is-hot { background: #e5484d; }
+.deal-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; margin: 5px 0 0; font-size: 10.5px; font-weight: 600; line-height: 1.4; color: var(--muted); letter-spacing: -.01em; }
+.deal-legend .deal-flag { padding: 1px 6px; font-size: 9.5px; }
+.deal-legend-dot { color: var(--faint); }
 .deal-title {
   font-size: 15px;
   font-weight: 800;

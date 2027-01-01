@@ -1012,6 +1012,7 @@ def load_bank_rates():
             raise SystemExit(f"bank/rates.json item has unknown sector: {iid} -> {it.get('sector')!r}")
         if it.get("status") not in BANK_STATUSES:
             raise SystemExit(f"bank/rates.json item has unknown status: {iid} -> {it.get('status')!r}")
+        validate_bank_flags(it, iid, "bank/rates.json")
         try:
             max_rate = float(it.get("maxRate"))
         except (TypeError, ValueError):
@@ -1070,6 +1071,7 @@ def load_bank_cards():
             raise SystemExit(f"bank/cards.json item has unknown type: {iid} -> {it.get('type')!r}")
         if it.get("status") not in BANK_STATUSES:
             raise SystemExit(f"bank/cards.json item has unknown status: {iid} -> {it.get('status')!r}")
+        validate_bank_flags(it, iid, "bank/cards.json")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(it.get("checkedAt") or "")):
             raise SystemExit(f"bank/cards.json item checkedAt must be YYYY-MM-DD: {iid}")
         url = str(it.get("url") or "")
@@ -1110,6 +1112,7 @@ def load_bank_mvno():
             raise SystemExit(f"bank/mvno.json item has unknown network: {iid} -> {it.get('network')!r}")
         if it.get("status") not in BANK_STATUSES:
             raise SystemExit(f"bank/mvno.json item has unknown status: {iid} -> {it.get('status')!r}")
+        validate_bank_flags(it, iid, "bank/mvno.json")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(it.get("checkedAt") or "")):
             raise SystemExit(f"bank/mvno.json item checkedAt must be YYYY-MM-DD: {iid}")
         end = it.get("eventEnd")
@@ -1130,6 +1133,26 @@ def load_bank_mvno():
         if any(word in blob for word in ("무조건 가입", "무조건 발급", "수익 보장", "혜택 보장", "추천 1위", "대박", "최저가 보장")):
             raise SystemExit(f"bank/mvno.json item contains a promotional/guarantee phrase: {iid}")
     return data
+
+
+def bank_flag_badges(it):
+    """JSON의 isNew / isHot 불리언으로 NEW·HOT 알약 배지를 만든다. 종료 상품에는 절대 붙이지 않는다."""
+    flags = []
+    if it.get("status") == "ended":
+        return flags
+    if it.get("isNew"):
+        flags.append('<span class="bank-badge is-new">NEW</span>')
+    if it.get("isHot"):
+        flags.append('<span class="bank-badge is-hot">HOT</span>')
+    return flags
+
+
+def validate_bank_flags(it, iid, fname):
+    for key in ("isNew", "isHot"):
+        if key in it and not isinstance(it[key], bool):
+            raise SystemExit(f"{fname} item {key} must be true/false: {iid}")
+    if it.get("status") == "ended" and (it.get("isNew") or it.get("isHot")):
+        raise SystemExit(f"{fname} ended item must not carry a NEW/HOT badge: {iid}")
 
 
 def bank_mvno_html(it):
@@ -1155,7 +1178,7 @@ def bank_mvno_html(it):
     ntype = esc(f"{it['network']}망")
     event_end = esc(str(it.get("eventEnd") or ""))
     hay = esc(" ".join(str(it.get(k, "")) for k in ("carrier", "name", "network", "spec", "data", "voice", "sms", "contract", "summary", "priceText")))
-    badges = [
+    badges = bank_flag_badges(it) + [
         '<span class="bank-badge is-mvno">알뜰폰</span>',
         f'<span class="bank-badge is-net">{ntype}</span>',
         f'<span class="bank-badge is-sector">{spec}</span>',
@@ -1205,7 +1228,7 @@ def bank_card_html(card):
     checked_label = checked.replace("-", ".")
     hay = esc(" ".join(str(card.get(k, "")) for k in ("bank", "name", "type", "sector", "prevSpend", "benefits", "summary")))
     type_cls = "is-credit" if card["type"] == "신용카드" else "is-check"
-    badges = [
+    badges = bank_flag_badges(card) + [
         f'<span class="bank-badge {type_cls}">{ctype}</span>',
         f'<span class="bank-badge is-sector">{sector}</span>',
     ]
@@ -1257,7 +1280,7 @@ def bank_item_html(it):
     deadline = esc(it.get("deadline") or "")
     hay = esc(" ".join(str(it.get(k, "")) for k in ("bank", "name", "type", "sector", "rateNote", "term", "condition", "summary")))
     type_cls = BANK_TYPE_CLASS.get(it["type"], "is-parking")
-    badges = [
+    badges = bank_flag_badges(it) + [
         f'<span class="bank-badge {type_cls}">{btype}</span>',
         f'<span class="bank-badge is-sector">{sector}</span>',
     ]

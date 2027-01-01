@@ -100,6 +100,7 @@
     "eventPeriod": "2026.12.01~2027.01.31",
     "eventEnd": "2027-01-31",
     "status": "active",
+    "isNew": true,
     "summary": "KT망 LTE 요금제. 7개월간 월 11,900원, 이후 월 44,550원에 데이터 100GB(소진 후 5Mbps)와 통화·문자 무제한이 제공됩니다. CU 할인 혜택이 포함된 허브 전용 상품입니다.",
     "url": "https://www.mvnohub.kr/event/events/9208.do",
     "checkedAt": "2026-12-31"
@@ -121,6 +122,7 @@
     "eventPeriod": "2026.12.01~2027.01.31",
     "eventEnd": "2027-01-31",
     "status": "active",
+    "isHot": true,
     "summary": "LG U+망 LTE 요금제. 6개월간 월 0원, 이후 월 14,300원에 데이터 6GB·통화 200분·문자 100건이 제공됩니다. 이마트24 쿠폰팩(월 5,000원 상당·4개월)이 붙은 허브 전용 상품이며, 쿠폰은 개통 후 회원가입·유지 조건이 있습니다.",
     "url": "https://www.mvnohub.kr/event/events/9124.do",
     "checkedAt": "2026-12-31"
@@ -142,6 +144,7 @@
     "eventPeriod": "2026.12.01~2027.01.31",
     "eventEnd": "2027-01-31",
     "status": "active",
+    "isHot": true,
     "summary": "LG U+망 5G 요금제. 6개월간 월 10원, 이후 월 19,800원에 데이터 10GB(소진 후 1Mbps)·통화 100분·문자 100건이 제공됩니다. 프로모션 기간이 끝나면 정상 요금이 청구됩니다.",
     "url": "https://www.mvnohub.kr/event/events/9124.do",
     "checkedAt": "2026-12-31"
