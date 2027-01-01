@@ -36,7 +36,8 @@
     "url": "https://event.blog.naver.com/2026-myblogreport",
     "infoUrl": "https://www.navercorp.com/media/pressReleasesDetail?seq=10035000",
     "note": "이벤트 페이지의 '내 블로그에 발행하기'로 전체공개 발행해야 참여 · 아이디당 최초 1회 추첨 · 4만 5천 명분 소진 시 조기 종료 · 지급 전 글 삭제·비공개 시 제외.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "woori-vending",
@@ -55,7 +56,8 @@
     "url": "https://nwon.wooribank.com/sml/apps/mmh/HMN/NWMMH00015/NWMMH00015_001M/?target=NWFAV00091_003M&evntId=DE0300042",
     "infoUrl": "https://hanpun.xyz/e/4390ba66ad.html",
     "note": "우리은행 이벤트 페이지에서 응모하면 즉석 당첨 확인 가능.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "kbank-santa",
@@ -74,7 +76,8 @@
     "url": "https://m.kbanknow.com/banking/k/cZM5Y9h",
     "infoUrl": "https://www.instagram.com/p/Dg7NKQdIP21/",
     "note": "내 링크로 지인이 본인인증·선물 수령을 마쳐야 '배달 성공 1회' · 1회 이상 달성 시 교촌 500명·메가커피 1만 명 추첨 · 5회·10회 구간은 에르메스·샤넬·PS5 등.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "adotall-signup",
@@ -93,7 +96,8 @@
     "url": "https://www.tdirect-event.co.kr/promotion/adotall",
     "infoUrl": "https://shop.tworld.co.kr/exhibition/view?exhibitionId=P00000535",
     "note": "응모하기 + 에이닷올 앱 다운로드·회원가입을 모두 완료해야 추첨 대상 · 마케팅 수신 미동의 시 제외 · 법인·외국인 제외.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "woori-awards",
@@ -111,7 +115,8 @@
     "url": "https://smpib.wooribank.com/mpb/woori?withyou=NPCNT0091&target=%2Fmpb%2Fwoori%3Fwithyou%3DNPCOM0557&__STEP=1&eventId=WT0300021",
     "infoUrl": "",
     "note": "우리은행 이벤트 페이지에서 '나 자신에게 주고 싶은 재미있는 상 이름'을 댓글로 남기면 참여 완료.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "allonebank-yearend",
@@ -130,7 +135,8 @@
     "url": "https://nhallonebank.nonghyup.com/service/html/abgateway.html?WEB=Y&SRV_ID=ABCUP1820R&event_no=5451&JNOW_CRT_SQNO=1792302",
     "infoUrl": "https://www.yna.co.kr/view/AKR20261208088200002",
     "note": "NH올원뱅크 이용 고객만 참여 가능 · 앱 이벤트 페이지에서 응원 메시지 한 줄 댓글 · 댓글 작성 고객 중 320명은 메가커피 카페라떼 추가.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "shinhan-starbucks-festa",
@@ -150,7 +156,8 @@
     "url": "https://www.instagram.com/p/Dgq_RC0JF8_/",
     "infoUrl": "https://minmax10.com/events/shinhan-starbucks-festa-2026.html",
     "note": "스타벅스 신한카드 소지 고객 대상 · 슈퍼SOL 이벤트 페이지에서 응모 · SOL LINK·급여이체 미션으로 추첨권 적립.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "artmore-survey",
@@ -168,7 +175,8 @@
     "url": "https://www.artmore.kr/main/main.do",
     "infoUrl": "https://artmore.kr/sub/community/notice_view.do?bbs_detail_idx=1807",
     "note": "아트모아 회원가입 후 설문에 회원 아이디를 제출해야 참여 완료.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "khs-sns-survey",
@@ -187,7 +195,8 @@
     "url": "https://www.instagram.com/p/Dg6OTjNBtsV/",
     "infoUrl": "https://hanpun.xyz/e/d164586fef.html",
     "note": "국가유산청 SNS 구독자 대상 설문 · 중복·불성실 응답 제외 · 달력 소진 시 조기 마감 가능.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "lg-uplus-content",
@@ -206,7 +215,8 @@
     "url": "https://app.lguplus.com/apcm/html-push?url=%2Fplus%2Fdetail%2F480",
     "infoUrl": "https://hanpun.xyz/e/727dd90c4e.html",
     "note": "LG U+ 앱 이벤트 페이지에서 간단 댓글 작성 후 이벤트 응모하기.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "lotte-kancho",
@@ -261,7 +271,8 @@
     "url": "https://form.naver.com/response/HDwx3wvLvXk",
     "infoUrl": "https://www.nh-amundi.com/customer/notice/99b3fde1cb24a83b49a8",
     "note": "댓글 주제 '2027년 가장 기대되는 투자 테마는?' · 참여한 SNS 채널의 팔로우·구독 인증샷을 응모폼에 제출.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "sol-etf-quiz",
@@ -279,7 +290,8 @@
     "url": "https://form.naver.com/response/5IJ47nZMnTU",
     "infoUrl": "https://blog.naver.com/soletf/224509473002",
     "note": "SOL ETF 공식 블로그의 ETF 소개에서 퀴즈 정답을 확인해 네이버폼에 제출 (네이버 로그인 필요).",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "rentri-awards",
@@ -355,7 +367,8 @@
     "url": "https://www.aladin.co.kr/events/wevent.aspx?EventId=316102",
     "infoUrl": "https://www.aladin.co.kr/events/wevent.aspx?EventId=316102",
     "note": "알라딘에서 1회 이상 구매 기록 있는 고객 대상 · 기록 이미지를 블로그·X·인스타·페이스북에 공유 후 '정보 남기기' 응모(1,000명) 또는 댓글(500명) · 적립금은 발급일부터 3개월 사용.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "shinhanlife-xmas-quiz",
@@ -373,7 +386,8 @@
     "url": "https://today.shinhanlife.co.kr/om/WqJpNLHaY178Vep/omevtsm030m.mdv?eid=73pi3NRjz3ytsn4wHojkApULU971tjdgQ&vid=13098969",
     "infoUrl": "https://www.eventhouse.kr/sites/catalog.php?no=323951",
     "note": "겨울 거실 그림에서 선물 상자가 숨은 위치를 4개 보기 중 선택 · 마케팅 수신 동의 필수 · 신한라이프 소속 설계사가 개별 진행하는 이벤트(본사 이벤트 아님) · 발표 후 3일 내 1855-4161 번호로 모바일쿠폰 발송.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "adot-air-daiso",
@@ -392,7 +406,8 @@
     "url": "https://all.adot.ai/web/relay/lounge/event/air-event",
     "infoUrl": "https://all.adot.ai/web/relay/lounge",
     "note": "만 19세 이상 내국인 · 응모 1회 · 기존 air 회원은 에이닷올 신규 가입+응모만 · air 회선 개통 시 air 포인트 6만P 별도 혜택 · 기존 에이닷올 회원가입 이벤트와 별개 이벤트.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "kbank-pedometer",
@@ -411,7 +426,8 @@
     "url": "https://www.kbanknow.com/",
     "infoUrl": "https://www.newspim.com/news/view/20261130000346",
     "note": "케이뱅크 앱 이벤트 페이지에서 '이벤트 참여하기' 후 뚜벅뚜벅 만보기 가입 · 챌린지 참여 950명·7일 56,000보 성공 50명은 중복 당첨 가능 · 당첨자 선정 시점까지 만보기 가입 유지.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "coupang-wowcard-3rd",
@@ -449,7 +465,8 @@
     "url": "https://investments.miraeasset.com/tigeretf/ko/customer/event/view.do?listCnt=8&pageIndex=1&detailsKey=206&q=&endFlag=",
     "infoUrl": "https://etfx.kr/community/post/6594",
     "note": "이벤트1 보유 인증(107명)·이벤트2 투표(300명)·이벤트3 SNS 공유(100명) 중 해당 방법으로 응모 · 12.3~12.31 · 모두 기간 내 응모.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "nh-sangho-ohsangwook",
@@ -467,7 +484,8 @@
     "url": "https://naver.me/5eD494dP",
     "infoUrl": "https://www.instagram.com/p/DhFfQbrERsF/",
     "note": "옥외광고·영화관에서 송출되는 CF를 촬영해 #농협상호금융 #NH콕뱅크 #오상욱 해시태그로 인스타 게시 → 폼에 게시물 URL·경품 수령 정보 제출 · 부정 참여 검수.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "junggu-myeongdong-photo",
@@ -540,7 +558,8 @@
     "url": "https://www.shinhancard.com/pconts/html/benefit/event/2014952_2239.html",
     "infoUrl": "https://www.shinhancard.com/pconts/html/benefit/event/2014952_2239.html",
     "note": "이벤트 응모 후 기간 내 슈퍼SOL 등록 본인 명의 개인 신용/체크카드로 결제 · 법인·선불·오픈뱅킹 계좌결제 등 제외 · 탈회 시 제외.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "hana-newborn-savings",
@@ -577,7 +596,8 @@
     "url": "https://www.samsung.com/sec/event/2027-samsungsale/alarm/?eventNo=35878",
     "infoUrl": "https://www.samsung.com/sec/event/2027-samsungsale/alarm/?eventNo=35878",
     "note": "이벤트 기간 2026.12.28 10:00~12.31 17:00 · 삼성닷컴 회원만 참여 · 개인정보 수집·이용 + 마케팅/광고 활용 + 광고성 정보 수신에 모두 동의해야 지급 대상 · 쿠폰 유효기간 60일 · 알림 신청 후 300만원 이상 결제 시 올리브영 3만원 선착순 1,000명은 별도 구매 혜택.",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "shinhansec-2027-stock",
@@ -688,7 +708,8 @@
     "url": "https://www.instagram.com/p/DheNO1HzDMC/",
     "infoUrl": "https://www.work.go.kr/cyberedu/main.do",
     "note": "이벤트 기간 2026.12.28~12.31 · 인스타그램 @cyberedu_keis 팔로우 → 이벤트 게시물에 새해 소망 댓글 작성 후 캡처 → 사이버진로교육센터 홈페이지 팝업의 네이버 폼에 캡처 이미지 제출 · 비공개 계정은 확인이 안 돼 추첨에서 빠질 수 있음 · 발표 2027.01.06.",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "yes24-hanguk-sa-quiz",
@@ -706,7 +727,8 @@
     "url": "https://event.yes24.com/template?EventNo=278334",
     "infoUrl": "https://deal.modunow.com/e/a891301fd6/",
     "note": "이벤트 기간 2026.11.24~12.31 · 예스24 회원 로그인 후 이벤트 페이지에서 방방곡곡 한국사 퀴즈를 풀고 맞힌 문제 수와 가보고 싶은 역사 유적지·이유를 댓글로 작성 · 주제와 무관하거나 중복 댓글은 당첨 제외 · 당첨 발표 2027.01.05, 발표 후 1주일 내 적립.",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "samsung-galaxy-pingu",
@@ -745,7 +767,8 @@
     "url": "https://www.shinhancard.com/pconts/html/benefit/event/2014978_2239.html",
     "infoUrl": "https://www.shinhancard.com/pconts/html/benefit/event/2014978_2239.html",
     "note": "응모기간 2026.12.01~12.31, 납부기간 2026.12.01~2027.02.28 · 신한 개인 신용카드로 아파트 관리비·도시가스·전화요금·전기요금 자동납부를 신규 신청하고 항목별 5천원 이상 납부한 고객 중 추첨 · 최근 6개월 내 해당 항목 납부 이력(체크 포함)·같은 이벤트 수혜 이력 없는 고객만 · 신한BC/체크/법인/가족/선불카드 제외 · 추첨은 캐시백 지급 대상 고객 중 진행 · 응모 클릭 후 취소 불가.",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "nhcard-nhpay-action-2026",
@@ -765,7 +788,8 @@
     "url": "https://nhpay.nonghyup.com/gatewayin?menu_scid=BN600001F&NAVIGATE_TYPE=1&EVT_CRT_SQNO=6597",
     "infoUrl": "https://www.newspim.com/news/view/20261109000172",
     "note": "이벤트 기간 2026.11.06~12.31 · NH농협 신용·체크카드 보유 NH pay 가입자 대상 · NH pay 앱에서 이벤트 응모 후 '캐치' 기능 1회 이상 이용 + 기간 내 온·오프라인 합산 1만원 이상 결제 시 추첨 대상 · 1인 1회 · CGV 3천원 즉시할인·유튜브 댓글 이벤트는 별도.",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "shinhan-soltravel-yearend-2026",
@@ -785,7 +809,8 @@
     "url": "https://nssol.shinhan.com/link.html?evntSeq=11402&pr_id=SP1301H0012F01",
     "infoUrl": "https://www.newspim.com/news/view/20261201000172",
     "note": "이벤트 기간 2026.12.01~12.31 · 만 19세 이상 · SOL트래블 체크(마스터)·SOL트립앤샵 체크(VISA) · 신한 슈퍼SOL 앱 이벤트 페이지에서 응모 후 ① 대상 카드 첫 발급(1만P 700명) ② 국내외 누적 3만원 이상 결제(3만P 1,026명) ③ 해외 결제 부족금액 자동결제 서비스 이용(투썸 300명) 조건 충족 시 중복 참여 가능.",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "kb-isa-2027-season1",
@@ -942,7 +967,8 @@
     "url": "https://www.s-oilbonus.com/event/mass2026",
     "infoUrl": "https://www.s-oil.com/relation/NewsView.aspx?BoardDataIndex=15630",
     "note": "주유 기간 2026.11.12~12.31 · S-OIL 개인 보너스카드 회원(법인 제외) · 기간 내 누적 10만원 이상 주유하고 보너스카드 적립 후 MY S-OIL 앱에서 누적 주유금액 구간별 응모(응모 마감 2027.01.04 22:00 안내) · 당첨자 2027.01.07 추첨·카카오 알림톡 개별 안내 · 5만원 초과 경품은 제세공과금 22% 부담 · 매일 12시 퀴즈 선착순 4,000명 5,000원 주유쿠폰(1인 1회)은 별도.",
-    "updatedAt": "2026-12-30"
+    "updatedAt": "2026-12-30",
+    "status": "ended"
   },
   {
     "id": "hanacard-travelog-newyear-2027",
@@ -1040,7 +1066,8 @@
     "url": "https://dbins-promy.com/event202611",
     "infoUrl": "https://blog.idbins.com/2814",
     "note": "이벤트 기간 2026.11.23~12.31 · 시작 시 카카오 로그인 필수(동의 항목 name·phone_number·plusfriends=프로미 카카오채널 추가) · ① 나에게 카드 보내기(파리바게뜨 케이크 30·신세계 상품권 1만원 50·프로미 우산 100) ② 소중한 사람에게 카드 보내기(메가커피 꿀조합 매일 1·아메리카노 HOT 매일 39) ③ 프로미 119 안전 퀴즈(네이버페이 5,000원 매일 3·1,000원 매일 47) ④ SNS 공유(배달의민족 1만원 100·GS25 1,000원 3,000) · 룰렛 즉석 당첨 · 공식 블로그 안내 총 6,000명.",
-    "updatedAt": "2026-12-30"
+    "updatedAt": "2026-12-30",
+    "status": "ended"
   },
   {
     "id": "dbins-minicancer-balance-2026",
@@ -1058,7 +1085,8 @@
     "url": "https://idbins-promotion.com/mini/index.do",
     "infoUrl": "https://blog.naver.com/dongbu_promy/224528189265",
     "note": "이벤트 기간 ~2026.12.31 10:00 · 시작 시 카카오 로그인 필수 · 밸런스게임 5문항(A/B 선택) 후 즉석 룰렛 추첨(매일 1회, 당첨 시 내일 다시 도전) · 당첨 경품 네이버페이 2,000원 · 소문내기 점수만큼 룰렛 기회 추가, 타자왕 상위 10명 배달의민족 3만원권 별도 · 당첨 인원 1,000명은 정리 사이트(이벤트모아·이벤트하우스) 기준, 공식 페이지엔 미표기.",
-    "updatedAt": "2026-12-30"
+    "updatedAt": "2026-12-30",
+    "status": "ended"
   },
   {
     "id": "lguplus-one-2027-plan",
@@ -1078,5 +1106,44 @@
     "infoUrl": "https://eventmoa.net/event/u1798520497840-d3903b05",
     "note": "이벤트 기간 2026.12.28~2027.01.25 · U+one 플러스 피드에서 2027년에 이루고 싶은 계획과 플러스에 바라는 점을 댓글로 남기고 '댓글 남기고 이벤트 응모하기'까지 완료해야 응모 · 앱(U+one)·웹(app.lguplus.com)에서 참여, 통신사 무관(제보 계정 요약) · 임직원·법인 고객 제외 · 유플러스닷컴의 다른 이벤트와 중복 참여 가능 · 발표 2027.2.3 개별 연락.",
     "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "shinsegaepoint-wanjujeon-2027",
+    "organizer": "신세계포인트",
+    "title": "2027년 새해다짐! 매일적립! 신세계포인트 완주전 — 1월 출석하고 다이슨·포인트 2,027명 추첨",
+    "prize": "다이슨 공기청정기 2명 · 신세계포인트 50,000P 27명 · 10,000P 227명 · 2,027P 1,771명",
+    "winners": "2,027명 추첨",
+    "winnerCount": 2027,
+    "deadline": "2027-01-31",
+    "deadlineText": "01/31",
+    "announceDate": "2027년 2월 둘째 주 (2/10~11 앱·문자 고지)",
+    "tags": [
+      "로그인",
+      "앱 필요"
+    ],
+    "url": "https://www.shinsegaepoint.com/evt/eventDetail?eventNo=12824&pageNo=1&endEventFlg=false&frontCallEventTySeCode=20",
+    "infoUrl": "https://deal.modunow.com/e/79cea416c2/",
+    "note": "이벤트 기간 2026.12.23~2027.01.31 · 신세계포인트 회원, 앱푸시·문자 수신 동의 필수(추첨일까지 유지) · 응모 즉시 이마트 5만원 구매 시 2,000원 할인쿠폰 지급 · 1월 1~31일 매일 출석체크, 구간별 추첨(31일 완주+할인쿠폰 사용 다이슨 공기청정기 2명 / 21일 이상 50,000P 27명 / 11일 이상 10,000P 227명 / 1일 이상 2,027P 1,771명) · 1 ID당 1회, 중복 당첨 불가 · 공기청정기 제세공과금 22% 당첨자 부담 · 공식 페이지(eventNo=12824)가 해외 IP 차단(403)으로 직접 열리지 않아 상세는 공식 페이지를 정리한 모두의혜택·블로그 자료로 확인.",
+    "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "npay-facesign-draw-2026",
+    "organizer": "네이버페이 (Npay)",
+    "title": "Npay 페이스사인 — 얼굴로 결제하고 매주 최대 100만원 포인트 추첨",
+    "prize": "네이버페이 포인트 100만원 1명 · 5만원 20명 · 1만원 1,000명 (매주 1,021명)",
+    "winners": "매주 1,021명 추첨",
+    "winnerCount": 1021,
+    "deadline": "2027-01-03",
+    "deadlineText": "01/03",
+    "announceDate": "매주 목요일 지급 (마지막 회차 2027-01-07)",
+    "tags": [
+      "앱 필요",
+      "현장 방문",
+      "구매 인증"
+    ],
+    "url": "https://campaign2.naver.com/npay/facesign_10/",
+    "infoUrl": "https://www.kyeongin.com/article/1776017",
+    "note": "이벤트 기간 2026.12.01~2027.01.03 (5주 · 마지막 5주차 12.28~2027.01.03) · Npay 앱에서 페이스사인(얼굴+결제수단) 미리 등록 → Npay 커넥트 단말기가 있는 오프라인 매장에서 페이스사인으로 결제하면 자동 응모(별도 신청 없음, 주차별 결제금액이 클수록 확률 UP) · 매주 100만원 1명·5만원 20명·1만원 1,000명 추첨, 기간 중 1인 1회 당첨 · 다음 주 목요일 Npay 앱·네이버 앱 포인트 적립 알림으로 당첨 안내 · 페이스사인 결제 가능 매장은 이벤트 페이지 '내 주변 매장 찾기'에서 확인.",
+    "updatedAt": "2027-01-01"
   }
 ]
