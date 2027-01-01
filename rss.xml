@@ -1,17 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>오늘의 줍줍노트</title>
+    <title>돈줍는날</title>
     <link>https://todayevent.github.io/</link>
-    <description>로그인 없이 참여하는 무로그인 퀴즈·단순응모 이벤트를 마감 빠른 순으로 정리하고, 오늘의 핫딜·특가와 꿀팁 가이드, 생활 계산기, 편의점 1+1·2+1 행사, 손익 비교표, 2027 생활 캘린더, 무료 체크리스트를 함께 제공합니다.</description>
+    <description>오늘 안 챙기면 손해! 이벤트·파격 핫딜·브랜드 세일·편의점 1+1·재테크(특판·카드·알뜰폰)·꿀팁 가이드·생활 계산기·게임 10종을 공식 출처로 확인해 매일 정리하는 돈줍는날입니다.</description>
     <language>ko</language>
     <atom:link href="https://todayevent.github.io/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 09:37:16 +0900</lastBuildDate>
     <item>
-      <title>오늘의 줍줍노트 — 무로그인 퀴즈·단순응모 마감순 정리</title>
+      <title>2027년 설 연휴 기차표 예매 일정 — 코레일 1월 7일·11~13일 KTX 예매 방법과 결제·환불 규정</title>
+      <link>https://todayevent.github.io/guide/seollal-ktx-2027-booking.html</link>
+      <guid isPermaLink="true">https://todayevent.github.io/guide/seollal-ktx-2027-booking.html</guid>
+      <description>2027년 설 연휴 기차표 예매 일정은 코레일 기준 1월 7일부터 시작됩니다. 교통약자 사전예매는 1월 7~8일, 모든 국민 일반예매는 1월 11~13일 오전 7시~오후 1시 노선별로 진행되고, 결제는 1월 14일 0시부터 일반예매 17일·사전예매 20일까지입니다. 예매처·결제 기한·환불 위약금·KTX 마일리지 5% 적립까지 코레일 공식 보도자료로 정리했습니다.</description>
+      <pubDate>Fri, 01 Jan 2027 09:37:16 +0900</pubDate>
+    </item>
+    <item>
+      <title>돈줍는날 — 오늘 안 챙기면 손해! 이벤트·핫딜·세일·편의점·재테크</title>
       <link>https://todayevent.github.io/</link>
       <guid isPermaLink="true">https://todayevent.github.io/</guid>
-      <description>간편 응모 29건, 앱·로그인 500+ 23건, 쿠폰·포인트 9건을 마감 빠른 순으로 정리했습니다. 로그인 없이 참여하는 무로그인 퀴즈·단순응모·투표·서명·설문 이벤트의 경품·당첨 인원·발표일을 한눈에 확인하세요.</description>
+      <description>간편 응모 29건, 앱·로그인 500+ 25건, 쿠폰·포인트 9건을 마감 빠른 순으로 정리했습니다. 로그인 없이 참여하는 무로그인 퀴즈·단순응모·투표·서명·설문 이벤트의 경품·당첨 인원·발표일을 한눈에 확인하세요.</description>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
     </item>
     <item>
@@ -50,24 +57,17 @@
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
     </item>
     <item>
-      <title>2027년 설 연휴 기차표 예매 일정 — 코레일 1월 7일·11~13일 KTX 예매 방법과 결제·환불 규정</title>
-      <link>https://todayevent.github.io/guide/seollal-ktx-2027-booking.html</link>
-      <guid isPermaLink="true">https://todayevent.github.io/guide/seollal-ktx-2027-booking.html</guid>
-      <description>2027년 설 연휴 기차표 예매 일정은 코레일 기준 1월 7일부터 시작됩니다. 교통약자 사전예매는 1월 7~8일, 모든 국민 일반예매는 1월 11~13일 오전 7시~오후 1시 노선별로 진행되고, 결제는 1월 14일 0시부터 일반예매 17일·사전예매 20일까지입니다. 예매처·결제 기한·환불 위약금·KTX 마일리지 5% 적립까지 코레일 공식 보도자료로 정리했습니다.</description>
-      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
-    </item>
-    <item>
       <title>2026년 12월 무로그인 이벤트·브랜드 세일 총결산 — 12월 마감 이벤트 73건·편의점 1+1 5,978개</title>
       <link>https://todayevent.github.io/guide/monthly-2026-12.html</link>
       <guid isPermaLink="true">https://todayevent.github.io/guide/monthly-2026-12.html</guid>
-      <description>2026년 12월 한 달 동안 오늘의 줍줍노트에 공식 페이지로 확인해 등록한 무로그인 이벤트 73건(종료 73·진행 0)과 앱·로그인 500+ 이벤트 34건, 쿠폰·포인트 9건, 브랜드 세일 24건, 12월 편의점 1+1·2+1 5,978개를 한 번에 정리한 12월 결산입니다. 2027.01.01 기준.</description>
+      <description>2026년 12월 한 달 동안 돈줍는날에 공식 페이지로 확인해 등록한 무로그인 이벤트 73건(종료 73·진행 0)과 앱·로그인 500+ 이벤트 34건, 쿠폰·포인트 9건, 브랜드 세일 24건, 12월 편의점 1+1·2+1 5,978개를 한 번에 정리한 12월 결산입니다. 2027.01.01 기준.</description>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
     </item>
     <item>
       <title>2027년 1월 마감 무로그인 이벤트·브랜드 세일 모음 — 1월 마감 이벤트 27건·세일 23건·편의점 1+1 5,970개</title>
       <link>https://todayevent.github.io/guide/monthly-2027-01.html</link>
       <guid isPermaLink="true">https://todayevent.github.io/guide/monthly-2027-01.html</guid>
-      <description>2027.01.01 기준 오늘의 줍줍노트에 등록된 이벤트 중 2027년 1월에 마감하는 무로그인 이벤트 27건(2월 이후 마감 2건 별도), 앱·로그인 500+ 이벤트 20건, 쿠폰·포인트 9건, 브랜드 세일 23건(2월 이후 마감 3건 별도)을 마감 빠른 순으로 정리했습니다. 2027년 1월 편의점 1+1·2+1 행사 5,970개를 브랜드별로 함께 정리했습니다.</description>
+      <description>2027.01.01 기준 돈줍는날에 등록된 이벤트 중 2027년 1월에 마감하는 무로그인 이벤트 27건(2월 이후 마감 2건 별도), 앱·로그인 500+ 이벤트 22건, 쿠폰·포인트 9건, 브랜드 세일 23건(2월 이후 마감 3건 별도)을 마감 빠른 순으로 정리했습니다. 2027년 1월 편의점 1+1·2+1 행사 5,970개를 브랜드별로 함께 정리했습니다.</description>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
     </item>
     <item>
@@ -102,7 +102,7 @@
       <title>생활 계산기 모음 9종 — 퇴직금·실업급여·주휴수당·연차수당·전월세 전환 등</title>
       <link>https://todayevent.github.io/calc/</link>
       <guid isPermaLink="true">https://todayevent.github.io/calc/</guid>
-      <description>퇴직금·실업급여(구직급여)·주휴수당·연차수당·전월세 전환율까지 2026·2027년 최신 기준으로 입력 즉시 계산되는 무료 생활 계산기 9종을 한 페이지에 모았습니다. 주식 물타기·단가 비교·할인 실구매가·예·적금 세후 이자 계산기도 함께. 오늘의 줍줍노트 계산기 모음.</description>
+      <description>퇴직금·실업급여(구직급여)·주휴수당·연차수당·전월세 전환율까지 2026·2027년 최신 기준으로 입력 즉시 계산되는 무료 생활 계산기 9종을 한 페이지에 모았습니다. 주식 물타기·단가 비교·할인 실구매가·예·적금 세후 이자 계산기도 함께. 돈줍는날 계산기 모음.</description>
       <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
     </item>
     <item>

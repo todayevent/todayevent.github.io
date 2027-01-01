@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="오늘의 줍줍노트">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="돈줍는날">
   <rect width="64" height="64" rx="14" fill="#1f6feb"/>
   <path d="M16 27h32v7H16zM20 34h24v16H20z" fill="#ffffff"/>
   <path d="M32 27c-5.5 0-8.5-6.8-3.2-8.2 2.4-.6 4 1.7 3.2 8.2zm0 0c5.5 0 8.5-6.8 3.2-8.2-2.4-.6-4 1.7-3.2 8.2z" fill="#ffffff"/>

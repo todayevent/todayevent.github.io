@@ -38,13 +38,13 @@ KST = timezone(timedelta(hours=9))
 
 SITE_URL = "https://todayevent.github.io/"
 RSS_URL = SITE_URL + "rss.xml"
-SITE_NAME = "오늘의 줍줍노트"
+SITE_NAME = "돈줍는날"
 RSS_CHANNEL_DESC = (
-    "로그인 없이 참여하는 무로그인 퀴즈·단순응모 이벤트를 마감 빠른 순으로 정리하고, "
-    "오늘의 핫딜·특가와 꿀팁 가이드, 생활 계산기, 편의점 1+1·2+1 행사, 손익 비교표, 2027 생활 캘린더, 무료 체크리스트를 함께 제공합니다."
+    "오늘 안 챙기면 손해! 이벤트·파격 핫딜·브랜드 세일·편의점 1+1·재테크(특판·카드·알뜰폰)·꿀팁 가이드·생활 계산기·게임 10종을 "
+    "공식 출처로 확인해 매일 정리하는 돈줍는날입니다."
 )
 RSS_ALTERNATE_LINK = (
-    '<link rel="alternate" type="application/rss+xml" title="오늘의 줍줍노트" '
+    '<link rel="alternate" type="application/rss+xml" title="돈줍는날" '
     'href="https://todayevent.github.io/rss.xml" />'
 )
 
@@ -404,7 +404,7 @@ def read_guide_articles(today):
 def build_rss(events, high, coupons, today):
     items = []
     main_html = INDEX_PATH.read_text(encoding="utf-8")
-    main_title = read_title(main_html) or "오늘의 줍줍노트 — 무로그인 퀴즈·단순응모 마감순 정리"
+    main_title = read_title(main_html) or "돈줍는날 — 오늘 안 챙기면 손해! 이벤트·핫딜·세일·편의점·재테크"
     main_dates = [ev.get("updatedAt") for ev in list(events) + list(high) + list(coupons) if ev.get("updatedAt")]
     main_date = max(main_dates) if main_dates else today.isoformat()
     ongoing_events = sum(1 for ev in events if not is_ended(ev, today))
@@ -615,7 +615,7 @@ def hw_row_html(ev, today):
 
 # 이벤트(간편 응모·앱·로그인 500+) [공유] 버튼이 복사·공유하는 문구 맨 아래에 붙는 사이트 홍보 1줄.
 # /hotdeal/ 공유 문구(쿠팡 파트너스 링크 + 대가성 문구)에는 넣지 않는다.
-SITE_PROMO_NOTE = "오늘의 줍줍노트: https://todayevent.github.io/"
+SITE_PROMO_NOTE = "돈줍는날 — 오늘 안 챙기면 손해! 👉 https://todayevent.github.io/"
 
 
 def share_meta_for(ev):
@@ -982,7 +982,7 @@ BANK_STATUSES = ("active", "ended")
 BANK_TYPE_CLASS = {"파킹통장": "is-parking", "예금": "is-deposit", "적금": "is-saving"}
 BANK_START = "<!-- BANK_ITEMS_START -->"
 BANK_END = "<!-- BANK_ITEMS_END -->"
-BANK_PROMO_NOTE = "무로그인 이벤트·최저가 핫딜·생활 계산기 👉 https://todayevent.github.io/"
+BANK_PROMO_NOTE = "돈줍는날 — 오늘 안 챙기면 손해! 이벤트·핫딜·생활 계산기 👉 https://todayevent.github.io/"
 BANK_REQUIRED = ("bank", "name", "type", "sector", "status", "rateNote", "term", "limit", "condition", "periodLabel", "summary", "url", "checkedAt")
 
 
@@ -1477,11 +1477,11 @@ def _monthly_shell(slug, title, desc, h1, lede, meta_line, body_html, jsonld, to
 <meta name="color-scheme" content="light dark">
 <meta name="google-site-verification" content="AqbaOCsPT1JjDfMwFLn4PfGN-3UmJYy6llRPB5SL3qw" />
 <meta name="naver-site-verification" content="bd0d36e91e203d7e8b96494fb52dc17eee239d47" />
-<title>{esc(title)} | 오늘의 줍줍노트</title>
+<title>{esc(title)} | 돈줍는날</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="오늘의 줍줍노트">
+<meta property="og:site_name" content="돈줍는날">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -1489,7 +1489,7 @@ def _monthly_shell(slug, title, desc, h1, lede, meta_line, body_html, jsonld, to
 <meta property="og:image" content="https://todayevent.github.io/assets/banner.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="351">
-<meta property="og:image:alt" content="오늘의 줍줍노트 일러스트 — 노트, 선물상자, 커피, 물음표 말풍선">
+<meta property="og:image:alt" content="돈줍는날 일러스트 — 노트, 선물상자, 커피, 물음표 말풍선">
 <meta property="article:published_time" content="{today.isoformat()}">
 <meta property="article:modified_time" content="{today.isoformat()}">
 <meta property="article:section" content="월별 모음">
@@ -1497,7 +1497,7 @@ def _monthly_shell(slug, title, desc, h1, lede, meta_line, body_html, jsonld, to
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="https://todayevent.github.io/assets/banner.png">
-<meta name="twitter:image:alt" content="오늘의 줍줍노트 일러스트 — 노트, 선물상자, 커피, 물음표 말풍선">
+<meta name="twitter:image:alt" content="돈줍는날 일러스트 — 노트, 선물상자, 커피, 물음표 말풍선">
 <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/icon.png" type="image/png" sizes="256x256">
@@ -1514,10 +1514,10 @@ def _monthly_shell(slug, title, desc, h1, lede, meta_line, body_html, jsonld, to
 <div class="wrap article-wrap">
   <header class="site-head">
     <div class="head-top">
-      <a class="brand" href="/" aria-label="오늘의 줍줍노트 홈으로">
+      <a class="brand" href="/" aria-label="돈줍는날 홈으로">
         <img class="brand-icon" src="../assets/icon.png" alt="" width="56" height="56" decoding="async">
         <span class="brand-text">
-          <span class="brand-name">오늘의 줍줍노트</span>
+          <span class="brand-name">돈줍는날</span>
           <span class="brand-sub">꿀팁 가이드</span>
         </span>
       </a>
@@ -1538,7 +1538,7 @@ def _monthly_shell(slug, title, desc, h1, lede, meta_line, body_html, jsonld, to
       <h1>{esc(h1)}</h1>
       <p class="lede">{esc(lede)}</p>
       <div class="article-meta">
-        <span>오늘의 줍줍노트 편집팀</span>
+        <span>돈줍는날 편집팀</span>
         <span>{day}</span>
         <span>{esc(meta_line)}</span>
       </div>
@@ -1613,7 +1613,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
     slug12 = "monthly-2026-12"
     title12 = f"2026년 12월 무로그인 이벤트·브랜드 세일 총결산 — 12월 마감 이벤트 {len(dec_ev)}건·편의점 1+1 {len(cvs_items):,}개"
     desc12 = (
-        f"2026년 12월 한 달 동안 오늘의 줍줍노트에 공식 페이지로 확인해 등록한 무로그인 이벤트 {len(dec_ev)}건"
+        f"2026년 12월 한 달 동안 돈줍는날에 공식 페이지로 확인해 등록한 무로그인 이벤트 {len(dec_ev)}건"
         f"(종료 {len(dec_ev_end)}·진행 {len(dec_ev_on)})과 앱·로그인 500+ 이벤트 {len(dec_hw)}건, 쿠폰·포인트 {len(dec_cp)}건, "
         f"브랜드 세일 {len(dec_sa)}건, 12월 편의점 1+1·2+1 {len(cvs_items):,}개를 한 번에 정리한 12월 결산입니다. "
         f"{today.strftime('%Y.%m.%d')} 기준."
@@ -1675,7 +1675,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
     )
     body12.append(
         '<section class="card" aria-labelledby="src12"><h2 id="src12">기준 및 출처</h2><ul>'
-        f'<li>오늘의 줍줍노트 등록 데이터 — events.json(무로그인 이벤트 {len(events)}건 중 12월 마감 {len(dec_ev)}건), high-winner.json({len(high)}건 중 12월 마감 {len(dec_hw)}건), coupons.json({len(coupons)}건 중 12월 마감 {len(dec_cp)}건), sales.json({len(sales)}건 중 12월 마감 {len(dec_sa)}건), cvs.json({len(cvs_items):,}개)</li>'
+        f'<li>돈줍는날 등록 데이터 — events.json(무로그인 이벤트 {len(events)}건 중 12월 마감 {len(dec_ev)}건), high-winner.json({len(high)}건 중 12월 마감 {len(dec_hw)}건), coupons.json({len(coupons)}건 중 12월 마감 {len(dec_cp)}건), sales.json({len(sales)}건 중 12월 마감 {len(dec_sa)}건), cvs.json({len(cvs_items):,}개)</li>'
         f'<li>기준일 {today.strftime("%Y.%m.%d")} · 각 항목은 공식 페이지에서 확인한 내용만 실었고, 기간·재고·혜택은 변경될 수 있습니다.</li>'
         '<li>바로가기: <a href="/">이벤트</a> · <a href="/sale/">브랜드 세일</a> · <a href="/cvs/">편의점</a> · <a href="/guide/monthly-2027-01.html">2027년 1월 마감 모음</a></li>'
         '</ul></section>'
@@ -1698,8 +1698,8 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
                 "datePublished": today.isoformat(),
                 "dateModified": today.isoformat(),
                 "articleSection": "월별 모음",
-                "author": {"@type": "Organization", "name": "오늘의 줍줍노트", "url": SITE_URL},
-                "publisher": {"@type": "Organization", "name": "오늘의 줍줍노트", "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/icon.png"}},
+                "author": {"@type": "Organization", "name": "돈줍는날", "url": SITE_URL},
+                "publisher": {"@type": "Organization", "name": "돈줍는날", "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/icon.png"}},
                 "image": SITE_URL + "assets/banner.png",
                 "mainEntityOfPage": {"@type": "WebPage", "@id": f"{SITE_URL}guide/{slug12}.html"},
                 "isPartOf": {"@type": "CollectionPage", "@id": SITE_URL + "guide/", "name": "꿀팁 가이드"},
@@ -1707,7 +1707,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍노트", "item": SITE_URL},
+                    {"@type": "ListItem", "position": 1, "name": "돈줍는날", "item": SITE_URL},
                     {"@type": "ListItem", "position": 2, "name": "꿀팁 가이드", "item": SITE_URL + "guide/"},
                     {"@type": "ListItem", "position": 3, "name": "2026년 12월 무로그인 이벤트·브랜드 세일 총결산", "item": f"{SITE_URL}guide/{slug12}.html"},
                 ],
@@ -1741,7 +1741,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
     jan_cvs_title_bit = f"·편의점 1+1 {len(jan_cvs_items):,}개" if jan_cvs_items else ""
     title1 = f"2027년 1월 마감 무로그인 이벤트·브랜드 세일 모음 — 1월 마감 이벤트 {len(jan_ev_m)}건·세일 {len(jan_sa_m)}건{jan_cvs_title_bit}"
     desc1 = (
-        f"{today.strftime('%Y.%m.%d')} 기준 오늘의 줍줍노트에 등록된 이벤트 중 2027년 1월에 마감하는 무로그인 이벤트 {len(jan_ev_m)}건"
+        f"{today.strftime('%Y.%m.%d')} 기준 돈줍는날에 등록된 이벤트 중 2027년 1월에 마감하는 무로그인 이벤트 {len(jan_ev_m)}건"
         f"(2월 이후 마감 {len(jan_ev_l)}건 별도), 앱·로그인 500+ 이벤트 {len(jan_hw_m)}건, 쿠폰·포인트 {len(jan_cp)}건, "
         f"브랜드 세일 {len(jan_sa_m)}건(2월 이후 마감 {len(jan_sa_l)}건 별도)을 마감 빠른 순으로 정리했습니다. "
         + (f"2027년 1월 편의점 1+1·2+1 행사 {len(jan_cvs_items):,}개를 브랜드별로 함께 정리했습니다." if jan_cvs_items else "2027년 1월 편의점 1+1 행사는 발표 전이라 싣지 않았습니다.")
@@ -1831,7 +1831,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
         )
     body1.append(
         '<section class="card" aria-labelledby="src1"><h2 id="src1">기준 및 출처</h2><ul>'
-        f'<li>오늘의 줍줍노트 등록 데이터 — events.json(2027년 1월 이후 마감 {len(jan_ev)}건), high-winner.json({len(jan_hw)}건), coupons.json({len(jan_cp)}건), sales.json({len(jan_sa)}건)</li>'
+        f'<li>돈줍는날 등록 데이터 — events.json(2027년 1월 이후 마감 {len(jan_ev)}건), high-winner.json({len(jan_hw)}건), coupons.json({len(jan_cp)}건), sales.json({len(jan_sa)}건)</li>'
         f'<li>기준일 {today.strftime("%Y.%m.%d")} · 새 이벤트가 등록되면 목록이 바뀔 수 있으니 참여 전 공식 페이지에서 마감일·조건을 확인하세요.</li>'
         '<li>바로가기: <a href="/">이벤트</a> · <a href="/sale/">브랜드 세일</a> · <a href="/guide/monthly-2026-12.html">2026년 12월 결산</a></li>'
         '</ul></section>'
@@ -1854,8 +1854,8 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
                 "datePublished": today.isoformat(),
                 "dateModified": today.isoformat(),
                 "articleSection": "월별 모음",
-                "author": {"@type": "Organization", "name": "오늘의 줍줍노트", "url": SITE_URL},
-                "publisher": {"@type": "Organization", "name": "오늘의 줍줍노트", "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/icon.png"}},
+                "author": {"@type": "Organization", "name": "돈줍는날", "url": SITE_URL},
+                "publisher": {"@type": "Organization", "name": "돈줍는날", "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/icon.png"}},
                 "image": SITE_URL + "assets/banner.png",
                 "mainEntityOfPage": {"@type": "WebPage", "@id": f"{SITE_URL}guide/{slug1}.html"},
                 "isPartOf": {"@type": "CollectionPage", "@id": SITE_URL + "guide/", "name": "꿀팁 가이드"},
@@ -1863,7 +1863,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "오늘의 줍줍노트", "item": SITE_URL},
+                    {"@type": "ListItem", "position": 1, "name": "돈줍는날", "item": SITE_URL},
                     {"@type": "ListItem", "position": 2, "name": "꿀팁 가이드", "item": SITE_URL + "guide/"},
                     {"@type": "ListItem", "position": 3, "name": "2027년 1월 마감 무로그인 이벤트·브랜드 세일 모음", "item": f"{SITE_URL}guide/{slug1}.html"},
                 ],

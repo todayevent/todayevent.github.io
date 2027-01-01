@@ -1,11 +1,11 @@
-/* 오늘의 줍줍노트 /quiz/ — 소비 성향 16유형 테스트 · 짠테크 등급 테스트 · 오늘의 생활 상식 10문제
+/* 돈줍는날 /quiz/ — 소비 성향 16유형 테스트 · 짠테크 등급 테스트 · 오늘의 생활 상식 10문제
    로그인·API 호출 없이 브라우저 안에서만 동작한다.
-   소비 성향 16유형은 오늘의 줍줍노트가 자체 설계한 독창 4축(P/F · D/T · S/E · A/G) 체계다. */
+   소비 성향 16유형은 돈줍는날이 자체 설계한 독창 4축(P/F · D/T · S/E · A/G) 체계다. */
 (function () {
   'use strict';
 
   var QUIZ_URL = 'https://todayevent.github.io/quiz/';
-  var PROMO_LINE = '무로그인 이벤트·최저가 핫딜·생활 계산기 👉 https://todayevent.github.io/';
+  var PROMO_LINE = '돈줍는날 — 오늘 안 챙기면 손해! 이벤트·핫딜·생활 계산기 👉 https://todayevent.github.io/';
   var TOAST_COPY = '복사됐어요! 카톡방에 붙여넣어 공유해 보세요';
   var TOAST_FAIL = '복사가 안 됐어요. 주소창의 링크를 길게 눌러 복사해 주세요';
   var TOAST_SHARED = '공유 완료! 친구도 함께 즐겨 보세요';
@@ -564,7 +564,7 @@
   function shareOrCopy(text) {
     if (navigator.share) {
       try {
-        navigator.share({ title: '오늘의 줍줍노트 게임·테스트', text: text }).then(function () {
+        navigator.share({ title: '돈줍는날 게임·테스트', text: text }).then(function () {
           showToast(TOAST_SHARED);
         }).catch(function (err) {
           if (err && err.name === 'AbortError') return;
