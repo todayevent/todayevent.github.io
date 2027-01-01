@@ -222,17 +222,17 @@
     </section>
 
     <div class="quiz-tabs quiz-picker" role="tablist" aria-label="게임·테스트 11종 선택">
-      <button type="button" class="quiz-tab" role="tab" id="tab-type" aria-controls="panel-type" aria-selected="true" data-quiz-tab="type"><span class="tab-ico" aria-hidden="true">🛍️</span>소비 16유형</button>
-      <button type="button" class="quiz-tab" role="tab" id="tab-grade" aria-controls="panel-grade" aria-selected="false" tabindex="-1" data-quiz-tab="grade"><span class="tab-ico" aria-hidden="true">🪙</span>짠테크 등급</button>
-      <button type="button" class="quiz-tab" role="tab" id="tab-common" aria-controls="panel-common" aria-selected="false" tabindex="-1" data-quiz-tab="common"><span class="tab-ico" aria-hidden="true">🧠</span>생활 상식</button>
-      <button type="button" class="quiz-tab" role="tab" id="tab-color" aria-controls="panel-color" aria-selected="false" tabindex="-1" data-quiz-tab="color"><span class="tab-ico" aria-hidden="true">🎨</span>다른 색 찾기</button>
-      <button type="button" class="quiz-tab" role="tab" id="tab-psych" aria-controls="panel-psych" aria-selected="false" tabindex="-1" data-quiz-tab="psych"><span class="tab-ico" aria-hidden="true">💭</span>심리 테스트</button>
-      <button type="button" class="quiz-tab" role="tab" id="tab-abscolor" aria-controls="panel-abscolor" aria-selected="false" tabindex="-1" data-quiz-tab="abscolor"><span class="tab-ico" aria-hidden="true">🌈</span>절대색감 테스트</button>
-      <button type="button" class="quiz-tab" role="tab" id="tab-reaction" aria-controls="panel-reaction" aria-selected="false" tabindex="-1" data-quiz-tab="reaction"><span class="tab-ico" aria-hidden="true">⚡</span>반응속도 테스트</button>
-      <button type="button" class="quiz-tab" role="tab" id="tab-timer10" aria-controls="panel-timer10" aria-selected="false" tabindex="-1" data-quiz-tab="timer10"><span class="tab-ico" aria-hidden="true">⏱️</span>딱 10초 맞추기</button>
-      <button type="button" class="quiz-tab" role="tab" id="tab-num25" aria-controls="panel-num25" aria-selected="false" tabindex="-1" data-quiz-tab="num25"><span class="tab-ico" aria-hidden="true">🎲</span>1 to 25 숫자 터치</button>
-      <button type="button" class="quiz-tab" role="tab" id="tab-nummem" aria-controls="panel-nummem" aria-selected="false" tabindex="-1" data-quiz-tab="nummem"><span class="tab-ico" aria-hidden="true">🔢</span>숫자 기억력</button>
-      <button type="button" class="quiz-tab" role="tab" id="tab-coin-bear" aria-controls="panel-coin-bear" aria-selected="false" tabindex="-1" data-quiz-tab="coin-bear"><span class="tab-ico" aria-hidden="true">🐻</span>돈줍는 곰돌이</button>
+      <button type="button" class="quiz-tab" role="tab" id="tab-type" aria-controls="panel-type" aria-selected="true" data-quiz-tab="type" data-kind="test"><span class="tab-ico" aria-hidden="true">🛍️</span><span class="tab-txt">소비 16유형</span><span class="tab-best" hidden></span></button>
+      <button type="button" class="quiz-tab" role="tab" id="tab-grade" aria-controls="panel-grade" aria-selected="false" tabindex="-1" data-quiz-tab="grade" data-kind="test"><span class="tab-ico" aria-hidden="true">🪙</span><span class="tab-txt">짠테크 등급</span><span class="tab-best" hidden></span></button>
+      <button type="button" class="quiz-tab" role="tab" id="tab-common" aria-controls="panel-common" aria-selected="false" tabindex="-1" data-quiz-tab="common" data-kind="test"><span class="tab-ico" aria-hidden="true">🧠</span><span class="tab-txt">생활 상식</span><span class="tab-best" hidden></span></button>
+      <button type="button" class="quiz-tab" role="tab" id="tab-color" aria-controls="panel-color" aria-selected="false" tabindex="-1" data-quiz-tab="color" data-kind="game"><span class="tab-ico" aria-hidden="true">🎨</span><span class="tab-txt">다른 색 찾기</span><span class="tab-best" hidden></span></button>
+      <button type="button" class="quiz-tab" role="tab" id="tab-psych" aria-controls="panel-psych" aria-selected="false" tabindex="-1" data-quiz-tab="psych" data-kind="test"><span class="tab-ico" aria-hidden="true">💭</span><span class="tab-txt">심리 테스트</span><span class="tab-best" hidden></span></button>
+      <button type="button" class="quiz-tab" role="tab" id="tab-abscolor" aria-controls="panel-abscolor" aria-selected="false" tabindex="-1" data-quiz-tab="abscolor" data-kind="game"><span class="tab-ico" aria-hidden="true">🌈</span><span class="tab-txt">절대색감 테스트</span><span class="tab-best" hidden></span></button>
+      <button type="button" class="quiz-tab" role="tab" id="tab-reaction" aria-controls="panel-reaction" aria-selected="false" tabindex="-1" data-quiz-tab="reaction" data-kind="game"><span class="tab-ico" aria-hidden="true">⚡</span><span class="tab-txt">반응속도 테스트</span><span class="tab-best" hidden></span></button>
+      <button type="button" class="quiz-tab" role="tab" id="tab-timer10" aria-controls="panel-timer10" aria-selected="false" tabindex="-1" data-quiz-tab="timer10" data-kind="game"><span class="tab-ico" aria-hidden="true">⏱️</span><span class="tab-txt">딱 10초 맞추기</span><span class="tab-best" hidden></span></button>
+      <button type="button" class="quiz-tab" role="tab" id="tab-num25" aria-controls="panel-num25" aria-selected="false" tabindex="-1" data-quiz-tab="num25" data-kind="game"><span class="tab-ico" aria-hidden="true">🎲</span><span class="tab-txt">1 to 25 숫자 터치</span><span class="tab-best" hidden></span></button>
+      <button type="button" class="quiz-tab" role="tab" id="tab-nummem" aria-controls="panel-nummem" aria-selected="false" tabindex="-1" data-quiz-tab="nummem" data-kind="game"><span class="tab-ico" aria-hidden="true">🔢</span><span class="tab-txt">숫자 기억력</span><span class="tab-best" hidden></span></button>
+      <button type="button" class="quiz-tab is-featured" role="tab" id="tab-coin-bear" aria-controls="panel-coin-bear" aria-selected="false" tabindex="-1" data-quiz-tab="coin-bear" data-kind="game"><span class="tab-ico" aria-hidden="true">🐻</span><span class="tab-txt">돈줍는 곰돌이</span><span class="tab-sub" aria-hidden="true">45초 액션</span><span class="tab-best" hidden></span></button>
     </div>
 
     <!-- 탭 1: 나의 소비 성향 16유형 테스트 -->
@@ -815,13 +815,20 @@
     <!-- 탭 11: 🐻 돈줍는 곰돌이 — 45초 동전 줍기 무료 웹게임 (100% 자체 제작 Canvas) -->
     <section class="quiz-card" id="panel-coin-bear" role="tabpanel" aria-labelledby="tab-coin-bear" hidden>
       <div class="quiz-view" id="cbIntro">
-        <img class="cb-intro-logo" src="../assets/logo-192.png" alt="돈줍는 곰돌이 로고" width="72" height="72" decoding="async">
+        <div class="cb-hero" aria-hidden="true">
+          <img class="cb-hero-bg" src="assets/bear-game-bg.png" alt="" decoding="async">
+          <img class="cb-hero-bear" src="assets/bear-sprite.png" alt="" decoding="async">
+          <div class="cb-hero-copy">
+            <span class="cb-hero-tag">45초 액션</span>
+            <strong class="cb-hero-line">돈이 쏟아진다!</strong>
+          </div>
+        </div>
         <h2 class="intro-title">🐻 돈줍는 곰돌이</h2>
         <p class="intro-sub">45초 · 곰돌이 돈줍기 무료 웹게임 · 로그인 없이 바로</p>
         <ul class="intro-points">
           <li>좌우로 드래그하거나 <b>← →</b> 키로 곰돌이를 움직여 떨어지는 돈을 받아요</li>
           <li>금화 <b>+10</b> · 초록 지폐 <b>+30</b> · 네잎클로버 <b>+50(피버 ×2)</b> · 빨간 세금 고지서는 <b>하트 −1</b>(하트 3개)</li>
-          <li>시간이 갈수록 빨라져요 · 최고 점수는 이 기기에만 저장</li>
+          <li>연속으로 받으면 <b>3·5·10연속 콤보 보너스</b> · 시간이 갈수록 빨라져요 · 최고 점수는 이 기기에만 저장</li>
         </ul>
         <button type="button" class="start-btn" id="cbStart">게임 시작하기 →</button>
         <p class="intro-foot" id="cbBestIntro">최고 기록: 아직 없음 · 재미로 즐기는 무료 웹게임이에요</p>
