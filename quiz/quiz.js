@@ -2608,6 +2608,7 @@
   var CB_BG_SRC = 'assets/bear-game-bg.png';
   var CB_SPRITE_SRC = 'assets/bear-sprite.png';
   var CB_SPRITE_RATIO = 629 / 500;
+  var CB_EDGE = 54; /* 곰돌이 스프라이트 반폭 — 화면 밖으로 잘리지 않게 */
   var cbArt = { started: false, bg: null, sprite: null, bgOk: false, spriteOk: false, sprites: null };
   var cb = {
     playing: false, paused: false, raf: 0, lastT: 0, w: 360, h: 440, dpr: 1,
@@ -2815,8 +2816,8 @@
     canvas.width = Math.round(cb.w * cb.dpr);
     canvas.height = Math.round(cb.h * cb.dpr);
     if (!cb.bearX || !cb.drawn) { cb.bearX = cb.w / 2; cb.targetX = cb.w / 2; }
-    cb.targetX = Math.max(34, Math.min(cb.w - 34, cb.targetX));
-    cb.bearX = Math.max(34, Math.min(cb.w - 34, cb.bearX));
+    cb.targetX = Math.max(CB_EDGE, Math.min(cb.w - CB_EDGE, cb.targetX));
+    cb.bearX = Math.max(CB_EDGE, Math.min(cb.w - CB_EDGE, cb.bearX));
     cbRender();
   }
 
@@ -2881,7 +2882,7 @@
       var rect = canvas.getBoundingClientRect();
       if (!rect.width) return;
       var x = (e.clientX - rect.left) / rect.width * cb.w;
-      cb.targetX = Math.max(34, Math.min(cb.w - 34, x));
+      cb.targetX = Math.max(CB_EDGE, Math.min(cb.w - CB_EDGE, x));
     }
     canvas.addEventListener('pointerdown', function (e) {
       if (!cb.playing) return;
@@ -2906,14 +2907,14 @@
       if (!cb.playing || !e.touches || !e.touches.length) return;
       var rect = canvas.getBoundingClientRect();
       var x = (e.touches[0].clientX - rect.left) / rect.width * cb.w;
-      cb.targetX = Math.max(34, Math.min(cb.w - 34, x));
+      cb.targetX = Math.max(CB_EDGE, Math.min(cb.w - CB_EDGE, x));
       e.preventDefault();
     }, { passive: false });
     canvas.addEventListener('touchmove', function (e) {
       if (!cb.playing || !e.touches || !e.touches.length) return;
       var rect = canvas.getBoundingClientRect();
       var x = (e.touches[0].clientX - rect.left) / rect.width * cb.w;
-      cb.targetX = Math.max(34, Math.min(cb.w - 34, x));
+      cb.targetX = Math.max(CB_EDGE, Math.min(cb.w - CB_EDGE, x));
       e.preventDefault();
     }, { passive: false });
   }
@@ -2993,7 +2994,7 @@
     if (bonus > 0) {
       cb.score += bonus;
       cb.comboFlash = 0.65;
-      cbFloat(cb.bearX, cb.h - 156, c + '연속! +' + bonus, '#c2410c', true);
+      cbFloat(cb.bearX, cb.h - 194, c + '연속! +' + bonus, '#c2410c', true);
       for (var i = 0; i < 10; i++) {
         var a = (i / 10) * Math.PI * 2;
         cbAddPart({
@@ -3009,7 +3010,7 @@
   }
 
   function cbBreakCombo() {
-    if (cb.combo >= 3) cbFloat(cb.bearX, cb.h - 148, '콤보 끊김', '#8a6a44', false);
+    if (cb.combo >= 3) cbFloat(cb.bearX, cb.h - 178, '콤보 끊김', '#8a6a44', false);
     cb.combo = 0;
   }
 
@@ -3100,10 +3101,10 @@
     /* 곰돌이 좌우 이동 */
     if (cb.keyLeft) cb.targetX -= 384 * dt;
     if (cb.keyRight) cb.targetX += 384 * dt;
-    cb.targetX = Math.max(34, Math.min(cb.w - 34, cb.targetX));
+    cb.targetX = Math.max(CB_EDGE, Math.min(cb.w - CB_EDGE, cb.targetX));
     var prevX = cb.bearX;
     cb.bearX += (cb.targetX - cb.bearX) * Math.min(1, dt * 16);
-    cb.bearX = Math.max(34, Math.min(cb.w - 34, cb.bearX));
+    cb.bearX = Math.max(CB_EDGE, Math.min(cb.w - CB_EDGE, cb.bearX));
     cb.bearVx = dt > 0 ? (cb.bearX - prevX) / dt : 0;
 
     /* 떨어지는 돈 생성 — 시간이 지날수록 촘촘해진다 */
