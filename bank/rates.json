@@ -157,7 +157,7 @@
     "name": "JB 123 정기예금(만기일시지급식)",
     "type": "예금",
     "sector": "1금융권",
-    "status": "active",
+    "status": "ended",
     "maxRate": 4.2,
     "baseRate": 3.6,
     "rateNote": "12개월 기본 3.60% · 우대 최대 0.60%p",
@@ -166,9 +166,9 @@
     "condition": "이벤트우대 최대 0.60%p — 가입일 직전 6개월 당행 원화정기예금 미보유 0.50%p + 개인(신용)정보 수집·이용 동의 0.10%p (이벤트 2026.5.28~12.31 가입분, 최초 1년 한정)",
     "periodLabel": "이벤트 우대 2026.05.28 ~ 2026.12.31",
     "deadline": "2026-12-31",
-    "summary": "기본금리 3.60%로 높은 편. 이벤트우대를 받으려면 가입 시 자동재예치 설정이 필수예요.",
+    "summary": "이벤트 우대(최대 0.60%p)가 2026.12.31 가입분까지로 종료됐어요. 2027.1.1부터는 이벤트 우대 없이 기본금리만 적용돼요.",
     "url": "https://finlife.fss.or.kr/",
-    "checkedAt": "2026-12-31"
+    "checkedAt": "2027-01-01"
   },
   {
     "id": "kn-ddeundeun2",
@@ -176,7 +176,7 @@
     "name": "The든든예금(시즌2)",
     "type": "예금",
     "sector": "1금융권",
-    "status": "active",
+    "status": "ended",
     "maxRate": 4.1,
     "baseRate": 2.55,
     "rateNote": "12개월 기본 2.55% · 우대 최대 1.55%p",
@@ -185,9 +185,9 @@
     "condition": "이벤트금리 최대 1.10%p(12개월, 가입고객 모두) + 마케팅·모바일메시지 동의 0.05%p + 신규고객 0.40%p(최근 12개월 정기예금 신규·해지 이력 없음)",
     "periodLabel": "2025.01.02 ~ 2026.12.31 (FSS 공시 판매 종료일·한도 소진 시 조기종료)",
     "deadline": "2026-12-31",
-    "summary": "개인 모바일뱅킹에서만 가입하는 정기예금. 12개월 우대 전부 충족 시 최고 4.10%예요.",
+    "summary": "FSS 공시 판매 종료일(2026.12.31)이 지나 종료된 상품이에요. 2027년 1월 재출시 여부는 경남은행 공지를 확인하세요.",
     "url": "https://www.knbank.co.kr/ib20/mnu/FPMDPT020108000?FNC_PRD_DIS_CD=01&FNC_PRD_NO=0000210872&ib20_cur_mnu=FPMDPT020108000&ib20_cur_wgt=FPMDPT110LSTV00M&ib20_wc=FPMDPT110LSTV00M%3AFPMDPT221DETV00M",
-    "checkedAt": "2026-12-31"
+    "checkedAt": "2027-01-01"
   },
   {
     "id": "ok-parkingflex",

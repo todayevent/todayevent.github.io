@@ -1,5 +1,19 @@
 [
   {
+    "id": "npay-click-naver-bud-15",
+    "title": "네이버페이 클릭 적립 — 네이버 버드 15원",
+    "organizer": "네이버페이",
+    "category": "쿠폰·포인트",
+    "prize": "15원 즉시 적립",
+    "winners": "1인 1회",
+    "deadline": "2027-01-31",
+    "deadlineLabel": "1월 31일(일) 마감",
+    "announceDate": "즉시 지급",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2027010101_2701_1223",
+    "note": "네이버페이 로그인 후 이벤트 페이지에서 클릭만 하면 15원이 바로 적립 · 예산 소진 시 조기 종료 가능",
+    "updatedAt": "2027-01-01"
+  },
+  {
     "id": "sbux-npay-doublegreen",
     "title": "스타벅스 × 네이버페이 — 음료 20% 쿠폰 + 20% 포인트 적립",
     "organizer": "네이버페이 × 스타벅스",
