@@ -1,5 +1,19 @@
 [
   {
+    "id": "npay-click-kbins-15-2701",
+    "title": "네이버페이 클릭 적립 — KB손해보험 다이렉트 15원",
+    "organizer": "네이버페이",
+    "category": "쿠폰·포인트",
+    "prize": "15원 즉시 적립",
+    "winners": "1인 1회",
+    "deadline": "2027-01-08",
+    "deadlineLabel": "1월 8일(금) 마감",
+    "announceDate": "즉시 지급",
+    "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2027010201_2701_02_1847",
+    "note": "네이버페이 로그인 후 이벤트 페이지에서 3초 이상 머문 뒤 클릭하면 15원이 바로 적립 · 예산 소진 시 조기 종료 가능",
+    "updatedAt": "2027-01-02"
+  },
+  {
     "id": "npay-click-naver-bud-15",
     "title": "네이버페이 클릭 적립 — 네이버 버드 15원",
     "organizer": "네이버페이",
