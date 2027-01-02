@@ -74,7 +74,8 @@
     "url": "https://campaign.daum-kg.net/edu4all/",
     "note": "서울교육비전 빈칸 채우기 퀴즈",
     "answer": "기본 / 협력 (모두를 위한 기본 교육 · 행복한 협력 교육)",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "seoul-edu-2",
@@ -89,7 +90,8 @@
     "url": "https://campaign.daum-kg.net/edu4all/",
     "note": "서울교육지표 짝꿍 맞추기 퀴즈",
     "answer": "시작은–촘촘하게 / 기본은–탄탄하게 / 성장은–다양하게",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "seoul-edu-3",
@@ -103,7 +105,8 @@
     "announceDate": "1/8 11시",
     "url": "https://campaign.daum-kg.net/edu4all/",
     "note": "5대 정책방향 중 원하는 방향 선택해 참여",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "ace-etf",
@@ -118,7 +121,8 @@
     "url": "https://www.aceetf.co.kr/cs/notice/7544",
     "note": "미국AI TOP6 Plus 초성 퀴즈",
     "answer": "앤트로픽",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "kepco-quiz",
@@ -133,7 +137,8 @@
     "url": "https://kepcoquiz.kr/",
     "note": "한국전력 전력퀴즈 2차",
     "answer": "1번 ② 11년 / 2번 ① 약 9분 / 3번 ③ 혁신상 5관왕",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "spc-smd",
@@ -148,7 +153,8 @@
     "url": "https://www.smdnewsroom.co.kr/spc-event-2026-1210/",
     "note": "SPC 상미당 가로세로 낱말 퍼즐",
     "answer": "가로 ① 알파쉽 ② 푸드뱅크 / 세로 ③ 베리밤파티 ④ 레드루돌프",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "nabo-quiz",
@@ -163,7 +169,8 @@
     "url": "https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020",
     "note": "국회예산정책처 12월 재정 퀴즈",
     "answer": "③ 2030년",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "motie-tongsang",
@@ -178,7 +185,8 @@
     "url": "https://tongsangnews.kr/common/post/event.html",
     "note": "월간 통상 12월 퀴즈",
     "answer": "가로 탄소국경조정제도 / 세로 탄소누출 / ④ 캐나다의 미국산 철강·알루미늄 수입 확대 정책",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "korail-best",
@@ -192,7 +200,8 @@
     "announceDate": "1/8 문자",
     "url": "https://form.naver.com/response/1sMoU0ZbSt3",
     "note": "코레일 베스트 서비스 국민투표",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "incheon-g20",
@@ -206,7 +215,8 @@
     "announceDate": "1/8 11시",
     "url": "https://campaign.daum-kg.net/2028g20incheon/m/index.html",
     "note": "2028 G20 인천 유치 응원 서명 참여",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "aviation-open",
@@ -220,7 +230,8 @@
     "announceDate": "1/6 문자",
     "url": "https://www.aviation.or.kr/kor/51/event",
     "note": "국립항공박물관 홈페이지 오픈 댓글 이벤트",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "gov-normal",
@@ -234,7 +245,8 @@
     "announceDate": "1/8 문자",
     "url": "https://form.naver.com/response/ELzF1DEjgGU",
     "note": "국가정상화 프로젝트 만족도 조사 참여",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "fruit-love",
@@ -249,7 +261,8 @@
     "url": "https://nanumnews.or.kr/event/event.html",
     "note": "사랑의열매 12월 웹진 이모지 퀴즈",
     "answer": "트리",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "seongnam-quiz",
@@ -373,21 +386,6 @@
     "updatedAt": "2026-12-27"
   },
   {
-    "id": "moj-legislation",
-    "title": "2026년 알기 쉬운 입법예고 설문 조사",
-    "organizer": "법제처",
-    "category": "설문",
-    "prize": "커피 기프티콘",
-    "winners": "10명",
-    "deadline": "2026-12-29",
-    "status": "ended",
-    "deadlineLabel": "12월 29일(화) 마감",
-    "announceDate": "개별 안내",
-    "url": "https://docs.google.com/forms/d/e/1FAIpQLSccPDL1PzMDJzkNRHQfZ01r7cyCkC8oDC97LMxNY1AkNpKQVA/viewform",
-    "note": "알기 쉬운 입법예고 만족도·개선 의견 설문 (구글폼)",
-    "updatedAt": "2026-12-27"
-  },
-  {
     "id": "cwma-quiz",
     "title": "건설근로자공제회와 함께하는 겨울철 낱말 퀴즈",
     "organizer": "건설근로자공제회",
@@ -431,7 +429,8 @@
     "url": "https://happyedu.moe.go.kr/happy/happyEventPopup.do?nttId=44319",
     "note": "행복한교육 겨울호 빈칸 퀴즈 (정답 사회정서)",
     "answer": "사회정서",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "seoul-winter",
@@ -445,7 +444,8 @@
     "announceDate": "2027-01-08 11:00",
     "url": "https://campaign.daum-kg.net/seoul24open/",
     "note": "서울윈터페스티벌 축제 명소 9곳 스탬프 모으기 (오늘밤 서울은 캠페인)",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "cheonan-mascot",
@@ -459,7 +459,8 @@
     "announceDate": "2027-01-08",
     "url": "https://form.naver.com/response/8CLfitHlb5c",
     "note": "연두색·주황색 캐릭터 이름 두 개 제안 (인스타 팔로우 선택)",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "mpm-slogan",
@@ -473,7 +474,8 @@
     "announceDate": "2027년 1월 중",
     "url": "https://form.naver.com/response/8KdmBcTRjYg",
     "note": "대표·부가 홍보문구와 제안 사유 작성",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "bworld",
@@ -487,7 +489,8 @@
     "announceDate": "2027년 1월 초",
     "url": "https://www.bworld.co.kr/benefit/event/bworld-renewal-entry",
     "note": "이름·연락처 입력 후 응모 (로그인 불필요)",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "scnu-culture-survey",
@@ -501,7 +504,8 @@
     "announceDate": "개별 안내",
     "url": "https://form.naver.com/response/D25PZOD6WD3",
     "note": "대학본부 앞 청년 문화공간 만족도 조사 (약 2분)",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "kjdi-quiz",
@@ -665,7 +669,8 @@
     "announceDate": "2026-12-31",
     "url": "https://form.naver.com/response/59eD6Nhi0bG",
     "note": "홈페이지 만족도 설문 (약 4분, 네이버폼)",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "suncheon-newsletter",
@@ -679,7 +684,8 @@
     "announceDate": "2027-01-08까지 개별 연락",
     "url": "https://form.naver.com/response/KR6kMKBvSHQ",
     "note": "순천소식지 독자 만족도 설문 (12문항, 약 5분)",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "ts-magazine-survey",
@@ -693,7 +699,8 @@
     "announceDate": "미정",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSesO5I65gNsFNRFlwjDeIJex6XRyUXTjP3SfHuaXVx3AmhFxA/viewform",
     "note": "TS매거진 가을·겨울호 만족도 설문 (12문항, 구글폼)",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "ts-magazine-quiz",
@@ -708,7 +715,8 @@
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform",
     "note": "「오늘도 무사고」 6대 핵심 안전수칙 빈칸 퀴즈 (정답 과속·횡단·몸비·휴식·벨트·점검)",
     "answer": "과속 / 횡단 / 몸비 / 휴식 / 벨트 / 점검",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "vegemil-webzine",
@@ -723,7 +731,8 @@
     "url": "https://www.vegemil.co.kr/webzine/Q4_2026/event/2",
     "note": "낱말 퀴즈 — 주황색 빈칸 속 낱말 맞히기 (정답 담백한 채소육수)",
     "answer": "담백한 채소육수",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "ts-magazine-photo",
@@ -738,7 +747,8 @@
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSeioX9pDihYfD9PN4GeHuCXy7ebh49j_zWTiqWM2uWXVqm3zQ/viewform",
     "note": "겨울호 사진 속 공간 2문항 퀴즈 (정답 UAM·부산)",
     "answer": "Q1 UAM / Q2 부산",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-27",
+    "status": "ended"
   },
   {
     "id": "soodal-quiz",
@@ -931,7 +941,8 @@
     "announceDate": "2027년 1~2월 중 개별 연락",
     "url": "https://forms.gle/49oHRspkCgQL1p2n6",
     "note": "영화 프로그램 만족도 조사 — '경험없음' 선택 가능(구글폼, 이름·휴대전화번호)",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "logitech-lift",
@@ -945,7 +956,8 @@
     "announceDate": "2027-01-08 개별 문자",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSdEwKFGSXiJyXzd8LtNxQbs9AMxVdlVvJldF2MKD3a02LbhGQ/viewform",
     "note": "갖고 싶은 이유 한 줄 작성 — 이름·휴대전화번호·개인정보 동의",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "fips-survey",
@@ -959,7 +971,8 @@
     "announceDate": "미정",
     "url": "https://ext.fips.go.kr/common/popup/f_questionPopup.jsp",
     "note": "9문항 객관식 + 의견 — 이름·휴대전화번호",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "ekr-webzine",
@@ -974,7 +987,8 @@
     "url": "https://www.ekr.or.kr/Kkrpub/webzine/2026/11+12/event2.html",
     "note": "낱말 퀴즈 정답 ② 옥구서부수리조합 — 구글폼, 성함·휴대전화번호 입력",
     "answer": "② 옥구서부수리조합",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "seoul-suicide-vote",
@@ -988,7 +1002,8 @@
     "announceDate": "2027년 1월 중 개별 문자",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSfIR2Hm-96_bVvwb2W-jGJmISWN6AexELEpkPXLco07bxhaMw/viewform",
     "note": "분야별 1개 선택 투표 5문항 — 이름·휴대전화번호",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "busan-port-survey",
@@ -1002,7 +1017,8 @@
     "announceDate": "미정",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform",
     "note": "홈페이지 이용 만족도 14문항 — 이름·휴대전화번호",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "moef-polarization",
@@ -1016,7 +1032,8 @@
     "announceDate": "미정",
     "url": "https://form.naver.com/response/Gd9NxO7tNxg",
     "note": "양극화 대응 분야 선택·정책제안 자유 작성 16문항 — 휴대전화번호",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "hanbak-1",
@@ -1031,7 +1048,8 @@
     "url": "https://www.hangeul.go.kr/webzine/202612/sub3_1.html",
     "note": "이달의 한글문화인물 관련 3문항 (문항당 30초) — 구글폼 이름·휴대전화 입력",
     "answer": "세벌식 / 공안과 / 컴퓨터",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "nise-naming",
@@ -1059,7 +1077,8 @@
     "announceDate": "2027-01-08",
     "url": "https://www.only1.co.kr/promotion/lecture/2026/1201_12030/index.asp",
     "note": "기대평 한 줄 작성 — 홈페이지 공지사항 발표",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-28",
+    "status": "ended"
   },
   {
     "id": "airkorea-survey",
@@ -1160,7 +1179,8 @@
     "announceDate": "2027년 1월 중 발송",
     "url": "https://form.naver.com/response/HGXHQpO0R8Z",
     "note": "네이버폼 7쪽 — 선정작 5점 평가 후 이름·연락처 입력",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "gunsan-survey",
@@ -1174,7 +1194,8 @@
     "announceDate": "2027-01-08",
     "url": "https://form.naver.com/response/K2yehtXILkv",
     "note": "네이버폼 약 6분 — 거주지 '서울 및 수도권' 선택 가능",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "gwangmyeong-bike",
@@ -1188,7 +1209,8 @@
     "announceDate": "개별 안내",
     "url": "https://form.naver.com/response/CYkx3TaltTQ",
     "note": "네이버폼 21문항(약 5분) — 미이용자도 응답 가능 · 거주지 '광명시 외 지역' 선택",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "filmhall-show",
@@ -1202,7 +1224,8 @@
     "announceDate": "2027년 1~2월 개별 연락",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSdgcLGkQFIB6QqM_PeHbMbJ-g0GcEgwdug7zZ8LlI04kPlBEg/viewform",
     "note": "구글폼 고객만족도 조사(공연) — '경험없음' 선택 가능 · 영화 편과 별도 폼",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "mofa-data-survey",
@@ -1216,7 +1239,8 @@
     "announceDate": "2027-01-11",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScQ2TeN1-daJUhCVi9Ss4c9gDHqPTRHJ9nSBr27vkIeovv18g/viewform",
     "note": "구글폼 약 24문항 — 국민생각함 경로는 로그인 필요",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "kigam-newsletter-survey",
@@ -1259,7 +1283,8 @@
     "announceDate": "개별 안내",
     "url": "https://kocca.kr/global/2026_9+10/survey.html",
     "note": "약 5분 설문 — 경품 응모 시 휴대전화번호 입력",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "kca-media-quiz",
@@ -1288,7 +1313,8 @@
     "announceDate": "종료 후 개별 안내",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSeuo12tvBzaOSwT7iZybQRBtnSe7Kehxuimef7Qv4YSysRxRQ/viewform",
     "note": "구글폼 — 겨울호 전반 만족도·유익했던 코너·바라는 점 + 이름·이메일 입력",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "lawmaking-survey-2026",
@@ -1376,7 +1402,8 @@
     "url": "http://www.postnews.kr/cpost_guest/event.asp",
     "note": "우체국과 사람들 12월호 알쏭달쏭퀴즈 — 홈페이지에서 3문항 정답·성함·연락처 입력 (로그인 없음)",
     "answer": "① 우정인재개발원 / ② 백화점상품권 / ③ 라잇썸",
-    "updatedAt": "2026-12-31"
+    "updatedAt": "2026-12-31",
+    "status": "ended"
   },
   {
     "id": "kvic-survey-2026",
@@ -1404,7 +1431,8 @@
     "announceDate": "개별 문자",
     "url": "https://saemangeum.go.kr/sda/qustn/form.do?key=2012055223628",
     "note": "새만금개발청 누리집에서 19문항 7점 척도 설문 — 이름·연락처 입력, 로그인 없음",
-    "updatedAt": "2026-12-31"
+    "updatedAt": "2026-12-31",
+    "status": "ended"
   },
   {
     "id": "gwe-gambling-quiz",

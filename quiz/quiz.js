@@ -1267,9 +1267,11 @@
     var games = $('recordGames');
     if (!games) return;
     resetChildren(games);
+    var count = 0;
     GAME_LABELS.forEach(function (g) {
       var cell = document.createElement('div');
       var text = gameBestText(g.key);
+      if (text) count++;
       cell.className = 'record-cell' + (text ? '' : ' is-empty');
       var lab = document.createElement('span');
       lab.textContent = g.icon + ' ' + g.label;
@@ -1287,6 +1289,7 @@
         var r = readStore(RECENT_KEYS[t.key]);
         if (!r || !r.text) return;
         any = true;
+        count++;
         var li = document.createElement('li');
         li.appendChild(document.createTextNode(t.icon + ' ' + t.label + ' · '));
         var b = document.createElement('b');
@@ -1303,6 +1306,70 @@
     }
     updateIntroBest();
     syncTabBestChips();
+    var sum = $('recordSummary');
+    if (sum) sum.textContent = count ? '· ' + count + '개 기록됨' : '· 기록 없음';
+  }
+
+  /* ---- 내 최고 기록 보드 접기/펴기 (기본 접힘 · 상태는 이 기기에 저장) ---- */
+  var RECORD_OPEN_KEY = 'donjup:quiz-record-open';
+  function setRecordOpen(open) {
+    var body = $('recordBody'), btn = $('recordToggle'), chev = $('recordChev'), board = $('recordBoard');
+    if (!body || !btn) return;
+    body.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (board) {
+      board.classList.toggle('is-open', !!open);
+      board.classList.toggle('is-collapsed', !open);
+    }
+    if (chev) chev.textContent = open ? '▴' : '▾';
+  }
+  function initRecordToggle() {
+    var btn = $('recordToggle');
+    if (!btn) return;
+    var open = false;
+    try { open = localStorage.getItem(RECORD_OPEN_KEY) === '1'; } catch (e) {}
+    setRecordOpen(open);
+    btn.addEventListener('click', function () {
+      var next = !!($('recordBody') && $('recordBody').hidden);
+      setRecordOpen(next);
+      try { localStorage.setItem(RECORD_OPEN_KEY, next ? '1' : '0'); } catch (e) {}
+    });
+  }
+
+  /* ---- 선택 화면 분류 칩: 전체 | 미니게임 | 심리·테스트 ---- */
+  function initQuizCatChips() {
+    var chips = document.querySelectorAll('#quizCatChips .quiz-cat-chip');
+    var tabs = document.querySelectorAll('.quiz-picker .quiz-tab');
+    if (!chips.length || !tabs.length) return;
+    var counts = { all: tabs.length, game: 0, test: 0 };
+    for (var i = 0; i < tabs.length; i++) {
+      var kind = tabs[i].getAttribute('data-kind') || '';
+      if (counts[kind] !== undefined) counts[kind]++;
+    }
+    for (var j = 0; j < chips.length; j++) {
+      var key0 = chips[j].getAttribute('data-qcat') || 'all';
+      var b = chips[j].querySelector('b');
+      if (b) b.textContent = '(' + (counts[key0] || 0) + ')';
+    }
+    function apply(cat) {
+      for (var k = 0; k < tabs.length; k++) {
+        var kd = tabs[k].getAttribute('data-kind') || '';
+        tabs[k].hidden = !(cat === 'all' || kd === cat);
+      }
+      for (var c = 0; c < chips.length; c++) {
+        var on = (chips[c].getAttribute('data-qcat') || 'all') === cat;
+        chips[c].classList.toggle('active', on);
+        chips[c].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+    }
+    for (var m = 0; m < chips.length; m++) {
+      (function (chip) {
+        chip.addEventListener('click', function () {
+          apply(chip.getAttribute('data-qcat') || 'all');
+        });
+      })(chips[m]);
+    }
+    apply('all');
   }
 
   /* ---------------- 탭 4 로직: 다른 색 찾기 (60초 색감 게임) ---------------- */
@@ -4797,6 +4864,9 @@
         resetTimer = null;
       }, 3000);
     });
+
+    initRecordToggle();
+    initQuizCatChips();
 
     var tabButtons = document.querySelectorAll('.quiz-tab');
     for (var i = 0; i < tabButtons.length; i++) {

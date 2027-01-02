@@ -17,7 +17,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from html import escape, unescape
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parent
 EVENTS_PATH = ROOT / "events.json"
@@ -41,7 +41,7 @@ SITE_URL = "https://todayevent.github.io/"
 RSS_URL = SITE_URL + "rss.xml"
 SITE_NAME = "돈줍는날"
 RSS_CHANNEL_DESC = (
-    "오늘 안 챙기면 손해! 이벤트·파격 핫딜·브랜드 세일·편의점 1+1·재테크(특판·카드·알뜰폰)·꿀팁 가이드·생활 계산기·게임 10종을 "
+    "오늘 안 챙기면 손해! 이벤트·파격 핫딜·브랜드 세일·편의점 1+1·재테크(특판·카드·알뜰폰)·꿀팁 가이드·생활 계산기·게임을 "
     "공식 출처로 확인해 매일 정리하는 돈줍는날입니다."
 )
 RSS_ALTERNATE_LINK = (
@@ -57,13 +57,128 @@ def days_left(deadline, today):
     return (datetime(y, m, d, tzinfo=timezone.utc).date() - today).days
 
 
+# 마감일로 쓰이는 필드 후보(코너마다 이름이 달라 공통 헬퍼로 판정한다).
+DEADLINE_FIELDS = ("deadline", "eventEnd", "endDate", "expiresAt", "end")
+
+
+def parse_ymd(value):
+    """'YYYY-MM-DD' → date. 형식이 아니면 None."""
+    s = str(value or "").strip()[:10]
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        return None
+    try:
+        return datetime.strptime(s, "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+def deadline_date(item, fields=DEADLINE_FIELDS):
+    if not isinstance(item, dict):
+        return None
+    for key in fields:
+        d = parse_ymd(item.get(key))
+        if d is not None:
+            return d
+    return None
+
+
+def deadline_passed(item, today, fields=DEADLINE_FIELDS):
+    """KST 오늘 기준 마감일이 지났는지. 당일(== today)은 아직 진행 중(D-0)으로 남긴다."""
+    d = deadline_date(item, fields)
+    return d is not None and d < today
+
+
 def is_ended(ev, today):
-    """종료 여부: 마감일이 지났거나(status=ended는 마감일 없는 항목용 보완).
+    """종료 여부: status=ended 이거나, 마감일이 KST 오늘보다 이전이면 자동 종료.
+    당일 마감(d==0)은 진행 중으로 유지하고, 상시·미정(마감일 없음)은 status=ended일 때만 종료.
     종료 항목은 삭제하지 않고 '종료' 칩/섹션에서만 보여 준다."""
+    if str(ev.get("status") or "").strip().lower() == "ended":
+        return True
     d = days_left(ev.get("deadline"), today)
-    if d is not None:
-        return d < 0
-    return str(ev.get("status") or "").lower() == "ended"
+    return d is not None and d < 0
+
+
+def sale_is_ended(it, today):
+    """브랜드 세일 종료 판정: status=ended 또는 마감일이 KST 오늘보다 이전."""
+    if str(it.get("status") or "").strip().lower() == "ended":
+        return True
+    d = days_left(it.get("deadline"), today)
+    return d is not None and d < 0
+
+
+def bank_is_ended(it, today, fields=DEADLINE_FIELDS):
+    """재테크 상품 종료 판정: status=ended 또는 마감일(deadline·eventEnd 등)이 지남."""
+    if str(it.get("status") or "").strip().lower() == "ended":
+        return True
+    return deadline_passed(it, today, fields)
+
+
+def _write_json(path, data, orig_text):
+    text = json.dumps(data, ensure_ascii=False, indent=2)
+    if orig_text.endswith("\n"):
+        text += "\n"
+    path.write_text(text, encoding="utf-8")
+
+
+def sync_expired_statuses(today):
+    """KST 오늘 날짜 기준으로 마감일이 지난 항목을 JSON 원본에서도 status=ended로 자동 전환한다.
+    (매일 build.py만 돌리면 손으로 찾아 바꾸지 않아도 자동 반영 · 항목은 절대 삭제하지 않는다.)
+    반환: 바뀐 항목 리스트[(파일라벨, id, 마감일)]"""
+    changed = []
+    for path, label in ((EVENTS_PATH, "events"), (HIGH_WINNER_PATH, "high-winner"), (COUPONS_PATH, "coupons")):
+        if not path.exists():
+            continue
+        orig = path.read_text(encoding="utf-8")
+        data = json.loads(orig)
+        if not isinstance(data, list):
+            continue
+        dirty = False
+        for it in data:
+            if not isinstance(it, dict):
+                continue
+            if deadline_passed(it, today, ("deadline",)) and str(it.get("status") or "").strip().lower() != "ended":
+                it["status"] = "ended"
+                dirty = True
+                changed.append((label, str(it.get("id")), str(it.get("deadline"))))
+        if dirty:
+            _write_json(path, data, orig)
+    if SALES_PATH.exists():
+        orig = SALES_PATH.read_text(encoding="utf-8")
+        data = json.loads(orig)
+        dirty = False
+        for it in data:
+            if isinstance(it, dict) and sale_is_ended(it, today) and str(it.get("status") or "").strip() != "ended":
+                it["status"] = "ended"
+                dirty = True
+                changed.append(("sales", str(it.get("id")), str(it.get("deadline"))))
+        if dirty:
+            _write_json(SALES_PATH, data, orig)
+    for path, label, fields in (
+        (BANK_RATES_PATH, "bank/rates", ("deadline",)),
+        (BANK_MVNO_PATH, "bank/mvno", ("eventEnd",)),
+        (BANK_CARDS_PATH, "bank/cards", DEADLINE_FIELDS),
+    ):
+        if not path.exists():
+            continue
+        orig = path.read_text(encoding="utf-8")
+        data = json.loads(orig)
+        if not isinstance(data, list):
+            continue
+        dirty = False
+        for it in data:
+            if not isinstance(it, dict):
+                continue
+            if bank_is_ended(it, today, fields) and str(it.get("status") or "").strip().lower() != "ended":
+                it["status"] = "ended"
+                if it.get("isNew"):
+                    it["isNew"] = False
+                if it.get("isHot"):
+                    it["isHot"] = False
+                dirty = True
+                changed.append((label, str(it.get("id")), str(deadline_date(it, fields))))
+        if dirty:
+            _write_json(path, data, orig)
+    return changed
 
 
 def badge_for(ev, d):
@@ -870,11 +985,14 @@ def build_cvs_page(data):
         if c != 1:
             raise SystemExit(f"cvs/index.html snapshot marker not found: {pattern}")
     # 월간 BEST 20 링크(현재 월 기준 · build_cvs_best_page가 같은 슬러그를 만든다)
+    # 상단에서 바로 눈에 띄는 배지 버튼으로 둔다(냠냠님: BEST 페이지를 못 찾겠다는 지적).
     best_href = f"best-{data['month']}.html"
+    html = re.sub(r"best-\d{4}-\d{2}\.html", best_href, html)
     best_block = (
         "<!-- CVS_BEST_LINK_START -->\n"
-        f'    <a class="cvs-best-link" href="{best_href}"><span aria-hidden="true">🏆</span>'
-        f'<span>{month_label} 편의점 1+1 BEST 20 — 커피·우유·탄산·라면·간식 알짜 20선</span>'
+        f'    <a class="cvs-best-link" href="{best_href}" aria-label="{month_label} 편의점 1+1 BEST 20 보기">'
+        f'<span class="cvs-best-badge"><span aria-hidden="true">🏆</span> {int(month)}월 BEST 20</span>'
+        '<span class="cvs-best-text"><b>커피·우유·탄산·라면·간식 알짜 20선</b><small>편의점 1+1 대표 상품만 골라 개당 가격으로</small></span>'
         '<span class="cvs-best-arrow" aria-hidden="true">→</span></a>\n'
         "    <!-- CVS_BEST_LINK_END -->"
     )
@@ -932,20 +1050,22 @@ def load_sales():
     return data
 
 
-def sale_item_html(it):
-    badge_cls = SALE_STATUS_CLASS[it["status"]]
+def sale_item_html(it, ended=None):
+    is_end = (str(it.get("status") or "") == "ended") if ended is None else bool(ended)
+    status_key = "ended" if is_end else it["status"]
+    badge_cls = SALE_STATUS_CLASS[status_key]
     brand = esc(it["brand"])
     title = esc(it["title"])
     period = esc(it["periodLabel"])
     summary = esc(it["summary"])
     url = esc(it["url"])
     category = esc(it["category"])
-    status = esc(it["status"])
-    status_label = esc(SALE_STATUS_LABEL.get(it["status"], it["status"]))
+    status = esc(status_key)
+    status_label = esc(SALE_STATUS_LABEL.get(status_key, status_key))
     deadline_attr = esc(it.get("deadline") or "")
     updated_attr = esc(it.get("updatedAt") or "")
     hay = esc(" ".join(str(it[k]) for k in ("brand", "title", "category", "summary", "periodLabel")))
-    ended_cls = " is-ended" if it["status"] == "ended" else ""
+    ended_cls = " is-ended" if is_end else ""
     return (
         f'      <article class="sale-item{ended_cls}" data-category="{category}" data-status="{status}" data-brand="{brand}" '
         f'data-title="{title}" data-url="{url}" data-deadline="{deadline_attr}" data-updated="{updated_attr}" data-hay="{hay}">\n'
@@ -961,16 +1081,19 @@ def sale_item_html(it):
     )
 
 
-def build_sale_page(sales):
+def build_sale_page(sales, today=None):
     """sale/index.html 정적 스냅샷(검색 크롤러용)을 sales.json에서 다시 쓴다. 브라우저 스크립트는 DOM 카드를 필터링만 한다.
-    종료(status=ended) 행사는 삭제하지 않고 진행 중 행사 뒤에 그대로 싣는다(기본 화면은 '종료' 칩을 눌러야 보임)."""
+    종료 판정은 status=ended 또는 마감일이 KST 오늘보다 이전이면 자동 종료(당일은 진행 중).
+    종료 행사는 삭제하지 않고 진행 중 행사 뒤에 그대로 싣는다(기본 화면은 '종료' 칩을 눌러야 보임)."""
+    if today is None:
+        today = datetime.now(KST).date()
     if not SALE_INDEX_PATH.exists():
         raise SystemExit("sale/index.html is missing")
     html = SALE_INDEX_PATH.read_text(encoding="utf-8")
-    ongoing_sales = [it for it in sales if it["status"] != "ended"]
-    ended_sales = [it for it in sales if it["status"] == "ended"]
+    ongoing_sales = [it for it in sales if not sale_is_ended(it, today)]
+    ended_sales = [it for it in sales if sale_is_ended(it, today)]
     ordered_sales = ongoing_sales + ended_sales
-    rows = "\n".join(sale_item_html(it) for it in ordered_sales)
+    rows = "\n".join(sale_item_html(it, ended=sale_is_ended(it, today)) for it in ordered_sales)
     html, n = re.subn(
         re.escape(SALE_START) + r".*?" + re.escape(SALE_END),
         lambda m: SALE_START + "\n" + rows + "\n      " + SALE_END,
@@ -980,6 +1103,14 @@ def build_sale_page(sales):
     )
     if n != 1:
         raise SystemExit("SALE_ITEMS_START / SALE_ITEMS_END markers not found in sale/index.html")
+    # 메타 설명·공유 문구·JSON-LD의 '브랜드 세일 N개'도 실제 진행 중 건수로 자동 일치시킨다.
+    html, cnt_hits = re.subn(
+        r"(브랜드 세일 )[\d,]+(개)",
+        lambda m: f"{m.group(1)}{len(ongoing_sales):,}{m.group(2)}",
+        html,
+    )
+    if cnt_hits < 1:
+        raise SystemExit("sale/index.html count labels not found")
     stamp = max(str(it["updatedAt"]) for it in sales).replace("-", ".")
     for pattern, value in (
         (r'(<span id="saleUpdated">)[^<]*(</span>)', stamp),
@@ -1382,14 +1513,33 @@ def bank_item_html(it):
     )
 
 
-def build_bank_page(rates, cards=None, mvno=None):
+def _bank_effective(it, today, fields=DEADLINE_FIELDS):
+    """마감일이 지난 상품은 status=ended · NEW/HOT 배지 없음으로 정적 렌더링한다."""
+    if not bank_is_ended(it, today, fields):
+        return it
+    eff = dict(it)
+    eff["status"] = "ended"
+    if eff.get("isNew"):
+        eff["isNew"] = False
+    if eff.get("isHot"):
+        eff["isHot"] = False
+    return eff
+
+
+def build_bank_page(rates, cards=None, mvno=None, today=None):
     """bank/index.html 정적 스냅샷(검색 크롤러용)을 bank/rates.json·bank/cards.json·bank/mvno.json에서 다시 쓴다.
-    종료(status=ended) 상품은 삭제하지 않고 진행 중 상품 뒤에 그대로 싣는다(기본 화면은 '종료' 칩을 눌러야 보임)."""
+    종료 판정은 status=ended 또는 마감일(deadline·eventEnd 등)이 KST 오늘보다 이전이면 자동 종료(당일은 진행 중).
+    종료 상품은 삭제하지 않고 진행 중 상품 뒤에 그대로 싣는다(기본 화면은 '종료' 칩을 눌러야 보임)."""
+    if today is None:
+        today = datetime.now(KST).date()
     if not BANK_INDEX_PATH.exists():
         raise SystemExit("bank/index.html is missing")
     html = BANK_INDEX_PATH.read_text(encoding="utf-8")
     cards = cards or []
     mvno = mvno or []
+    rates = [_bank_effective(it, today, ("deadline",)) for it in rates]
+    cards = [_bank_effective(c, today) for c in cards]
+    mvno = [_bank_effective(m, today, ("eventEnd",)) for m in mvno]
     active_rates = [it for it in rates if it["status"] != "ended"]
     ended_rates = [it for it in rates if it["status"] == "ended"]
     active_cards = [c for c in cards if c["status"] != "ended"]
@@ -1404,6 +1554,30 @@ def build_bank_page(rates, cards=None, mvno=None):
         + [bank_card_html(c) for c in active_cards + ended_cards]
         + [bank_mvno_html(m) for m in active_mvno + ended_mvno]
     )
+    # 메타 설명·JSON-LD의 상품 건수도 실제(진행 중) 건수로 자동 일치시킨다.
+    n_rate = len(active_rates)
+    n_credit = sum(1 for c in active_cards if c.get("type") == "신용카드")
+    n_check = sum(1 for c in active_cards if c.get("type") == "체크카드")
+    n_cards = len(active_cards)
+    n_mvno = len(active_mvno)
+    for pat, val in (
+        (r"(파킹통장·특판 예금·적금 )\d+(건)", n_rate),
+        (r"(특판·파킹통장 예적금 )\d+(건)", n_rate),
+        (r"(특판 예금·적금·파킹통장 )\d+(건)", n_rate),
+        (r"(특판 예금·특판 적금 )\d+(건)", n_rate),
+        (r"(예적금 )\d+(건)", n_rate),
+        (r"(신용카드 )\d+(종·체크카드 )\d+(종)", None),
+        (r"(신용카드 )\d+(·체크카드 )\d+(종)", None),
+        (r"(신용·체크카드 )\d+(종)", n_cards),
+        (r"(알뜰폰 특가 요금제 )\d+(종)", n_mvno),
+    ):
+        if val is None:
+            if "종·체크카드" in pat:
+                html = re.sub(pat, lambda m: f"{m.group(1)}{n_credit}{m.group(2)}{n_check}{m.group(3)}", html)
+            else:
+                html = re.sub(pat, lambda m: f"{m.group(1)}{n_credit}{m.group(2)}{n_check}{m.group(3)}", html)
+        else:
+            html = re.sub(pat, lambda m, v=val: f"{m.group(1)}{v}{m.group(2)}", html)
     html, n = re.subn(
         re.escape(BANK_START) + r".*?" + re.escape(BANK_END),
         lambda m: BANK_START + "\n" + rows + "\n      " + BANK_END,
@@ -1498,7 +1672,7 @@ def pick_top3(events, deals, rates, today):
     rate_pick = None
     active_rates = [
         (i, r) for i, r in enumerate(rates or [])
-        if isinstance(r, dict) and r.get("status") != "ended" and float(r.get("maxRate") or 0) > 0
+        if isinstance(r, dict) and not bank_is_ended(r, today, ("deadline",)) and float(r.get("maxRate") or 0) > 0
     ]
     if active_rates:
         active_rates.sort(key=lambda x: (-float(x[1]["maxRate"]), 0 if x[1].get("isHot") else 1, x[0]))
@@ -1548,42 +1722,64 @@ def clip_text(value, limit):
 
 def build_search_index(events, high, coupons, always_points, deals, sales, rates, cards, mvno, cvs_data, today):
     """통합 검색용 정적 인덱스(search-index.json). 라이브 JSON에서만 만들고 초기 페이지 로드는 건드리지 않는다.
-    이벤트·핫딜·세일·재테크·꿀팁은 객체 배열, 편의점 5,970여 건은 [상품명,브랜드,행사,개당가] 배열로 압축한다."""
+    이벤트·핫딜·세일·재테크·꿀팁은 객체 배열, 편의점 5,970여 건은 [상품명,브랜드,행사,개당가] 배열로 압축한다.
+    KST 오늘 기준 종료된 항목(status=ended 또는 마감일 경과)은 인덱스에서 빼고,
+    각 항목에 마감일 d(YYYY-MM-DD)를 실어 브라우저에서도 당일 자정이 지나면 즉시 결과에서 뺄 수 있게 한다."""
     items = []
+    seen_keys = set()
 
-    def add(t, s, c, u, x=0):
+    def add(t, s, c, u, x=0, d=""):
         t = str(t or "").strip()
         u = str(u or "").strip()
         if not t or not u:
             return
-        items.append({"t": t, "s": clip_text(s, 110), "c": c, "u": u, "x": 1 if x else 0})
+        key = (c, re.sub(r"[\s\W_]+", "", t.lower()), u.rstrip("/").lower())
+        if key in seen_keys:
+            return
+        seen_keys.add(key)
+        rec = {"t": t, "s": clip_text(s, 110), "c": c, "u": u, "x": 1 if x else 0}
+        if d:
+            rec["d"] = str(d)[:10]
+        items.append(rec)
 
     for ev in list(events or []) + list(high or []) + list(coupons or []):
+        if is_ended(ev, today):
+            continue
         sub = " · ".join(str(p) for p in (ev.get("organizer"), ev.get("prize")) if p)
-        add(ev.get("title"), sub, "event", ev.get("url"), 1)
+        add(ev.get("title"), sub, "event", ev.get("url"), 1, ev.get("deadline") or "")
     for it in always_points or []:
         add(it.get("title"), it.get("summary"), "event", it.get("url"), 1)
     for d in deals or []:
         if not isinstance(d, dict):
+            continue
+        if str(d.get("status") or "").lower() == "ended":
+            continue
+        if deadline_passed(d, today):
             continue
         price_bits = [d.get("discount"), d.get("price") or d.get("priceText")]
         sub = " · ".join(str(x) for x in [d.get("category"), " ".join(x for x in price_bits if x), d.get("source") or d.get("merchant")] if x)
         # 핫딜 결과는 사이트 안 필터 화면(/hotdeal/?q=)으로 보내 대가성 문구를 함께 보게 한다.
         add(d.get("title"), sub, "hotdeal", "/hotdeal/?q=" + quote(str(d.get("title") or "")), 0)
     for s in sales or []:
-        if not isinstance(s, dict):
+        if not isinstance(s, dict) or sale_is_ended(s, today):
             continue
         sub = " · ".join(str(x) for x in [s.get("brand"), s.get("category"), s.get("periodLabel")] if x)
-        add(s.get("title"), (sub + " · " + str(s.get("brand")) if s.get("brand") else sub), "sale", s.get("url"), 1)
+        add(s.get("title"), (sub + " · " + str(s.get("brand")) if s.get("brand") else sub), "sale", s.get("url"), 1, s.get("deadline") or "")
     for r in rates or []:
-        sub = f"{r.get('type')} · 최고 연 {float(r.get('maxRate') or 0):.2f}%" + (" · 종료" if r.get("status") == "ended" else "")
-        add(f"{r.get('bank')} {r.get('name')}", sub, "bank", f"/bank/#bank-{r.get('id')}", 0)
+        if bank_is_ended(r, today, ("deadline",)):
+            continue
+        sub = f"{r.get('type')} · 최고 연 {float(r.get('maxRate') or 0):.2f}%"
+        add(f"{r.get('bank')} {r.get('name')}", sub, "bank", f"/bank/#bank-{r.get('id')}", 0, r.get("deadline") or "")
     for c in cards or []:
-        sub = f"{c.get('type')} · {c.get('sector')} · {c.get('benefits')}" + (" · 종료" if c.get("status") == "ended" else "")
+        if bank_is_ended(c, today):
+            continue
+        sub = f"{c.get('type')} · {c.get('sector')} · {c.get('benefits')}"
         add(f"{c.get('bank')} {c.get('name')}", sub, "bank", f"/bank/#bank-{c.get('id')}", 0)
     for m in mvno or []:
-        sub = f"알뜰폰 {m.get('network')}망 · {m.get('priceText')}({m.get('period')})" + (" · 종료" if m.get("status") == "ended" else "")
-        add(f"{m.get('carrier')} {m.get('name')}", sub, "bank", f"/bank/#bank-{m.get('id')}", 0)
+        if bank_is_ended(m, today, ("eventEnd",)):
+            continue
+        sub = f"알뜰폰 {m.get('network')}망 · {m.get('priceText')}({m.get('period')})"
+        add(f"{m.get('carrier')} {m.get('name')}", sub, "bank", f"/bank/#bank-{m.get('id')}", 0, m.get("eventEnd") or "")
     for art in read_guide_articles(today):
         link = str(art.get("link") or "")
         u = "/" + link[len(SITE_URL):] if link.startswith(SITE_URL) else link
@@ -1742,14 +1938,16 @@ def _hw_rows(items, today):
     return rows
 
 
-def _sale_rows(items):
+def _sale_rows(items, today=None):
     rows = []
     for it in items:
         url = esc(it["url"])
         brand = esc(it["brand"])
         title = esc(it["title"])
         link = f'<a href="{url}" target="_blank" rel="noopener noreferrer">{brand} · {title}</a>'
-        rows.append([link, esc(it["summary"]), esc(it["periodLabel"]), esc(SALE_STATUS_LABEL.get(it["status"], it["status"]))])
+        ended = sale_is_ended(it, today) if today is not None else str(it.get("status") or "") == "ended"
+        label = "종료" if ended else SALE_STATUS_LABEL.get(it["status"], it["status"])
+        rows.append([link, esc(it["summary"]), esc(it["periodLabel"]), esc(label)])
     return rows
 
 
@@ -1951,7 +2149,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
     body12.append(
         '<section class="card" aria-labelledby="sa12"><h2 id="sa12">4. 12월 마감 브랜드 세일 '
         f'{len(dec_sa)}건 (진행 {len(dec_sa_on)} · 종료 {len(dec_sa_end)})</h2>'
-        + _monthly_table("2026년 12월 마감 브랜드 세일", ["브랜드 · 세일", "혜택", "기간", "상태"], _sale_rows(dec_sa_on + dec_sa_end))
+        + _monthly_table("2026년 12월 마감 브랜드 세일", ["브랜드 · 세일", "혜택", "기간", "상태"], _sale_rows(dec_sa_on + dec_sa_end, today))
         + '<p>각 세일의 공식 페이지 링크와 카테고리 필터는 <a href="/sale/">브랜드 세일 코너</a>에서 확인하세요.</p></section>'
     )
     body12.append(
@@ -1972,7 +2170,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
     )
     body12.append(
         '<section class="card" aria-labelledby="src12"><h2 id="src12">기준 및 출처</h2><ul>'
-        f'<li>돈줍는날 등록 데이터 — events.json(무로그인 이벤트 {len(events)}건 중 12월 마감 {len(dec_ev)}건), high-winner.json({len(high)}건 중 12월 마감 {len(dec_hw)}건), coupons.json({len(coupons)}건 중 12월 마감 {len(dec_cp)}건), sales.json({len(sales)}건 중 12월 마감 {len(dec_sa)}건), cvs.json({len(cvs_items):,}개)</li>'
+        f'<li>돈줍는날 등록 데이터 — 무로그인 이벤트(전체 {len(events)}건 중 12월 마감 {len(dec_ev)}건), 앱·로그인 500+(전체 {len(high)}건 중 12월 마감 {len(dec_hw)}건), 쿠폰·포인트(전체 {len(coupons)}건 중 12월 마감 {len(dec_cp)}건), 브랜드 세일(전체 {len(sales)}건 중 12월 마감 {len(dec_sa)}건), 편의점 1+1·2+1({len(cvs_items):,}개)</li>'
         f'<li>기준일 {today.strftime("%Y.%m.%d")} · 각 항목은 공식 페이지에서 확인한 내용만 실었고, 기간·재고·혜택은 변경될 수 있습니다.</li>'
         '<li>바로가기: <a href="/">이벤트</a> · <a href="/sale/">브랜드 세일</a> · <a href="/cvs/">편의점</a> · <a href="/guide/monthly-2027-01.html">2027년 1월 마감 모음</a></li>'
         '</ul></section>'
@@ -2084,7 +2282,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
     body1.append(
         '<section class="card" aria-labelledby="sa1"><h2 id="sa1">4. 2027년 1월 마감 브랜드 세일 '
         f'{len(jan_sa_m)}건</h2>'
-        + _monthly_table("2027년 1월 마감 브랜드 세일", ["브랜드 · 세일", "혜택", "기간", "상태"], _sale_rows(jan_sa_m))
+        + _monthly_table("2027년 1월 마감 브랜드 세일", ["브랜드 · 세일", "혜택", "기간", "상태"], _sale_rows(jan_sa_m, today))
         + '</section>'
     )
     if jan_cvs_items:
@@ -2117,7 +2315,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
     if jan_sa_l:
         extra_bits.append(
             f'<h3>2월 이후까지 진행하는 브랜드 세일 {len(jan_sa_l)}건</h3>'
-            + _monthly_table("2027년 2월 이후 마감 브랜드 세일", ["브랜드 · 세일", "혜택", "기간", "상태"], _sale_rows(jan_sa_l))
+            + _monthly_table("2027년 2월 이후 마감 브랜드 세일", ["브랜드 · 세일", "혜택", "기간", "상태"], _sale_rows(jan_sa_l, today))
         )
     if extra_bits:
         later_no = "6" if jan_cvs_items else "5"
@@ -2128,7 +2326,7 @@ def build_monthly_pages(events, high, coupons, sales, cvs_data, today, cvs_dec=N
         )
     body1.append(
         '<section class="card" aria-labelledby="src1"><h2 id="src1">기준 및 출처</h2><ul>'
-        f'<li>돈줍는날 등록 데이터 — events.json(2027년 1월 이후 마감 {len(jan_ev)}건), high-winner.json({len(jan_hw)}건), coupons.json({len(jan_cp)}건), sales.json({len(jan_sa)}건)</li>'
+        f'<li>돈줍는날 등록 데이터 — 무로그인 이벤트(2027년 1월 이후 마감 {len(jan_ev)}건), 앱·로그인 500+({len(jan_hw)}건), 쿠폰·포인트({len(jan_cp)}건), 브랜드 세일({len(jan_sa)}건)</li>'
         f'<li>기준일 {today.strftime("%Y.%m.%d")} · 새 이벤트가 등록되면 목록이 바뀔 수 있으니 참여 전 공식 페이지에서 마감일·조건을 확인하세요.</li>'
         '<li>바로가기: <a href="/">이벤트</a> · <a href="/sale/">브랜드 세일</a> · <a href="/guide/monthly-2026-12.html">2026년 12월 결산</a></li>'
         '</ul></section>'
@@ -2457,7 +2655,7 @@ def build_cvs_best_page(cvs_data, today):
         ("BEST 20은 어떤 기준으로 골랐나요?",
          "판매량이나 인기 순위가 아니라, 1+1 행사 상품 중 커피·우유·탄산·제로·라면·간편식·아이스크림·과자·간식·생수 품목에서 브랜드별 대표 상품 5개씩을 돈줍는날이 고른 편집 목록이에요."),
         ("개당 가격은 어떻게 계산했나요?",
-         "1+1 행사는 정가를 2로 나눈 개당 가격이에요. 가격은 cvs.json에 정리된 정가 기준이며 점포별 실제 판매가와 다를 수 있어요."),
+         "1+1 행사는 정가를 2로 나눈 개당 가격이에요. 가격은 돈줍는날이 정리한 편의점 행사 상품 정가 기준이며 점포별 실제 판매가와 다를 수 있어요."),
     ]
     jsonld = {
         "@context": "https://schema.org",
@@ -2585,6 +2783,55 @@ def build_cvs_best_page(cvs_data, today):
 
 
 # ----- 2) 이번 주 마감 (/deadline/) -----
+DEADLINE_AUTOEND_JS = '<script>\n' + r"""(function () {
+  /* KST 오늘 기준 자동 종료: 마감일(data-deadline)이 오늘보다 이전이면 카드·개수를 실시간으로 ‘종료’ 처리한다.
+     (당일 마감 == 오늘은 그대로 진행 중으로 남긴다.) */
+  function kstToday() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var pick = function (t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value; return ''; };
+      return pick('year') + '-' + pick('month') + '-' + pick('day');
+    } catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  var today = kstToday();
+  var items = Array.prototype.slice.call(document.querySelectorAll('.dl-item[data-deadline]'));
+  if (!items.length) return;
+  var counts = {};
+  var total = 0, todayN = 0;
+  items.forEach(function (li) {
+    var dl = li.getAttribute('data-deadline') || '';
+    var expired = dl && dl < today;
+    li.hidden = !!expired;
+    if (expired) return;
+    var kind = li.getAttribute('data-kind') || '';
+    counts[kind] = (counts[kind] || 0) + 1;
+    total++;
+    if (dl === today) todayN++;
+  });
+  ['event', 'high', 'sale', 'rates', 'mvno'].forEach(function (key) {
+    var cnt = document.getElementById('dlCnt-' + key);
+    var n = counts[key] || 0;
+    if (cnt) cnt.textContent = n + '건';
+    var list = document.querySelector('[data-dl-list="' + key + '"]');
+    var empty = document.querySelector('[data-dl-empty="' + key + '"]');
+    if (list) list.hidden = n === 0;
+    if (empty) empty.hidden = n !== 0;
+  });
+  var setPill = function (id, n, suffix) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var b = el.querySelector('b');
+    if (b) b.textContent = n + (suffix || '');
+  };
+  setPill('dlPillTotal', total, '건');
+  setPill('dlPillToday', todayN, '건');
+  setPill('dlPillEvent', counts.event || 0, '');
+  setPill('dlPillHigh', counts.high || 0, '');
+  setPill('dlPillSale', counts.sale || 0, '');
+})();
+""" + '</script>\n'
+
+
 DEADLINE_CSS = '''
 <style>
 .dl-lead { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
@@ -2639,15 +2886,16 @@ def _dl_badge(d, today):
     return f'<span class="dl-dday{cls}">D-{left}</span>', f"D-{left}"
 
 
-def build_deadline_page(events, high, sales, rates, mvno, today):
+def build_deadline_page(events, high, sales, rates, mvno, today, best_page=None):
     """deadline/index.html — 오늘부터 7일 안에 마감하는 이벤트·대박 500+·세일·특판·알뜰폰을 한 페이지에 모은다."""
     end = today + timedelta(days=7)
     week_end = end.strftime("%Y.%m.%d")
 
     def in_window(item, key):
-        if str(item.get("status") or "") == "ended":
+        if str(item.get("status") or "").strip().lower() == "ended":
             return None
         d = _dl_date(item.get(key))
+        # KST 오늘보다 이전(마감 지난) 항목은 절대 싣지 않는다. 당일 마감은 포함.
         if not d or d < today or d > end:
             return None
         return d
@@ -2695,7 +2943,7 @@ def build_deadline_page(events, high, sales, rates, mvno, today):
                 if not dtext.endswith("마감"):
                     dtext += " 마감" 
                 items_html.append(
-                    f'''        <li class="dl-item">
+                    f'''        <li class="dl-item" data-kind="{key}" data-deadline="{d.isoformat()}">
           <a class="dl-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer">
             {badge}
             <span class="dl-body">
@@ -2707,13 +2955,15 @@ def build_deadline_page(events, high, sales, rates, mvno, today):
           </a>
         </li>'''
                 )
-            body = '      <ul class="dl-list">\n' + "\n".join(items_html) + "\n      </ul>"
+            body = '      <ul class="dl-list" data-dl-list="' + key + '">\n' + "\n".join(items_html) + "\n      </ul>"
         else:
-            body = f'      <p class="dl-empty">{esc(empty_text)} <a href="{corner}">전체 보기 →</a></p>'
-        return f'''    <section class="card dl-sec" id="dl-{key}" aria-labelledby="dlTitle-{key}">
+            body = ""
+        empty_hidden = " hidden" if rows else ""
+        body += f'      <p class="dl-empty" data-dl-empty="{key}"{empty_hidden}>{esc(empty_text)} <a href="{corner}">전체 보기 →</a></p>'
+        return f'''    <section class="card dl-sec" id="dl-{key}" data-dl-key="{key}" aria-labelledby="dlTitle-{key}">
       <div class="card-head">
         <span class="card-ico" aria-hidden="true">{icon}</span>
-        <div><h2 id="dlTitle-{key}">{title} <span class="dl-cnt">{len(rows)}건</span></h2><p class="card-sub">{sub}</p></div>
+        <div><h2 id="dlTitle-{key}">{title} <span class="dl-cnt" id="dlCnt-{key}">{len(rows)}건</span></h2><p class="card-sub">{sub}</p></div>
         <a class="dl-more" href="{more_href}">{more_label} →</a>
       </div>
 {body}
@@ -2767,6 +3017,12 @@ def build_deadline_page(events, high, sales, rates, mvno, today):
         render_section("📱", "mvno", "알뜰폰 특가", "알뜰폰허브 공식 이벤트 기준", sec_mvno, "/bank/", "알뜰폰 전체", "/bank/", "이번 주에 끝나는 알뜰폰 특가가 없어요."),
     ]
 
+    best_link_html = ""
+    if best_page:
+        _bp = str(best_page).lstrip("/")
+        _bm = re.search(r"best-\d{4}-(\d{2})\.html", _bp)
+        _bl = f"{int(_bm.group(1))}월 " if _bm else ""
+        best_link_html = f'<a href="/{_bp}">🏆 {_bl}편의점 1+1 BEST 20</a>'
     html = _subpage_head(title, desc, page_url, jsonld) + DEADLINE_CSS + _subpage_header("⏳ 이번 주 마감", "")
     html += f'''
   <main>
@@ -2774,11 +3030,11 @@ def build_deadline_page(events, high, sales, rates, mvno, today):
       <h1 id="dlHeading">⏳ 이번 주 마감</h1>
       <p>{today.strftime('%Y.%m.%d')} 기준 · {week_end}까지 7일 안에 끝나는 이벤트·세일·특판·알뜰폰을 모았어요</p>
       <div class="dl-lead">
-        <span class="dl-pill is-hot">🔥 마감 임박 총 <b>{total}건</b></span>
-        <span class="dl-pill">⏰ 오늘 마감 <b>{today_n}건</b></span>
-        <span class="dl-pill">🎁 이벤트 <b>{len(sec_events)}</b></span>
-        <span class="dl-pill">🏆 500+ <b>{len(sec_high)}</b></span>
-        <span class="dl-pill">🏷️ 세일 <b>{len(sec_sales)}</b></span>
+        <span class="dl-pill is-hot" id="dlPillTotal">🔥 마감 임박 총 <b>{total}건</b></span>
+        <span class="dl-pill" id="dlPillToday">⏰ 오늘 마감 <b>{today_n}건</b></span>
+        <span class="dl-pill" id="dlPillEvent">🎁 이벤트 <b>{len(sec_events)}</b></span>
+        <span class="dl-pill" id="dlPillHigh">🏆 500+ <b>{len(sec_high)}</b></span>
+        <span class="dl-pill" id="dlPillSale">🏷️ 세일 <b>{len(sec_sales)}</b></span>
       </div>
     </section>
 
@@ -2786,7 +3042,7 @@ def build_deadline_page(events, high, sales, rates, mvno, today):
 
     <p class="dl-note"><strong>확인해 두세요:</strong> 각 항목의 마감일·조건·경품은 공식 페이지 기준이며 조기 종료·변경될 수 있어요. 자세한 일정은 <a href="/calendar/">2027 캘린더</a>와 <a href="/">이벤트 전체 목록</a>에서도 볼 수 있어요.</p>
 
-    <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span><a href="/calendar/">🗓️ 2027 캘린더</a><a href="/">🎁 이벤트</a><a href="/sale/">🏷️ 세일</a><a href="/bank/">💰 재테크</a><a href="/cvs/best-2027-01.html">🏪 1월 편의점 1+1 BEST 20</a></nav>
+    <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span><a href="/calendar/">🗓️ 2027 캘린더</a><a href="/">🎁 이벤트</a><a href="/sale/">🏷️ 세일</a><a href="/bank/">💰 재테크</a>{best_link_html}</nav>
 {_page_quick_links()}
     <p class="back-home"><a href="/">← 돈줍는날 홈으로</a></p>
   </main>
@@ -2800,7 +3056,7 @@ def build_deadline_page(events, high, sales, rates, mvno, today):
 </div>
 
 <div class="share-toast" data-share-toast role="status" aria-live="polite"></div>
-<script src="/assets/share-bar.js" defer></script>
+{DEADLINE_AUTOEND_JS}<script src="/assets/share-bar.js" defer></script>
 <script src="/assets/a2hs.js" defer></script>
 </body>
 </html>
@@ -2809,6 +3065,125 @@ def build_deadline_page(events, high, sales, rates, mvno, today):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     return total
+
+
+def url_dedupe_key(url):
+    """정규화 URL: http/https·www.·끝 /·추적 파라미터(utm_*, fbclid, gclid, ref)를 무시하고 비교."""
+    s = str(url or "").strip()
+    if not s:
+        return ""
+    try:
+        sp = urlsplit(s)
+    except ValueError:
+        return s.lower()
+    if not sp.netloc:
+        return s.lower()
+    host = sp.netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    q = [(k, v) for k, v in parse_qsl(sp.query, keep_blank_values=True)
+         if not re.match(r"^(utm_|fbclid$|gclid$|ref$|mc_)", k, re.I)]
+    return urlunsplit(("https", host, sp.path.rstrip("/"), urlencode(sorted(q)), ""))
+
+
+def title_dedupe_key(title):
+    """제목 비교용: 공백·특수문자·[태그]·(괄호)·연도·'이벤트/무로그인' 같은 꾸밈말을 뺀다."""
+    t = str(title or "").lower()
+    t = re.sub(r"\[[^\]]*\]|\([^)]*\)|【[^】]*】|<[^>]*>", "", t)
+    t = re.sub(r"(2027|2026|2025|무로그인|이벤트|event|안내|공지)", "", t)
+    return re.sub(r"[\s\W_]+", "", t)
+
+
+def dedupe_items(items):
+    """같은 id 이거나 '정규화 URL + 정규화 제목'이 완전히 같은 항목만 하나만 남긴다.
+    (같은 캠페인 페이지를 쓰는 서로 다른 회차·퀴즈는 제목이 달라서 보존된다.)"""
+    out, seen_keys, seen_ids = [], set(), set()
+    for it in items or []:
+        if not isinstance(it, dict):
+            continue
+        iid = str(it.get("id") or "")
+        ukey = url_dedupe_key(it.get("url"))
+        tkey = title_dedupe_key(it.get("title"))
+        key = (ukey, tkey) if (ukey and tkey) else ("", iid)
+        if (iid and iid in seen_ids) or key in seen_keys:
+            continue
+        if iid:
+            seen_ids.add(iid)
+        seen_keys.add(key)
+        out.append(it)
+    return out
+
+
+def audit_duplicates(events, high, coupons, sales):
+    """정규화 URL·제목 기준 중복을 전수 점검해 경고 문구를 돌려준다(삭제는 하지 않음 · 보고용)."""
+    buckets = [("무로그인 이벤트", events), ("앱·로그인 500+", high), ("쿠폰·포인트", coupons), ("브랜드 세일", sales)]
+    url_map, title_map = {}, {}
+    for name, items in buckets:
+        for it in items or []:
+            if not isinstance(it, dict):
+                continue
+            uk = url_dedupe_key(it.get("url"))
+            if uk:
+                url_map.setdefault(uk, []).append((name, str(it.get("id"))))
+            tk = title_dedupe_key(it.get("title"))
+            if tk:
+                title_map.setdefault((name, tk), []).append(str(it.get("id")))
+    warnings = []
+    for uk, rows in url_map.items():
+        if len(rows) > 1:
+            warnings.append(f"같은 URL {len(rows)}건: {uk[:90]} ← " + ", ".join(f"{n}:{i}" for n, i in rows))
+    for (name, tk), ids in title_map.items():
+        if len(ids) > 1:
+            warnings.append(f"같은 제목 {len(ids)}건({name}): {tk[:40]} ← " + ", ".join(ids))
+    return warnings
+
+
+def sync_calendar_counts():
+    """calendar/index.html의 생활·세금 일정 개수 표기(칩·안내 문구·메타 설명)를 실제 카드 수로 자동 일치시킨다."""
+    cal = ROOT / "calendar" / "index.html"
+    if not cal.exists():
+        return None
+    html = cal.read_text(encoding="utf-8")
+    months = re.findall(r'<article class="cal-item" data-month="(\d+)"', html)
+    total = len(months)
+    if not total:
+        return None
+    per = {}
+    for m in months:
+        per[int(m)] = per.get(int(m), 0) + 1
+    before = html
+    html = re.sub(r'(data-month="0"[^>]*>전체 \()\d+(\))', lambda m: f"{m.group(1)}{total}{m.group(2)}", html, count=1)
+    html = re.sub(r'>(\d{1,2})월 \(\d+\)(</button>)', lambda m: f">{m.group(1)}월 ({per.get(int(m.group(1)), 0)}){m.group(2)}", html)
+    html = re.sub(r'(id="calCount"[^>]*>)\d+(\s*개 일정[^<]*</p>)', lambda m: f"{m.group(1)}{total}{m.group(2)}", html, count=1)
+    html = re.sub(r'(일정 )\d+(개)', lambda m: f"{m.group(1)}{total}{m.group(2)}", html)
+    if html != before:
+        cal.write_text(html, encoding="utf-8")
+    return total
+
+
+def sync_best_links(best_page, cvs_data):
+    """홈·꿀팁 허브 '이어서 보기'의 편의점 BEST 20 링크를 현재 월 페이지로 자동 갱신한다."""
+    if not best_page:
+        return 0
+    month = str(cvs_data.get("month") or "")
+    m = int(month.split("-")[1]) if "-" in month else ""
+    href = "/" + str(best_page).lstrip("/")
+    label = f"🏆 {m}월 편의점 BEST 20" if m else "🏆 편의점 BEST 20"
+    anchor = f'<a href="{href}">{label}</a>'
+    n = 0
+    for rel, key in (("index.html", "CVS_BEST_LINK_INDEX"), ("guide/index.html", "CVS_BEST_LINK_GUIDE")):
+        p = ROOT / rel
+        if not p.exists():
+            continue
+        html = p.read_text(encoding="utf-8")
+        s_tag, e_tag = f"<!-- {key}_START -->", f"<!-- {key}_END -->"
+        if s_tag not in html or e_tag not in html:
+            continue
+        new_html = re.sub(re.escape(s_tag) + r".*?" + re.escape(e_tag), lambda _m: s_tag + anchor + e_tag, html, count=1, flags=re.S)
+        if new_html != html:
+            p.write_text(new_html, encoding="utf-8")
+            n += 1
+    return n
 
 
 def ensure_sitemap_extra(extra_locs):
@@ -2915,6 +3290,14 @@ def main():
     if not isinstance(events, list):
         raise SystemExit("events.json must be a JSON array")
     today = datetime.now(KST).date()
+    expired = sync_expired_statuses(today)
+    if expired:
+        events = json.loads(EVENTS_PATH.read_text(encoding="utf-8"))
+        print(f"Auto-expired {len(expired)} items (KST {today}): " + ", ".join(f"{f}:{i}" for f, i, _ in expired[:12]) + (" …" if len(expired) > 12 else ""))
+    _n_ev = len(events)
+    events = dedupe_items(events)
+    if len(events) != _n_ev:
+        print(f"Deduped events: {_n_ev} → {len(events)}")
     ordered = sorted(events, key=lambda ev: sort_key(ev, today))
     # 종료된 이벤트는 삭제하지 않고 기본 문제(진행 중) 뒤에 그대로 싣는다.
     # 브라우저는 기본 화면에서 진행 중만 보여 주고, '종료' 칩을 누르면 종료 목록을 다시 그린다.
@@ -2930,6 +3313,7 @@ def main():
     high = json.loads(HIGH_WINNER_PATH.read_text(encoding="utf-8"))
     if not isinstance(high, list):
         raise SystemExit("high-winner.json must be a JSON array")
+    high = dedupe_items(high)
     hw_ordered = sorted(high, key=lambda ev: hw_sort_key(ev, today))
     hw_ongoing = [ev for ev in hw_ordered if not is_ended(ev, today)]
     hw_ended = [ev for ev in hw_ordered if is_ended(ev, today)]
@@ -2940,6 +3324,7 @@ def main():
     coupons = json.loads(COUPONS_PATH.read_text(encoding="utf-8"))
     if not isinstance(coupons, list):
         raise SystemExit("coupons.json must be a JSON array")
+    coupons = dedupe_items(coupons)
     # 무로그인 이벤트(events.json)와 쿠폰·포인트(coupons.json)는 독립 관리한다.
     if any(ev.get("category") == "쿠폰·포인트" for ev in events):
         raise SystemExit("events.json still contains a 쿠폰·포인트 entry; move it to coupons.json")
@@ -3024,11 +3409,17 @@ def main():
     cvs_data = load_cvs()
     cvs_counts = build_cvs_page(cvs_data)
     sales_data = load_sales()
-    sale_count = build_sale_page(sales_data)
+    _n_sa = len(sales_data)
+    sales_data = dedupe_items(sales_data)
+    if len(sales_data) != _n_sa:
+        print(f"Deduped sales: {_n_sa} → {len(sales_data)}")
+    for w in audit_duplicates(events, high, coupons, sales_data):
+        print("Duplicate check — " + w)
+    sale_count = build_sale_page(sales_data, today)
     bank_rates = load_bank_rates()
     bank_cards = load_bank_cards()
     bank_mvno = load_bank_mvno()
-    bank_count = build_bank_page(bank_rates, bank_cards, bank_mvno)
+    bank_count = build_bank_page(bank_rates, bank_cards, bank_mvno, today)
     # 12월 결산 페이지는 전월 아카이브(cvs-2026-12.json)가 있으면 그 데이터로 고정한다.
     cvs_dec_data = cvs_data
     cvs_arch_path = ROOT / "cvs-2026-12.json"
@@ -3042,9 +3433,10 @@ def main():
     monthly_pages = build_monthly_pages(events, high, coupons, sales_data, cvs_data, today, cvs_dec=cvs_dec_data)
     ensure_monthly_sitemap(monthly_pages)
     ensure_sitemap()
+    sync_calendar_counts()
     # Wave B: 편의점 월간 BEST 20 · 이번 주 마감 · 꿀팁 하단 관련 도구 2줄
     best_page = build_cvs_best_page(cvs_data, today)
-    deadline_total = build_deadline_page(events, high, sales_data, bank_rates, bank_mvno, today)
+    deadline_total = build_deadline_page(events, high, sales_data, bank_rates, bank_mvno, today, best_page=best_page)
     extra_locs = [SITE_URL + "deadline/"]
     if best_page:
         extra_locs.append(SITE_URL + best_page)
@@ -3084,6 +3476,7 @@ def main():
     assert_eight_tab_nav(new_html)
     assert_event_subtabs(new_html)
     INDEX_PATH.write_text(new_html, encoding="utf-8")
+    sync_best_links(best_page, cvs_data)
     ensure_site_tools(extra_pages)
     rss_items = build_rss(events, high, coupons, today)
     print(

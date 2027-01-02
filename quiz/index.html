@@ -128,7 +128,7 @@
           "name": "게임 점수와 최고 기록은 어디에 저장되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "점수와 최고 기록은 브라우저 localStorage에 이 기기 안으로만 저장돼요. 서버로 보내지 않고 로그인도 필요 없으며, 🏆 내 최고 기록 보드에서 확인하거나 기록 초기화로 지울 수 있어요."
+            "text": "점수와 최고 기록은 브라우저(이 기기)에만 저장돼요. 서버로 보내지 않고 로그인도 필요 없으며, 🏆 내 최고 기록 보드에서 확인하거나 기록 초기화로 지울 수 있어요."
           }
         },
         {
@@ -228,15 +228,27 @@
       <p class="toss-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
-    <section class="record-board" id="recordBoard" aria-labelledby="recordTitle">
-      <div class="record-head">
+    <section class="record-board is-collapsed" id="recordBoard" aria-labelledby="recordTitle">
+      <button type="button" class="record-head record-toggle" id="recordToggle" aria-expanded="false" aria-controls="recordBody">
         <strong class="record-title" id="recordTitle">🏆 내 최고 기록</strong>
-        <span class="record-note">이 기기에만 저장</span>
-        <button type="button" class="record-reset" id="recordReset">기록 초기화</button>
+        <span class="record-sum" id="recordSummary">기록 없음</span>
+        <span class="record-chev" id="recordChev" aria-hidden="true">▾</span>
+      </button>
+      <div class="record-body" id="recordBody" hidden>
+        <div class="record-body-head">
+          <span class="record-note">이 기기에만 저장 · 서버 전송 없음</span>
+          <button type="button" class="record-reset" id="recordReset">기록 초기화</button>
+        </div>
+        <div class="record-games" id="recordGames"></div>
+        <ul class="record-tests" id="recordTests"></ul>
       </div>
-      <div class="record-games" id="recordGames"></div>
-      <ul class="record-tests" id="recordTests"></ul>
     </section>
+
+    <div class="quiz-cat-chips" id="quizCatChips" role="tablist" aria-label="게임·테스트 분류">
+      <button type="button" class="quiz-cat-chip active" data-qcat="all" role="tab" aria-selected="true">전체 <b>(12)</b></button>
+      <button type="button" class="quiz-cat-chip" data-qcat="game" role="tab" aria-selected="false">🎮 미니게임 <b>(8)</b></button>
+      <button type="button" class="quiz-cat-chip" data-qcat="test" role="tab" aria-selected="false">🧠 심리·테스트 <b>(4)</b></button>
+    </div>
 
     <div class="quiz-tabs quiz-picker" role="tablist" aria-label="게임·테스트 12종 선택">
       <button type="button" class="quiz-tab" role="tab" id="tab-type" aria-controls="panel-type" aria-selected="true" data-quiz-tab="type" data-kind="test"><span class="tab-ico" aria-hidden="true">🛍️</span><span class="tab-txt">소비 16유형</span><span class="tab-best" hidden></span></button>
@@ -1011,7 +1023,7 @@
       </div>
       <div class="faq-item">
         <h3>Q. 게임 점수와 최고 기록은 어디에 저장되나요?</h3>
-        <p>점수와 최고 기록은 브라우저 localStorage에 이 기기 안으로만 저장돼요. 서버로 보내지 않고 로그인도 필요 없으며, 🏆 내 최고 기록 보드에서 확인하거나 기록 초기화로 지울 수 있어요.</p>
+        <p>점수와 최고 기록은 브라우저(이 기기)에만 저장돼요. 서버로 보내지 않고 로그인도 필요 없으며, 🏆 내 최고 기록 보드에서 확인하거나 기록 초기화로 지울 수 있어요.</p>
       </div>
       <div class="faq-item">
         <h3>Q. 결과를 이미지 카드로 저장하거나 공유할 수 있나요?</h3>

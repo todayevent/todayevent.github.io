@@ -120,7 +120,6 @@
       });
       lines.push('👉 오늘 안 챙기면 손해! ' + SITE + '/hotdeal/');
       lines.push('✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.');
-      lines.push('✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.');
       return lines.join('\n');
     });
   }
@@ -159,7 +158,12 @@
       if (!Array.isArray(list)) list = [];
       var active = list.map(function (r, i) { return { r: r, i: i }; }).filter(function (x) {
         var r = x.r;
-        return r && r.name && String(r.status || '') !== 'ended' && Number(r.maxRate) > 0;
+        if (!r || !r.name) return false;
+        if (String(r.status || '').toLowerCase() === 'ended') return false;
+        var today = seoulToday();
+        if (r.deadline && String(r.deadline) < today) return false;
+        if (r.eventEnd && String(r.eventEnd) < today) return false;
+        return Number(r.maxRate) > 0;
       });
       active.sort(function (a, b) {
         var ha = a.r.isHot ? 1 : 0, hb = b.r.isHot ? 1 : 0;

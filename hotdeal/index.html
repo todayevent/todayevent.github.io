@@ -13,13 +13,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>오늘의 핫딜·특가 가격대별 모음 (5천원·1만원·2만원 이하) | 돈줍는날</title>
-<meta name="description" content="5천원·1만원·2만원 이하 가격대 필터로 골라 보는 오늘의 핫딜·특가. 매일 엄선한 핫딜과 실시간 최저가 링크를 한곳에 모아 토스쇼핑 선착순 특가·최저가 보상, 쿠팡 골드박스 일일특가를 바로 확인하세요.">
+<meta name="description" content="5천원·1만원·2만원 이하 가격대 필터로 골라 보는 오늘의 핫딜·특가. 매일 엄선한 핫딜과 실시간 최저가 링크를 한곳에 모아 쿠팡 골드박스 일일특가와 파격 특가를 바로 확인하세요.">
 <link rel="canonical" href="https://todayevent.github.io/hotdeal/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="돈줍는날">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="오늘의 핫딜·특가 가격대별 모음 (5천원·1만원·2만원 이하) | 돈줍는날">
-<meta property="og:description" content="5천원·1만원·2만원 이하 가격대 필터로 골라 보는 오늘의 핫딜·특가. 선착순 특가·최저가 보상·쿠팡 골드박스를 바로 확인하세요.">
+<meta property="og:description" content="5천원·1만원·2만원 이하 가격대 필터로 골라 보는 오늘의 핫딜·특가. 쿠팡 골드박스와 파격 특가를 바로 확인하세요.">
 <meta property="og:url" content="https://todayevent.github.io/hotdeal/">
 <meta property="og:image" content="https://todayevent.github.io/assets/logo-512.png">
 <meta property="og:image:width" content="512">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="돈줍는날 캐릭터 — 돈비를 맞으며 동전을 줍는 곰돌이">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="오늘의 핫딜·특가 가격대별 모음 (5천원·1만원·2만원 이하) | 돈줍는날">
-<meta name="twitter:description" content="5천원·1만원·2만원 이하 가격대 필터로 골라 보는 오늘의 핫딜·특가. 선착순 특가·최저가 보상·쿠팡 골드박스를 바로 확인하세요.">
+<meta name="twitter:description" content="5천원·1만원·2만원 이하 가격대 필터로 골라 보는 오늘의 핫딜·특가. 쿠팡 골드박스와 파격 특가를 바로 확인하세요.">
 <meta name="twitter:image" content="https://todayevent.github.io/assets/logo-512.png">
 <meta name="twitter:image:alt" content="돈줍는날 캐릭터 — 돈비를 맞으며 동전을 줍는 곰돌이">
 <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
@@ -121,7 +121,6 @@
       <p class="hero-intro"><strong class="hero-warn">타사 시세·단위 가격을 교차 비교해 가짜 핫딜은 제외합니다.</strong> <span class="hero-note">특가 특성상 가격 변동이 있을 수 있어요.</span></p>
       <div class="hero-disclosure" aria-label="제휴 대가성 문구">
         <p class="coupang-note">✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-        <p class="toss-tab-note">✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
       <p class="deal-legend" aria-label="배지 안내"><span class="deal-flag is-hot">HOT</span> 초특가 주목 딜<span class="deal-legend-dot" aria-hidden="true">·</span><span class="deal-flag is-new">NEW</span> 최근 등록 딜</p>
     </section>
@@ -265,12 +264,6 @@
   }
 
   var COUPANG_NOTE = '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
-  var TOSS_NOTE = '이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
-
-  function isTossDeal(d) {
-    var m = String((d && (d.merchant || d.source)) || '').trim();
-    return m === '토스쇼핑' || m === '토스';
-  }
 
   function sortDeals(list) {
     return list.map(function (d, i) { return { d: d, i: i }; })
@@ -343,7 +336,6 @@
   }
 
   function dealHtml(d) {
-    var isToss = isTossDeal(d);
     var ended = isEndedDeal(d);
     var url = escapeHtml(d.url);
     var title = escapeHtml(d.title);
@@ -372,15 +364,9 @@
     if (d.deadline) metaBits.push('~' + escapeHtml(formatDate(d.deadline)) + '까지');
 
     var shareMeta = [];
-    if (isToss) {
-      if (d.badge) shareMeta.push(d.badge);
-      if (d.priceText) shareMeta.push(d.priceText);
-      if (d.priceNote) shareMeta.push(d.priceNote);
-    } else {
-      if (d.price) shareMeta.push(d.price);
-      if (d.discount) shareMeta.push(d.discount + ' 할인');
-    }
-    var shareNote = isToss ? TOSS_NOTE : COUPANG_NOTE;
+    if (d.price) shareMeta.push(d.price);
+    if (d.discount) shareMeta.push(d.discount + ' 할인');
+    var shareNote = COUPANG_NOTE;
     var shareBtn = '<button type="button" class="share-mini" data-share-url="' + url + '" data-share-title="' + title + '" data-share-meta="' + escapeHtml(shareMeta.join(' · ')) + '" data-share-note="' + escapeHtml(shareNote) + '" aria-label="' + title + ' 공유"><span class="share-ico" aria-hidden="true">🔗</span>공유</button>';
     var ctaLabel = ended ? '종료된 특가 보기 →' : '최저가 보기 →';
     var ctaAria = ended ? '종료된 특가 확인하기' : '최저가 확인하기';

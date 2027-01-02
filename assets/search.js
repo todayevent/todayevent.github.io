@@ -139,6 +139,7 @@
       if (!it || !it.t || !it.u) continue;
       out.push({
         t: String(it.t), s: String(it.s || ''), c: String(it.c || 'event'), u: String(it.u), x: it.x ? 1 : 0,
+        d: String(it.d || ''), e: it.e ? 1 : 0,
         cvs: 0
       });
     }
@@ -182,12 +183,17 @@
   }
 
   function todayStamp() {
+    return todayKstYmd().replace(/-/g, '');
+  }
+
+  /* KST 오늘 YYYY-MM-DD — 검색 결과에서도 마감일이 지난 항목은 실시간으로 뺀다(당일은 유지). */
+  function todayKstYmd() {
     try {
       var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
       var pick = function (t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value; return ''; };
-      return pick('year') + pick('month') + pick('day');
+      return pick('year') + '-' + pick('month') + '-' + pick('day');
     } catch (e) {
-      return '1';
+      return new Date().toISOString().slice(0, 10);
     }
   }
 
@@ -235,9 +241,12 @@
     var terms = query.split(/\s+/).filter(Boolean);
     var scored = [];
     var items = state.items || [];
+    var todayKst = todayKstYmd();
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       if (state.corner !== '전체' && it.c !== state.corner) continue;
+      if (it.e) continue;
+      if (it.d && it.d < todayKst) continue;
       var sc = scoreItem(it, terms);
       if (sc >= 0) scored.push({ it: it, sc: sc, i: it._i });
     }

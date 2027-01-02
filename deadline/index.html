@@ -284,22 +284,22 @@
       <h1 id="dlHeading">⏳ 이번 주 마감</h1>
       <p>2027.01.02 기준 · 2027.01.09까지 7일 안에 끝나는 이벤트·세일·특판·알뜰폰을 모았어요</p>
       <div class="dl-lead">
-        <span class="dl-pill is-hot">🔥 마감 임박 총 <b>30건</b></span>
-        <span class="dl-pill">⏰ 오늘 마감 <b>0건</b></span>
-        <span class="dl-pill">🎁 이벤트 <b>11</b></span>
-        <span class="dl-pill">🏆 500+ <b>7</b></span>
-        <span class="dl-pill">🏷️ 세일 <b>12</b></span>
+        <span class="dl-pill is-hot" id="dlPillTotal">🔥 마감 임박 총 <b>30건</b></span>
+        <span class="dl-pill" id="dlPillToday">⏰ 오늘 마감 <b>0건</b></span>
+        <span class="dl-pill" id="dlPillEvent">🎁 이벤트 <b>11</b></span>
+        <span class="dl-pill" id="dlPillHigh">🏆 500+ <b>7</b></span>
+        <span class="dl-pill" id="dlPillSale">🏷️ 세일 <b>12</b></span>
       </div>
     </section>
 
-    <section class="card dl-sec" id="dl-event" aria-labelledby="dlTitle-event">
+    <section class="card dl-sec" id="dl-event" data-dl-key="event" aria-labelledby="dlTitle-event">
       <div class="card-head">
         <span class="card-ico" aria-hidden="true">🎁</span>
-        <div><h2 id="dlTitle-event">무로그인 이벤트 <span class="dl-cnt">11건</span></h2><p class="card-sub">이름·연락처만으로 참여하는 간편 응모</p></div>
+        <div><h2 id="dlTitle-event">무로그인 이벤트 <span class="dl-cnt" id="dlCnt-event">11건</span></h2><p class="card-sub">이름·연락처만으로 참여하는 간편 응모</p></div>
         <a class="dl-more" href="/">이벤트 전체 →</a>
       </div>
-      <ul class="dl-list">
-        <li class="dl-item">
+      <ul class="dl-list" data-dl-list="event">
+        <li class="dl-item" data-kind="event" data-deadline="2027-01-03">
           <a class="dl-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdhf4ROobEDr8sOL6XPoiycMbUzkPrBm5qR-v3DNCbay_g-oQ/viewform" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-1</span>
             <span class="dl-body">
@@ -310,7 +310,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="event" data-deadline="2027-01-03">
           <a class="dl-link" href="https://peanutpick.com/survey-2027/" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-1</span>
             <span class="dl-body">
@@ -321,7 +321,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="event" data-deadline="2027-01-03">
           <a class="dl-link" href="https://docs.google.com/forms/d/e/1FAIpQLSexYEPikhLbbbAys4K_UfFzZ0Aefb_NIMwJ9pQpbVC2iDSvAQ/viewform" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-1</span>
             <span class="dl-body">
@@ -332,7 +332,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="event" data-deadline="2027-01-04">
           <a class="dl-link" href="https://sv.nise.go.kr/guide.do?key=AAABcA" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-2</span>
             <span class="dl-body">
@@ -343,7 +343,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="event" data-deadline="2027-01-07">
           <a class="dl-link" href="https://form.naver.com/response/FJ79E5yC8NY" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday">D-5</span>
             <span class="dl-body">
@@ -354,7 +354,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="event" data-deadline="2027-01-08">
           <a class="dl-link" href="https://form.naver.com/response/j36IRASjSb" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday">D-6</span>
             <span class="dl-body">
@@ -365,7 +365,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="event" data-deadline="2027-01-08">
           <a class="dl-link" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=xfVq7k9oOUWetmR5OvCAJ4TgmR4Tbg1IkriubUI5MFpUNUhSTkZWUVFTS0ZURlJLT1czNVJLTkk0Ty4u" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday">D-6</span>
             <span class="dl-body">
@@ -376,7 +376,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="event" data-deadline="2027-01-08">
           <a class="dl-link" href="https://form.naver.com/response/APdqZKtiNhC" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday">D-6</span>
             <span class="dl-body">
@@ -387,7 +387,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="event" data-deadline="2027-01-08">
           <a class="dl-link" href="https://docs.google.com/forms/d/e/1FAIpQLSd3rbBoEpR9TrSgZz-jen6KpsFy11g1o3d9N9kP2i7AgmaAhw/viewform" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday">D-6</span>
             <span class="dl-body">
@@ -398,7 +398,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="event" data-deadline="2027-01-08">
           <a class="dl-link" href="https://form.naver.com/response/JYEFNB3PWv4" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday">D-6</span>
             <span class="dl-body">
@@ -409,7 +409,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="event" data-deadline="2027-01-09">
           <a class="dl-link" href="https://www.techfocus.kr/quiz.php" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday">D-7</span>
             <span class="dl-body">
@@ -420,16 +420,16 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-      </ul>
+      </ul>      <p class="dl-empty" data-dl-empty="event" hidden>이번 주에 마감하는 무로그인 이벤트가 없어요. <a href="/">전체 보기 →</a></p>
     </section>
-    <section class="card dl-sec" id="dl-high" aria-labelledby="dlTitle-high">
+    <section class="card dl-sec" id="dl-high" data-dl-key="high" aria-labelledby="dlTitle-high">
       <div class="card-head">
         <span class="card-ico" aria-hidden="true">🏆</span>
-        <div><h2 id="dlTitle-high">대박 인원 500+ <span class="dl-cnt">7건</span></h2><p class="card-sub">추첨 인원 500명 이상 앱·로그인 이벤트</p></div>
+        <div><h2 id="dlTitle-high">대박 인원 500+ <span class="dl-cnt" id="dlCnt-high">7건</span></h2><p class="card-sub">추첨 인원 500명 이상 앱·로그인 이벤트</p></div>
         <a class="dl-more" href="/">500+ 전체 →</a>
       </div>
-      <ul class="dl-list">
-        <li class="dl-item">
+      <ul class="dl-list" data-dl-list="high">
+        <li class="dl-item" data-kind="high" data-deadline="2027-01-03">
           <a class="dl-link" href="https://www.instagram.com/p/Dhe3PIjKJ9o/" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-1</span>
             <span class="dl-body">
@@ -440,7 +440,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="high" data-deadline="2027-01-03">
           <a class="dl-link" href="https://campaign2.naver.com/npay/facesign_10/" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-1</span>
             <span class="dl-body">
@@ -451,7 +451,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="high" data-deadline="2027-01-03">
           <a class="dl-link" href="https://all.adot.ai/web/relay/lounge/event/weekly" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-1</span>
             <span class="dl-body">
@@ -462,7 +462,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="high" data-deadline="2027-01-03">
           <a class="dl-link" href="https://www.pukwan.co.kr/WEB/002007/webcommunity/ma007/detail/487" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-1</span>
             <span class="dl-body">
@@ -473,7 +473,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="high" data-deadline="2027-01-05">
           <a class="dl-link" href="https://m.hanabank.com/cont/event/new/event01/1529657_152465.jsp" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-3</span>
             <span class="dl-body">
@@ -484,7 +484,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="high" data-deadline="2027-01-05">
           <a class="dl-link" href="https://mvoting.seoul.go.kr/mvoting/voting/policyvote/selectPolicyvote.do?vote_no=100157" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-3</span>
             <span class="dl-body">
@@ -495,7 +495,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="high" data-deadline="2027-01-08">
           <a class="dl-link" href="https://www.samsung.com/sec/event/galaxy-suneung-2026/promotion/app/suneung" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday">D-6</span>
             <span class="dl-body">
@@ -506,16 +506,16 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-      </ul>
+      </ul>      <p class="dl-empty" data-dl-empty="high" hidden>이번 주에 마감하는 대박 인원 이벤트가 없어요. <a href="/">전체 보기 →</a></p>
     </section>
-    <section class="card dl-sec" id="dl-sale" aria-labelledby="dlTitle-sale">
+    <section class="card dl-sec" id="dl-sale" data-dl-key="sale" aria-labelledby="dlTitle-sale">
       <div class="card-head">
         <span class="card-ico" aria-hidden="true">🏷️</span>
-        <div><h2 id="dlTitle-sale">브랜드 세일 <span class="dl-cnt">12건</span></h2><p class="card-sub">공식 확인 브랜드 할인·프로모션</p></div>
+        <div><h2 id="dlTitle-sale">브랜드 세일 <span class="dl-cnt" id="dlCnt-sale">12건</span></h2><p class="card-sub">공식 확인 브랜드 할인·프로모션</p></div>
         <a class="dl-more" href="/sale/">세일 전체 →</a>
       </div>
-      <ul class="dl-list">
-        <li class="dl-item">
+      <ul class="dl-list" data-dl-list="sale">
+        <li class="dl-item" data-kind="sale" data-deadline="2027-01-03">
           <a class="dl-link" href="https://www.kfckorea.com/promotion/promotionList/detail/1145" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-1</span>
             <span class="dl-body">
@@ -526,7 +526,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="sale" data-deadline="2027-01-03">
           <a class="dl-link" href="https://eapp.emart.com/leaflet/FlyerMainViewer.do" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-1</span>
             <span class="dl-body">
@@ -537,7 +537,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="sale" data-deadline="2027-01-03">
           <a class="dl-link" href="https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15359" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-1</span>
             <span class="dl-body">
@@ -548,7 +548,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="sale" data-deadline="2027-01-03">
           <a class="dl-link" href="https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15439" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-1</span>
             <span class="dl-body">
@@ -559,7 +559,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="sale" data-deadline="2027-01-03">
           <a class="dl-link" href="https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15392" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-1</span>
             <span class="dl-body">
@@ -570,7 +570,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="sale" data-deadline="2027-01-03">
           <a class="dl-link" href="https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15395" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-1</span>
             <span class="dl-body">
@@ -581,7 +581,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="sale" data-deadline="2027-01-03">
           <a class="dl-link" href="https://www.musinsa.com/main/musinsa/sale" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-1</span>
             <span class="dl-body">
@@ -592,29 +592,29 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="sale" data-deadline="2027-01-04">
           <a class="dl-link" href="https://www.kfckorea.com/promotion/promotionList/detail/1139" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-2</span>
             <span class="dl-body">
               <span class="dl-title">핫윙 1조각에 990원</span>
-              <span class="dl-meta">KFC · 핫윙버켓 6조각 5,900원(매장·앱), 타 할인 중복 불가</span>
+              <span class="dl-meta">KFC · 핫윙버켓 6조각 5,900원(매장·KFC 앱), 앱 딜리버리 6,900원, 배민·요기요·쿠팡이츠 7,900원 · 타 할인·쿠폰 중복 불가 · 에버랜드·인천공항T1·코엑스MALL·인스파이어 매장 제외</span>
               <span class="dl-meta">2026.12.08~2027.01.04 마감</span>
             </span>
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="sale" data-deadline="2027-01-05">
           <a class="dl-link" href="https://www.burgerking.co.kr/event/detail/1854" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-3</span>
             <span class="dl-body">
               <span class="dl-title">2FOR6000 + 2FOR7000 프로모션</span>
-              <span class="dl-meta">버거킹 · 버거 2개 6,000원·7,000원 프로모션</span>
+              <span class="dl-meta">버거킹 · 와퍼주니어·불고기와퍼주니어 2개 6,000원 / 콰트로치즈와퍼주니어·롱치킨버거 2개 7,000원 · 매장 방문만(딜리버리·예약·단체 불가) · 1인 5개까지 · 타 할인·쿠폰 중복 불가 · 전국 45개 매장 제외</span>
               <span class="dl-meta">2026.12.21~2027.01.05 마감</span>
             </span>
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="sale" data-deadline="2027-01-05">
           <a class="dl-link" href="https://www.kolonmall.com/Special/261537" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday is-soon">D-3</span>
             <span class="dl-body">
@@ -625,7 +625,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="sale" data-deadline="2027-01-06">
           <a class="dl-link" href="https://www.daisomall.co.kr/ev/evc/SCR_EVC_0003?evtCd=EVT00414" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday">D-4</span>
             <span class="dl-body">
@@ -636,7 +636,7 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dl-item">
+        <li class="dl-item" data-kind="sale" data-deadline="2027-01-07">
           <a class="dl-link" href="https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3687" target="_blank" rel="noopener noreferrer">
             <span class="dl-dday">D-5</span>
             <span class="dl-body">
@@ -647,28 +647,28 @@
             <span class="dl-go" aria-hidden="true">↗</span>
           </a>
         </li>
-      </ul>
+      </ul>      <p class="dl-empty" data-dl-empty="sale" hidden>이번 주에 마감하는 브랜드 세일이 없어요. <a href="/sale/">전체 보기 →</a></p>
     </section>
-    <section class="card dl-sec" id="dl-rates" aria-labelledby="dlTitle-rates">
+    <section class="card dl-sec" id="dl-rates" data-dl-key="rates" aria-labelledby="dlTitle-rates">
       <div class="card-head">
         <span class="card-ico" aria-hidden="true">💰</span>
-        <div><h2 id="dlTitle-rates">재테크 특판·예적금 <span class="dl-cnt">0건</span></h2><p class="card-sub">은행 공식 공지 기준 판매 기간</p></div>
+        <div><h2 id="dlTitle-rates">재테크 특판·예적금 <span class="dl-cnt" id="dlCnt-rates">0건</span></h2><p class="card-sub">은행 공식 공지 기준 판매 기간</p></div>
         <a class="dl-more" href="/bank/">재테크 전체 →</a>
       </div>
-      <p class="dl-empty">이번 주에 판매가 끝나는 특판·예적금이 없어요. <a href="/bank/">전체 보기 →</a></p>
+      <p class="dl-empty" data-dl-empty="rates">이번 주에 판매가 끝나는 특판·예적금이 없어요. <a href="/bank/">전체 보기 →</a></p>
     </section>
-    <section class="card dl-sec" id="dl-mvno" aria-labelledby="dlTitle-mvno">
+    <section class="card dl-sec" id="dl-mvno" data-dl-key="mvno" aria-labelledby="dlTitle-mvno">
       <div class="card-head">
         <span class="card-ico" aria-hidden="true">📱</span>
-        <div><h2 id="dlTitle-mvno">알뜰폰 특가 <span class="dl-cnt">0건</span></h2><p class="card-sub">알뜰폰허브 공식 이벤트 기준</p></div>
+        <div><h2 id="dlTitle-mvno">알뜰폰 특가 <span class="dl-cnt" id="dlCnt-mvno">0건</span></h2><p class="card-sub">알뜰폰허브 공식 이벤트 기준</p></div>
         <a class="dl-more" href="/bank/">알뜰폰 전체 →</a>
       </div>
-      <p class="dl-empty">이번 주에 끝나는 알뜰폰 특가가 없어요. <a href="/bank/">전체 보기 →</a></p>
+      <p class="dl-empty" data-dl-empty="mvno">이번 주에 끝나는 알뜰폰 특가가 없어요. <a href="/bank/">전체 보기 →</a></p>
     </section>
 
     <p class="dl-note"><strong>확인해 두세요:</strong> 각 항목의 마감일·조건·경품은 공식 페이지 기준이며 조기 종료·변경될 수 있어요. 자세한 일정은 <a href="/calendar/">2027 캘린더</a>와 <a href="/">이벤트 전체 목록</a>에서도 볼 수 있어요.</p>
 
-    <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span><a href="/calendar/">🗓️ 2027 캘린더</a><a href="/">🎁 이벤트</a><a href="/sale/">🏷️ 세일</a><a href="/bank/">💰 재테크</a><a href="/cvs/best-2027-01.html">🏪 1월 편의점 1+1 BEST 20</a></nav>
+    <nav class="related-bar" aria-label="이어서 보기"><span class="related-k">이어서 보기</span><a href="/calendar/">🗓️ 2027 캘린더</a><a href="/">🎁 이벤트</a><a href="/sale/">🏷️ 세일</a><a href="/bank/">💰 재테크</a><a href="/cvs/best-2027-01.html">🏆 1월 편의점 1+1 BEST 20</a></nav>
     <nav class="quick-links" aria-label="돈줍는날 바로가기">
       <span class="quick-title">더 둘러보기</span>
       <a href="/"><span class="nav-ico" aria-hidden="true">🎁</span> 간편 응모</a>
@@ -707,6 +707,54 @@
 </div>
 
 <div class="share-toast" data-share-toast role="status" aria-live="polite"></div>
+<script>
+(function () {
+  /* KST 오늘 기준 자동 종료: 마감일(data-deadline)이 오늘보다 이전이면 카드·개수를 실시간으로 ‘종료’ 처리한다.
+     (당일 마감 == 오늘은 그대로 진행 중으로 남긴다.) */
+  function kstToday() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var pick = function (t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value; return ''; };
+      return pick('year') + '-' + pick('month') + '-' + pick('day');
+    } catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  var today = kstToday();
+  var items = Array.prototype.slice.call(document.querySelectorAll('.dl-item[data-deadline]'));
+  if (!items.length) return;
+  var counts = {};
+  var total = 0, todayN = 0;
+  items.forEach(function (li) {
+    var dl = li.getAttribute('data-deadline') || '';
+    var expired = dl && dl < today;
+    li.hidden = !!expired;
+    if (expired) return;
+    var kind = li.getAttribute('data-kind') || '';
+    counts[kind] = (counts[kind] || 0) + 1;
+    total++;
+    if (dl === today) todayN++;
+  });
+  ['event', 'high', 'sale', 'rates', 'mvno'].forEach(function (key) {
+    var cnt = document.getElementById('dlCnt-' + key);
+    var n = counts[key] || 0;
+    if (cnt) cnt.textContent = n + '건';
+    var list = document.querySelector('[data-dl-list="' + key + '"]');
+    var empty = document.querySelector('[data-dl-empty="' + key + '"]');
+    if (list) list.hidden = n === 0;
+    if (empty) empty.hidden = n !== 0;
+  });
+  var setPill = function (id, n, suffix) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var b = el.querySelector('b');
+    if (b) b.textContent = n + (suffix || '');
+  };
+  setPill('dlPillTotal', total, '건');
+  setPill('dlPillToday', todayN, '건');
+  setPill('dlPillEvent', counts.event || 0, '');
+  setPill('dlPillHigh', counts.high || 0, '');
+  setPill('dlPillSale', counts.sale || 0, '');
+})();
+</script>
 <script src="/assets/share-bar.js" defer></script>
 <script src="/assets/a2hs.js" defer></script>
 <script src="/assets/search.js" defer></script>

@@ -846,6 +846,7 @@
     var t = kstToday();
     var todayUtc = Date.UTC(t.y, t.m - 1, t.d);
     var upcoming = list.filter(function (ev) {
+      if (ev && String(ev.status || '').toLowerCase() === 'ended') return false;
       var dl = parseYmd(ev && ev.deadline);
       return dl !== null && dl >= todayUtc;
     }).sort(function (a, b) {

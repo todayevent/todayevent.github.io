@@ -39,7 +39,8 @@
     "announceDate": "즉시 지급",
     "url": "https://mkt.naver.com/event/mo/starbucksevent",
     "note": "네이버페이 앱 [쿠폰 > 현장결제]에서 쿠폰 받아 매장 POS에서 바코드 제시 · Npay 머니·포인트로 할인 후 8,000원 이상 QR결제 시 20%(최대 2,000원) 적립 · 키오스크·사이렌오더·딜리버스·배달 주문 제외 · 공항·미군부대 등 일부 매장 제외 · 쿠폰은 수량 소진 시 조기 종료",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "baemin-npay-coupon",
@@ -53,7 +54,8 @@
     "announceDate": "즉시 발급",
     "url": "https://pay.naver.com/benefit/payment/list?firstCategory=SEASONAL",
     "note": "네이버페이 결제혜택 목록에서 받은 뒤 배민 앱 쿠폰함에서 확인 · 네이버페이로 배민 결제 시 사용 · 금액은 최대 7,000원 랜덤, 12/28~31 발급분은 12월 31일 23:59까지 사용 · 최소 주문금액 등 사용 조건은 쿠폰 발급 화면 확인 · 가게 쿠폰과 중복 가능한 더하기 쿠폰",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "baskin-npay-family",
@@ -67,7 +69,8 @@
     "announceDate": "즉시 할인",
     "url": "https://www.baskinrobbins.co.kr/play/event/view.php?seq=682",
     "note": "2026년 베스트 플레이버 3종(길리안 헤이즐넛 프랄린·두바이에서 온 엄마는 외계인·민트초코봉봉) 중 1개 이상 포함해 패밀리 27,900원 구매 · Npay QR(머니·포인트·카드) 전액 결제 시 6,000원, 다른 결제수단은 2,000원 할인 · 복합결제·타 쿠폰·제휴할인 중복 불가 · 대상 플레이버 품절 시 할인 불가 · 일부 매장 제외",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "kakaopay-sbux-1plus1",
@@ -81,7 +84,8 @@
     "announceDate": "즉시 지급",
     "url": "https://gauntlet.kakaopay.com/promotion/starbucks_2612offline",
     "note": "카카오페이 앱 쿠폰함에서 선착순으로 받기 · 스타벅스 매장 카운터에서 같은 사이즈 2잔 주문 후 쿠폰 바코드 제시 · 1차(12/10~13) 쿠폰 수령자는 제외 · 수량 소진 시 조기 종료",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "kyochon-luckybox-dec",
@@ -95,21 +99,8 @@
     "announceDate": "즉시 지급",
     "url": "https://kyochon.com/event/ing_view.asp?event_seq=647",
     "note": "쿠폰 구성: 허니콤보·웨지감자·웨지고구마·오리지널 찰도그 교환권 4종 + 윙콤비 4,000원·치킨 1,000~5,000원 할인권 6종 · 교촌치킨 앱 로그인 후 럭키박스 이벤트 배너에서 열기 · 앱 회원 기본 1회 + 앱 주문 1건당 추가 1회, 아이디당 하루 최대 3회 · 받은 쿠폰은 발급일부터 7일 내 사용 · 교촌치킨 앱 주문 전용 · 쿠폰별 사용 조건은 쿠폰 상세 확인",
-    "updatedAt": "2026-12-29"
-  },
-  {
-    "id": "bk-2for6000-7000",
-    "title": "버거킹 2FOR6000·2FOR7000 — 버거 2개 6,000원·7,000원",
-    "organizer": "버거킹",
-    "category": "쿠폰·포인트",
-    "prize": "버거 2개 6,000~7,000원",
-    "winners": "1인 5개까지",
-    "deadline": "2027-01-05",
-    "deadlineLabel": "1월 5일(화) 마감",
-    "announceDate": "즉시 할인",
-    "url": "https://www.burgerking.co.kr/event/detail/1854",
-    "note": "와퍼주니어·불고기와퍼주니어 2개 6,000원 / 콰트로치즈와퍼주니어·롱치킨버거 2개 7,000원 · 매장 방문 주문만 적용(딜리버리·예약·단체 주문 불가) · 세트 변경은 3,000원 추가(프렌치프라이R·코카콜라R) · 다른 할인·쿠폰 중복 불가, 제휴 포인트 적립 불가 · 전국 45개 매장 제외 · 매장별 조기 종료 가능",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "momstouch-relay3",
@@ -123,21 +114,8 @@
     "announceDate": "즉시 할인",
     "url": "https://momstouch.co.kr/promotion/relay_store.html",
     "note": "매장 방문·포장 한정(배달앱·맘스터치 앱·유선 주문 불가) · 레귤러(R) 사이즈만 · 특수매장 등 일부 제외 · 모바일·지류상품권 사용 시 혜택 제한 · 공식 페이지에서 참여 매장 확인",
-    "updatedAt": "2026-12-29"
-  },
-  {
-    "id": "kfc-hotwing-bucket",
-    "title": "KFC 핫윙버켓(6조각) 5,900원 — 한 조각 990원",
-    "organizer": "KFC",
-    "category": "쿠폰·포인트",
-    "prize": "핫윙 6조각 5,900원",
-    "winners": "전 매장(일부 제외)",
-    "deadline": "2027-01-04",
-    "deadlineLabel": "1월 4일(월) 마감",
-    "announceDate": "즉시 할인",
-    "url": "https://www.kfckorea.com/promotion/promotionList/detail/1139",
-    "note": "매장·KFC 앱 징거벨 5,900원 / 앱 딜리버리·홈페이지·콜센터 6,900원 / 배민·요기요·쿠팡이츠·땡겨요 7,900원 · 낱개 구매 불가, 핫윙버켓(6조각) 단위로만 판매 · 에버랜드·인천공항T1·코엑스MALL·인스파이어 매장 제외 · 타 할인·쿠폰 중복 불가",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "npay-click-hanwha-carrot-15",
@@ -179,7 +157,8 @@
     "announceDate": "즉시 지급",
     "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122501_2612_1439",
     "note": "네이버페이 로그인 후 이벤트 페이지에서 클릭만 하면 15원이 바로 적립 · 예산 소진 시 조기 종료 가능",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "npay-click-kbins-15",
@@ -193,7 +172,8 @@
     "announceDate": "즉시 지급",
     "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122601_2612_0959",
     "note": "네이버페이 로그인 후 이벤트 페이지에서 클릭만 하면 15원이 바로 적립 · 예산 소진 시 조기 종료 가능",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "npay-click-npay-10",
@@ -207,7 +187,8 @@
     "announceDate": "즉시 지급",
     "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_car_261226_1756",
     "note": "네이버페이 로그인 후 이벤트 페이지에서 클릭만 하면 10원이 바로 적립 · 예산 소진 시 조기 종료 가능",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "npay-click-iherb-15",
@@ -221,7 +202,8 @@
     "announceDate": "즉시 지급",
     "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026122301_2612_1030",
     "note": "네이버페이 로그인 후 이벤트 페이지에서 클릭만 하면 15원이 바로 적립 · 예산 소진 시 조기 종료 가능",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2026-12-29",
+    "status": "ended"
   },
   {
     "id": "npay-click-lghealth-15",
@@ -263,6 +245,7 @@
     "announceDate": "즉시 지급",
     "url": "https://campaign2.naver.com/npay/v2/click-point/?eventId=cr_2026120706_2612_1231",
     "note": "네이버페이 로그인 후 이벤트 페이지에서 클릭만 하면 5원이 바로 적립 · 12월 31일 하루 한정 링크(뽐뿌·다모앙·어미새 12/31 공유) · 예산 소진 시 조기 종료 가능",
-    "updatedAt": "2026-12-31"
+    "updatedAt": "2026-12-31",
+    "status": "ended"
   }
 ]

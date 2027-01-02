@@ -2286,3 +2286,27 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .sc-frame.is-shake, .sc-frame.is-pop { animation: none; }
 }
+
+/* ===== 내 최고 기록 접기/펴기 + 선택 화면 분류 칩 (2027-01-02) ===== */
+.record-toggle { width: 100%; min-height: 30px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.record-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.record-sum { font-size: 11px; font-weight: 800; letter-spacing: -.02em; color: #a25200; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.record-chev { margin-left: auto; flex: 0 0 auto; font-size: 12px; line-height: 1; color: var(--muted); }
+.record-body { margin-top: 6px; }
+.record-body-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.record-board.is-collapsed { padding-top: 7px; padding-bottom: 7px; }
+@media (prefers-color-scheme: dark) { .record-sum { color: #ffd98a; } }
+
+.quiz-cat-chips { display: flex; gap: 5px; min-width: 0; }
+.quiz-cat-chip { flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 34px; padding: 0 4px; border-radius: 999px; border: 1.5px solid var(--q-line); background: var(--surface); color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.quiz-cat-chip b { font-weight: 800; color: var(--faint); font-size: 10.5px; letter-spacing: 0; }
+.quiz-cat-chip.active { background: linear-gradient(180deg, #3d2b16 0%, #1b1309 100%); border-color: #2a1d0d; color: #fff6e2; box-shadow: 0 3px 8px -2px rgba(80, 45, 5, .45), inset 0 1px 0 rgba(255, 255, 255, .16); }
+.quiz-cat-chip.active b { color: #ffd98a; }
+.quiz-cat-chip:hover { color: var(--text); border-color: #f2c886; }
+.quiz-cat-chip.active:hover { color: #fff6e2; border-color: #2a1d0d; }
+.quiz-cat-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.quiz-tab[hidden] { display: none !important; }
+@media (max-width: 340px) {
+  .quiz-cat-chip { font-size: 10.6px; letter-spacing: -.04em; padding: 0 2px; }
+  .quiz-cat-chip b { font-size: 9.6px; }
+}

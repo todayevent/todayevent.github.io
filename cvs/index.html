@@ -154,10 +154,13 @@
   .cvs-page-info { min-height: 38px; font-size: 12px; }
 }
 
-.cvs-best-link { display: flex; align-items: center; gap: 6px; padding: 8px 11px; border-radius: 12px; border: 1px solid var(--warn-border); background: var(--warn-bg); color: var(--warn-text); font-size: 11.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.4; text-decoration: none; min-width: 0; }
-.cvs-best-link span:nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cvs-best-arrow { margin-left: auto; flex: 0 0 auto; }
-.cvs-best-link:hover { border-color: var(--warn-text); }
+.cvs-best-link { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 14px; border: 1.5px solid #f0a020; background: linear-gradient(135deg, #fff6dc, #ffe3a8); color: #7a3d00; text-decoration: none; min-width: 0; box-shadow: 0 2px 8px rgba(240,160,32,.16); }
+.cvs-best-badge { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; padding: 5px 9px; border-radius: 999px; background: #7a3d00; color: #ffe9b8; font-size: 12.5px; font-weight: 900; letter-spacing: -.02em; white-space: nowrap; }
+.cvs-best-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.cvs-best-text b { font-size: 12px; font-weight: 900; letter-spacing: -.03em; color: #7a3d00; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cvs-best-text small { font-size: 10.5px; font-weight: 700; letter-spacing: -.03em; color: #9a5a12; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cvs-best-arrow { margin-left: auto; flex: 0 0 auto; font-size: 14px; font-weight: 900; color: #7a3d00; }
+.cvs-best-link:hover { border-color: #b56500; filter: brightness(1.02); }
 .cvs-best-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 <link rel="stylesheet" href="/assets/search.css">
@@ -195,7 +198,7 @@
     </section>
 
     <!-- CVS_BEST_LINK_START -->
-    <a class="cvs-best-link" href="best-2027-01.html"><span aria-hidden="true">🏆</span><span>2027년 1월 편의점 1+1 BEST 20 — 커피·우유·탄산·라면·간식 알짜 20선</span><span class="cvs-best-arrow" aria-hidden="true">→</span></a>
+    <a class="cvs-best-link" href="best-2027-01.html" aria-label="2027년 1월 편의점 1+1 BEST 20 보기"><span class="cvs-best-badge"><span aria-hidden="true">🏆</span> 1월 BEST 20</span><span class="cvs-best-text"><b>커피·우유·탄산·라면·간식 알짜 20선</b><small>편의점 1+1 대표 상품만 골라 개당 가격으로</small></span><span class="cvs-best-arrow" aria-hidden="true">→</span></a>
     <!-- CVS_BEST_LINK_END -->
 
     <div class="sub-tabs cvs-sub-tabs" role="tablist" aria-label="편의점 선택">
@@ -678,6 +681,29 @@
   selectBrand(NAMES[initial] ? initial : 'cu', false);
 
   // cvs.json은 한 번만 받아 전체 데이터로 페이지네이션·검색·필터를 수행한다.
+  function kstYmd() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var pick = function (t) { for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value; return ''; };
+      return pick('year') + '-' + pick('month') + '-' + pick('day');
+    } catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  /* 월 단위 행사 자동 만료: 오늘이 행사 월의 마지막 날을 지나면 지난달 목록임을 알려 준다. */
+  function checkMonthExpired(month) {
+    if (!/^\d{4}-\d{2}$/.test(String(month || ''))) return;
+    var p = month.split('-').map(Number);
+    var lastD = new Date(Date.UTC(p[0], p[1], 0));
+    var last = lastD.getUTCFullYear() + '-' + ('0' + (lastD.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + lastD.getUTCDate()).slice(-2);
+    if (kstYmd() <= last) return;
+    var hero = document.querySelector('.hero');
+    if (!hero || document.getElementById('cvsExpiredNote')) return;
+    var note = document.createElement('p');
+    note.id = 'cvsExpiredNote';
+    note.setAttribute('role', 'status');
+    note.style.cssText = 'margin:8px 0 0;padding:8px 11px;border-radius:11px;background:#fff1f0;color:#b42318;border:1px solid rgba(180,35,24,.25);font-size:12px;font-weight:800;line-height:1.5;';
+    note.textContent = '이 편의점 행사 목록은 ' + p[0] + '년 ' + p[1] + '월 기준이라 행사 기간이 끝났어요. 새 달 행사는 매월 1일 오전에 갱신돼요.';
+    hero.insertAdjacentElement('afterend', note);
+  }
   var verEl = document.getElementById('cvsUpdated');
   var ver = verEl ? String(verEl.textContent || '').trim() : '';
   if (window.fetch) {
@@ -686,6 +712,7 @@
       .then(function (json) {
         if (!json || !json.items || !json.items.length) return;
         items = json.items;
+        checkMonthExpired(json.month);
         hydrateCounts();
         render();
       })

@@ -2,20 +2,6 @@
   "updatedAt": "2026-12-31",
   "deals": [
     {
-      "id": "toss-liquid-high-concentrate-laundry-detergent-2-5l-4",
-      "title": "리퀴드 고농축 라벤더 세탁세제, 2.5L, 4개",
-      "category": "생활/주방",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "액상세제 1위",
-      "priceText": "참고가 8,870원",
-      "priceNote": "커뮤니티 확인(12/31) · 변동/타겟 가능",
-      "note": "2.5L 4개(총 10L·1L당 약 887원) · 정가 14,900원에서 40% 할인 · 12/31 랭킹박스·오늘의득템 8,870원, 27일 추적 최저가(평균 9,626원·최고 13,900원, 역대 최저 7,390원은 11/15) · 11번가 동일 상품 9,700원(1L당 970원)·옥션 9,900원보다 830~1,030원 저렴 · 액상세제 1위·내일도착·무료배송 · 평점 4.6(리뷰 11,789)",
-      "url": "https://toss.shopping/_m/xDgYMK3D",
-      "verifiedAt": "2026-12-31",
-      "isHot": true
-    },
-    {
       "id": "coupang-smoked-salmon-slice-700g",
       "title": "담백한 훈제 연어 슬라이스 (냉동), 1개, 700g",
       "category": "식품",
@@ -40,30 +26,6 @@
       "discount": "22%",
       "note": "10kg(100g 309원) · 쿠팡 골드박스 12/31 특가(정가 40,000원 → 30,900원) · 리뷰 1,008 · 로켓배송 · 로우차트 12/31 33,900원 · 12/31 커뮤니티 핫딜 등재",
       "url": "https://link.coupang.com/a/jVejDNZqbk",
-      "verifiedAt": "2026-12-31"
-    },
-    {
-      "id": "toss-yejinwon-abc-juice-80ml-100",
-      "title": "예진원 ABC주스, 80ml, 100개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "21,900원",
-      "priceNote": "토스쇼핑 확인(12/31) · 선착순 소진 시 조기 마감·변동 가능",
-      "note": "80ml 100포(1포 219원·100ml 274원) · 평점 4.6(리뷰 11,931) · 건강즙 4위·내일도착 · 12/31 랭킹박스·딜바고 21,900원(정가 42,500원 48% 할인) · 최근 56일 평균 26,986원보다 18.8% 저렴(구간 최저 19,900원)",
-      "url": "https://toss.shopping/_m/Rh7h5uEr",
-      "verifiedAt": "2026-12-31"
-    },
-    {
-      "id": "toss-matkkun-guwonran-30",
-      "title": "맛꾼 구운란, 대란, 30구, 1개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "10,500원",
-      "priceNote": "토스쇼핑 확인(12/31) · 선착순 소진 시 11,500원·변동 가능",
-      "note": "30구(1구 350원) · 평점 4.7(리뷰 26,362) · BEST 9위·구운계란 1위·내일도착 · 12/31 랭킹박스 10,500원(정가 19,900원 47% 할인) · 101일 평균 11,256원 대비 약 5% 저렴(구간 최저 7,400원·9월)",
-      "url": "https://toss.shopping/_m/dHMMtH75",
       "verifiedAt": "2026-12-31"
     },
     {
@@ -121,54 +83,6 @@
       "verifiedAt": "2026-12-31"
     },
     {
-      "id": "toss-ottugi-gappun-hyeonmi-150g-30",
-      "title": "오뚜기밥 가뿐한끼현미밥, 150g, 30개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "19,900원",
-      "priceNote": "토스쇼핑 확인(12/31) · 변동 가능",
-      "note": "150g 30개(개당 663원·100g 442원) · 평점 4.8(리뷰 429) · 즉석잡곡밥 6위·내일도착 · 12/31 다사자·캐시클릭 19,900원 · 토스 30일 내 최저가 표기",
-      "url": "https://toss.shopping/_m/laU1q4Gc",
-      "verifiedAt": "2026-12-31"
-    },
-    {
-      "id": "toss-chefchoice-donggurangttaeng-2kg",
-      "title": "셰프초이스 동그랑땡, 2kg, 1개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "13,900원",
-      "priceNote": "토스쇼핑 확인(12/31) · 선착순 소진 시 14,400원·변동 가능",
-      "note": "2kg(100g 695원) · 평점 4.7(리뷰 1,690) · 동그랑땡 1위·내일도착 · 12/31 딜바고 역대 최저 13,900원(24회 기록·평소 15,900~20,900원) · 더쿠 12/31 13,900원 확인",
-      "url": "https://toss.shopping/_m/L0N42l8k",
-      "verifiedAt": "2026-12-31"
-    },
-    {
-      "id": "toss-sandeure-damdda-gamgyul-5kg",
-      "title": "산들에담다 GAP 제주 노지 감귤, 특품, 대과, 5kg, 1박스",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "오늘의 하루특가",
-      "priceText": "7,500원",
-      "priceNote": "토스쇼핑 확인(12/31) · 하루특가·선착순 조기 마감 가능",
-      "note": "5kg(100g 150원) · 평점 4.6(리뷰 1,578) · 하루특가·베스트 6위 · 12/31 딜바고 7,500원(역대 최저 6,910원 11/26·평균 7,205원·정가 57,900원 87% 할인)",
-      "url": "https://toss.shopping/_m/dr67mEcp",
-      "verifiedAt": "2026-12-31"
-    },
-    {
-      "id": "toss-rire-glutathione-liposome-14-ampoule-50ml",
-      "title": "리르 글루타치온 리포좀 14 앰플, 50ml, 1개",
-      "category": "뷰티",
-      "source": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "5,940원",
-      "priceNote": "토스쇼핑 확인(12/31) · 선착순 소진 시 7,120원·변동 가능",
-      "note": "50ml(1개) · 평점 4.6(리뷰 883) · 앰플 9위·내일도착 · 12/31 다사자 5,940원(정가 48,000원 87%) · 가격 기록 최저 7,120원(47일 평균 10,326원)보다 낮은 선착순가",
-      "url": "https://toss.shopping/_m/tS3tPFWC",
-      "verifiedAt": "2026-12-31"
-    },
-    {
       "id": "coupang-erom-hwangseongju-soy-milk-blackbean-190ml-24",
       "title": "이롬 황성주 박사의 국산콩 두유 검은콩, 190ml, 24개",
       "category": "식품",
@@ -194,43 +108,6 @@
       "note": "900ml 12개(개당 967원·100ml 107원) · 쿠팡 골드박스 12/31 특가(정가 18,100원 → 11,600원) · 로켓배송",
       "url": "https://link.coupang.com/a/jUYszfiILs",
       "verifiedAt": "2026-12-31"
-    },
-    {
-      "id": "toss-hollys-signature-americano-mini-mild-0-9g-100-3",
-      "title": "할리스 시그니처 아메리카노 미니, 마일드, 0.9g, 100개입, 3개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "참고가 24,630원",
-      "priceNote": "커뮤니티 확인(12/30) · 선착순특가(소진 시 26,900원)·변동 가능",
-      "note": "0.9g 100개입×3개(총 300스틱·스틱당 약 82원·100g당 약 9,122원) · 평점 4.8(리뷰 1,001) · 하루특가·일반커피믹스 3위·내일도착 · 12/30 다사자 참고가 24,630원(정가 80,400원 69%)·소진 시 26,900원(66%) · 쿠팡 동일 상품 39,460원(스틱당 132원·100g당 14,610원)보다 약 38% 저렴, 쿠팡 관측 역대 최저 29,850원(로우차트 12/29)보다 낮음 · 토스 가격 추적 최저 25,900원(랭킹박스)",
-      "url": "https://toss.shopping/_m/53kHVysf",
-      "verifiedAt": "2026-12-30",
-      "isHot": true
-    },
-    {
-      "id": "toss-gyodong-yukgaejang-500g-3",
-      "title": "교동 육개장, 500g, 3개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "참고가 8,700원",
-      "priceNote": "커뮤니티 확인(12/30) · 선착순특가(소진 시 9,260원)·변동 가능",
-      "note": "500g×3개(총 1.5kg·100g당 약 580원) · 평점 4.5(리뷰 347) · 하루특가·즉석국 3위·내일도착 · 12/30 투데모아·랭킹박스 참고가 8,700원(선착순특가·정가 16,500원 47%)·소진 시 9,260원(43%) · 쿠팡 동일 상품 10,800원(100g 720원·3개월 평균 10,874원·최저 10,320원, 헤이딜 12/30)보다 19% 저렴 · 토스 가격 추적 최저 8,700원(12/1·평균 9,153원, 랭킹박스)",
-      "url": "https://toss.shopping/_m/5Ykeq1cD",
-      "verifiedAt": "2026-12-30"
-    },
-    {
-      "id": "toss-paldo-dosirak-cup-ramen-86g-12",
-      "title": "팔도 도시락 컵라면, 86g, 12개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "컵라면 1위",
-      "priceText": "참고가 8,592원",
-      "priceNote": "커뮤니티 확인(12/30) · 변동·타겟 가능",
-      "note": "86g×12개(개당 약 716원·100g당 약 832원) · 평점 4.8(리뷰 4,398) · 카테고리 컵라면 1위·내일도착·최저가보상 · 12/30 어미새·지름알림 참고가 8,592원(지난 1년 핫딜 13건 중 53% 수준·평소 핫딜가보다 288원 저렴) · 쿠팡 현재가 10,700원(100g당 1,037원·최근 3주 평균 10,567원, 로우차트 12/30)보다 20% 저렴 · 토스 정가 10,740~12,300원(랭킹박스)",
-      "url": "https://toss.shopping/_m/750W2cI6",
-      "verifiedAt": "2026-12-30"
     },
     {
       "id": "coupang-mlekovita-3-5-uht-milk-1l-12",
@@ -271,19 +148,6 @@
       "note": "1.06kg×1개(100g당 약 909원) · 쿠팡 와우회원가 9,630원·일반회원가 10,700원(폴센트 12/30) · 정가 13,500원 대비 29% · 폴센트 60일 평균 12,693원보다 24% 저렴·60일 최저가 · 이전 골드박스 최저가(12/12) 와우 11,470원·일반 13,500원보다 낮음 · G마켓 최저 12,650원·오피스79 14,400원보다 저렴 · 평점 4.5(리뷰 6,637)·로켓배송 · 12/30 아카 인기글(지름알림 2,579명 조회) · 와우회원가 기준 여부는 결제 화면에서 확인하세요",
       "url": "https://link.coupang.com/a/jT1megxPc4",
       "verifiedAt": "2026-12-30"
-    },
-    {
-      "id": "toss-bibigo-deep-beefbone-soup-500g-18",
-      "title": "비비고 깊은사골곰탕, 500g, 18봉",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "참고가 15,900원",
-      "priceNote": "커뮤니티 확인(12/30) · 선착순특가·변동/타겟 가능",
-      "note": "500g 18봉(총 9kg·100g당 약 177원) · 평점 4.7(리뷰 2,809) · 토스 선착순특가(소진 시 조기 종료) · 12/29 지름알림·아카 참고가 15,900원(댓글에 '타겟일 수 있다'는 의견 있음) · 다나와 최저 18,980원(배송비 3,000원 별도)·에누리 최저 18,980원(100g 211원)보다 저렴 · 토스쇼핑 가격 추적 역대 최저 17,690원(딜바고 12/30)보다 낮음",
-      "url": "https://toss.shopping/_m/5fyuzr1",
-      "verifiedAt": "2026-12-30",
-      "isHot": true
     },
     {
       "id": "coupang-coca-cola-zero-unlabeled-370ml-24",
@@ -390,66 +254,6 @@
       "verifiedAt": "2026-12-30"
     },
     {
-      "id": "toss-yonsei-digestive-milk-high-calcium-180ml-32",
-      "title": "연세우유 소화가 잘되는 우유 고칼슘, 180ml, 32팩",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "참고가 19,900원",
-      "priceNote": "커뮤니티 확인(12/30) · 변동·타겟 가능",
-      "note": "180ml 32팩(총 5.76L·100ml당 약 345원) · 평점 4.7(리뷰 496) · 오늘의 특가(~12/31 00:00)·내일도착 · 12/30 핫딜연구소·다사자 참고가 19,900원(정가 39,800원 50%·최저 19,900~최고 23,900원) · 쿠팡 동일 상품 23,740원(100ml 412원)·헤이딜 평균 26,409원 대비 단가 저렴",
-      "url": "https://toss.shopping/_m/bddOQAp5",
-      "verifiedAt": "2026-12-30"
-    },
-    {
-      "id": "toss-gyekeomyeong-salted-chicken-600g-4",
-      "title": "계혁명 염지통닭, 600g, 4마리",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "참고가 16,700원",
-      "priceNote": "커뮤니티 확인(12/30) · 변동·타겟 가능",
-      "note": "600g 4마리(총 2.4kg·100g당 약 696원) · 평점 4.6(리뷰 4,442) · 선착순특가·내일도착·양념·가공육 2위 · 12/30 랭킹박스·딜바고 참고가 16,700원(정가 30,900원 45%·평균 18,222원·최저 12,700원)",
-      "url": "https://toss.shopping/_m/FOwcSVTw",
-      "verifiedAt": "2026-12-30"
-    },
-    {
-      "id": "toss-samyuk-gim-olive-green-tea-lunchbox-4g-32",
-      "title": "삼육김 광천 올리브 녹차김 도시락김, 4g, 16봉, 2개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "참고가 8,900원",
-      "priceNote": "커뮤니티 확인(12/30) · 변동·타겟 가능",
-      "note": "4g 16봉×2개(총 32봉·128g·1봉당 약 278원·100g당 약 6,953원) · 평점 4.7(리뷰 881) · 하루특가·베스트 7위·내일도착 · 12/30 딜바고·랭킹박스 참고가 8,900원(정가 16,000원 44%·53일 평균 11,686원·최저 8,550원) · 쿠팡 동일 제품 16봉 6,150원(32봉 12,300원·100g 9,610원) 대비 단가 저렴",
-      "url": "https://toss.shopping/_m/lWl7yeVc",
-      "verifiedAt": "2026-12-30"
-    },
-    {
-      "id": "toss-gogijungdok-yangnyeom-la-galbi-1kg",
-      "title": "고기중독 양념 LA갈비, 1kg, 1팩",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "참고가 15,900원",
-      "priceNote": "커뮤니티 확인(12/30) · 변동·타겟 가능",
-      "note": "1kg 1팩(100g당 약 1,590원) · 평점 4.5(리뷰 12,226) · 선착순특가(소진 시 16,990원)·베스트 15위·내일도착 · 12/30 다사자·랭킹박스 참고가 15,900원(정가 51,000원·114일 평균 18,650원·최저 12,900원)",
-      "url": "https://toss.shopping/_m/HS4T9Bsn",
-      "verifiedAt": "2026-12-30"
-    },
-    {
-      "id": "toss-sutteullie-perfume-solid-deodorizer-bamcheol-310g-2",
-      "title": "수뜰리에 퍼퓸 고체 탈취제, 밤쉘향, 310g, 2개",
-      "category": "생활/주방",
-      "source": "토스쇼핑",
-      "badge": "베스트 10위",
-      "priceText": "참고가 9,900원",
-      "priceNote": "커뮤니티 확인(12/30) · 변동·타겟 가능",
-      "note": "310g 2개(개당 약 4,950원) · 평점 4.7(리뷰 27,459) · 베스트 10위·내일도착 · 12/29 어미새·12/30 핫판 참고가 9,900원",
-      "url": "https://toss.shopping/_m/rd6F1v2y",
-      "verifiedAt": "2026-12-30"
-    },
-    {
       "id": "coupang-ambasa-zero-by-fanta-345ml-24",
       "title": "암바사 제로 by 환타, 345ml, 24개",
       "category": "식품",
@@ -512,54 +316,6 @@
       "discount": "39%",
       "note": "차렵이불 세트 · 정가 77,670원에서 39% 할인된 2026-12-29 골드박스 특가 · 추적 이래 최저가 47,120원(30일 평균 49,624원) · 와우회원가 기준 여부는 결제 화면에서 확인하세요",
       "url": "https://link.coupang.com/a/jSjNfVma9k",
-      "verifiedAt": "2026-12-29"
-    },
-    {
-      "id": "toss-old-frozen-pork-belly-1kg-4",
-      "title": "옛날 냉동 삼겹살, 1kg, 4개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "참고가 28,400원",
-      "priceNote": "커뮤니티 확인(12/29) · 변동·타겟 가능",
-      "note": "1kg 4팩(총 4kg·100g당 약 710원) · 평점 4.6(리뷰 400) · 선착순특가·내일도착 · 12/29 다사자·핫딜연구소 참고가 28,400원(식비세이버 00:50 26,610원 관측) · 쿠팡 냉동삼겹살 1kg×4 34,900원(100g 873원) 대비 단가 저렴",
-      "url": "https://toss.shopping/_m/7OMWyn4y",
-      "verifiedAt": "2026-12-29"
-    },
-    {
-      "id": "toss-chefchoice-bite-neobiani-2kg",
-      "title": "셰프초이스 한입 너비아니, 2kg, 1개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "참고가 16,610원",
-      "priceNote": "커뮤니티 확인(12/29) · 변동·타겟 가능",
-      "note": "2kg 1개(100g당 약 831원) · 평점 4.8(리뷰 1,192) · 베스트판매자·내일도착 · 12/29 식비세이버·다사자(17:41) 참고가 16,610원(선착순특가 종료 시 17,800원) · 쿠팡 인기 너비아니 평균 100g 1,412원 대비 단가 저렴",
-      "url": "https://toss.shopping/_m/BrvBd2Bl",
-      "verifiedAt": "2026-12-29"
-    },
-    {
-      "id": "toss-sangwadeule-harugyeongwa-brunch-original-20g-50",
-      "title": "산과들에 하루견과 브런치오리지널, 20g, 50봉, 1세트",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "참고가 19,790원",
-      "priceNote": "커뮤니티 확인(12/29) · 변동·타겟 가능",
-      "note": "20g 50봉(총 1kg·1봉당 약 396원·100g당 약 1,979원) · 평점 4.7(리뷰 1,010) · 베스트판매자·내일도착 · 12/29 랭킹박스·딜바고 참고가 19,790원(역대 최저 17,800원·평균 20,756원) · 같은 브랜드 순수다움 하루견과 20g×50봉 24,900원(봉당 498원) 대비 단가 저렴",
-      "url": "https://toss.shopping/_m/5sV1De9e",
-      "verifiedAt": "2026-12-29"
-    },
-    {
-      "id": "toss-sosorak-rice-tteokguk-tteok-1kg-3",
-      "title": "소소락 우리쌀 일반미 쌀떡국떡, 1kg, 3개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "떡국떡 1위",
-      "priceText": "참고가 9,980원",
-      "priceNote": "커뮤니티 확인(12/29) · 변동·타겟 가능",
-      "note": "1kg 3봉(총 3kg·100g당 약 333원) · 평점 4.5(리뷰 8,132) · 베스트판매자·내일도착 · 12/29 랭킹박스·핫딜연구소 참고가 9,980원(35일 최저 7,900원·평균 10,164원) · 기존 등록 푸드앳홈 쌀떡국떡 1kg×3 9,900원과 동일 단가 수준",
-      "url": "https://toss.shopping/_m/97GQ1Nou",
       "verifiedAt": "2026-12-29"
     },
     {
@@ -641,30 +397,6 @@
       "verifiedAt": "2026-12-29"
     },
     {
-      "id": "toss-bapclub-breakfast-rice-210g-36",
-      "title": "밥클럽 아침밥, 210g, 36개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "참고가 24,900원",
-      "priceNote": "커뮤니티 확인(12/29) · 변동·타겟 가능",
-      "note": "210g 36개(총 7.56kg·100g당 약 329원) · 평점 4.6(리뷰 5,932) · 베스트판매자 · 내일도착 · 12/29 어미새(핫딜모음 10:03) 참고가 24,900원",
-      "url": "https://toss.shopping/_m/j9wlauR2",
-      "verifiedAt": "2026-12-29"
-    },
-    {
-      "id": "toss-sparkle-water-unlabeled-2l-24",
-      "title": "스파클 생수, 무라벨, 2L, 24개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "국산생수 1위",
-      "priceText": "참고가 11,990원",
-      "priceNote": "커뮤니티 확인(12/29) · 변동·타겟 가능",
-      "note": "2L 24병(총 48L·1병당 약 500원) · 평점 4.8(리뷰 100,264) · 베스트판매자·내일도착 · 12/29 지름알림(이토랜드) 참고가 11,990원",
-      "url": "https://toss.shopping/_m/JKnaS3OB",
-      "verifiedAt": "2026-12-29"
-    },
-    {
       "id": "coupang-soonssam-baking-soda-dish-soap-refill-1-4l-3",
       "title": "순샘 베이킹소다 피톤치드향 주방세제 리필, 1.4L, 3개",
       "category": "생활/주방",
@@ -730,42 +462,6 @@
       "verifiedAt": "2026-12-29"
     },
     {
-      "id": "toss-yuhan-clorox-bathroom-cleaner-900ml-4",
-      "title": "유한락스 욕실 청소용, 900ml, 4개",
-      "category": "생활/주방",
-      "source": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "참고가 13,900원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "900ml 4개(총 3.6L·1L당 약 3,861원) · 평점 4.7(리뷰 963) · 베스트판매자 · 내일도착 · 12/29 지름알림 선착순특가 참고가 13,900원",
-      "url": "https://toss.shopping/_m/JZrP0MNB",
-      "verifiedAt": "2026-12-29"
-    },
-    {
-      "id": "toss-chungwoo-chewy-chocochip-800g",
-      "title": "청우 쫀득초코칩, 800g, 1개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "참고가 9,900원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "800g 1개(100g당 약 1,238원) · 평점 4.8(리뷰 3,249) · 베스트판매자 · 12/28 핫딜모음 커뮤니티 제보 9,900원 · 12/29 선착순특가 목록 유지",
-      "url": "https://toss.shopping/_m/5Q2IwkE1",
-      "verifiedAt": "2026-12-29"
-    },
-    {
-      "id": "toss-bluna-wipes-pure-cap-100-10",
-      "title": "블루나 본 물티슈 퓨어 캡형 저자극 대용량, 100매, 10팩, 1박스",
-      "category": "출산/유아",
-      "source": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "참고가 8,590원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "100매 10팩(1,000매·한 장당 약 8.6원) · 정가 15,900원에서 45% 할인 · 물티슈 베스트 1위 · '지금 30일 내 최저가예요' 표시 · 평점 4.4(리뷰 6,508) · 84일 추적 최저 8,580원(11/14)과 10원 차 · 12/29 랭킹박스 기준 8,590원",
-      "url": "https://toss.shopping/_m/lKN2tVpk",
-      "verifiedAt": "2026-12-29"
-    },
-    {
       "id": "coupang-snuggle-hugable-cotton-2l",
       "title": "스너글 초고농축 섬유유연제 오리지널 허거블 코튼 본품, 2L, 1개",
       "category": "생활/주방",
@@ -792,19 +488,6 @@
       "verifiedAt": "2026-12-28"
     },
     {
-      "id": "toss-mowuchon-frank-sausage-500g-5",
-      "title": "목우촌 주부9단 프랑크 소시지, 500g, 5개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "후랑크소시지 2위",
-      "priceText": "참고가 20,000원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "500g 5개(총 2.5kg·100g당 약 800원) · 정가 44,900원에서 55% 할인 · 다나와 최저가 32,870원(쿠팡)보다 12,870원 저렴, 시세 100g당 1,340원 대비 약 40% 저렴 · 12/10 하루특가 18,000원이 추적 최저 · 평점 4.8(리뷰 2,824) · 농협목우촌 공식 판매 · 무료배송",
-      "url": "https://toss.shopping/_m/1Nukkggp",
-      "verifiedAt": "2026-12-28"
-    },
-    {
       "id": "coupang-merzy-first-pen-eyeliner-oreo-2",
       "title": "머지 더 퍼스트 펜 아이라이너 0.5g, 오레오, 2개",
       "category": "뷰티",
@@ -815,19 +498,6 @@
       "discount": "50%",
       "note": "0.5g 2개(1개당 약 3,950원) · 정가 15,800원에서 50% 할인된 골드박스가 · 30일 최고가 9,300원보다 1,400원(15%) 저렴, 1개입 5,680원보다 1개당 약 30% 저렴 · 최근 90일 최저 6,210원(9/19) 기록은 있음 · 상품평 12만+개(4.5) · 로켓배송 무료배송",
       "url": "https://link.coupang.com/a/jQXKTkk9Cu",
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "id": "toss-sparkle-water-unlabeled-500ml-40",
-      "title": "스파클 생수 무라벨, 500ml, 40병",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "국산생수 1위",
-      "priceText": "참고가 6,890원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "500ml 40병(총 20L·1병당 약 172원·100ml당 약 34원) · 정가 12,000원에서 42% 할인, 직전 8,870원에서 22% 하락 · 104일 평균 8,428원보다 약 18% 저렴(최저 5,900원·10/8 하루특가) · G마켓 쿠폰가 7,040원·쿠팡 동일 무라벨 40병 16,800원보다 저렴 · 평점 4.8(리뷰 20,831) · 무료배송",
-      "url": "https://toss.shopping/_m/zMuC7V3e",
       "verifiedAt": "2026-12-28"
     },
     {
@@ -844,19 +514,6 @@
       "verifiedAt": "2026-12-28"
     },
     {
-      "id": "toss-petit-luge-embossing-wipes-cap-100-10",
-      "title": "쁘띠루쥬 데일리 엠보싱 물티슈 캡형, 50평량, 100매, 10팩",
-      "category": "생활/주방",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "참고가 9,200원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "100매 10팩(1,000매·한 장당 약 9.2원) · 정가 15,900원에서 42% 할인 · 쿠팡 같은 브랜드 동일 구성 10,900원(최근 3주 평균, 역대 최저 10,240원)보다 1,700원 저렴 · 패션플러스 14,730원 · 평점 4.5(리뷰 105) · '지금 30일 내 최저가예요' 표시 · 무료배송",
-      "url": "https://toss.shopping/_m/T3zojtWB",
-      "verifiedAt": "2026-12-28"
-    },
-    {
       "id": "coupang-blauwolf-air-easy-pro-bldc-dryer-black",
       "title": "블라우풍트 에어이지 프로 에어홀 BLDC 드라이기 BLP-HD7300 1500W, BLP-HD7300K, 블랙",
       "category": "가전/디지털",
@@ -869,19 +526,6 @@
       "url": "https://link.coupang.com/a/jQN5VmJoYK",
       "verifiedAt": "2026-12-28",
       "isHot": true
-    },
-    {
-      "id": "toss-acro-ibody-100-scale-white",
-      "title": "ACRO 스마트 디지털 체중계, ibody-100, 화이트, 1개",
-      "category": "가전/디지털",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "참고가 12,190원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "정가 34,900원에서 65% 할인된 오늘의 하루특가 · 쿠팡 아크로 스마트 바디 체중계(ibody-100) 17,100원·11번가 18,130원·오늘의집 19,800원보다 5,000~7,600원 저렴 · 40일 추적 평균 15,950원보다 약 24% 저렴(추적 최저 11,500원·10/11) · 평점 4.6(리뷰 627) · '지금 30일 내 최저가예요' 표시 · 토스쇼핑 베스트 29위 · 무료배송",
-      "url": "https://toss.shopping/_m/vvMfLBsp",
-      "verifiedAt": "2026-12-28"
     },
     {
       "id": "coupang-duracell-alkaline-aa-12",
@@ -907,19 +551,6 @@
       "discount": "52%",
       "note": "470ml 24개(총 11.28L) · 개당 약 913원·100ml당 약 194원 · 정가 46,000원에서 52% 할인된 골드박스 특가 · 다나와 최저가 26,110원(12/22 기준)보다 약 4,200원 저렴 · 2,000원 쿠폰 적용 시 와우회원 19,910원(개당 약 830원·100ml당 177원) · 로켓배송",
       "url": "https://link.coupang.com/a/jQCKKtbHye",
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "id": "toss-cheongnyeon-sesame-oil-350ml",
-      "title": "청년참기름, 350ml, 1개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "참고가 9,500원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "350ml 1개(100ml당 약 2,714원) · 오늘의 하루특가 · 22일치 가격 기록 최저 10,800원에서 9,500원으로 약 12% 더 내려간 특가 · 평점 4.7(리뷰 7,556) · '지금 30일 내 최저가예요' 표시",
-      "url": "https://toss.shopping/_m/dfdxpRWi",
       "verifiedAt": "2026-12-28"
     },
     {
@@ -975,19 +606,6 @@
       "verifiedAt": "2026-12-28"
     },
     {
-      "id": "toss-syurio-archive-leather-sneakers-brown-240",
-      "title": "슈리오 아카이브 천연소가죽 스니커즈, 브라운, 240mm, 1켤레",
-      "category": "패션/잡화",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "참고가 29,900원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "천연소가죽 스니커즈 · 오늘 하루특가 66% 할인 · 에누리 최저가 36,710원(무료배송)보다 6,810원 저렴, 대부분 판매처 44,000~53,000원대 · '30일 내 최저가' 표시 · 평점 5.0(4)",
-      "url": "https://toss.shopping/_m/N6edNszg",
-      "verifiedAt": "2026-12-28"
-    },
-    {
       "id": "coupang-mantu-milk-velvet-fleece-blanket",
       "title": "MANTU 사계절용 밀크 벨벳 극세사 담요",
       "category": "홈/인테리어",
@@ -998,19 +616,6 @@
       "discount": "66%",
       "note": "사계절용 밀크 벨벳 극세사 담요 · 기본 옵션 기준 7,990원, 색상·옵션별 가격 차이 있음 · 최근 3개월 평균 9,254원·최저 7,500원 수준의 저가 · 로켓직구 상품이라 배송비 2,500원이 별도로 붙을 수 있음",
       "url": "https://link.coupang.com/a/jQyFtmR964",
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "id": "toss-merhent-car-solid-deodorizer-airy-herb-250-4",
-      "title": "메르헨트 차량용 고체탈취제, 에어리 허브, 250g, 4개",
-      "category": "자동차/공구",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "참고가 19,890원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "250g 4개(개당 약 4,973원) · 75% 할인 · 시세 최저 25,900원보다 6,000원 저렴 · '30일 내 최저가' 표시 · 평점 4.5(68)",
-      "url": "https://toss.shopping/_m/rg8HMlWm",
       "verifiedAt": "2026-12-28"
     },
     {
@@ -1027,32 +632,6 @@
       "verifiedAt": "2026-12-28"
     },
     {
-      "id": "toss-labntools-wrist-gyroball",
-      "title": "랩앤툴스 악력 손목 강화 무소음 자이로볼, 1개",
-      "category": "스포츠/레저",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "참고가 6,100원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "정가 9,000원에서 32% 할인 · 스포츠/레저 1위 · 에누리 최저 4,840원에 배송비 3,000원을 더한 7,840원보다 저렴(무료배송) · 127일 추적 최저가 구간 · 평점 4.5(807)",
-      "url": "https://toss.shopping/_m/p6P3lJip",
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "id": "toss-br-berry-strawberry-milk-190-24",
-      "title": "배스킨라빈스 베리베리 스트로베리 우유, 190ml, 24개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "참고가 10,900원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "190ml 24개(4,560ml) · 100ml당 239원 · 쿠팡 14,900원보다 4,000원 저렴 · 평점 4.8(6,392) · 정가 24,000원(54% 할인)",
-      "url": "https://toss.shopping/_m/te9yhALr",
-      "verifiedAt": "2026-12-28"
-    },
-    {
       "id": "coupang-comet-kitchen-towel-2ply-200-4",
       "title": "코멧 천연펄프 키친타올 2겹 200매, 4롤, 1개",
       "category": "생활/주방",
@@ -1063,19 +642,6 @@
       "discount": "58%",
       "note": "200매 4롤(총 800매) 구성이라 100매당 약 499원꼴입니다. 헤이딜 기준 최근 90일 최저가(역대 최저 구간)로 확인됐습니다.",
       "url": "https://link.coupang.com/a/jQj8vvcfhA",
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "id": "toss-bibigo-wanggyoja-kimchi-3p",
-      "title": "비비고 왕교자, 1.05kg, 2봉 + 김치왕교자, 1.05kg, 1봉",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "참고가 22,900원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "3.15kg(1.05kg×3봉) · 100g당 727원 · 쿠팡 단품 합계 33,650원보다 약 32% 저렴 · 평점 4.8(96) · 내일도착",
-      "url": "https://toss.shopping/_m/LiZ1t8Fm",
       "verifiedAt": "2026-12-28"
     },
     {
@@ -1092,32 +658,6 @@
       "verifiedAt": "2026-12-28"
     },
     {
-      "id": "toss-foodathome-rice-tteokguk-1kg-3",
-      "title": "푸드앳홈 쌀떡국떡, 1kg, 3개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "참고가 9,900원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "1kg 3개(3kg) · 100g당 330원 · 롯데홈쇼핑 13,275원보다 약 25% 저렴 · 평점 4.5(1,276) · 정가 14,900원(33% 할인) · 오전 커뮤니티 8,900원 제보도",
-      "url": "https://toss.shopping/_m/pdDUaj1t",
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "id": "toss-sangwa-yunseo-dalbam-30g-20",
-      "title": "산과들에 윤서의달밤, 30g, 20봉",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "참고가 11,300원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "30g 20봉(600g) · 100g당 1,883원 · CJ온스타일·롯데ON 12,300원보다 1,000원 저렴 · 평점 4.7(2,631) · 맛밤 1위 · 정가 25,900원(56% 할인)",
-      "url": "https://toss.shopping/_m/js5wnLJ7",
-      "verifiedAt": "2026-12-28"
-    },
-    {
       "id": "coupang-xiaomi-mijia-humidifier-ii-4l",
       "title": "샤오미 미지아 대용량 가습기 II 4L, MJJSQ06DY",
       "category": "가전/디지털",
@@ -1131,19 +671,6 @@
       "verifiedAt": "2026-12-28"
     },
     {
-      "id": "toss-johnsonville-budaejjigae-500g-3",
-      "title": "쟌슨빌 더진한 부대찌개, 500g, 3개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "참고가 13,100원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "500g 3개(1.5kg) · 100g당 873원 · 11번가 4팩 21,200원(3팩 환산 15,900원)보다 약 18% 저렴 · 평점 4.6(1,546) · 정가 18,900원(30% 할인)",
-      "url": "https://toss.shopping/_m/Vh8TNgtv",
-      "verifiedAt": "2026-12-28"
-    },
-    {
       "id": "coupang-comet-sobaek-toilet-paper-30m-30",
       "title": "코멧 순백 3겹 라벤더 바닐라 롤화장지, 30m, 30개입, 1개",
       "category": "생활/주방",
@@ -1154,19 +681,6 @@
       "discount": "39%",
       "note": "30m 3겹 30롤 구성으로 한 롤당 약 400원, 10m당 약 133원꼴입니다. 정가 19,900원에서 39% 할인된 가격입니다.",
       "url": "https://link.coupang.com/a/jPWCUdH8JU",
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "id": "toss-jeju-tangerine-daegwa-10kg",
-      "title": "제주 감귤, 대과, 10kg, 1박스",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "선착순특가",
-      "priceText": "참고가 8,990원",
-      "priceNote": "커뮤니티·특가 확인 · 변동/타겟 가능",
-      "note": "10kg 1박스 · 100g당 90원 · 쿠팡 10kg 12,000~15,900원 대비 저렴(최저 8,900원과 동급) · 평점 4.2(3,188) · 정가 21,900원(58% 할인)",
-      "url": "https://toss.shopping/_m/VJrD9Lek",
       "verifiedAt": "2026-12-28"
     },
     {
@@ -1271,42 +785,6 @@
       "discount": "50%",
       "note": "170g 10개 구성으로 한 개당 960원, 10g당 약 56원꼴입니다. 정가 19,500원에서 50% 할인된 가격입니다.",
       "url": "https://link.coupang.com/a/jPWIrNpbcO",
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "id": "toss-issine-pogi-kimchi-5kg",
-      "title": "이씨네김치 이씨네 전라도 포기김치, 5kg, 1개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "앱에서 가격 확인",
-      "note": "5kg 1개 구성 · 무료배송 · 내일출발 · 평점 4.4 (리뷰 5,524) · 포기김치 1위 · 판매자 이씨네식품",
-      "url": "https://toss.shopping/_m/9Mv5v1et",
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "id": "toss-sigeumchi-1kg",
-      "title": "국내산 노지 시금치, 1kg, 1개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "앱에서 가격 확인",
-      "note": "1kg 1개 구성 · 무료배송 · 평점 4.2 (리뷰 1,567) · 판매자 이모뜰",
-      "url": "https://toss.shopping/_m/N2jrJPc9",
-      "verifiedAt": "2026-12-28"
-    },
-    {
-      "id": "toss-jeju-noji-gamgyul-10kg",
-      "title": "제주 노지 감귤, 최대16brix, 10kg, 1개",
-      "category": "식품",
-      "source": "토스쇼핑",
-      "merchant": "토스쇼핑",
-      "badge": "지금 30일 내 최저가예요",
-      "priceText": "앱에서 가격 확인",
-      "note": "10kg 1개 구성 · 무료배송 · 평점 5 (리뷰 32) · 귤 2위 · 판매자 앤버스",
-      "url": "https://toss.shopping/_m/vbc1PYjt",
       "verifiedAt": "2026-12-28"
     },
     {
