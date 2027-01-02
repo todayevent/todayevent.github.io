@@ -741,14 +741,14 @@
     note.id = 'cvsArchiveNote';
     note.setAttribute('role', 'status');
     note.style.cssText = 'margin:8px 0 0;padding:8px 11px;border-radius:11px;background:#eef0f3;color:#344054;border:1px solid rgba(52,64,84,.2);font-size:12px;font-weight:800;line-height:1.5;';
-    note.textContent = '🗂️ 2027년 1월 행사 목록이에요 — 행사가 종료된 지난달 자료입니다. 새 달 행사는 기본 화면에서 볼 수 있어요.';
+    note.textContent = '🗂️ ' + '2026' + '년 12월 행사 목록이에요 — 행사가 종료된 지난달 자료입니다. 새 달 행사는 기본 화면에서 볼 수 있어요.';
     hero.insertAdjacentElement('afterend', note);
   }
   function applyArchive(on) {
     state.archive = !!on;
     state.page = 1;
     items = state.archive ? archiveItems : liveItems;
-    if (monthLabelEl) monthLabelEl.textContent = state.archive ? '2027년 1월 · 종료' : liveMonthText;
+    if (monthLabelEl) monthLabelEl.textContent = state.archive ? ('2026' + '년 12월 · 종료') : liveMonthText;
     if (archiveBtn) {
       archiveBtn.setAttribute('aria-pressed', state.archive ? 'true' : 'false');
       archiveBtn.textContent = state.archive ? '↩️ 2027년 1월 (현재) 보기' : '🗂️ 종료 (2026-12) 보기';
