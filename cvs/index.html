@@ -108,6 +108,9 @@
 .cvs-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; line-height: 1.4; letter-spacing: -.01em; white-space: nowrap; }
 .cvs-badge.is-11 { background: var(--today-bg); color: var(--today); }
 .cvs-badge.is-21 { background: var(--warn-bg); color: var(--warn-text); }
+.cvs-badge.is-ended { background: #eef0f3; color: #475467; }
+.cvs-archive-btn { margin-top: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 800; line-height: 1.3; cursor: pointer; }
+.cvs-archive-btn[aria-pressed="true"] { background: #1f2937; border-color: #1f2937; color: #ffffff; }
 .cvs-cat { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-size: 10px; font-weight: 700; line-height: 1.4; white-space: nowrap; }
 .cvs-name { margin: 5px 0 0; font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -.02em; }
 .cvs-price { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
@@ -195,6 +198,7 @@
     <section class="hero" aria-labelledby="cvsHeading">
       <h1 id="cvsHeading">편의점 1+1·2+1 행사</h1>
       <p><span id="cvsMonthLabel">2027년 1월</span> · CU·GS25·세븐일레븐·이마트24</p>
+      <button type="button" class="cvs-archive-btn" id="cvsArchiveBtn" aria-pressed="false">🗂️ 종료 (2026-12) 보기</button>
     </section>
 
     <!-- CVS_BEST_LINK_START -->
@@ -467,7 +471,12 @@
   var NAMES = { cu: 'CU', gs25: 'GS25', seven: '세븐일레븐', emart24: '이마트24' };
   var TAB_COUNT_IDS = { cu: 'cvsTabCountCu', gs25: 'cvsTabCountGs25', seven: 'cvsTabCountSeven', emart24: 'cvsTabCountEmart24' };
   var PAGE_SIZE = 30;
-  var state = { brand: 'cu', filter: 'all', kcat: '전체', query: '', page: 1 };
+  var state = { brand: 'cu', filter: 'all', kcat: '전체', query: '', page: 1, archive: false };
+  var liveItems = null;
+  var archiveItems = null;
+  var archiveBtn = document.getElementById('cvsArchiveBtn');
+  var monthLabelEl = document.getElementById('cvsMonthLabel');
+  var liveMonthText = monthLabelEl ? monthLabelEl.textContent : '2027년 1월';
   var items = null; // fetch('../cvs.json') 성공 시 전체 데이터 배열
   var brandCounts = null;
 
@@ -506,6 +515,7 @@
     return '      <article class="cvs-item" data-brand="' + esc(it.brand) + '" data-promo="' + esc(it.promo) + '" data-category="' + esc(it.category) + '" data-kcat="' + esc(kcatOf(it.name)) + '" data-name="' + esc(it.name) + '">\n' +
       '        <div class="cvs-item-top">\n' +
       '          <span class="cvs-badge ' + promoCls + '">' + esc(it.promo) + '</span>\n' +
+      (state.archive ? '          <span class="cvs-badge is-ended">종료</span>\n' : '') +
       '          <span class="cvs-cat">' + esc(it.category) + '</span>\n' +
       '        </div>\n' +
       '        <h3 class="cvs-name">' + esc(it.name) + '</h3>\n' +
@@ -712,11 +722,55 @@
       .then(function (json) {
         if (!json || !json.items || !json.items.length) return;
         items = json.items;
+        liveItems = json.items;
         checkMonthExpired(json.month);
         hydrateCounts();
         render();
       })
       .catch(function () { /* 실패 시 정적 20개 카드 필터링 유지 */ });
+  }
+
+  /* 🗂️ 종료 (2026-12): 지난달 목록(별도 보존본)을 '종료' 배지와 함께 조회한다. 기본 화면은 현 2027-01 그대로. */
+  function setArchiveNote(on) {
+    var old = document.getElementById('cvsArchiveNote');
+    if (!on) { if (old) old.parentNode.removeChild(old); return; }
+    if (old) return;
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+    var note = document.createElement('p');
+    note.id = 'cvsArchiveNote';
+    note.setAttribute('role', 'status');
+    note.style.cssText = 'margin:8px 0 0;padding:8px 11px;border-radius:11px;background:#eef0f3;color:#344054;border:1px solid rgba(52,64,84,.2);font-size:12px;font-weight:800;line-height:1.5;';
+    note.textContent = '🗂️ 2027년 1월 행사 목록이에요 — 행사가 종료된 지난달 자료입니다. 새 달 행사는 기본 화면에서 볼 수 있어요.';
+    hero.insertAdjacentElement('afterend', note);
+  }
+  function applyArchive(on) {
+    state.archive = !!on;
+    state.page = 1;
+    items = state.archive ? archiveItems : liveItems;
+    if (monthLabelEl) monthLabelEl.textContent = state.archive ? '2027년 1월 · 종료' : liveMonthText;
+    if (archiveBtn) {
+      archiveBtn.setAttribute('aria-pressed', state.archive ? 'true' : 'false');
+      archiveBtn.textContent = state.archive ? '↩️ 2027년 1월 (현재) 보기' : '🗂️ 종료 (2026-12) 보기';
+    }
+    setArchiveNote(state.archive);
+    hydrateCounts();
+    render();
+  }
+  if (archiveBtn) {
+    archiveBtn.addEventListener('click', function () {
+      if (state.archive) { applyArchive(false); return; }
+      if (archiveItems) { applyArchive(true); return; }
+      if (!window.fetch) return;
+      fetch('../cvs-2026-12.json')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (json) {
+          archiveItems = (json && json.items) ? json.items : [];
+          if (!archiveItems.length) return;
+          applyArchive(true);
+        })
+        .catch(function () { if (archiveBtn) archiveBtn.textContent = '지난달 목록을 불러오지 못했어요'; });
+    });
   }
 })();
 </script>

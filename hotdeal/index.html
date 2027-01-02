@@ -136,7 +136,7 @@
           <button type="button" class="chip sort-chip active" data-sort="new" aria-pressed="true">최신순</button>
           <span class="chip-sep" aria-hidden="true"></span>
           <button type="button" class="chip active" data-category="전체" aria-pressed="true">전체</button>
-          <button type="button" class="chip" data-ended="1" aria-pressed="false">종료</button>
+          <button type="button" class="chip best-chip" data-best="1" aria-pressed="false">🔥 오늘의 BEST</button>
           <button type="button" class="chip save-chip" data-saved="1" aria-pressed="false">♥ 찜 <span data-save-count="deal:">0</span></button>
           <button type="button" class="chip" data-category="식품" aria-pressed="false">식품</button>
           <button type="button" class="chip" data-category="생활/주방" aria-pressed="false">생활/주방</button>
@@ -150,12 +150,6 @@
           <button type="button" class="chip" data-category="문구/도서" aria-pressed="false">문구/도서</button>
           <button type="button" class="chip" data-category="자동차/공구" aria-pressed="false">자동차/공구</button>
           <button type="button" class="chip" data-category="완구/취미" aria-pressed="false">완구/취미</button>
-        </div>
-        <div class="price-chips" id="priceChips" role="group" aria-label="가격대 필터">
-          <button type="button" class="pchip active" data-max="0" aria-pressed="true">전체 가격</button>
-          <button type="button" class="pchip" data-max="5000" aria-pressed="false">5천원 이하</button>
-          <button type="button" class="pchip" data-max="10000" aria-pressed="false">1만원 이하</button>
-          <button type="button" class="pchip" data-max="20000" aria-pressed="false">2만원 이하</button>
         </div>
       </section>
 
@@ -178,11 +172,6 @@
         <div class="feed-empty" id="dealEmptyFilter" hidden>
           <strong>조건에 맞는 핫딜이 없어요</strong>
           <p>검색어·분류·가격대를 바꿔 보세요.</p>
-        </div>
-        <div class="feed-empty" id="dealEmptyEnded" hidden>
-          <div class="feed-empty-icon" aria-hidden="true">🗂️</div>
-          <strong>종료된 특가가 아직 없어요</strong>
-          <p>종료된 핫딜은 삭제하지 않고 여기에 모아 둡니다.</p>
         </div>
         <div class="feed-empty" id="dealEmptyCategory" hidden>
           <div class="feed-empty-icon" aria-hidden="true">🧺</div>
@@ -241,7 +230,16 @@
   var PAGE = 20;
   var deals = [];
   var updatedAt = '';
-  var state = { category: '전체', query: '', maxPrice: 0, page: 1, ended: false, savedOnly: false };
+  var state = { category: '전체', query: '', maxPrice: 0, page: 1, ended: false, savedOnly: false, bestOnly: false };
+
+  /* 상품별 실제 리뷰 수(안내 문구의 '리뷰 N' 표기에서만 읽는다 — 지어낸 판매량 없음). 없으면 null */
+  function reviewCount(d) {
+    var m = String((d && d.note) || '').match(/리뷰\s*([0-9][0-9,]*)/);
+    if (!m) return null;
+    var n = parseInt(m[1].replace(/,/g, ''), 10);
+    return isFinite(n) ? n : null;
+  }
+  var BEST_LIMIT = 12;
 
   function seoulTodayStr() {
     try {
@@ -256,7 +254,7 @@
     }
   }
 
-  /* 종료 판정: status=ended(종료 표시) 또는 마감일이 지난 경우. 종료 특가는 삭제하지 않고 '종료' 필터에서만 보여 준다. */
+  /* 종료 판정: status=ended(종료 표시) 또는 마감일이 지난 경우. 핫딜에는 '종료' 탭이 없으므로 종료 특가는 목록에 노출하지 않는다(데이터는 삭제하지 않고 보존). */
   function isEndedDeal(d) {
     if (String((d && d.status) || '').toLowerCase() === 'ended') return true;
     if (d && d.deadline) return String(d.deadline) < seoulTodayStr();
@@ -397,7 +395,8 @@
   }
 
   function matches(d) {
-    if (!!state.ended !== isEndedDeal(d)) return false;
+    if (isEndedDeal(d)) return false;
+    if (state.bestOnly && reviewCount(d) === null) return false;
     if (state.savedOnly && !(window.DonjupSaved && window.DonjupSaved.has('deal:' + (d.id || '')))) return false;
     var cat = String(d.category || '기타').trim();
     if (state.category !== '전체' && cat !== state.category) return false;
@@ -490,6 +489,13 @@
     }
     readyEl.hidden = true;
     var filtered = deals.filter(matches);
+    if (state.bestOnly) {
+      filtered = filtered.slice().sort(function (a, b) {
+        var ca = reviewCount(a) || 0, cb = reviewCount(b) || 0;
+        if (cb !== ca) return cb - ca;
+        return (b.isHot ? 1 : 0) - (a.isHot ? 1 : 0);
+      }).slice(0, BEST_LIMIT);
+    }
     var totalPages = Math.max(1, Math.ceil(filtered.length / PAGE));
     if (state.page < 1) state.page = 1;
     if (state.page > totalPages) state.page = totalPages;
@@ -511,8 +517,10 @@
     if (emptyCatEl) emptyCatEl.hidden = !noCategoryDeals;
     renderReco();
     renderPagination(totalPages, filtered.length);
-    var isFiltered = state.category !== '전체' || state.query.trim() !== '' || state.maxPrice > 0 || state.ended || state.savedOnly;
-    if (isFiltered) {
+    var isFiltered = state.bestOnly || state.category !== '전체' || state.query.trim() !== '' || state.maxPrice > 0 || state.ended || state.savedOnly;
+    if (state.bestOnly) {
+      countEl.textContent = '🔥 오늘의 BEST ' + filtered.length + '개 · 리뷰 많은 순';
+    } else if (isFiltered) {
       countEl.textContent = filtered.length + '개 표시 · 전체 ' + deals.length + '개';
     } else {
       countEl.textContent = filtered.length + '개' + (updatedAt ? ' · ' + formatDate(updatedAt) + ' 기준' : '');
@@ -566,6 +574,23 @@
         render();
         return;
       }
+      if (chip.hasAttribute('data-best')) {
+        state.bestOnly = !state.bestOnly;
+        if (state.bestOnly) state.category = '전체';
+        chip.classList.toggle('active', state.bestOnly);
+        chip.setAttribute('aria-pressed', state.bestOnly ? 'true' : 'false');
+        chips.forEach(function (c) {
+          if (c === chip) return;
+          if (!c.hasAttribute('data-category')) return;
+          var on = c.getAttribute('data-category') === state.category;
+          c.classList.toggle('active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        state.page = 1;
+        syncUrl(1);
+        render();
+        return;
+      }
       if (chip.hasAttribute('data-ended')) {
         state.ended = true;
         state.category = '전체';
@@ -575,8 +600,9 @@
       }
       state.page = 1;
       syncUrl(1);
+      if (chip.hasAttribute('data-category')) state.bestOnly = false;
       chips.forEach(function (c) {
-        if (c.hasAttribute('data-sort') || c.hasAttribute('data-saved')) return;
+        if (c.hasAttribute('data-sort') || c.hasAttribute('data-saved') || c.hasAttribute('data-best')) return;
         var on = c === chip;
         c.classList.toggle('active', on);
         c.setAttribute('aria-pressed', on ? 'true' : 'false');
