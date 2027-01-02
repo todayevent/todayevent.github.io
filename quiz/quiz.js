@@ -585,7 +585,7 @@
   var RESULT_PANELS = {
     type: 'typeResult', grade: 'gradeResult', common: 'commonResult', color: 'colorResult',
     psych: 'psychResult', abscolor: 'mcResult', reaction: 'rxResult', timer10: 'tmResult',
-    num25: 'numResult', nummem: 'memResult', 'coin-bear': 'cbResult', 'spot-cafe': 'scResult'
+    num25: 'numResult', nummem: 'memResult', 'coin-bear': 'cbResult', 'spot-cafe': 'scResult', 'escape-bear': 'ebResult'
   };
 
   function syncAffiliates() {
@@ -1090,7 +1090,8 @@
     timer10: 'quiz:timer10:best',
     num25: 'quiz:num25:best',
     nummem: 'quiz:nummem:best',
-    'spot-cafe': 'quiz:spot-cafe:best'
+    'spot-cafe': 'quiz:spot-cafe:best',
+    'escape-bear': 'quiz:escape-bear:best'
   };
   var RECENT_KEYS = {
     type: 'quiz:type:recent',
@@ -1099,6 +1100,7 @@
     psych: 'quiz:psych:recent'
   };
   var GAME_LABELS = [
+    { key: 'escape-bear', icon: '🔐', label: '방탈출' },
     { key: 'coin-bear', icon: '🐻', label: '곰돌이' },
     { key: 'color', icon: '🎨', label: '다른 색 찾기' },
     { key: 'abscolor', icon: '🌈', label: '절대색감' },
@@ -1157,6 +1159,7 @@
     if (key === 'num25') return Number(v.sec || 0).toFixed(2) + '초';
     if (key === 'nummem') return (v.digits || 0) + '자리';
     if (key === 'spot-cafe') return v.cleared && v.timeMs ? (v.timeMs / 1000).toFixed(1) + '초' : null;
+    if (key === 'escape-bear') return v.cleared && v.timeMs ? (v.timeMs / 1000).toFixed(1) + '초' : null;
     return null;
   }
 
@@ -1193,6 +1196,10 @@
     setText($('scBestIntro'), scBest && scBest.cleared && scBest.timeMs
       ? '최고 기록: 5/5 · ' + (scBest.timeMs / 1000).toFixed(1) + '초 · ' + (scBest.score || 0) + '점 · 재미로 즐기는 무료 웹게임이에요'
       : '최고 기록: 아직 없음 · 재미로 즐기는 무료 웹게임이에요');
+    var ebBest = readStore(BEST_KEYS['escape-bear']);
+    setText($('ebBestIntro'), ebBest && ebBest.cleared && ebBest.timeMs
+      ? '최고 기록: ' + (ebBest.timeMs / 1000).toFixed(1) + '초 · ' + (ebBest.score || 0) + '점 · 재미로 즐기는 무료 방탈출 게임이에요'
+      : '최고 기록: 아직 없음 · 재미로 즐기는 무료 방탈출 게임이에요');
   }
 
   /* ---- 결과 축하 꽃가루 + 선택 타일 BEST 칩 (아케이드 폴리시) ---- */
@@ -1225,7 +1232,7 @@
   }
 
   function initResultCelebration() {
-    var ids = ['typeResult', 'gradeResult', 'commonResult', 'colorResult', 'psychResult', 'mcResult', 'rxResult', 'tmResult', 'numResult', 'memResult', 'cbResult', 'scResult'];
+    var ids = ['typeResult', 'gradeResult', 'commonResult', 'colorResult', 'psychResult', 'mcResult', 'rxResult', 'tmResult', 'numResult', 'memResult', 'cbResult', 'scResult', 'ebResult'];
     if (typeof MutationObserver === 'undefined') return;
     var obs = new MutationObserver(function (muts) {
       for (var i = 0; i < muts.length; i++) {
@@ -2682,7 +2689,8 @@
   var CB_BG_SRC = 'assets/bear-game-bg.png';
   var CB_SPRITE_SRC = 'assets/bear-sprite.png';
   var CB_SPRITE_RATIO = 629 / 500;
-  var CB_EDGE = 54; /* 곰돌이 스프라이트 반폭 — 화면 밖으로 잘리지 않게 */
+  var CB_EDGE = 38; /* 곰돌이 스프라이트 반폭(30% 축소 반영) — 화면 밖으로 잘리지 않게 */
+  var CB_BEAR_W = 84; /* 곰돌이 스프라이트 표시 폭(기존 120 → 약 30% 축소) */
   var cbArt = { started: false, bg: null, sprite: null, bgOk: false, spriteOk: false, sprites: null };
   var cb = {
     playing: false, paused: false, raf: 0, lastT: 0, w: 360, h: 440, dpr: 1,
@@ -3192,7 +3200,7 @@
 
     /* 아이템 이동 · 충돌 */
     var catchX = cb.bearX;
-    var catchY = cb.h - 80;
+    var catchY = cb.h - 56;
     var mult = cb.fever > 0 ? 2 : 1;
     for (var i = 0; i < cb.items.length; i++) {
       var it = cb.items[i];
@@ -3223,7 +3231,7 @@
       }
       var dx = Math.abs(it.x - catchX);
       var dy = Math.abs(it.y - catchY);
-      if (dx < 42 && dy < 40) {
+      if (dx < 30 && dy < 28) {
         cbCatch(it, mult);
         if (!cb.playing) return;
       }
@@ -3291,6 +3299,7 @@
     ctx.fillStyle = 'rgba(120,80,20,.18)'; ctx.fill();
     ctx.translate(x, cb.h - 2 + bob);
     ctx.rotate(tilt);
+    ctx.scale(0.7, 0.7);
     ctx.scale(1 + Math.max(0, mood) * 0.08, 1);
     var line = '#c08a4e';
     ctx.beginPath(); ctx.ellipse(0, -30, 27, 30, 0, 0, Math.PI * 2);
@@ -3485,12 +3494,12 @@
     var rec = Math.max(0, cb.recoil);
     var lift = rec > 0 ? Math.sin(rec * Math.PI) * 7 : 0;
     var bob = Math.sin(cb.elapsed * 3.4) * 1.5;
-    var W = 120, H = W * CB_SPRITE_RATIO;
+    var W = CB_BEAR_W, H = W * CB_SPRITE_RATIO;
 
     /* 그림자 */
     ctx.save();
     ctx.beginPath();
-    ctx.ellipse(x - cb.hitDir * rec * 4, groundY - 4, 46 * (1 + squash * 0.5), 8, 0, 0, Math.PI * 2);
+    ctx.ellipse(x - cb.hitDir * rec * 4, groundY - 4, 32 * (1 + squash * 0.5), 6, 0, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(150,92,22,.22)';
     ctx.fill();
     ctx.restore();
@@ -3499,20 +3508,20 @@
     if (cb.fever > 0) {
       var pulse = 0.78 + Math.sin(cb.elapsed * 10) * 0.2;
       var ax = x, ay = groundY - H * 0.52;
-      var aura = ctx.createRadialGradient(ax, ay, 12, ax, ay, 118);
+      var aura = ctx.createRadialGradient(ax, ay, 10, ax, ay, 88);
       aura.addColorStop(0, 'rgba(255,228,120,' + (0.6 * pulse).toFixed(3) + ')');
       aura.addColorStop(0.5, 'rgba(255,196,70,' + (0.3 * pulse).toFixed(3) + ')');
       aura.addColorStop(1, 'rgba(255,196,70,0)');
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       ctx.fillStyle = aura;
-      ctx.beginPath(); ctx.arc(ax, ay, 118, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(ax, ay, 88, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
       /* 도는 반짝이 4개 */
       for (var i = 0; i < 4; i++) {
         var a = cb.elapsed * 2.4 + i * Math.PI / 2;
-        var ox = x + Math.cos(a) * 54;
-        var oy = groundY - H * 0.55 + Math.sin(a) * 30;
+        var ox = x + Math.cos(a) * 40;
+        var oy = groundY - H * 0.55 + Math.sin(a) * 22;
         ctx.save();
         ctx.globalAlpha = 0.9;
         cbDrawStarPath(ctx, ox, oy, 5 + Math.sin(cb.elapsed * 8 + i) * 1.5, a);
@@ -3533,10 +3542,10 @@
     if (cb.bearMood > 0.12) {
       ctx.save();
       ctx.globalAlpha = Math.min(1, cb.bearMood * 3);
-      cbDrawStarPath(ctx, x + 42, groundY - H * 0.86, 6, cb.elapsed * 3);
+      cbDrawStarPath(ctx, x + 30, groundY - H * 0.86, 5, cb.elapsed * 3);
       ctx.fillStyle = '#fffbe0';
       ctx.fill();
-      cbDrawStarPath(ctx, x - 46, groundY - H * 0.66, 4.5, -cb.elapsed * 2.4);
+      cbDrawStarPath(ctx, x - 32, groundY - H * 0.66, 4, -cb.elapsed * 2.4);
       ctx.fill();
       ctx.restore();
     }
@@ -4348,6 +4357,500 @@
     ].join('\n');
   }
 
+
+  /* ---------------- 탭 13: 🔐 곰돌이 다락방 비밀 금고 (3분 미니 방탈출 · 단서 4개 → 4자리 자물쇠) ---------------- */
+  var EB_CODE = '7453';
+  var EB_CLUES = [
+    {
+      key: 'clock', icon: '🕰️', title: '벽시계', sub: '🔍 확대해서 멈춘 시계를 살펴봤어요',
+      line: '시침은 7, 분침은 12를 가리켜요. 7시에 멈춘 벽시계!', count: '7시', pos: '첫째 자리', digit: '7',
+      x: 0.168, y: 0.293, hotId: 'ebHotClock', zone: 0.46, zx: 0.168, zy: 0.293
+    },
+    {
+      key: 'frame', icon: '🐻', title: '곰돌이 가족 액자', sub: '🔍 확대해서 액자 속 가족을 세어 봤어요',
+      line: '액자 속 곰돌이 가족은 모두 4명! (큰 곰 2 + 작은 곰 2)', count: '🐻×4', pos: '둘째 자리', digit: '4',
+      x: 0.400, y: 0.425, hotId: 'ebHotFrame', zone: 0.50, zx: 0.400, zy: 0.425
+    },
+    {
+      key: 'flower', icon: '🌸', title: '창가 화분', sub: '🔍 확대해서 화분의 꽃을 세어 봤어요',
+      line: '활짝 핀 분홍 꽃은 5송이! (봉오리 2개는 아직)', count: '🌸×5', pos: '셋째 자리', digit: '5',
+      x: 0.752, y: 0.514, hotId: 'ebHotFlower', zone: 0.44, zx: 0.752, zy: 0.475
+    },
+    {
+      key: 'books', icon: '📚', title: '책상 위 동화책', sub: '🔍 확대해서 책더미를 세어 봤어요',
+      line: '책상 위에 가지런히 쌓인 동화책은 3권!', count: '📚×3', pos: '넷째 자리', digit: '3',
+      x: 0.134, y: 0.607, hotId: 'ebHotBooks', zone: 0.42, zx: 0.134, zy: 0.607
+    }
+  ];
+  var EB_TIP_DEFAULT = '반짝이는 곳을 눌러 단서를 찾아보세요! · 금고를 누르면 비밀번호를 입력할 수 있어요';
+  var EB_TIP_READY = '단서 4개를 모두 찾았어요! 이제 비밀 금고를 눌러 4자리 비밀번호를 입력하세요 🔐';
+  var eb = {
+    playing: false, paused: false, open: null, inspectIdx: -1, locked: false, lockInput: false,
+    found: [false, false, false, false], foundCount: 0,
+    hintsLeft: 2, hintsUsed: 0, wrongTries: 0, hintHot: '', hintClearTimer: 0,
+    codeInput: '', elapsedMs: 0, finalMs: 0, lastTs: 0, lastSec: -1, raf: 0,
+    score: 0, unlockTimer: 0, sound: false, audio: null
+  };
+
+  function ebEnsureAudio() {
+    if (eb.audio) {
+      try { if (eb.audio.state === 'suspended') eb.audio.resume(); } catch (e) { /* ignore */ }
+      return;
+    }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try { eb.audio = new AC(); } catch (e) { eb.audio = null; }
+  }
+
+  function ebTone(freq, dur, type, vol, delay) {
+    if (!eb.sound || !eb.audio) return;
+    try {
+      var t0 = eb.audio.currentTime + (delay || 0);
+      var osc = eb.audio.createOscillator();
+      var g = eb.audio.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(eb.audio.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.03);
+    } catch (e) { /* ignore */ }
+  }
+
+  function ebBeep(kind) {
+    if (kind === 'tap') {
+      ebTone(520, 0.06, 'triangle', 0.05, 0);
+    } else if (kind === 'clue') {
+      ebTone(660, 0.1, 'triangle', 0.09, 0);
+      ebTone(880, 0.14, 'triangle', 0.08, 0.07);
+      ebTone(1175, 0.18, 'triangle', 0.07, 0.14);
+    } else if (kind === 'wrong') {
+      ebTone(190, 0.18, 'sawtooth', 0.06, 0);
+      ebTone(135, 0.22, 'sawtooth', 0.05, 0.09);
+    } else if (kind === 'hint') {
+      ebTone(980, 0.12, 'sine', 0.07, 0);
+      ebTone(1320, 0.16, 'sine', 0.06, 0.1);
+    } else if (kind === 'unlock') {
+      [523, 659, 784, 1047, 1319].forEach(function (f, i) { ebTone(f, 0.22, 'triangle', 0.09, i * 0.09); });
+    }
+  }
+
+  function ebSoundToggle() {
+    eb.sound = !eb.sound;
+    if (eb.sound) { ebEnsureAudio(); ebTone(880, 0.1, 'sine', 0.07, 0); }
+    var btn = $('ebSound');
+    if (btn) {
+      btn.setAttribute('aria-pressed', eb.sound ? 'true' : 'false');
+      btn.textContent = eb.sound ? '🔊 소리' : '🔇 소리';
+    }
+  }
+
+  function ebSetTip(text) { setText($('ebTip'), text); }
+
+  function ebFmtClock(ms) {
+    var s = Math.floor(ms / 1000);
+    var m = Math.floor(s / 60);
+    s = s % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function ebUpdateClock() {
+    var ms = eb.playing ? eb.elapsedMs : (eb.finalMs || eb.elapsedMs);
+    var txt = ebFmtClock(ms);
+    setText($('ebClock'), '⏱ ' + txt);
+    var ck = $('ebClock');
+    if (ck) ck.setAttribute('aria-label', '탈출 경과 시간 ' + txt);
+  }
+
+  function ebSyncHud() {
+    setText($('ebStep'), '단서 ' + eb.foundCount + ' / ' + EB_CLUES.length);
+    setText($('ebTrayCount'), eb.foundCount + ' / ' + EB_CLUES.length);
+    setText($('ebHintN'), String(eb.hintsLeft));
+    var hb = $('ebHint');
+    if (hb) hb.disabled = eb.hintsLeft <= 0 || !eb.playing;
+    var vault = $('ebHotVault');
+    if (vault) vault.classList.toggle('is-ready', eb.foundCount >= EB_CLUES.length);
+    ebUpdateClock();
+  }
+
+  function ebClearHint() {
+    var hs = document.querySelectorAll('.eb-hot.is-hint');
+    for (var i = 0; i < hs.length; i++) hs[i].classList.remove('is-hint');
+    eb.hintHot = '';
+    if (eb.hintClearTimer) { clearTimeout(eb.hintClearTimer); eb.hintClearTimer = 0; }
+  }
+
+  function ebShake(el) {
+    if (!el) return;
+    el.classList.remove('is-shake');
+    void el.offsetWidth;
+    el.classList.add('is-shake');
+    setTimeout(function () { el.classList.remove('is-shake'); }, 420);
+  }
+
+  function ebZoomBg(clue) {
+    var el = $('ebZoomImg');
+    if (!el || !clue) return;
+    var cw = el.clientWidth || (el.parentNode ? el.parentNode.clientWidth : 0);
+    var ch = el.clientHeight || cw;
+    if (!cw || !ch) return;
+    var z = clue.zone || 0.46;
+    var imgW = cw / z;
+    el.style.backgroundImage = 'url("assets/escape-attic.jpg")';
+    el.style.backgroundSize = imgW.toFixed(1) + 'px ' + imgW.toFixed(1) + 'px';
+    var offX = clue.zx * imgW - cw / 2;
+    offX = Math.max(0, Math.min(imgW - cw, offX));
+    var offY = clue.zy * imgW - ch * 0.30;
+    offY = Math.max(0, Math.min(imgW - ch, offY));
+    el.style.backgroundPosition = (-offX).toFixed(1) + 'px ' + (-offY).toFixed(1) + 'px';
+  }
+
+  function ebOpenInspect(idx) {
+    var c = EB_CLUES[idx];
+    if (!c) return;
+    var first = !eb.found[idx];
+    eb.open = 'inspect';
+    eb.inspectIdx = idx;
+    $('ebVault').hidden = true;
+    $('ebInspect').hidden = false;
+    ebZoomBg(c);
+    setText($('ebClueIco'), c.icon);
+    setText($('ebClueTitle'), c.title);
+    setText($('ebClueSub'), c.sub);
+    setText($('ebClueCount'), c.count);
+    setText($('ebClueLine'), c.line);
+    setText($('ebCluePos'), c.pos);
+    setText($('ebClueDigit'), c.digit);
+    var btn = $('ebClueClose');
+    if (btn) {
+      btn.textContent = first ? '단서 저장하고 닫기' : '닫기';
+      setTimeout(function () { try { btn.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }, 30);
+    }
+    if (first) {
+      eb.found[idx] = true;
+      eb.foundCount++;
+      var hot = $(c.hotId);
+      if (hot) hot.classList.add('is-found');
+      var item = document.querySelector('#ebTrayList .eb-tray-item[data-eb-clue="' + idx + '"]');
+      if (item) {
+        var d = item.querySelector('.eb-tray-digit');
+        if (d) d.textContent = c.digit;
+        item.classList.remove('is-found');
+        void item.offsetWidth;
+        item.classList.add('is-found');
+      }
+      ebBeep('clue');
+      ebClearHint();
+      if (eb.foundCount >= EB_CLUES.length) ebSetTip(EB_TIP_READY);
+      else ebSetTip('🔎 ' + c.title + '에서 ' + c.pos + ' 숫자 ' + c.digit + '을(를) 찾았어요! (' + eb.foundCount + ' / ' + EB_CLUES.length + ')');
+      ebSyncHud();
+    }
+  }
+
+  function ebCloseInspect() {
+    if (eb.open !== 'inspect') return;
+    $('ebInspect').hidden = true;
+    eb.open = null;
+    eb.inspectIdx = -1;
+  }
+
+  function ebHotTap(hot) {
+    if (!eb.playing || eb.paused || eb.open || eb.locked) return;
+    if (hot === 'vault') { ebOpenVault(); return; }
+    var idx = Number(hot);
+    if (isNaN(idx) || idx < 0 || idx >= EB_CLUES.length) return;
+    ebOpenInspect(idx);
+  }
+
+  function ebRenderSlots() {
+    var slots = document.querySelectorAll('#ebSlots .eb-slot');
+    for (var i = 0; i < slots.length; i++) {
+      var b = slots[i].querySelector('b');
+      if (b) b.textContent = eb.codeInput.charAt(i) || '·';
+      slots[i].classList.toggle('is-on', i < eb.codeInput.length);
+      if (eb.codeInput.charAt(i) === EB_CODE.charAt(i) && eb.codeInput.length > i && eb.locked) slots[i].classList.add('is-ok');
+      else if (!eb.locked) slots[i].classList.remove('is-ok');
+    }
+  }
+
+  function ebResetCode() {
+    eb.codeInput = '';
+    eb.lockInput = false;
+    var msg = $('ebVaultMsg');
+    if (msg) { msg.textContent = ''; msg.classList.remove('is-ok'); }
+    ebRenderSlots();
+  }
+
+  function ebOpenVault() {
+    if (!eb.playing || eb.locked) return;
+    eb.open = 'vault';
+    $('ebInspect').hidden = true;
+    $('ebVault').hidden = false;
+    $('ebVault').classList.remove('is-unlocked');
+    ebResetCode();
+    var tipEl = $('ebVaultTip');
+    if (tipEl) tipEl.textContent = eb.foundCount >= EB_CLUES.length
+      ? '금고에 새긴 순서(🕰️🐻🌸📚)대로 4자리를 입력하세요'
+      : '금고에 새긴 순서대로 4자리를 입력하세요 — 아직 못 찾은 단서가 있어요!';
+    ebBeep('tap');
+  }
+
+  function ebCloseVault() {
+    if (eb.open !== 'vault' || eb.locked) return;
+    $('ebVault').hidden = true;
+    eb.open = null;
+  }
+
+  function ebVaultKey(k) {
+    if (!eb.playing || eb.open !== 'vault' || eb.locked || eb.lockInput) return;
+    var msg = $('ebVaultMsg');
+    if (k === 'del') {
+      eb.codeInput = eb.codeInput.slice(0, -1);
+      ebRenderSlots();
+      ebBeep('tap');
+      if (msg) { msg.textContent = ''; msg.classList.remove('is-ok'); }
+      return;
+    }
+    if (k === 'enter') { ebSubmitVault(); return; }
+    if (!/^[0-9]$/.test(k)) return;
+    if (eb.codeInput.length >= 4) return;
+    eb.codeInput += k;
+    ebRenderSlots();
+    ebBeep('tap');
+    if (msg && !msg.classList.contains('is-ok')) msg.textContent = '';
+  }
+
+  function ebSubmitVault() {
+    if (!eb.playing || eb.open !== 'vault' || eb.locked || eb.lockInput) return;
+    var msg = $('ebVaultMsg');
+    var slots = $('ebSlots');
+    if (eb.codeInput.length < 4) {
+      if (msg) { msg.textContent = '4자리를 모두 입력해 주세요'; msg.classList.remove('is-ok'); }
+      ebShake(slots);
+      ebBeep('wrong');
+      return;
+    }
+    if (eb.codeInput === EB_CODE) {
+      eb.locked = true;
+      eb.playing = false;
+      eb.paused = false;
+      if (eb.raf) { cancelAnimationFrame(eb.raf); eb.raf = 0; }
+      eb.finalMs = Math.max(1000, Math.round(eb.elapsedMs));
+      ebUpdateClock();
+      ebBeep('unlock');
+      if (msg) { msg.textContent = '🔓 잠금 해제! 금고가 열렸어요'; msg.classList.add('is-ok'); }
+      var sl = document.querySelectorAll('#ebSlots .eb-slot');
+      for (var i = 0; i < sl.length; i++) sl[i].classList.add('is-ok');
+      $('ebVault').classList.add('is-unlocked');
+      $('ebScene').classList.add('is-unlocked');
+      var vaultHot = $('ebHotVault');
+      if (vaultHot) { vaultHot.classList.add('is-found'); vaultHot.classList.remove('is-hint'); }
+      ebClearHint();
+      celebrate($('ebStage'), 30);
+      eb.unlockTimer = setTimeout(function () {
+        eb.unlockTimer = 0;
+        $('ebVault').hidden = true;
+        eb.open = null;
+        ebFinish();
+      }, 950);
+      return;
+    }
+    eb.wrongTries++;
+    eb.lockInput = true;
+    if (msg) { msg.textContent = '🔐 비밀번호가 맞지 않아요. 단서를 다시 확인해 보세요!'; msg.classList.remove('is-ok'); }
+    ebShake(slots);
+    ebBeep('wrong');
+    setTimeout(function () {
+      eb.lockInput = false;
+      if (eb.open === 'vault' && !eb.locked) { eb.codeInput = ''; ebRenderSlots(); }
+    }, 420);
+  }
+
+  function ebTier(sec) {
+    if (sec <= 60) {
+      return {
+        emoji: '🏆', name: '다락방 명탐정',
+        summary: '1분 안에 비밀 금고를 열었어요!',
+        desc: '네 가지 단서를 순식간에 모아 금고를 열어낸 최고의 탐정이에요.'
+      };
+    }
+    if (sec <= 150) {
+      return {
+        emoji: '🥇', name: '곰돌이 탐정',
+        summary: '2분 30초 안에 비밀 금고를 열었어요!',
+        desc: '단서를 차분히 모아 금고를 열었어요. 한 번 더 도전하면 더 빨라질 수 있어요.'
+      };
+    }
+    return {
+      emoji: '😻', name: '다락방 탐험가',
+      summary: '끝까지 포기하지 않고 금고를 열었어요!',
+      desc: '꼼꼼하게 다락방을 살폈어요. 힌트 없이 다시 도전해 보세요.'
+    };
+  }
+
+  function ebScoreOf(timeMs, hintsUsed, wrongTries) {
+    var sec = timeMs / 1000;
+    var timePen = Math.min(600, Math.floor(sec) * 3);
+    var hintPen = hintsUsed * 80;
+    var wrongPen = Math.min(300, wrongTries * 40);
+    return Math.max(100, 1000 - timePen - hintPen - wrongPen);
+  }
+
+  function ebFinish() {
+    if (eb.open === 'vault') $('ebVault').hidden = true;
+    if (eb.open === 'inspect') $('ebInspect').hidden = true;
+    eb.open = null;
+    var timeMs = eb.finalMs || Math.max(1000, Math.round(eb.elapsedMs));
+    var timeSec = timeMs / 1000;
+    var timePen = Math.min(600, Math.floor(timeSec) * 3);
+    var hintPen = eb.hintsUsed * 80;
+    var wrongPen = Math.min(300, eb.wrongTries * 40);
+    var score = ebScoreOf(timeMs, eb.hintsUsed, eb.wrongTries);
+    eb.score = score;
+    var tier = ebTier(timeSec);
+    var prev = readStore(BEST_KEYS['escape-bear']);
+    var isNew = !prev || !prev.timeMs || timeMs < prev.timeMs;
+    if (isNew) writeStore(BEST_KEYS['escape-bear'], { timeMs: timeMs, score: score, hintsUsed: eb.hintsUsed, wrongTries: eb.wrongTries, cleared: true });
+    var best = readStore(BEST_KEYS['escape-bear']);
+    var bestText = best && best.timeMs ? (best.timeMs / 1000).toFixed(1) + '초' : '—';
+    $('ebPlay').hidden = true;
+    $('ebResult').hidden = false;
+    setText($('ebEmoji'), tier.emoji);
+    setText($('ebName'), tier.name);
+    setText($('ebResultScore'), '탈출 성공! · ' + timeSec.toFixed(1) + '초 · ' + score + '점');
+    setText($('ebSummary'), tier.summary);
+    setText($('ebDesc'), tier.desc + ' (기본 1000점 · 시간 −' + timePen + ' · 힌트 −' + hintPen + ' · 오답 −' + wrongPen + ')');
+    setText($('ebStatTime'), timeSec.toFixed(1) + '초');
+    setText($('ebStatHints'), eb.hintsUsed + '개');
+    setText($('ebStatBest'), bestText);
+    $('ebNewBest').hidden = !isNew;
+    renderRecordBoard();
+    syncAffiliates();
+    scrollToPanel('panel-escape-bear');
+  }
+
+  function buildEbShareText() {
+    var timeMs = eb.finalMs || eb.elapsedMs;
+    var timeSec = timeMs / 1000;
+    var tier = ebTier(timeSec);
+    return [
+      '🔐 곰돌이 다락방 비밀 금고 방탈출 — ' + timeSec.toFixed(1) + '초 · ' + eb.score + '점 · ' + tier.emoji + ' ' + tier.name,
+      tier.summary,
+      '👉 나도 도전하기: 돈줍는날 · https://todayevent.github.io/quiz/#escape-bear',
+      PROMO_LINE
+    ].join('\n');
+  }
+
+  function ebHint() {
+    if (!eb.playing || eb.paused || eb.locked || eb.hintsLeft <= 0) return;
+    var idx = -1;
+    for (var i = 0; i < EB_CLUES.length; i++) { if (!eb.found[i]) { idx = i; break; } }
+    eb.hintsLeft--;
+    eb.hintsUsed++;
+    ebClearHint();
+    if (idx >= 0) {
+      var c = EB_CLUES[idx];
+      var hot = $(c.hotId);
+      if (hot) hot.classList.add('is-hint');
+      eb.hintHot = c.hotId;
+      ebSetTip('💡 반짝이는 곳을 눌러 조사해 보세요! (' + c.title + ' 근처)');
+    } else {
+      var vault = $('ebHotVault');
+      if (vault) vault.classList.add('is-hint');
+      eb.hintHot = 'ebHotVault';
+      ebSetTip('💡 단서 트레이의 네 숫자(' + EB_CODE.charAt(0) + '·' + EB_CODE.charAt(1) + '·' + EB_CODE.charAt(2) + '·' + EB_CODE.charAt(3) + ')를 순서대로 금고에 입력하세요!');
+    }
+    ebBeep('hint');
+    ebSyncHud();
+    eb.hintClearTimer = setTimeout(function () { ebClearHint(); eb.hintClearTimer = 0; }, 4000);
+  }
+
+  function ebFrame(ts) {
+    if (!eb.playing || eb.paused) { eb.raf = 0; return; }
+    if (!eb.lastTs) eb.lastTs = ts;
+    var dt = ts - eb.lastTs;
+    if (dt < 0) dt = 0;
+    if (dt > 250) dt = 250;
+    eb.lastTs = ts;
+    eb.elapsedMs += dt;
+    var sec = Math.floor(eb.elapsedMs / 1000);
+    if (sec !== eb.lastSec) { eb.lastSec = sec; ebUpdateClock(); }
+    eb.raf = requestAnimationFrame(ebFrame);
+  }
+
+  function ebPause() {
+    if (!eb.playing || eb.paused) return;
+    eb.paused = true;
+    if (eb.raf) { cancelAnimationFrame(eb.raf); eb.raf = 0; }
+  }
+
+  function ebResume() {
+    if (!eb.playing || !eb.paused) return;
+    eb.paused = false;
+    eb.lastTs = 0;
+    eb.raf = requestAnimationFrame(ebFrame);
+  }
+
+  function ebStart() {
+    ebEnsureAudio();
+    if (eb.raf) { cancelAnimationFrame(eb.raf); eb.raf = 0; }
+    if (eb.unlockTimer) { clearTimeout(eb.unlockTimer); eb.unlockTimer = 0; }
+    ebClearHint();
+    eb.playing = true;
+    eb.paused = false;
+    eb.open = null;
+    eb.inspectIdx = -1;
+    eb.locked = false;
+    eb.lockInput = false;
+    for (var i = 0; i < EB_CLUES.length; i++) eb.found[i] = false;
+    eb.foundCount = 0;
+    eb.hintsLeft = 2;
+    eb.hintsUsed = 0;
+    eb.wrongTries = 0;
+    eb.codeInput = '';
+    eb.elapsedMs = 0;
+    eb.finalMs = 0;
+    eb.score = 0;
+    eb.lastTs = 0;
+    eb.lastSec = -1;
+    var hots = document.querySelectorAll('.eb-hot');
+    for (i = 0; i < hots.length; i++) hots[i].classList.remove('is-found', 'is-hint', 'is-ready');
+    var items = document.querySelectorAll('#ebTrayList .eb-tray-item');
+    for (i = 0; i < items.length; i++) {
+      items[i].classList.remove('is-found');
+      var d = items[i].querySelector('.eb-tray-digit');
+      if (d) d.textContent = '?';
+    }
+    $('ebInspect').hidden = true;
+    $('ebVault').hidden = true;
+    $('ebVault').classList.remove('is-unlocked');
+    $('ebScene').classList.remove('is-unlocked');
+    var slots = document.querySelectorAll('#ebSlots .eb-slot');
+    for (i = 0; i < slots.length; i++) {
+      slots[i].classList.remove('is-on', 'is-ok');
+      var b = slots[i].querySelector('b');
+      if (b) b.textContent = '·';
+    }
+    var msg = $('ebVaultMsg');
+    if (msg) { msg.textContent = ''; msg.classList.remove('is-ok'); }
+    var snd = $('ebSound');
+    if (snd) {
+      snd.setAttribute('aria-pressed', eb.sound ? 'true' : 'false');
+      snd.textContent = eb.sound ? '🔊 소리' : '🔇 소리';
+    }
+    ebSetTip(EB_TIP_DEFAULT);
+    $('ebIntro').hidden = true;
+    $('ebResult').hidden = true;
+    $('ebPlay').hidden = false;
+    ebSyncHud();
+    syncAffiliates();
+    scrollToPanel('panel-escape-bear');
+    eb.raf = requestAnimationFrame(ebFrame);
+  }
+
   /* ---------------- 🖼️ 결과 카드 이미지 저장 (1080×1080 PNG, 오프스크린 canvas) ---------------- */
   var CARD_LOGO = { img: null, tried: false };
 
@@ -4380,7 +4883,8 @@
     num25: { game: '1 to 25 숫자 터치', emoji: '🎲', emojiId: 'numEmoji', titleId: 'numName', scoreId: 'numScore', lineId: 'numSummary', hint: '5×5 숫자 순서 터치' },
     nummem: { game: '숫자 기억력 테스트', emoji: '🔢', emojiId: 'memEmoji', titleId: 'memName', scoreId: 'memScore', lineId: 'memSummary', hint: '숫자 기억력 테스트' },
     'coin-bear': { game: '돈줍는 곰돌이 · 곰돌이 돈줍기', emoji: '🐻', emojiId: 'cbEmoji', titleId: 'cbName', scoreId: 'cbResultScore', lineId: 'cbSummary', hint: '45초 무료 웹게임' },
-    'spot-cafe': { game: '곰돌이 카페 틀린그림 찾기', emoji: '🔍', emojiId: 'scEmoji', titleId: 'scName', scoreId: 'scResultScore', lineId: 'scSummary', hint: '90초 틀린그림 찾기 5곳' }
+    'spot-cafe': { game: '곰돌이 카페 틀린그림 찾기', emoji: '🔍', emojiId: 'scEmoji', titleId: 'scName', scoreId: 'scResultScore', lineId: 'scSummary', hint: '90초 틀린그림 찾기 5곳' },
+    'escape-bear': { game: '곰돌이 다락방 비밀 금고 방탈출', emoji: '🔐', emojiId: 'ebEmoji', titleId: 'ebName', scoreId: 'ebResultScore', lineId: 'ebSummary', hint: '3분 미니 방탈출' }
   };
 
   function cardData(kind) {
@@ -4701,13 +5205,14 @@
   }
 
   /* ---------------- 탭 전환 ---------------- */
-  var TAB_NAMES = ['type', 'grade', 'common', 'color', 'psych', 'abscolor', 'reaction', 'timer10', 'num25', 'nummem', 'coin-bear', 'spot-cafe'];
+  var TAB_NAMES = ['escape-bear', 'spot-cafe', 'coin-bear', 'type', 'grade', 'common', 'color', 'psych', 'abscolor', 'reaction', 'timer10', 'num25', 'nummem'];
 
   function selectTab(name, updateHash) {
     if (TAB_NAMES.indexOf(name) < 0) name = 'type';
     if (activeTab === 'color' && name !== 'color') pauseColor();
     if (activeTab === 'coin-bear' && name !== 'coin-bear') cbPause();
     if (activeTab === 'spot-cafe' && name !== 'spot-cafe') scPause();
+    if (activeTab === 'escape-bear' && name !== 'escape-bear') ebPause();
     if (activeTab === 'reaction' && name !== 'reaction') rxAbortWait();
     if (activeTab === 'timer10' && name !== 'timer10' && tm.playing) tmCancel();
     if (activeTab === 'num25' && name !== 'num25' && num.playing) numCancel();
@@ -4725,6 +5230,7 @@
     if (name === 'coin-bear' && cb.playing && cb.paused) cbResume();
     if (name === 'coin-bear' && !cb.playing) cbResetPreview();
     if (name === 'spot-cafe' && sc.playing && sc.paused) scResume();
+    if (name === 'escape-bear' && eb.playing && eb.paused) ebResume();
     if (name === 'reaction' && rx.playing && rx.state === 'idle') rxStateWait();
     syncAffiliates();
     if (updateHash) {
@@ -4831,6 +5337,27 @@
     scBindTap($('scInnerB'));
     window.addEventListener('resize', function () { if (activeTab === 'spot-cafe' && sc.playing) scResize(); });
 
+    /* 🔐 곰돌이 다락방 비밀 금고 방탈출 */
+    $('ebStart').addEventListener('click', ebStart);
+    $('ebRetry').addEventListener('click', ebStart);
+    $('ebShare').addEventListener('click', function () { shareOrCopy(buildEbShareText()); });
+    $('ebHint').addEventListener('click', ebHint);
+    $('ebSound').addEventListener('click', ebSoundToggle);
+    $('ebClueClose').addEventListener('click', ebCloseInspect);
+    $('ebVaultClose').addEventListener('click', ebCloseVault);
+    var ebHotBtns = document.querySelectorAll('.eb-hot');
+    for (var ebi = 0; ebi < ebHotBtns.length; ebi++) {
+      (function (btn) {
+        btn.addEventListener('click', function () { ebHotTap(btn.getAttribute('data-eb-hot')); });
+      })(ebHotBtns[ebi]);
+    }
+    $('ebKeypad').addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute('data-eb-key'))) t = t.parentNode;
+      if (t && t.getAttribute && t.getAttribute('data-eb-key')) ebVaultKey(t.getAttribute('data-eb-key'));
+    });
+    window.addEventListener('resize', function () { if (activeTab === 'escape-bear' && eb.open === 'inspect' && eb.inspectIdx >= 0) ebZoomBg(EB_CLUES[eb.inspectIdx]); });
+
     /* 🖼️ 결과 카드 이미지 저장 (1080×1080 PNG) — 모든 결과 화면 공통 */
     ensureCardLogo();
     var cardBtns = document.querySelectorAll('.card-btn[data-card]');
@@ -4912,12 +5439,15 @@
         if (activeTab === 'color') pauseColor();
         if (activeTab === 'coin-bear') cbPause();
         if (activeTab === 'spot-cafe') scPause();
+        if (activeTab === 'escape-bear') ebPause();
       } else if (activeTab === 'color' && color.playing && color.paused) {
         resumeColorTimer();
       } else if (activeTab === 'coin-bear' && cb.playing && cb.paused) {
         cbResume();
       } else if (activeTab === 'spot-cafe' && sc.playing && sc.paused) {
         scResume();
+      } else if (activeTab === 'escape-bear' && eb.playing && eb.paused) {
+        ebResume();
       }
     });
   }
