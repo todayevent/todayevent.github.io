@@ -7,7 +7,7 @@
 ## 주요 코너 (8개 탭)
 
 - [이벤트](https://todayevent.github.io/): 무로그인 간편 응모·앱·로그인 대박 인원(500명+)·쿠폰·포인트를 마감 빠른 순으로 정리. 공개 데이터: https://todayevent.github.io/events.json · https://todayevent.github.io/high-winner.json · https://todayevent.github.io/coupons.json · https://todayevent.github.io/always-points.json
-- [핫딜](https://todayevent.github.io/hotdeal/): 쿠팡 실시간 특가를 가격대·카테고리로 필터. 쿠팡 파트너스 대가성 문구를 표시합니다.
+- [핫딜](https://todayevent.github.io/hotdeal/): 토스쇼핑 실시간 특가를 가격대·카테고리로 필터. 토스쇼핑 쉐어링크 대가성 문구를 표시합니다.
 - [세일](https://todayevent.github.io/sale/): 공식 확인 브랜드 할인·프로모션(진행중·예정·상시·종료 보존). 공개 데이터: https://todayevent.github.io/sales.json
 - [편의점](https://todayevent.github.io/cvs/): CU·GS25·세븐일레븐·이마트24의 1+1·2+1 행사 상품 전수와 개당 가격. 공개 데이터: https://todayevent.github.io/cvs.json — 월간 편집 목록: https://todayevent.github.io/cvs/best-2027-01.html
 - [재테크](https://todayevent.github.io/bank/): 은행 특판·파킹통장(예적금), 신용카드·체크카드, 알뜰폰 특가 요금제를 공식 공지·금융감독원 금융상품한눈에·카드사 공식 페이지·알뜰폰허브 기준으로 정리. 가입·발급 권유가 아니며 제휴·추천인 링크를 쓰지 않습니다. 공개 데이터: https://todayevent.github.io/bank/rates.json · https://todayevent.github.io/bank/cards.json · https://todayevent.github.io/bank/mvno.json

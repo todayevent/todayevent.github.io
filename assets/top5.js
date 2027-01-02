@@ -113,13 +113,12 @@
       var lines = ['🔥 돈줍는날 오늘의 핫딜 TOP ' + top.length];
       top.forEach(function (d, n) {
         var bits = [];
-        if (d.discount) bits.push(d.discount);
-        if (d.price) bits.push(d.price);
-        else if (d.priceText) bits.push(d.priceText);
+        if (d.badge) bits.push(d.badge);
+        if (d.priceText) bits.push(d.priceText);
         lines.push((n + 1) + ') ' + clip(d.title, 42) + (bits.length ? ' — ' + bits.join(' ') : ''));
       });
       lines.push('👉 오늘 안 챙기면 손해! ' + SITE + '/hotdeal/');
-      lines.push('✱ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.');
+      lines.push('✱ 이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.');
       return lines.join('\n');
     });
   }
