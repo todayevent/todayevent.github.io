@@ -1645,6 +1645,7 @@ body {
   border-color: var(--q-line);
   padding: 15px 14px 16px;
   box-shadow: var(--q-card-shadow);
+  scroll-margin-top: 10px;
 }
 .quiz-view { position: relative; }
 @media (prefers-color-scheme: dark) { .quiz-card { border-color: var(--border); } }

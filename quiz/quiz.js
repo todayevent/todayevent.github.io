@@ -598,10 +598,20 @@
   function scrollToPanel(id) {
     var el = $(id);
     if (!el || !el.scrollIntoView) return;
-    try {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } catch (e) {
-      el.scrollIntoView();
+    var reduce = false;
+    try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { /* ignore */ }
+    function run() {
+      try {
+        el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      } catch (e) {
+        el.scrollIntoView();
+      }
+    }
+    /* 뷰 전환(hidden 토글) 뒤 레이아웃이 잡힌 다음 프레임에 스크롤한다 */
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(function () { window.requestAnimationFrame(run); });
+    } else {
+      run();
     }
   }
 
@@ -5237,6 +5247,8 @@
       try {
         history.replaceState(null, '', '#' + name);
       } catch (e) { /* file:// or sandboxed */ }
+      /* 타일·탭 버튼을 누르면 열린 패널 상단이 화면 맨 위로 오도록 스크롤 */
+      scrollToPanel('panel-' + name);
     }
   }
 
@@ -5412,12 +5424,14 @@
           e.preventDefault();
           var nextName = TAB_NAMES[nextIdx];
           selectTab(nextName, true);
-          $('tab-' + nextName).focus();
+          try { $('tab-' + nextName).focus({ preventScroll: true }); }
+          catch (e) { $('tab-' + nextName).focus(); }
         });
       })(tabButtons[i]);
     }
 
     var initial = 'type';
+    var hasHashTab = false;
     var sharedType = null;
     try {
       var typeParam = '';
@@ -5429,10 +5443,18 @@
       if (TYPES[typeParam]) sharedType = typeParam;
       var hashName = (location.hash || '').replace(/^#/, '');
       if (hashName === 'quiz') hashName = 'common';
-      if (TAB_NAMES.indexOf(hashName) >= 0) initial = hashName;
+      if (TAB_NAMES.indexOf(hashName) >= 0) { initial = hashName; hasHashTab = true; }
     } catch (e) { /* ignore */ }
     selectTab(initial, false);
+    if (hasHashTab) scrollToPanel('panel-' + initial);
     if (sharedType) showSharedType(sharedType);
+    window.addEventListener('hashchange', function () {
+      var h = (location.hash || '').replace(/^#/, '');
+      if (h === 'quiz') h = 'common';
+      if (TAB_NAMES.indexOf(h) < 0) return;
+      selectTab(h, false);
+      scrollToPanel('panel-' + h);
+    });
 
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) {
